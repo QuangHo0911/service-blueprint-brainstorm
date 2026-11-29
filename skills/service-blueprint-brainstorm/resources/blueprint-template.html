@@ -323,8 +323,11 @@
     .blueprint-scroll::-webkit-scrollbar-track { background: var(--content-alt); }
     .blueprint-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
 
-    .bp-grid-wrap { min-width: 1480px; }
-    .bp-row { display: grid; }
+    .bp-grid-wrap {
+      width: max(100%, var(--bp-min-w, 100%));
+      min-width: min-content;
+    }
+    .bp-row { display: grid; width: 100%; }
     .bp-row-border { border-bottom: 1px solid var(--card-border); }
     .bp-row-border-strong { border-bottom: 1px solid var(--border); }
     .bp-row-header { background: var(--content-alt); }
@@ -548,6 +551,7 @@
 
     /* Three Blueprint Lines */
     .bp-divider {
+      width: 100%;
       padding: 6px 12px;
       background: var(--content-alt);
       font-size: 12px;
@@ -741,6 +745,77 @@
     }
     .fp-title { font-weight: 700; color: var(--fg); }
 
+    /* Inventory +N Hover Tooltip */
+    .inv-more-badge {
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .inv-more-badge:hover,
+    .inv-more-badge:focus-visible {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      outline: none;
+    }
+    .inv-floating-tooltip {
+      position: fixed;
+      z-index: 1000;
+      width: max-content;
+      min-width: 190px;
+      max-width: min(300px, calc(100vw - 24px));
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+    .inv-floating-tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .inv-floating-tooltip::after {
+      content: "";
+      position: absolute;
+      top: var(--arrow-y, 50%);
+      width: 9px;
+      height: 9px;
+      background: var(--card);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .inv-floating-tooltip.place-right::after {
+      left: -5px;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .inv-floating-tooltip.place-left::after {
+      right: -5px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .inv-tooltip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .inv-tooltip-code { color: var(--primary); }
+    .inv-tooltip-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .inv-tooltip-list .chip-neutral { max-width: 100%; }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -861,6 +936,7 @@
       </div>
     </section>
   </div>
+  <div id="inv-floating-tooltip" class="inv-floating-tooltip" role="tooltip"></div>
 
   <script>
     /* === BLUEPRINT_DATA_START === */
@@ -1056,6 +1132,7 @@
 
     function renderBlueprint() {
       const grid = document.getElementById("blueprint-grid");
+      grid.style.setProperty("--bp-min-w", `${175 + STAGES.length * 195}px`);
       const colsStyle = `grid-template-columns: 175px repeat(${STAGES.length}, minmax(195px, 1fr));`;
       const selCls = id => (id === state.selectedStageId ? "stage-col-selected" : "");
 
@@ -1203,7 +1280,6 @@
       html += `<div class="bp-row bp-row-subtle" style="${colsStyle}">
         <div class="lane-label bg-subtle">
           <span>Inventory Cần Có</span>
-          <span class="lane-sub">Nhấn cột để xem đầy đủ</span>
         </div>`;
       STAGES.forEach(s => {
         const allItems = (s.inventoryMapping || []).flatMap(m => m.items || []);
@@ -1212,13 +1288,14 @@
         html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
           <div class="chip-wrap">
             ${preview.map(it => `<span class="chip-card-neutral">${esc(it)}</span>`).join("")}
-            ${extra > 0 ? `<span class="actor-badge tint-primary">+${extra} item</span>` : ""}
+            ${extra > 0 ? `<span class="actor-badge tint-primary inv-more-badge" data-stage-id="${esc(s.id)}" tabindex="0">+${extra} item</span>` : ""}
           </div>
           ${state.showFailPoints && s.failPoint ? `<div class="fail-inline-box"><strong>Rủi ro:</strong> ${esc(s.failPoint)}</div>` : ""}
         </div>`;
       });
       html += `</div>`;
 
+      hideInvTooltip();
       grid.innerHTML = html;
       renderInspector();
     }
@@ -1377,9 +1454,82 @@
       `).join("");
     }
 
+    function hideInvTooltip() {
+      const tip = document.getElementById("inv-floating-tooltip");
+      if (!tip) return;
+      tip.classList.remove("is-visible", "place-right", "place-left");
+    }
+
+    function showInvTooltip(badgeEl) {
+      const tip = document.getElementById("inv-floating-tooltip");
+      if (!tip || !badgeEl) return;
+      const stageId = badgeEl.getAttribute("data-stage-id");
+      const st = STAGES.find(s => String(s.id) === String(stageId));
+      if (!st) return;
+      const allItems = (st.inventoryMapping || []).flatMap(m => m.items || []);
+      if (!allItems.length) return;
+
+      tip.innerHTML = `
+        <div class="inv-tooltip-head">
+          <span><span class="inv-tooltip-code">${esc(st.code)}</span> • Inventory Cần Có</span>
+          <span>${allItems.length} item</span>
+        </div>
+        <div class="inv-tooltip-list">
+          ${allItems.map(it => `<span class="chip-neutral">${esc(it)}</span>`).join("")}
+        </div>
+      `;
+
+      tip.style.left = "0px";
+      tip.style.top = "0px";
+      const cellEl = badgeEl.closest(".stage-cell") || badgeEl;
+      const cRect = cellEl.getBoundingClientRect();
+      const bRect = badgeEl.getBoundingClientRect();
+      const tRect = tip.getBoundingClientRect();
+      const gap = 10;
+      const margin = 12;
+
+      let place = "place-right";
+      let left = cRect.right + gap;
+      if (left + tRect.width > window.innerWidth - margin) {
+        place = "place-left";
+        left = Math.max(margin, cRect.left - tRect.width - gap);
+      }
+
+      const bCenterY = bRect.top + bRect.height / 2;
+      const top = Math.max(margin, Math.min(bCenterY - tRect.height / 2, window.innerHeight - tRect.height - margin));
+      const arrowY = Math.max(16, Math.min(bCenterY - top, tRect.height - 16));
+
+      tip.style.left = `${Math.round(left)}px`;
+      tip.style.top = `${Math.round(top)}px`;
+      tip.style.setProperty("--arrow-y", `${Math.round(arrowY)}px`);
+      tip.classList.remove("place-right", "place-left");
+      tip.classList.add(place, "is-visible");
+    }
+
     // Bind events
+    const bpGridEl = document.getElementById("blueprint-grid");
+    bpGridEl.addEventListener("mouseover", e => {
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) showInvTooltip(badge);
+    });
+    bpGridEl.addEventListener("mouseout", e => {
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge && !badge.contains(e.relatedTarget)) hideInvTooltip();
+    });
+    bpGridEl.addEventListener("focusin", e => {
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) showInvTooltip(badge);
+    });
+    bpGridEl.addEventListener("focusout", e => {
+      if (e.target.closest(".inv-more-badge")) hideInvTooltip();
+    });
+    window.addEventListener("scroll", hideInvTooltip, { passive: true });
+    window.addEventListener("resize", hideInvTooltip);
+    document.querySelector(".blueprint-scroll").addEventListener("scroll", hideInvTooltip, { passive: true });
+
     document.querySelectorAll(".tabs .btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        hideInvTooltip();
         state.activeTab = btn.dataset.tab;
         document.querySelectorAll(".tabs .btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === state.activeTab));
         document.getElementById("tab-blueprint").classList.toggle("hidden", state.activeTab !== "blueprint");

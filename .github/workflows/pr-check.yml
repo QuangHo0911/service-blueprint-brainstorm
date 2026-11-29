@@ -1,0 +1,119 @@
+name: PR Version & Blueprint Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Detect SemVer Impact & Validate Blueprint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python & Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check Conventional PR Title & Preview Version Bump
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, sys
+
+          title = os.environ.get("PR_TITLE", "").strip()
+          body = os.environ.get("PR_BODY", "") or ""
+          manifest = json.loads(pathlib.Path(".release-please-manifest.json").read_text(encoding="utf-8"))
+          cur_ver = manifest.get(".", "1.0.0")
+          major, minor, patch = [int(x) for x in cur_ver.split(".")[:3]]
+
+          pattern = re.compile(
+              r"^(?P<type>feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)"
+              r"(?:\((?P<scope>[a-zA-Z0-9_./-]+)\))?"
+              r"(?P<breaking>!)?:\s+(?P<subject>.+)$"
+          )
+          m = pattern.match(title)
+          if not m:
+              msg = (
+                  f"PR Title không đúng chuẩn Conventional Commits: '{title}'\n\n"
+                  "Hãy đặt PR Title theo một trong các mẫu sau để Release Please nhận diện mức version:\n"
+                  "  - fix: mô tả lỗi được sửa          -> Tăng PATCH (v1.0.1)\n"
+                  "  - feat: mô tả tính năng mới        -> Tăng MINOR (v1.1.0)\n"
+                  "  - feat!: mô tả thay đổi breaking   -> Tăng MAJOR (v2.0.0)\n"
+                  "  - docs: / chore: / refactor: ...   -> Không tăng version"
+              )
+              print(msg, file=sys.stderr)
+              sys.exit(1)
+
+          ctype = m.group("type")
+          is_breaking = bool(m.group("breaking")) or ("BREAKING CHANGE:" in body) or ("BREAKING-CHANGE:" in body)
+
+          if is_breaking:
+              bump = "MAJOR"
+              next_ver = f"v{major + 1}.0.0"
+          elif ctype == "feat":
+              bump = "MINOR"
+              next_ver = f"v{major}.{minor + 1}.0"
+          elif ctype in ("fix", "perf"):
+              bump = "PATCH"
+              next_ver = f"v{major}.{minor}.{patch + 1}"
+          else:
+              bump = "NONE (Không tạo bản mới)"
+              next_ver = f"v{cur_ver} (giữ nguyên)"
+
+          summary = (
+              "### Semantic Version Impact Preview\n\n"
+              f"- **PR Title:** `{title}`\n"
+              f"- **Version hiện tại:** `v{cur_ver}`\n"
+              f"- **Mức thay đổi của PR này:** **{bump}**\n"
+              f"- **Version dự kiến tối thiểu khi Release:** `{next_ver}`\n\n"
+              "> *Lưu ý: Hãy dùng **Squash and merge** khi gộp PR để commit trên `main` giữ nguyên PR Title này cho `release-please`.*"
+          )
+          print(summary)
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as f:
+                  f.write(summary + "\n")
+          PY
+
+      - name: Validate HTML inline JavaScript & Blueprint Renderer
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, re, subprocess, tempfile
+
+          html_files = [
+              pathlib.Path("skills/service-blueprint-brainstorm/resources/blueprint-template.html"),
+              pathlib.Path("examples/service-blueprint-cafe-vn-en.html"),
+          ]
+          for f in html_files:
+              txt = f.read_text(encoding="utf-8")
+              m = re.search(r"<script>\s*(.*)\s*</script>", txt, re.DOTALL)
+              assert m, f"Missing <script> block in {f}"
+              proc = subprocess.run(["node", "--check"], input=m.group(1), text=True, capture_output=True)
+              if proc.returncode != 0:
+                  raise SystemExit(f"JS syntax check failed in {f}:\n{proc.stderr}")
+              print(f"OK: JS syntax verified in {f}")
+
+          demo_txt = html_files[1].read_text(encoding="utf-8")
+          dm = re.search(r"const DATASETS = (\{.*?\});\n", demo_txt)
+          assert dm, "Missing DATASETS in example HTML"
+          datasets = json.loads(dm.group(1))
+
+          with tempfile.TemporaryDirectory() as tmp:
+              in_json = pathlib.Path(tmp) / "sample.json"
+              out_html = pathlib.Path(tmp) / "rendered.html"
+              in_json.write_text(json.dumps(datasets["vi"], ensure_ascii=False), encoding="utf-8")
+              subprocess.run(
+                  ["python3", "skills/service-blueprint-brainstorm/scripts/render_blueprint.py", str(in_json), str(out_html)],
+                  check=True,
+              )
+          PY
