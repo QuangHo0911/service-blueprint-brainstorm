@@ -150,7 +150,7 @@ class UiDesignStandardTests(unittest.TestCase):
                         inv = doc.get("inventoryCatalog") or []
                         kpis = doc.get("kpis") or []
                         has_cx_row = any(st.get("cxRole") or st.get("emotion") is not None or st.get("peakEndTag") for st in stages)
-                        expected_lanes = 10 if has_cx_row else 9
+                        expected_lanes = 6 if has_cx_row else 5
 
                         scope_kpi = kpis[0]
                         self.assertIn(f"{len(stages)} Stages", scope_kpi.get("valueOffPeak", ""))

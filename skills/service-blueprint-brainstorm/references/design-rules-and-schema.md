@@ -59,14 +59,12 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
 }
 ```
 
-### C. Visual Portability & Monochrome Light-Theme Contract
-- **Light-Theme Only:** `color-scheme: light` monochrome zinc hierarchy (`#fafafa` / `#ffffff` / `#f4f4f5`) with one accessible vermilion accent (`#b83f0a`), hairline `1px` separation, zero gradients, zero box shadows, zero purple chrome, and zero external CDN requests.
-- **Single Font Family & 5-Step Modular Type Scale:** Strictly one `--font-sans` font stack (`"Be Vietnam Pro", ... sans-serif`) with zero monospace fonts anywhere in CSS or JS chrome; numeric data uses `font-variant-numeric: tabular-nums`. Modular scale: `--fs-xs` (`12px` strictly for badges, pills, table headers, subtitles, tags, and eyebrow metadata), `--fs-sm` (`14px` for matrix cells, compact buttons, tabs, tables, cards, and inspector text), `--fs-base` (`16px` base body and `<input>` to prevent iOS Safari auto-zoom), `--fs-lg` (`20px`), and `--fs-xl` (`24px` mobile / `28px` desktop).
-- **Zero Repetition & Clean Hierarchy:** Masthead utility bar (`.masthead-top`) pairs `Service Blueprint · <businessModel> · <location>` with export and language controls; `H1` strips redundant `"Service Blueprint — "` prefixes; sticky `.shell-rail` stays a single row on desktop with tabs and blueprint filters only; `#legend-bar` renders structural line keys without duplicate actor filter chips; `CX Role` cells render `peakEndTag` as semibold ink titles rather than competing pills; Stage Inspector deduplicates stage numbers and keeps one uppercase kicker (`Experience Promise`) page-wide.
-- **Custom Accessible Controls (`native 0`) & Concentric Radius (`radius 0`):** All dropdowns use custom accessible `.ds-select` listbox components (zero native `<select>` elements and zero `title` tooltips on interactive curve nodes). Strictly 4 border-radius tokens (`4px`, `8px`, `12px`, `9999px`) with concentric nesting (`4px` inside `8px` with `4px` padding), zero card-in-card wrappers, and flush square matrix geometry.
-- **Unified Neutral Evidence & Actor Chips:** Physical/Digital Evidence render neutral chips with colored lane indicator dots; Actors render crisp neutral pills with semantic dot indicators so badges never compete with Peak-End highlights.
-- **Geometric SVG Standard & `es:designer` Gate Compliance:** Crisp uniform-stroke inline SVG icons (zero emoji icons or decorative shadows), `>= 44×44px` touch targets at `<= 1024px`, `@media (hover: hover)` guards on all hover rules, base-10 z-index scale (`10/20/30/40/50`), zero `100vw` widths, `requestAnimationFrame`-throttled scroll handlers, and `scroll-margin-top` on deep-linked sections.
-- **Goal-to-Action Alignment:** `Customer Goal` sits directly above `Customer Actions` with a downward arrow icon (`↓`).
+### C. Visual Portability & Monochrome Light-Theme Contract (v2 Editorial Board + Drawer)
+- **Light-Theme Only:** `color-scheme: light` monochrome zinc hierarchy (`#fafafa` canvas / `#ffffff` surface / `#f4f4f5` raised tint) with one accessible vermilion terracotta accent (`#b83f0a`), semantic `#dc2626` (critical bottleneck/recovery), `#b45309` (Peak/warning), `#15803d` (healthy/pass), hairline `1px` separation, zero gradients, zero box shadows, zero purple chrome, and zero external CDN requests.
+- **Strictly 1 Font Family & 6-Step Modular Type Scale:** Strictly one `--font-sans` font stack (`"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif`) with zero monospace fonts anywhere in CSS or JS chrome; numeric data uses `font-variant-numeric: tabular-nums`. Modular scale: `--fs-xs` (`0.75rem` / `12px`), `--fs-sm` (`0.875rem` / `14px`), `--fs-base` (`1rem` / `16px` body and `<input type="search">` to prevent iOS Safari auto-zoom), `--fs-lg` (`1.25rem` / `20px`), `--fs-xl` (`1.5rem` / `24px`), `--fs-2xl` (`1.75rem` / `28px`).
+- **Calm Topbar, Promise Strip & Airy 6-Lane Matrix + Slide-Over Drawer:** Topbar pairs H1 (stripping redundant `"Service Blueprint — "` prefix) and single-line `businessModel · location` metadata with 3 borderless typographic KPIs, compact `Export` portal menu, and `VI | EN` toggle. Optional v1.2 `experiencePromise` renders a single-line `.promise-strip` with a `Brief & Personas` button opening the Slide-Over Drawer (`#detail-drawer`, `inert` background lock, focus trap, `Escape`/backdrop close). The matrix renders 6 distilled lanes (`Emotion & Peak-End` SVG spline curve, `Touchpoints & KPI`, `Customer Journey`, `Frontstage`, `Backstage & Recovery`, `Support & Inventory` — omitting Row 1 on v1.1 for 5 lanes) with an `[Overview | Full]` density toggle (default `Overview`, `@media print` auto-expands `Full`).
+- **Custom Accessible Controls (`native 0`) & Concentric Radius (`radius 0`):** All dropdowns use custom accessible `.ds-select` listbox components via `#ds-select-portal` (zero native `<select>` elements and zero native `title="..."` tooltips). Strictly 4 non-zero border-radius tokens (`4px`, `8px`, `12px`, `9999px`) with concentric nesting (`4px` inside `8px` with `3px` padding + `1px` border), zero card-in-card wrappers, and `padding: var(--sp-2)` around `.matrix-card.blueprint-scroll` so sticky lane headers stay unclipped.
+- **16x16 SVG Icon Discipline & Gate Compliance:** Uniform-stroke (`stroke-width="1.5"`) inline `svgIcon(...)` icons only (zero emojis or decorative Unicode like `★`, `✓`, `▼`, `↓`, `←`, `→`), `>= 44×44px` touch targets at `<= 1024px`, `@media (hover: hover)` guards on all hover rules, base-10 z-index scale (`10/20/30/40/50`), zero `100vw` widths, `requestAnimationFrame`-throttled scroll handlers, and `scroll-margin-top` on deep-linked sections.
 
 ---
 
@@ -108,8 +106,8 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
   "kpis": [
     {
       "label": "Blueprint Structure",
-      "valueOffPeak": "7 Stages • 9 Lanes",
-      "valuePeak": "7 Stages • 9 Lanes",
+      "valueOffPeak": "7 Stages • 5 Lanes",
+      "valuePeak": "7 Stages • 5 Lanes",
       "accent": "default"
     },
     {

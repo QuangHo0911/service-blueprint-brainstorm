@@ -41,8 +41,8 @@
   "kpis": [
     {
       "label": "Blueprint Scope",
-      "valueOffPeak": "6 Stages • 10 Lanes",
-      "valuePeak": "6 Stages • 10 Lanes",
+      "valueOffPeak": "6 Stages • 6 Lanes",
+      "valuePeak": "6 Stages • 6 Lanes",
       "accent": "default"
     },
     {

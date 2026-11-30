@@ -14,8 +14,8 @@
       "kpis": [
         {
           "label": "Cấu trúc Blueprint",
-          "valueOffPeak": "7 Stages • 10 Lanes",
-          "valuePeak": "7 Stages • 10 Lanes",
+          "valueOffPeak": "7 Stages • 6 Lanes",
+          "valuePeak": "7 Stages • 6 Lanes",
           "accent": "default"
         },
         {
@@ -894,7 +894,7 @@
           "maxOff": 2,
           "maxPeak": 6,
           "isStayPhase": false,
-          "isBottleneck": true,
+          "isBottleneck": false,
           "physicalEvidence": [
             "Cửa ra vào",
             "Quầy tự thu gom ly (nếu có)",
@@ -1448,8 +1448,8 @@
       "kpis": [
         {
           "label": "Blueprint Structure",
-          "valueOffPeak": "7 Stages • 10 Lanes",
-          "valuePeak": "7 Stages • 10 Lanes",
+          "valueOffPeak": "7 Stages • 6 Lanes",
+          "valuePeak": "7 Stages • 6 Lanes",
           "accent": "default"
         },
         {
@@ -2328,7 +2328,7 @@
           "maxOff": 2,
           "maxPeak": 6,
           "isStayPhase": false,
-          "isBottleneck": true,
+          "isBottleneck": false,
           "physicalEvidence": [
             "Exit Door",
             "Self-Bussing Station (if any)",
