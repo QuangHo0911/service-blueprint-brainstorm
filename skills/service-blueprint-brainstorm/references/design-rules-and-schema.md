@@ -59,10 +59,12 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
 }
 ```
 
-### C. Visual Portability & Light-Theme Contract
-- **Light-Theme Only:** `color-scheme: light` with high-contrast neutral surfaces and zero dark-mode overrides or host CSS variables.
-- **Unified Neutral Evidence Chips:** Both `Physical Evidence` and `Digital Evidence` render neutral light chips (`--content` / `--card`) differentiated only by lane dot color (`--dot-physical` / `--dot-digital`) so they do not compete with colored Actor or Scenario badges.
-- **Goal-to-Action Alignment:** `Customer Goal` sits directly above `Customer Actions` with a downward arrow (`↓`).
+### C. Visual Portability & Monochrome Light-Theme Contract (v2 Editorial Board + Drawer)
+- **Light-Theme Only:** `color-scheme: light` monochrome zinc hierarchy (`#fafafa` canvas / `#ffffff` surface / `#f4f4f5` raised tint) with one accessible vermilion terracotta accent (`#b83f0a`), semantic `#dc2626` (critical bottleneck/recovery), `#b45309` (Peak/warning), `#15803d` (healthy/pass), hairline `1px` separation, zero gradients, zero box shadows, zero purple chrome, and zero external CDN requests.
+- **Strictly 1 Font Family & 6-Step Modular Type Scale:** Strictly one `--font-sans` font stack (`"Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif`) with zero monospace fonts anywhere in CSS or JS chrome; numeric data uses `font-variant-numeric: tabular-nums`. Modular scale: `--fs-xs` (`0.75rem` / `12px`), `--fs-sm` (`0.875rem` / `14px`), `--fs-base` (`1rem` / `16px` body and `<input type="search">` to prevent iOS Safari auto-zoom), `--fs-lg` (`1.25rem` / `20px`), `--fs-xl` (`1.5rem` / `24px`), `--fs-2xl` (`1.75rem` / `28px`).
+- **Calm Topbar, Promise Strip & Airy 6-Lane Matrix + Slide-Over Drawer:** Topbar pairs H1 (stripping redundant `"Service Blueprint — "` prefix) and single-line `businessModel · location` metadata with 3 borderless typographic KPIs, compact `Export` portal menu, and `VI | EN` toggle. Optional v1.2 `experiencePromise` renders a single-line `.promise-strip` with a `Brief & Personas` button opening the Slide-Over Drawer (`#detail-drawer`, `inert` background lock, focus trap, `Escape`/backdrop close). The matrix renders 6 distilled lanes (`Emotion & Peak-End` SVG spline curve, `Touchpoints & KPI`, `Customer Journey`, `Frontstage`, `Backstage & Recovery`, `Support & Inventory` — omitting Row 1 on v1.1 for 5 lanes) with an `[Overview | Full]` density toggle (default `Overview`, `@media print` auto-expands `Full`).
+- **Custom Accessible Controls (`native 0`) & Concentric Radius (`radius 0`):** All dropdowns use custom accessible `.ds-select` listbox components via `#ds-select-portal` (zero native `<select>` elements and zero native `title="..."` tooltips). Strictly 4 non-zero border-radius tokens (`4px`, `8px`, `12px`, `9999px`) with concentric nesting (`4px` inside `8px` with `3px` padding + `1px` border), zero card-in-card wrappers, and `padding: var(--sp-2)` around `.matrix-card.blueprint-scroll` so sticky lane headers stay unclipped.
+- **16x16 SVG Icon Discipline & Gate Compliance:** Uniform-stroke (`stroke-width="1.5"`) inline `svgIcon(...)` icons only (zero emojis or decorative Unicode like `★`, `✓`, `▼`, `↓`, `←`, `→`), `>= 44×44px` touch targets at `<= 1024px`, `@media (hover: hover)` guards on all hover rules, base-10 z-index scale (`10/20/30/40/50`), zero `100vw` widths, `requestAnimationFrame`-throttled scroll handlers, and `scroll-margin-top` on deep-linked sections.
 
 ---
 
@@ -104,8 +106,8 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
   "kpis": [
     {
       "label": "Blueprint Structure",
-      "valueOffPeak": "7 Stages • 9 Lanes",
-      "valuePeak": "7 Stages • 9 Lanes",
+      "valueOffPeak": "7 Stages • 5 Lanes",
+      "valuePeak": "7 Stages • 5 Lanes",
       "accent": "default"
     },
     {
@@ -182,16 +184,77 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
       "stage": "S5 • Prep",
       "title": "Bottleneck title",
       "impact": "Customer or operational impact",
-      "fix": "Actionable fix"
+      "fix": "Actionable fix integrated into To-Be stage flow"
+    }
+  ],
+
+  "// OPTIONAL v1.2 CX HANDBOOK LAYERS (100% backward-compatible with v1.1)": "",
+  "experiencePromise": {
+    "headline": "One-sentence To-Be promise customers experience end-to-end.",
+    "pillars": ["Effortless Hygiene", "1-2 Signature Peaks", "Empowered Recovery"],
+    "antiPatterns": ["Never force repeated info across counters or channels."]
+  },
+  "targetPersonas": [
+    {
+      "name": "Commuter / Edge Case",
+      "jtbd": "Complete task rapidly with transparent ETA.",
+      "edgeOutcome": "Clear fallback or respectful redirect when ineligible/out-of-stock."
+    }
+  ],
+  "cxScorecard": [
+    {
+      "metric": "Completion Rate",
+      "category": "GOV.UK Core KPI",
+      "baseline": "82%",
+      "target": ">= 96%",
+      "cadence": "Weekly",
+      "owner": "Service Lead"
+    }
+  ],
+  "validationPlan": [
+    {
+      "stage": "S5",
+      "dropOffSignal": "Queue abandon > 4% or Peak wait > 7 min",
+      "researchQuestion": "Why do waiting guests feel uncertain before drink handoff?",
+      "method": "5-user intercept interviews + time-motion check",
+      "cadence": "Bi-weekly"
     }
   ]
 }
 ```
 
+### Optional v1.2 Per-Stage CX Fields (inside `stages[]`)
+Every `stage` in `stages[]` may optionally include:
+- `"cxRole"`: `"hygiene"` | `"signature-peak"` | `"positive-ending"`
+- `"emotion"`: integer `1`–`5` (visualizes the interactive CX Emotion Curve in the Blueprint matrix; optional `emotionPeak` or `emotionNote` string)
+- `"peakEndTag"`: short badge label highlighting Peak-End intent (e.g., `"Signature Peak #1"`, `"Positive Ending"`)
+- `"waitDesign"`:
+  ```json
+  {
+    "preProcessAck": "Immediate greeting / ticket confirmation <= 10s",
+    "occupiedStrategy": "Live tasting counter or progress view while waiting",
+    "explanationCopy": "Honest ETA shown above 10s delays",
+    "completionFeedback": "Chime + app alert when ready"
+  }
+  ```
+- `"recoveryPlaybook"`:
+  ```json
+  {
+    "trigger": "Observable failure trigger at this stage",
+    "owner": "Role name matching actors[]",
+    "sla": "<= 60s on-site",
+    "action": "Low-effort first-contact fix with zero transfers",
+    "compensation": "Clear goodwill / remake boundary"
+  }
+  ```
+
 ### Valid Tokens & Integrity Checks
-- **Allowed `color` values:** `c1` (Blue), `c2` (Emerald), `c3` (Cyan), `c4` (Purple), `c5` (Orange), `c6` (Slate), `primary`, `success`, `warning`, `error`.
+- **Allowed `color` values:** `c1` (Ink / Primary), `c2` (Forest / Success), `c3` (Teal), `c4` (Zinc / Secondary), `c5` (Vermilion Accent), `c6` (Slate / System), `primary`, `success`, `warning`, `error` (mapped onto neutral pills with semantic dot indicators on the monochrome + single orange accent surface).
 - **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
+- **Allowed `cxRole` values (when provided):** `hygiene`, `signature-peak`, `positive-ending`.
+- **Allowed `emotion` values (when provided):** integer `1` through `5`.
 - **Referential integrity enforced by `render_blueprint.py`:**
   - `stage.id` and `stage.code` must be unique within a blueprint (`stage.id` accepts integer or non-empty string).
-  - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, and `inventoryCatalog` must match an entry in `actors[]`.
+  - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, `inventoryCatalog`, and `recoveryPlaybook.owner` must match an entry in `actors[]`.
   - If `inventoryCatalog` items define `id` and `inventoryMapping` defines `catalogIds`, every `catalogId` must exist in `inventoryCatalog`.
+  - Cross-locale parity applies to `cxScorecard` and `validationPlan` counts when present across multiple locales.

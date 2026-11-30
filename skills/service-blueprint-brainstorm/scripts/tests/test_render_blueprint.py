@@ -226,6 +226,75 @@ class RenderBlueprintTests(unittest.TestCase):
         self.assertTrue(html_path.is_file())
         self.assertEqual(rb.main([str(json_path), str(html_path), "--verify"]), 0)
 
+    def test_committed_saas_example_in_sync_with_json(self) -> None:
+        json_path = REPO_ROOT / "examples" / "saas-onboarding-en.json"
+        html_path = REPO_ROOT / "examples" / "service-blueprint-saas-onboarding-en.html"
+        self.assertTrue(json_path.is_file())
+        self.assertTrue(html_path.is_file())
+        self.assertEqual(rb.main([str(json_path), str(html_path), "--verify"]), 0)
+
+    def test_v12_cx_handbook_fields_and_validation(self) -> None:
+        doc = make_sample_blueprint(lang="en")
+        doc["experiencePromise"] = {
+            "headline": "Reach value under 5 min.",
+            "pillars": ["Effortless Hygiene", "1 Signature Peak"],
+        }
+        doc["targetPersonas"] = [
+            {"name": "Team Lead", "jtbd": "Launch team workspace", "edgeOutcome": "Enterprise SSO redirect"}
+        ]
+        doc["cxScorecard"] = [
+            {"metric": "Completion Rate", "category": "GOV.UK Core KPI", "baseline": "60%", "target": ">= 85%"}
+        ]
+        doc["validationPlan"] = [
+            {
+                "stage": "S1",
+                "dropOffSignal": "Bounce > 12%",
+                "researchQuestion": "Why do teams drop before email verify?",
+            }
+        ]
+        doc["stages"][0]["cxRole"] = "signature-peak"
+        doc["stages"][0]["emotion"] = 5
+        doc["stages"][0]["waitDesign"] = {"preProcessAck": "<= 0.1s", "completionFeedback": "ETA shown >10s"}
+        doc["stages"][0]["recoveryPlaybook"] = {
+            "trigger": "OTP delayed",
+            "owner": "Onboarding Specialist",
+            "sla": "<= 60s",
+            "action": "Send backup magic link",
+            "compensation": "+7 trial days",
+        }
+        self.assertEqual(rb.validate_data(doc), [])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            in_json = Path(tmp) / "v12.json"
+            out_html = Path(tmp) / "v12.html"
+            in_json.write_text(json.dumps(doc), encoding="utf-8")
+            self.assertEqual(rb.main([str(in_json), str(out_html), ]), 0)
+            html_out = out_html.read_text(encoding="utf-8")
+            self.assertIn("experiencePromise", html_out)
+            self.assertIn("tab-scorecard", html_out)
+            self.assertEqual(rb.main([str(in_json), str(out_html), "--verify"]), 0)
+
+        # Reject invalid cxRole, emotion bool/range, and unknown recovery owner
+        bad_role = copy.deepcopy(doc)
+        bad_role["stages"][0]["cxRole"] = "delight-overload"
+        self.assertTrue(any("invalid cxRole" in e for e in rb.validate_data(bad_role)))
+
+        bad_emo = copy.deepcopy(doc)
+        bad_emo["stages"][0]["emotion"] = True
+        self.assertTrue(any("emotion" in e for e in rb.validate_data(bad_emo)))
+
+        bad_rec = copy.deepcopy(doc)
+        bad_rec["stages"][0]["recoveryPlaybook"]["owner"] = "Unknown Owner"
+        self.assertTrue(any("unknown actor" in e for e in rb.validate_data(bad_rec)))
+
+        bad_v12_parity = {
+            "defaultLang": "vi",
+            "locales": {"vi": copy.deepcopy(doc), "en": make_sample_blueprint(lang="en")},
+        }
+        errs = rb.validate_data(bad_v12_parity)
+        self.assertTrue(any("cxScorecard" in e for e in errs))
+        self.assertTrue(any("experiencePromise" in e for e in errs))
+
 
 if __name__ == "__main__":
     unittest.main()

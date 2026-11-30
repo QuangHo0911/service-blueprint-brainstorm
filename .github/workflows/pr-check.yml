@@ -96,6 +96,7 @@ jobs:
           html_files = [
               pathlib.Path("skills/service-blueprint-brainstorm/resources/blueprint-template.html"),
               pathlib.Path("examples/service-blueprint-cafe-vn-en.html"),
+              pathlib.Path("examples/service-blueprint-saas-onboarding-en.html"),
           ]
           script_rx = re.compile(r"<script(?:\s[^>]*)?>(.*?)</script>", re.DOTALL)
           for f in html_files:
@@ -108,26 +109,35 @@ jobs:
                       raise SystemExit(f"JS syntax check failed in {f} block #{idx + 1}:\n{proc.stderr}")
               print(f"OK: JS syntax verified in {f} ({len(blocks)} script block(s))")
 
-          subprocess.run(
-              [
-                  "python3",
-                  "skills/service-blueprint-brainstorm/scripts/render_blueprint.py",
-                  "examples/cafe-vn-en.json",
-                  "examples/service-blueprint-cafe-vn-en.html",
-                  "--verify",
-              ],
-              check=True,
-          )
+          for src_json, out_html in (
+              ("examples/cafe-vn-en.json", "examples/service-blueprint-cafe-vn-en.html"),
+              ("examples/saas-onboarding-en.json", "examples/service-blueprint-saas-onboarding-en.html"),
+          ):
+              subprocess.run(
+                  [
+                      "python3",
+                      "skills/service-blueprint-brainstorm/scripts/render_blueprint.py",
+                      src_json,
+                      out_html,
+                      "--verify",
+                  ],
+                  check=True,
+              )
 
-          # Check SKILL.md frontmatter description has no angle brackets
-          skill_txt = pathlib.Path("skills/service-blueprint-brainstorm/SKILL.md").read_text(encoding="utf-8")
-          fm = re.match(r"^---\r?\n(.*?)\r?\n---", skill_txt, re.DOTALL)
-          assert fm, "Missing YAML frontmatter in SKILL.md"
-          fm_text = fm.group(1)
-          desc_m = re.search(r"^description:\s*(.*?)(?=^[a-zA-Z0-9_-]+:|\Z)", fm_text, re.MULTILINE | re.DOTALL)
-          assert desc_m, "Missing description in SKILL.md frontmatter"
-          desc_body = re.sub(r"^[>|]-?\s*", "", desc_m.group(1).strip())
-          assert "<" not in desc_body and ">" not in desc_body, "SKILL.md description must not contain '<' or '>'"
+          # Check SKILL.md frontmatter descriptions across all skills have no angle brackets
+          for skill_md in sorted(pathlib.Path("skills").glob("*/SKILL.md")):
+              skill_txt = skill_md.read_text(encoding="utf-8")
+              fm = re.match(r"^---\r?\n(.*?)\r?\n---", skill_txt, re.DOTALL)
+              assert fm, f"Missing YAML frontmatter in {skill_md}"
+              fm_text = fm.group(1)
+              desc_m = re.search(r"^description:\s*(.*?)(?=^[a-zA-Z0-9_-]+:|\Z)", fm_text, re.MULTILINE | re.DOTALL)
+              assert desc_m, f"Missing description in {skill_md}"
+              desc_body = re.sub(r"^[>|]-?\s*", "", desc_m.group(1).strip())
+              assert "<" not in desc_body and ">" not in desc_body, f"{skill_md} description must not contain '<' or '>'"
+
+          bp_txt = pathlib.Path("skills/service-blueprint-brainstorm/SKILL.md").read_text(encoding="utf-8")
+          bp_fm = re.match(r"^---\r?\n(.*?)\r?\n---", bp_txt, re.DOTALL)
+          fm_text = bp_fm.group(1)
 
           # Check version parity across manifest, 4 plugin JSONs, SKILL.md, README.md, README.vi.md
           expected_ver = json.loads(pathlib.Path(".release-please-manifest.json").read_text(encoding="utf-8"))["."]

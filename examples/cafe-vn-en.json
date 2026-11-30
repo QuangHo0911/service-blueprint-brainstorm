@@ -3,7 +3,7 @@
   "locales": {
     "vi": {
       "title": "Service Blueprint — Quán Cafe ở Việt Nam",
-      "subtitle": "Bối cảnh: Quán cafe đô thị phục vụ tại chỗ (Dine-in) & mang đi (Take-away) theo mô hình đặt món tại quầy, nhận nước bằng thẻ rung, có bãi gửi xe máy và không gian ngồi làm việc/tụ tập. Các Action trình bày theo Step Flow tuần tự và tách rõ Scenario/Nhánh.",
+      "subtitle": "Quán cafe đô thị phục vụ Tại chỗ (Dine-in) & Mang đi (Take-away) qua 3 khung cao điểm sáng, trưa và tối.",
       "businessModel": "Counter-Service (Tại chỗ & Mang đi)",
       "location": "Việt Nam (Đô thị lớn)",
       "offPeakLabel": "Giờ thường",
@@ -14,26 +14,26 @@
       "kpis": [
         {
           "label": "Cấu trúc Blueprint",
-          "valueOffPeak": "7 Stages • 9 Lanes",
-          "valuePeak": "7 Stages • 9 Lanes",
+          "valueOffPeak": "7 Stages • 6 Lanes",
+          "valuePeak": "7 Stages • 6 Lanes",
           "accent": "default"
         },
         {
-          "label": "Take-away (Tổng)",
+          "label": "Take-away (Tại quán)",
           "valueOffPeak": "6 – 11 phút",
           "valuePeak": "16 – 30 phút",
           "accent": "dynamic"
         },
         {
-          "label": "Dine-in (Tổng)",
-          "valueOffPeak": "55 – 190 phút",
-          "valuePeak": "65 – 155 phút",
+          "label": "Dine-in (S1–S7)",
+          "valueOffPeak": "54 – 198 phút",
+          "valuePeak": "66 – 161 phút",
           "accent": "default"
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "7 Vai trò • 33 Mục",
-          "valuePeak": "7 Vai trò • 33 Mục",
+          "valueOffPeak": "6 Vai trò • 33 Mục",
+          "valuePeak": "6 Vai trò • 33 Mục",
           "accent": "default"
         }
       ],
@@ -173,7 +173,14 @@
                 "Zalo OA"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "Tìm đường tức thì",
+          "emotionNote": "Thông tin giờ mở cửa, chỗ đậu xe và menu giá rõ ngay lần xem đầu.",
+          "waitDesign": {
+            "explanationCopy": "Hiển thị trước tình trạng chỗ ngồi & bãi xe trên Google Maps / Zalo OA."
+          }
         },
         {
           "id": 2,
@@ -273,7 +280,24 @@
                 "Kệ/rổ đựng áo mưa ướt trước cửa"
               ]
             }
-          ]
+          ],
+          "cxRole": "signature-peak",
+          "emotion": 5,
+          "peakEndTag": "Đón tiếp dưới mưa & nắng",
+          "emotionNote": "Xóa lo âu chờ ngoài cửa nhờ đón ô và chào hỏi ngay trong 5 giây.",
+          "waitDesign": {
+            "preProcessAck": "Bảo vệ chào & phát thẻ xe ngay <= 5 giây khi vừa tấp vào lề.",
+            "occupiedStrategy": "Che ô đưa vào mái hiên khô ráo (ngày mưa) hoặc hướng dẫn làn Take-away nhanh.",
+            "explanationCopy": "Nếu bãi chính đầy, chỉ ngay bãi dự phòng đối tác cách 40m.",
+            "completionFeedback": "Trao thẻ xe kèm câu chúc ngắn & mở cửa bước vào không gian mát."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Bãi xe tràn vào giờ cao điểm hoặc mưa lớn không kịp che ô.",
+            "owner": "Bảo vệ",
+            "sla": "<= 30 giây tại cổng",
+            "action": "Ưu tiên dắt xe khách Take-away sát hiên, bật 3–4 ô lớn che liên tục và hướng dẫn xe ở lâu sang bãi đối tác có thẻ miễn phí.",
+            "compensation": "Khăn giấy khô miễn phí tại sảnh + ưu tiên nhận món nhanh từ Quản lý ca nếu khách bị ướt mưa."
+          }
         },
         {
           "id": 3,
@@ -337,6 +361,11 @@
               "step": "Step 3",
               "actor": "Thu ngân",
               "text": "Đọc xác nhận lại toàn bộ đơn hàng + tổng tiền trước khi thanh toán."
+            },
+            {
+              "step": "Step 4 (To-Be)",
+              "actor": "Thu ngân",
+              "text": "Bật Tablet nhận đơn dọc hàng khi >5 khách & gợi ý làn Express Cold Brew cho khách vội."
             }
           ],
           "backstageSteps": [
@@ -349,6 +378,11 @@
               "step": "Step 2",
               "actor": "Quản lý ca",
               "text": "Khi hàng chờ > 5 người, mở thêm POS phụ hoặc cử nhân viên cầm tablet nhận order sớm."
+            },
+            {
+              "step": "Step 3 (To-Be)",
+              "actor": "Quản lý ca",
+              "text": "Theo dõi cảnh báo Par-level nguyên liệu trên POS để ẩn/đổi món trên bảng số trước khi hết hẳn."
             }
           ],
           "support": [
@@ -378,7 +412,23 @@
                 "Phần mềm POS đã nạp công thức & modifier"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "Order dưới 90s",
+          "emotionNote": "Hàng di chuyển nhanh, có gợi ý món rót sẵn nếu khách đang vội.",
+          "waitDesign": {
+            "preProcessAck": "Thu ngân gật đầu chào hàng đang chờ và phát menu cầm tay để xem trước.",
+            "occupiedStrategy": "Xem bảng Best-seller & chọn sẵn mức đường/đá trên Standee khi còn đứng hàng.",
+            "explanationCopy": "Khi hàng > 5 người, Quản lý ca điều phối Tablet nhận order dọc hàng + báo ETA thật."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Khách xếp hàng > 3 phút hoặc món khách muốn đặt vừa hết giữa ca.",
+            "owner": "Thu ngân",
+            "sla": "<= 45 giây tại quầy",
+            "action": "Chủ động tách đơn Express (Cold Brew / Trà ủ sẵn <60s) hoặc cầm Tablet chốt món ngay trong hàng.",
+            "compensation": "Tặng thử ngụm nhỏ (tasting cup) món thay thế tương đương hoặc nâng size miễn phí nếu khách phải đổi món do hết hàng."
+          }
         },
         {
           "id": 4,
@@ -509,7 +559,22 @@
                 "Hệ thống Wi-Fi Mesh đa băng tần"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "1 chạm VietQR + Audio TingTing",
+          "emotionNote": "Xác nhận thanh toán tức thì không cần đợi kiểm tra màn hình chuyển khoản.",
+          "waitDesign": {
+            "preProcessAck": "Quét mã VietQR động hiển thị đúng số tiền trong <= 1s.",
+            "completionFeedback": "Loa TingTing báo 'Đã nhận' trong 1–2s kèm thẻ rung sáng đèn & số thứ tự rõ."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Mạng ngân hàng trễ >10s chưa báo tingting hoặc lỗi máy POS.",
+            "owner": "Thu ngân",
+            "sla": "<= 30 giây tại quầy",
+            "action": "Chuyển tức thì sang POS 4G dự phòng / đối chiếu mã giao dịch 1 lần, không bắt khách chuyển lại 2 lần.",
+            "compensation": "Đưa thẻ rung ngay để Barista pha song song trong lúc Quản lý ca kiểm tra đối soát hộ khách."
+          }
         },
         {
           "id": 5,
@@ -589,6 +654,11 @@
               "step": "Step 3",
               "actor": "Phục vụ",
               "text": "Hỗ trợ bưng khay ra bàn cho khách đi nhóm đông, lớn tuổi hoặc bế trẻ nhỏ."
+            },
+            {
+              "step": "Step 4 (To-Be)",
+              "actor": "Barista",
+              "text": "Tách luồng 2 Barista (Nóng vs Lạnh), giữ nhịp ETA <6p tại chỗ và trao kèm lời chúc ngắn."
             }
           ],
           "backstageSteps": [
@@ -611,6 +681,11 @@
               "step": "Step 4",
               "actor": "Phục vụ",
               "text": "Châm thêm đá viên vào thùng bar, bổ sung ly/nắp/ống hút và nấu mẻ topping mới."
+            },
+            {
+              "step": "Step 5 (To-Be)",
+              "actor": "Hệ thống",
+              "text": "Tự động giới hạn đơn Delivery App khi hàng tại quầy vượt ngưỡng & giữ sẵn batch Cold Brew."
             }
           ],
           "support": [
@@ -619,7 +694,7 @@
               "text": "Máy in tem dán ly tự động, SOP công thức chuẩn hóa, Hệ thống lọc nước RO, Quy trình sơ chế đầu ca (Prep & Shelf-life)."
             }
           ],
-          "failPoint": "Nghẽn cổ chai lớn nhất: Đơn tại quán bị dồn chung với 10–15 đơn GrabFood/ShopeeFood giờ cao điểm khiến khách chờ quá 12–15 phút; hoặc hết đá viên/sữa.",
+          "failPoint": "Nghẽn cổ chai lớn nhất: Đơn tại quán bị dồn chung với 10–15 đơn GrabFood / ShopeeFood giờ cao điểm khiến khách chờ quá 12–15 phút; hoặc hết đá viên/sữa.",
           "mitigation": "Tách luồng 2 Barista giờ cao điểm (1 máy espresso/nóng, 1 trà/đá xay) hoặc tách kênh Delivery; ủ sẵn cốt cà phê phin & cốt trà định chuẩn.",
           "inventoryMapping": [
             {
@@ -652,7 +727,24 @@
                 "Ống hút các cỡ, que khuấy, khăn giấy, gói đường"
               ]
             }
-          ]
+          ],
+          "cxRole": "signature-peak",
+          "emotion": 5,
+          "peakEndTag": "Barista Craft & Minh bạch ETA",
+          "emotionNote": "Biến thời gian chờ 3–5p thành trải nghiệm xem pha chế trực quan & cầm ly đúng gu.",
+          "waitDesign": {
+            "preProcessAck": "Thẻ rung & màn hình POS hiển thị ngay số thứ tự đang pha chế (<2s sau thanh toán).",
+            "occupiedStrategy": "Khách quan sát quầy pha mở, hương cafe rang xay và nếm thử cold brew theo mùa.",
+            "explanationCopy": "Nếu đơn vượt 10 giây chờ hệ thống hoặc cao điểm >5 phút, hiển thị ETA dự kiến rõ ràng.",
+            "completionFeedback": "Thẻ rung + đèn chớp đồng thời gọi tên/chào thân thiện khi trao đúng ly vừa hoàn thiện."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Pha sai độ ngọt/đá, tràn nắp take-away hoặc chờ quá 8 phút giờ cao điểm.",
+            "owner": "Barista",
+            "sla": "<= 60 giây tại quầy trả món",
+            "action": "Xin lỗi trực tiếp 1 chạm, pha lại ngay ưu tiên hàng đầu không bắt khách quay lại xếp hàng thu ngân.",
+            "compensation": "Pha lại ly mới 100% + tặng 1 bánh quy / topping hoặc voucher 20% lần sau do Barista trao tận tay."
+          }
         },
         {
           "id": 6,
@@ -775,7 +867,21 @@
                 "Router Wi-Fi doanh nghiệp"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 5,
+          "peakEndTag": "Không gian tập trung không gián đoạn",
+          "emotionNote": "Wi-Fi ổn định, nhiều ổ cắm và nhà vệ sinh sạch đều đặn giúp khách ngồi trọn buổi thoải mái.",
+          "waitDesign": {
+            "occupiedStrategy": "Tự phục vụ nước lọc mát & Wi-Fi 1 chạm mượt mà."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Khách làm đổ nước, Wi-Fi gián đoạn cục bộ hoặc bàn ghế ồn/ẩm ướt.",
+            "owner": "Phục vụ",
+            "sla": "<= 2 phút tại bàn",
+            "action": "Mang bộ lau khô tức thì & chủ động chuyển khách sang bàn dự phòng yên tĩnh.",
+            "compensation": "Pha bù miễn phí phần nước bị đổ mà không tính thêm phí."
+          }
         },
         {
           "id": 7,
@@ -788,7 +894,7 @@
           "maxOff": 2,
           "maxPeak": 6,
           "isStayPhase": false,
-          "isBottleneck": true,
+          "isBottleneck": false,
           "physicalEvidence": [
             "Cửa ra vào",
             "Quầy tự thu gom ly (nếu có)",
@@ -878,7 +984,21 @@
                 "Biểu mẫu khảo sát hài lòng (CSAT)"
               ]
             }
-          ]
+          ],
+          "cxRole": "positive-ending",
+          "emotion": 5,
+          "peakEndTag": "Ra về nhẹ nhàng",
+          "emotionNote": "Dắt xe sẵn hướng đi, trao lại trải nghiệm tích cực để đọng lại ký ức đẹp cuối hành trình.",
+          "waitDesign": {
+            "preProcessAck": "Quầy trả khay 1 bước không cần chờ dọn; Bảo vệ nhận thẻ xe và dắt xe ra lối thoáng ngay."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Kẹt dắt xe ra khỏi bãi giờ tan tầm hoặc phản hồi chưa hài lòng lúc ra về.",
+            "owner": "Quản lý ca",
+            "sla": "<= 60 giây trước khi rời quán",
+            "action": "Hỗ trợ mở làn ra riêng cho xe đang vội; lắng nghe và xử lý hoàn thiện ngay trước khi khách rời cửa.",
+            "compensation": "Tặng mã ưu đãi đồ uống cho lần ghé tiếp theo để hóa giải ấn tượng cuối."
+          }
         }
       ],
       "inventoryCatalog": [
@@ -1211,11 +1331,113 @@
           "impact": "Phải báo hết món best-seller hoặc tạm dừng phục vụ đồ lạnh.",
           "fix": "Đặt ngưỡng tồn tối thiểu (Par level) trên POS, ký 2 NCC đá viên giao 2 khung giờ/ngày (sáng sớm & đầu giờ chiều)."
         }
+      ],
+      "experiencePromise": {
+        "headline": "Đón xe không ướt, gọi món dưới 90 giây, thấy rõ thời gian chờ và luôn ra về nhẹ nhàng hài lòng.",
+        "pillars": [
+          "Hygiene không ma sát",
+          "2 Đỉnh trải nghiệm (Đón tiếp & Handoff)",
+          "Khôi phục tại chỗ <= 60s"
+        ],
+        "antiPatterns": [
+          "Không bắt khách nhắc lại yêu cầu giữa Thu ngân và Barista",
+          "Không để khách chờ vượt 10 giây hoặc xếp hàng mù mờ không ETA"
+        ]
+      },
+      "targetPersonas": [
+        {
+          "name": "Dân văn phòng vội (Take-away)",
+          "jtbd": "Nhận đúng ly cafe ngon dưới 5 phút kịp giờ họp sáng.",
+          "edgeOutcome": "Nếu hàng >5 người, Thu ngân cầm máy tính bảng chốt đơn di động ngay hàng hoặc gợi ý món Cold Brew rót sẵn <60s."
+        },
+        {
+          "name": "Người làm việc từ xa (Dine-in 2–3h)",
+          "jtbd": "Ngồi yên tĩnh có Wi-Fi ổn định, ổ cắm và không bị làm phiền.",
+          "edgeOutcome": "Nếu tầng yên tĩnh hết bàn có ổ cắm, Phục vụ chỉ định ổ cắm dự phòng hoặc tặng phiếu ưu tiên góc làm việc."
+        },
+        {
+          "name": "Khách không đủ điều kiện (Xe quá khổ / Món hết nguyên liệu)",
+          "jtbd": "Không mất công đứng chờ vô ích khi xe ô tô hoặc món signature hết hàng.",
+          "edgeOutcome": "Bảo vệ chỉ dẫn bãi ô tô đối tác cách 40m; Thu ngân đề xuất 1 món tương đương kèm thử vị miễn phí thay vì chỉ báo 'hết'."
+        }
+      ],
+      "cxScorecard": [
+        {
+          "metric": "Tỷ lệ hoàn thành đơn không bỏ hàng (Completion Rate)",
+          "category": "KPI Cốt lõi",
+          "baseline": "88%",
+          "target": ">= 97%",
+          "cadence": "Hàng tuần",
+          "owner": "Quản lý ca"
+        },
+        {
+          "metric": "Hài lòng khách hàng (CSAT)",
+          "category": "KPI Cốt lõi",
+          "baseline": "4.4 / 5",
+          "target": ">= 4.8 / 5",
+          "cadence": "Hàng tuần",
+          "owner": "Quản lý ca"
+        },
+        {
+          "metric": "Chi phí vận hành trên mỗi đơn (Cost / Transaction)",
+          "category": "KPI Cốt lõi",
+          "baseline": "14,200đ",
+          "target": "<= 12,800đ",
+          "cadence": "Hàng tháng",
+          "owner": "Quản lý ca"
+        },
+        {
+          "metric": "Tỷ lệ sử dụng kênh số / VietQR & Pre-order (Digital Take-up)",
+          "category": "KPI Cốt lõi",
+          "baseline": "64%",
+          "target": ">= 85%",
+          "cadence": "Hàng tuần",
+          "owner": "Thu ngân"
+        },
+        {
+          "metric": "Chỉ số nỗ lực khách hàng (CES 1–7, càng thấp càng tốt)",
+          "category": "Effort Loyalty",
+          "baseline": "2.6",
+          "target": "<= 1.5",
+          "cadence": "2 tuần/lần",
+          "owner": "Quản lý ca"
+        },
+        {
+          "metric": "Tỷ lệ khách quay lại trong 30 ngày / NPS",
+          "category": "Relationship",
+          "baseline": "38% / +41",
+          "target": ">= 52% / >= +60",
+          "cadence": "Hàng tháng",
+          "owner": "Quản lý ca"
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "S2 • Đỗ xe",
+          "dropOffSignal": "Khách quay đầu bỏ đi ở cổng > 3% vào giờ cao điểm hoặc trời mưa",
+          "researchQuestion": "Điều gì khiến khách ngại dừng xe (thiếu người đón 5s đầu hay không thấy chỗ trống)?",
+          "method": "Đếm quan sát tại cổng + hỏi nhanh 5 khách mới hàng tuần",
+          "cadence": "Hàng tuần"
+        },
+        {
+          "stage": "S3–S4 • Order",
+          "dropOffSignal": "Khách rời hàng khi > 4 người chờ hoặc lỗi QR > 2%",
+          "researchQuestion": "Khách vội sáng rời hàng vì thời gian chờ thực hay vì không rõ ETA?",
+          "method": "Log thời gian POS + phỏng vấn ngắn khách Take-away",
+          "cadence": "2 tuần/lần"
+        },
+        {
+          "stage": "S5–S6 • Quầy & Ngồi",
+          "dropOffSignal": "Chờ pha chế cao điểm > 8 phút hoặc rớt kết nối Wi-Fi tăng",
+          "researchQuestion": "Trải nghiệm Peak #2 có bù đắp được độ trễ khi quá tải app giao hàng không?",
+          "method": "Khảo sát QR trên thẻ rung + kiểm tra định kỳ 10 khách WFH",
+          "cadence": "Hàng tháng"
+        }
       ]
     },
     "en": {
       "title": "Service Blueprint — Vietnamese Urban Coffee Shop",
-      "subtitle": "Context: Urban Vietnamese coffee shop serving Dine-in & Take-away via counter ordering, pager pickup, motorbike parking, and work/social seating. Actions follow sequential Step Flows with explicit Scenario/Branch separation.",
+      "subtitle": "Urban Vietnamese coffee shop serving Dine-in & Take-away across morning, lunch, and evening rush windows.",
       "businessModel": "Counter-Service (Dine-in & Take-away)",
       "location": "Vietnam (Major Urban Area)",
       "offPeakLabel": "Off-peak",
@@ -1226,26 +1448,26 @@
       "kpis": [
         {
           "label": "Blueprint Structure",
-          "valueOffPeak": "7 Stages • 9 Lanes",
-          "valuePeak": "7 Stages • 9 Lanes",
+          "valueOffPeak": "7 Stages • 6 Lanes",
+          "valuePeak": "7 Stages • 6 Lanes",
           "accent": "default"
         },
         {
-          "label": "Take-away (Total)",
+          "label": "Take-away (On-site)",
           "valueOffPeak": "6 – 11 min",
           "valuePeak": "16 – 30 min",
           "accent": "dynamic"
         },
         {
-          "label": "Dine-in (Total)",
-          "valueOffPeak": "55 – 190 min",
-          "valuePeak": "65 – 155 min",
+          "label": "Dine-in (S1–S7)",
+          "valueOffPeak": "54 – 198 min",
+          "valuePeak": "66 – 161 min",
           "accent": "default"
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "7 Roles • 33 Items",
-          "valuePeak": "7 Roles • 33 Items",
+          "valueOffPeak": "6 Roles • 33 Items",
+          "valuePeak": "6 Roles • 33 Items",
           "accent": "default"
         }
       ],
@@ -1385,7 +1607,14 @@
                 "Zalo OA"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "Instant clarity",
+          "emotionNote": "Hours, motorbike parking, outlets, and transparent menu prices verify fit on first glance.",
+          "waitDesign": {
+            "explanationCopy": "Surface live seating & parking notes cleanly across Google Maps and Zalo OA."
+          }
         },
         {
           "id": 2,
@@ -1485,7 +1714,24 @@
                 "Wet raincoat rack at entrance"
               ]
             }
-          ]
+          ],
+          "cxRole": "signature-peak",
+          "emotion": 5,
+          "peakEndTag": "Umbrella & Warm Valet",
+          "emotionNote": "Pre-process curb anxiety vanishes when Security greets and shades guests within 5 seconds.",
+          "waitDesign": {
+            "preProcessAck": "Security greets guest and issues parking ticket within <= 5s of curb arrival.",
+            "occupiedStrategy": "Hold wide umbrella bridge into dry foyer on rainy days or point direct Take-away lane.",
+            "explanationCopy": "If primary bay is full, direct instantly to overflow partner bay 40m away.",
+            "completionFeedback": "Hand numbered tag with a warm nod and hold entry door open."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Parking lot overflows during rush or sudden downpour catches arrival.",
+            "owner": "Security",
+            "sla": "<= 30s at curb",
+            "action": "Prioritize curb bays for quick Take-away bikes, deploy 3–4 wide umbrellas continuously, and guide long-stay bikes to partner lot with validated pass.",
+            "compensation": "Offer complimentary dry towels inside entrance + priority drink expedite flag if guest got wet."
+          }
         },
         {
           "id": 3,
@@ -1549,6 +1795,11 @@
               "step": "Step 3",
               "actor": "Cashier",
               "text": "Read back full order & total amount to confirm accuracy."
+            },
+            {
+              "step": "Step 4 (To-Be)",
+              "actor": "Cashier",
+              "text": "Line-bust >5 guest queues via mobile tablet & highlight <60s Express Cold Brew lane."
             }
           ],
           "backstageSteps": [
@@ -1561,6 +1812,11 @@
               "step": "Step 2",
               "actor": "Shift Manager",
               "text": "Open secondary POS or deploy queue-busting tablet when queue exceeds 5 guests."
+            },
+            {
+              "step": "Step 3 (To-Be)",
+              "actor": "Shift Manager",
+              "text": "Monitor POS par-level alerts to hide or swap low-stock SKUs on menu board before sellout."
             }
           ],
           "support": [
@@ -1590,7 +1846,23 @@
                 "POS software with recipe modifiers"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "Sub-90s Ordering",
+          "emotionNote": "Queue flows cleanly with tablet line-busting and instant express Cold Brew option.",
+          "waitDesign": {
+            "preProcessAck": "Cashier makes eye contact and offers laminated menu in queue immediately.",
+            "occupiedStrategy": "Browse Best-seller + sweetness/ice presets while advancing in line.",
+            "explanationCopy": "When queue exceeds 5 guests, Cashier/Manager captures orders down the line with honest wait ETA."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Ordering queue exceeds 3 min wait or top-choice ingredient sells out mid-shift.",
+            "owner": "Cashier",
+            "sla": "<= 45s at queue",
+            "action": "Offer mobile tablet pre-order in line and route rushed guests to batched <60s Express Cold Brew.",
+            "compensation": "Offer complimentary tasting sip of closest alternative + free upsize on flavor swaps."
+          }
         },
         {
           "id": 4,
@@ -1720,7 +1992,22 @@
                 "High-capacity Mesh Wi-Fi"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 4,
+          "peakEndTag": "1-Tap VietQR + TingTing",
+          "emotionNote": "Instant audio confirmation removes awkward phone-screen verification pauses.",
+          "waitDesign": {
+            "preProcessAck": "Dynamic VietQR displays exact amount under 1s.",
+            "completionFeedback": "Audio Transfer Box announces payment within 1–2s and lights vibration pager."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Bank transfer confirmation lags >10s or main POS Wi-Fi blips.",
+            "owner": "Cashier",
+            "sla": "<= 30s at counter",
+            "action": "Fail over to 4G mPOS terminal immediately; never force guest to pay twice or wait at register.",
+            "compensation": "Start Barista drink ticket immediately while Shift Manager reconciles transfer log off-line."
+          }
         },
         {
           "id": 5,
@@ -1800,6 +2087,11 @@
               "step": "Step 3",
               "actor": "Floor Staff",
               "text": "Proactively help carry trays for large groups, elderly guests, or parents with kids."
+            },
+            {
+              "step": "Step 4 (To-Be)",
+              "actor": "Barista",
+              "text": "Split hot vs. cold Barista stations during rush, surface live ETA, and deliver personalized handoff."
             }
           ],
           "backstageSteps": [
@@ -1822,6 +2114,11 @@
               "step": "Step 4",
               "actor": "Floor Staff",
               "text": "Refill bar ice bin, restock cups/lids/straws, and prep fresh topping batches."
+            },
+            {
+              "step": "Step 5 (To-Be)",
+              "actor": "System",
+              "text": "Throttle concurrent Delivery App tickets during in-store peaks & pre-batch Cold Brew pitchers."
             }
           ],
           "support": [
@@ -1830,7 +2127,7 @@
               "text": "Auto cup-label printer, standardized recipe SOPs, RO water filtration, morning prep & shelf-life labeling."
             }
           ],
-          "failPoint": "Biggest bottleneck: In-store orders collide with 10–15 GrabFood/ShopeeFood delivery orders at peak, pushing waits to 12–15+ min.",
+          "failPoint": "Biggest bottleneck: In-store orders collide with 10–15 GrabFood / ShopeeFood delivery orders at peak, pushing waits to 12–15+ min.",
           "mitigation": "Split 2 Baristas at peak (hot/espresso vs. cold/tea) or separate delivery queue; pre-batch phin coffee & tea bases.",
           "inventoryMapping": [
             {
@@ -1864,7 +2161,24 @@
                 "Straws, stirrers, napkins, sugar packets"
               ]
             }
-          ]
+          ],
+          "cxRole": "signature-peak",
+          "emotion": 5,
+          "peakEndTag": "Live Craft & Honest ETA",
+          "emotionNote": "Open espresso/cold-brew craft + clear ETA turns pickup wait into sensory theater.",
+          "waitDesign": {
+            "preProcessAck": "Pager and POS screen confirm active queue position within <2s of payment.",
+            "occupiedStrategy": "Watch open pour-over craft, fresh roast aroma, and optional seasonal tasting.",
+            "explanationCopy": "Whenever wait exceeds >10s digital feedback or peak rush approaches 5+ min, display honest ETA.",
+            "completionFeedback": "Synced pager chime + friendly name/order confirmation at handoff."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Wrong ice/sweetness ratio, leaky take-away lid, or peak wait exceeding 8 min.",
+            "owner": "Barista",
+            "sla": "<= 60s at handoff",
+            "action": "Own issue in one touch without bouncing guest back to Cashier; prioritize instant remake on front grouphead.",
+            "compensation": "Immediate fresh remake + complimentary cookie/topping or 20% return voucher."
+          }
         },
         {
           "id": 6,
@@ -1987,7 +2301,21 @@
                 "Enterprise Wi-Fi routers"
               ]
             }
-          ]
+          ],
+          "cxRole": "hygiene",
+          "emotion": 5,
+          "peakEndTag": "Calm WFH Sanctuary",
+          "emotionNote": "Stable Mesh Wi-Fi, wall outlets, and hourly checked restrooms sustain deep focus.",
+          "waitDesign": {
+            "occupiedStrategy": "Self-serve chilled water station & seamless 1-tap Mesh Wi-Fi."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Spilled drink at table, localized Wi-Fi congestion, or noisy seating area.",
+            "owner": "Floor Staff",
+            "sla": "<= 2 min tableside",
+            "action": "Bring spill kit immediately and relocate laptop setup to reserved quiet-zone power seat.",
+            "compensation": "Complimentary refill of spilled beverage with zero charge."
+          }
         },
         {
           "id": 7,
@@ -2000,7 +2328,7 @@
           "maxOff": 2,
           "maxPeak": 6,
           "isStayPhase": false,
-          "isBottleneck": true,
+          "isBottleneck": false,
           "physicalEvidence": [
             "Exit Door",
             "Self-Bussing Station (if any)",
@@ -2090,7 +2418,21 @@
                 "CSAT feedback form"
               ]
             }
-          ]
+          ],
+          "cxRole": "positive-ending",
+          "emotion": 5,
+          "peakEndTag": "Effortless Exit",
+          "emotionNote": "Turned-around bike and genuine goodbye lock in a positive final memory.",
+          "waitDesign": {
+            "preProcessAck": "Single drop tray + Security retrieves & turns motorbike ready for exit <= 30s."
+          },
+          "recoveryPlaybook": {
+            "trigger": "Exit lane congestion or unresolved dissatisfaction voiced on departure.",
+            "owner": "Shift Manager",
+            "sla": "<= 60s before exit",
+            "action": "Clear fast exit lane immediately; resolve feedback at door before customer leaves lot.",
+            "compensation": "Issue instant return-visit drink voucher so experience closes on goodwill."
+          }
         }
       ],
       "inventoryCatalog": [
@@ -2422,6 +2764,108 @@
           "title": "Running out of purified ice or fresh milk mid-shift",
           "impact": "Best-selling iced drinks go out of stock.",
           "fix": "Set POS par-level alerts; contract 2 ice drops/day (early morning & early afternoon)."
+        }
+      ],
+      "experiencePromise": {
+        "headline": "Dry arrival handoff, <90s ordering, transparent live wait ETA, and a warm effortless farewell every visit.",
+        "pillars": [
+          "Frictionless Hygiene",
+          "2 Signature Peaks (Arrival & Craft Handoff)",
+          "Frontline Recovery <= 60s"
+        ],
+        "antiPatterns": [
+          "Never force guests to repeat orders across Cashier and Barista",
+          "Never leave waiting guests without live ETA feedback"
+        ]
+      },
+      "targetPersonas": [
+        {
+          "name": "Morning Commuter (Take-away)",
+          "jtbd": "Grab consistent specialty coffee in under 5 minutes before morning meetings.",
+          "edgeOutcome": "When queue >5, Cashier runs mobile line-busting tablet and offers 60s batched Cold Brew express lane."
+        },
+        {
+          "name": "Remote Worker (Dine-in 2–3h)",
+          "jtbd": "Work smoothly with fast Mesh Wi-Fi, wall power access, and quiet ambient comfort.",
+          "edgeOutcome": "When quiet zone is full, Floor Staff guides guest to backup surge outlet seating without dead ends."
+        },
+        {
+          "name": "Non-Standard / Edge Guest (Car parking or Out-of-Stock)",
+          "jtbd": "Receive an immediate, respectful alternative instead of wasted wait time.",
+          "edgeOutcome": "Security directs cars to partner lot 40m away; Cashier offers curated swap + complimentary sample instead of a blunt refusal."
+        }
+      ],
+      "cxScorecard": [
+        {
+          "metric": "End-to-End Order Completion Rate (No Queue Abandon)",
+          "category": "Core Service KPI",
+          "baseline": "88%",
+          "target": ">= 97%",
+          "cadence": "Weekly",
+          "owner": "Shift Manager"
+        },
+        {
+          "metric": "User Satisfaction (CSAT)",
+          "category": "Core Service KPI",
+          "baseline": "4.4 / 5",
+          "target": ">= 4.8 / 5",
+          "cadence": "Weekly",
+          "owner": "Shift Manager"
+        },
+        {
+          "metric": "Operational Cost per Transaction",
+          "category": "Core Service KPI",
+          "baseline": "$0.58",
+          "target": "<= $0.52",
+          "cadence": "Monthly",
+          "owner": "Shift Manager"
+        },
+        {
+          "metric": "Digital Take-up (VietQR + Express Pre-order)",
+          "category": "Core Service KPI",
+          "baseline": "64%",
+          "target": ">= 85%",
+          "cadence": "Weekly",
+          "owner": "Cashier"
+        },
+        {
+          "metric": "Customer Effort Score (CES 1–7, lower is better)",
+          "category": "Effort Loyalty",
+          "baseline": "2.6",
+          "target": "<= 1.5",
+          "cadence": "Bi-weekly",
+          "owner": "Shift Manager"
+        },
+        {
+          "metric": "30-Day Repeat Return Rate / NPS",
+          "category": "Relationship",
+          "baseline": "38% / +41",
+          "target": ">= 52% / >= +60",
+          "cadence": "Monthly",
+          "owner": "Shift Manager"
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "S2 • Parking",
+          "dropOffSignal": "Curb drive-off rate > 3% during morning peak or rain",
+          "researchQuestion": "Do guests leave due to missing 5s greeting or uncertainty about bike overflow space?",
+          "method": "Curb tally + 5 quick weekly guest intercepts",
+          "cadence": "Weekly"
+        },
+        {
+          "stage": "S3–S4 • Checkout",
+          "dropOffSignal": "Queue walk-away when line > 4 guests or QR confirmation lag > 2%",
+          "researchQuestion": "Are commuters abandoning due to actual prep speed or missing upfront ETA?",
+          "method": "POS timestamp audit + short commuter interviews",
+          "cadence": "Bi-weekly"
+        },
+        {
+          "stage": "S5–S6 • Bar & Stay",
+          "dropOffSignal": "Peak drink wait > 8 min or Wi-Fi support pings increase",
+          "researchQuestion": "Does transparent live ETA keep waiting comfortable under delivery rush?",
+          "method": "QR pulse on pager + monthly 10-user remote worker check-in",
+          "cadence": "Monthly"
         }
       ]
     }

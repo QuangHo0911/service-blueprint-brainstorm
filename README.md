@@ -6,51 +6,38 @@
 
 **English** | [Tiếng Việt](./README.vi.md)
 
-> Turn any AI coding agent into a structured **Service Design partner**. Brainstorm end-to-end **Service Blueprints** through a rigorous **10-step framework** and export a **100% self-contained, Light-Theme interactive HTML blueprint** you can open in any browser or share with your team.
+> Turn any AI coding agent into an end-to-end **CX Design & Service Blueprinting Partner**. Go outside-in from **Experience Promise**, **Peak-End + Customer Effort Laws**, and **Wait Psychology** into a seam-free **Service Blueprint**, frontline **Recovery Playbooks**, balanced **CX Scorecard**, and a **100% self-contained Light-Theme HTML CX Handbook**.
 
 ---
 
-## Demo Output
+## Live Interactive Demos
 
-> **Example:** Vietnamese Urban Coffee Shop — Counter-Service (Dine-in & Take-away)  
-> **Live Interactive Demo:** https://quangho0911.github.io/service-blueprint-brainstorm/examples/service-blueprint-cafe-vn-en.html  
-> **Source HTML:** [`examples/service-blueprint-cafe-vn-en.html`](./examples/service-blueprint-cafe-vn-en.html)
+| Industry | Scope | Source JSON | Standalone HTML |
+| :--- | :--- | :--- | :--- |
+| **Urban Coffee Shop (VN/EN)** | To-Be Best-CX Counter-Service (Dine-in & Take-away) | [`examples/cafe-vn-en.json`](./examples/cafe-vn-en.json) | [`examples/service-blueprint-cafe-vn-en.html`](./examples/service-blueprint-cafe-vn-en.html) |
+| **B2B PLG SaaS Onboarding (EN)** | Self-serve trial-to-paid + `0.1s/1s/10s` waits + Enterprise redirect | [`examples/saas-onboarding-en.json`](./examples/saas-onboarding-en.json) | [`examples/service-blueprint-saas-onboarding-en.html`](./examples/service-blueprint-saas-onboarding-en.html) |
 
 ![Service Blueprint Demo — Vietnamese Urban Coffee Shop](./docs/demo-service-blueprint-en.png)
 
 ---
 
-## Why This Skill?
+## The 4-Skill CX Suite
 
-When you ask an AI to *"design a service blueprint"*, you usually get:
-- Generic text tables that blur different business models together.
-- Separate customer scenarios (e.g., *online discovery* vs. *walk-in*) mistakenly chained into a single linear flow.
-- Missing local context (parking, payment habits, peak-hour bottlenecks) and missing backstage inventory.
-- Plain markdown that is hard to present or review with stakeholders.
+| Skill | Role | What It Produces |
+| :--- | :--- | :--- |
+| **[`cx-studio`](./skills/cx-studio/SKILL.md)** | Orchestrator | Runs the 4-stage CX pipeline & gates end-to-end |
+| **[`cx-discover-envision`](./skills/cx-discover-envision/SKILL.md)** | Outside-In Discovery | 3-level CX scope, Experience Promise, `hygiene` vs. 1–2 `signature-peak` stages + positive ending, edge/ineligible outcomes |
+| **[`service-blueprint-brainstorm`](./skills/service-blueprint-brainstorm/SKILL.md)** | Operational Blueprint & Renderer | Seam-free Evidence / Frontstage / Backstage / Support / Wait Design / Inventory + `render_blueprint.py` (`--verify`) |
+| **[`cx-recover-measure`](./skills/cx-recover-measure/SKILL.md)** | Recovery & Measurement | Low-effort <=60s frontline `recoveryPlaybook`, 4 Core Service KPIs + CES/NPS Scorecard, drop-off `validationPlan` |
 
-**`service-blueprint-brainstorm` fixes this** by enforcing a disciplined **10-step thinking process** and rendering a **portable HTML artifact** with zero external dependencies (no CDN, no host CSS variables — looks identical in Chrome, Safari, VS Code, Cursor, or Antigravity).
+### What the Interactive CX Handbook HTML Includes
+1. **Experience Promise Banner & Personas:** Displays the headline promise, pillars, and non-standard/ineligible user outcomes.
+2. **Blueprint Matrix:** Horizontal multi-lane matrix with **CX Role & Emotion Curve (`1–5`)**, **Off-peak / Peak** toggle, **Actor filter**, **Fail Point highlighter**, and **Stage Inspector** (`Wait & Response Design` + `Empowered Recovery Playbook`).
+3. **Inventory Explorer:** Searchable, filterable catalog mapped cleanly to Actors & Actions.
+4. **Time & Bottlenecks:** Off-peak vs. Peak visual comparison bars and integrated failure mitigations.
+5. **CX Scorecard & Validation:** Core KPI scorecard table, stage drop-off -> user research loop, frontline Recovery Playbook directory, and client-side **Print / PDF, CSV, Markdown & JSON exports**.
 
----
-
-## The 10-Step Framework
-
-| Step | Focus | What It Locks Down |
-| :---: | :--- | :--- |
-| **1** | **Business Model** | Counter-service, Take-away, Table-service, SaaS, Clinic, Marketplace, O2O... |
-| **2** | **Location & Local Context** | Geography & local realities (e.g., Vietnam motorbike parking, VietQR, Zalo OA vs. Global/US) |
-| **3** | **Actors** | Customers, Frontstage staff, Backstage staff, Systems & External partners |
-| **4** | **Customer Goals** | Functional & emotional goals placed directly **above** Customer Actions (`Goal ↓ Actions`) |
-| **5** | **Touchpoints (Evidence)** | Strictly separated **`Physical Evidence`** and **`Digital Evidence`** rows (unified neutral styling) |
-| **6** | **Service Layering** | Three classic blueprint boundaries: `Line of Interaction`, `Line of Visibility`, `Line of Internal Interaction` |
-| **7** | **Action Step Flows** | Sequential `Step 1 ↓ Step 2...` with explicit **`Scenario / Branch`** splits (`OR` / `↓ branch`) |
-| **8** | **Touchpoint Durations** | **Off-peak vs. Peak** time estimates to expose real operational **Bottlenecks & Fail Points** |
-| **9** | **Support Processes** | POS/IT, Supply Chain, QA/SOP, Facility, CRM/Loyalty, HR scheduling |
-| **10** | **Inventory Mapping** | Reverse-mapped `Actor → Action → Required Inventory Item` (including invisible backstage supplies) |
-
-### What the Interactive HTML Output Includes
-1. **Blueprint Matrix:** Full 9-lane horizontal matrix with clickable stages, **Off-peak / Peak** toggle, **Actor filter**, **Fail Point highlighter**, and a **Stage Detail Inspector**.
-2. **Inventory Explorer:** Searchable, filterable catalog of all consumables, equipment, space assets, and IT infrastructure mapped to Actors & Actions.
-3. **Time & Bottlenecks:** Visual Off-peak vs. Peak duration comparison bars and actionable design mitigations.
+*(100% backward-compatible: v1.1 blueprints without optional CX Handbook fields render cleanly with zero extra clutter.)*
 
 ---
 
@@ -121,15 +108,23 @@ service-blueprint-brainstorm/
 ├── .cursor-plugin/                                 # Cursor plugin manifest
 ├── docs/demo-service-blueprint-en.png              # Demo screenshot
 ├── examples/
-│   ├── cafe-vn-en.json                             # Canonical bilingual JSON source
-│   └── service-blueprint-cafe-vn-en.html           # Generated standalone interactive HTML demo
-└── skills/service-blueprint-brainstorm/
-    ├── SKILL.md                                    # 10-step Agent Skill instructions
-    ├── resources/blueprint-template.html           # Zero-CDN unified i18n Light-Theme template
-    ├── scripts/
-    │   ├── render_blueprint.py                     # Schema validator & HTML renderer (--verify)
-    │   └── tests/test_render_blueprint.py          # Unit & integration test suite
-    └── references/design-rules-and-schema.md       # Evidence vs. Inventory rules & JSON schema
+│   ├── cafe-vn-en.json                             # Canonical bilingual To-Be CX coffee shop source
+│   ├── service-blueprint-cafe-vn-en.html           # Generated bilingual CX Handbook HTML demo
+│   ├── saas-onboarding-en.json                     # Cross-industry B2B SaaS onboarding CX source
+│   └── service-blueprint-saas-onboarding-en.html   # Generated B2B SaaS CX Handbook HTML demo
+└── skills/
+    ├── cx-studio/                                  # End-to-end 4-stage CX orchestrator skill
+    ├── cx-discover-envision/                       # Experience Promise, Peak-End & friction discovery
+    ├── cx-recover-measure/                         # Recovery Playbooks, 4 Core KPIs & validation loops
+    └── service-blueprint-brainstorm/               # Core CX-first blueprint skill, template & renderer
+        ├── SKILL.md
+        ├── resources/blueprint-template.html
+        ├── scripts/
+        │   ├── render_blueprint.py                 # Schema validator, parity checker & HTML renderer
+        │   └── tests/test_render_blueprint.py      # Unit & integration test suite
+        └── references/
+            ├── cx-blueprinting-and-seams.md
+            └── design-rules-and-schema.md
 ```
 
 ## License
