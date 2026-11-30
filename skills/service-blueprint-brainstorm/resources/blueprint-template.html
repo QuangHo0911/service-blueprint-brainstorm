@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -383,6 +383,9 @@
       background-color: #f4f8ff !important;
     }
     .fail-ring { box-shadow: inset 0 0 0 2px var(--warning-bar); }
+    .stage-col-selected.fail-ring {
+      box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 4px var(--warning-bar);
+    }
 
     .stage-head-top {
       display: flex;
@@ -745,13 +748,14 @@
     }
     .fp-title { font-weight: 700; color: var(--fg); }
 
-    /* Inventory +N Hover Tooltip */
+    /* Inventory +N Hover/Click Tooltip */
     .inv-more-badge {
       cursor: pointer;
       transition: background-color 0.14s ease, border-color 0.14s ease;
     }
     .inv-more-badge:hover,
-    .inv-more-badge:focus-visible {
+    .inv-more-badge:focus-visible,
+    .inv-more-badge.is-pinned {
       background: #dbeafe;
       border-color: #93c5fd;
       outline: none;
@@ -826,7 +830,7 @@
       <div class="header-top">
         <div>
           <div class="badge-row">
-            <span class="pill tint-primary">Service Blueprint</span>
+            <span id="badge-blueprint" class="pill tint-primary"></span>
             <span id="meta-model" class="pill tint-c2"></span>
             <span id="meta-location" class="pill tint-c4"></span>
           </div>
@@ -838,39 +842,34 @@
 
       <div class="header-toolbar">
         <div class="tabs" role="tablist">
-          <button data-tab="blueprint" class="btn is-active">1. Blueprint Matrix</button>
-          <button data-tab="inventory" class="btn">2. Inventory Explorer</button>
-          <button data-tab="bottlenecks" class="btn">3. Thời gian &amp; Điểm nghẽn (Fail Points)</button>
+          <button id="tab-btn-blueprint" type="button" data-tab="blueprint" class="btn is-active"></button>
+          <button id="tab-btn-inventory" type="button" data-tab="inventory" class="btn"></button>
+          <button id="tab-btn-bottlenecks" type="button" data-tab="bottlenecks" class="btn"></button>
         </div>
 
-        <div id="blueprint-controls" class="controls">
-          <div class="segmented">
-            <button id="btn-offpeak" class="seg-btn active-offpeak"></button>
-            <button id="btn-peak" class="seg-btn"></button>
+        <div class="controls">
+          <div id="blueprint-controls" class="controls">
+            <div class="segmented">
+              <button id="btn-offpeak" type="button" class="seg-btn active-offpeak"></button>
+              <button id="btn-peak" type="button" class="seg-btn"></button>
+            </div>
+
+            <label class="control-label">
+              <span id="lbl-filter-actor"></span>
+              <select id="actor-filter" class="select"></select>
+            </label>
+
+            <button id="btn-failpoints" type="button" class="btn-outline"></button>
           </div>
 
-          <label class="control-label">
-            <span>Lọc Actor:</span>
-            <select id="actor-filter" class="select"></select>
-          </label>
-
-          <button id="btn-failpoints" class="btn-outline">Hiện Fail Points</button>
+          <div id="lang-switcher" class="segmented hidden" aria-label="Language switcher"></div>
         </div>
       </div>
     </header>
 
     <!-- TAB 1: BLUEPRINT MATRIX -->
     <section id="tab-blueprint" class="stack-12">
-      <div class="legend">
-        <div class="legend-items">
-          <span class="legend-item"><span class="dash-sample dash-red"></span> Line of Interaction</span>
-          <span class="legend-item"><span class="dash-sample dash-blue"></span> Line of Visibility</span>
-          <span class="legend-item"><span class="dash-sample dash-purple"></span> Line of Internal Interaction</span>
-          <span class="legend-item"><span class="step-tag" style="margin:0;">Step N</span> Luồng tuần tự</span>
-          <span class="legend-item"><span class="scenario-pill tint-c4">Scenario / Nhánh</span> Kịch bản thay thế</span>
-        </div>
-        <span class="legend-hint">Nhấn vào bất kỳ cột Giai đoạn nào để xem chi tiết Action → Inventory bên dưới</span>
-      </div>
+      <div id="legend-bar" class="legend"></div>
 
       <div class="card matrix-card">
         <div class="blueprint-scroll">
@@ -886,11 +885,11 @@
       <div class="card card-pad">
         <div class="section-head">
           <div>
-            <h2 class="h2">Danh mục Inventory theo Actor &amp; Action</h2>
-            <p class="muted-xs">Toàn bộ nguyên liệu tiêu hao, thiết bị, vật phẩm không gian và hạ tầng vận hành cần có để mỗi Actor thực thi đúng Step Flow.</p>
+            <h2 id="inv-title" class="h2"></h2>
+            <p id="inv-subtitle" class="muted-xs"></p>
           </div>
           <div class="controls">
-            <input id="inv-search" type="text" class="input" placeholder="Tìm vật tư, thiết bị, action..." />
+            <input id="inv-search" type="text" class="input" />
             <select id="inv-cat" class="select"></select>
             <select id="inv-actor" class="select"></select>
           </div>
@@ -899,14 +898,7 @@
         <div class="table-wrap">
           <table>
             <thead>
-              <tr>
-                <th>Item trong Inventory</th>
-                <th>Phân loại</th>
-                <th>Actor sử dụng</th>
-                <th>Phục vụ Action</th>
-                <th>Giai đoạn</th>
-                <th>Chu kỳ bổ sung / Quản lý</th>
-              </tr>
+              <tr id="inv-thead-row"></tr>
             </thead>
             <tbody id="inventory-tbody"></tbody>
           </table>
@@ -919,7 +911,7 @@
       <div class="grid-12">
         <div class="col-7 card card-pad stack-12">
           <div>
-            <h2 class="h2">Phân bổ Thời gian theo Giai đoạn</h2>
+            <h2 id="time-title" class="h2"></h2>
             <p id="time-subtitle" class="muted-xs"></p>
           </div>
           <div id="time-bars" class="stack-12"></div>
@@ -928,8 +920,8 @@
 
         <div class="col-5 card card-pad stack-12">
           <div>
-            <h2 class="h2">Điểm dễ gãy trải nghiệm (Fail Points)</h2>
-            <p class="muted-xs">Các vị trí rủi ro cao nhất trên Service Blueprint và giải pháp xử lý bằng quy trình &amp; inventory.</p>
+            <h2 id="fp-title" class="h2"></h2>
+            <p id="fp-subtitle" class="muted-xs"></p>
           </div>
           <div id="failpoints-list" class="stack-10"></div>
         </div>
@@ -939,77 +931,247 @@
   <div id="inv-floating-tooltip" class="inv-floating-tooltip" role="tooltip"></div>
 
   <script>
-    /* === BLUEPRINT_DATA_START === */
-    const BLUEPRINT_DATA = {
-      "title": "Service Blueprint Template",
-      "subtitle": "Mẫu cấu trúc chuẩn — chạy scripts/render_blueprint.py với file JSON dữ liệu để tạo Service Blueprint hoàn chỉnh.",
-      "businessModel": "Business Model",
-      "location": "Location Context",
-      "offPeakLabel": "Giờ thường",
-      "peakLabel": "Giờ cao điểm",
-      "peakDescription": "Khung giờ cao điểm",
-      "timeUnit": "phút",
-      "stayPhaseNote": "",
-      "kpis": [
-        { "label": "Cấu trúc Blueprint", "valueOffPeak": "1 Stage • 9 Lanes", "valuePeak": "1 Stage • 9 Lanes", "accent": "default" }
-      ],
-      "actors": [
-        { "name": "Nhân viên", "label": "Nhân viên tuyến đầu", "color": "c1" },
-        { "name": "Hệ thống", "label": "Hệ thống / Support", "color": "c6" }
-      ],
-      "stages": [
-        {
-          "id": 1,
-          "code": "S1",
-          "name": "1. Giai đoạn mẫu",
-          "en": "Sample Stage",
-          "goal": "Mục tiêu khách hàng dẫn xuống hành động.",
-          "timeOffPeak": "1 – 2 phút",
-          "timePeak": "3 – 5 phút",
-          "maxOff": 2,
-          "maxPeak": 5,
-          "isStayPhase": false,
-          "isBottleneck": true,
-          "physicalEvidence": ["Điểm chạm vật lý mẫu"],
-          "digitalEvidence": ["Điểm chạm số mẫu"],
-          "customerFlows": [
+    /* === BLUEPRINT_PAYLOAD_START === */
+    const BLUEPRINT_PAYLOAD = {
+      "defaultLang": "en",
+      "locales": {
+        "en": {
+          "title": "Service Blueprint Template",
+          "subtitle": "Standard template — run scripts/render_blueprint.py with your JSON data file to generate a complete Service Blueprint.",
+          "businessModel": "Business Model",
+          "location": "Location Context",
+          "offPeakLabel": "Off-peak",
+          "peakLabel": "Peak Hours",
+          "peakDescription": "Peak window",
+          "timeUnit": "min",
+          "stayPhaseNote": "",
+          "kpis": [
+            { "label": "Blueprint Structure", "valueOffPeak": "1 Stage • 9 Lanes", "valuePeak": "1 Stage • 9 Lanes", "accent": "default" }
+          ],
+          "actors": [
+            { "name": "Frontline Staff", "label": "Frontline Staff", "color": "c1" },
+            { "name": "System", "label": "IT / Support Systems", "color": "c6" }
+          ],
+          "stages": [
             {
-              "label": null,
-              "connectorBefore": null,
-              "color": "primary",
-              "steps": [{ "num": 1, "text": "Hành động bước 1 của khách hàng." }]
+              "id": 1,
+              "code": "S1",
+              "name": "1. Sample Stage",
+              "en": "Onboarding",
+              "goal": "Customer goal that drives observable actions.",
+              "timeOffPeak": "1 – 2 min",
+              "timePeak": "3 – 5 min",
+              "maxOff": 2,
+              "maxPeak": 5,
+              "isStayPhase": false,
+              "isBottleneck": true,
+              "physicalEvidence": ["Sample physical evidence"],
+              "digitalEvidence": ["Sample digital evidence"],
+              "customerFlows": [
+                {
+                  "label": null,
+                  "connectorBefore": null,
+                  "color": "primary",
+                  "steps": [{ "num": 1, "text": "Step 1 customer action." }]
+                }
+              ],
+              "frontstageSteps": [{ "step": "Step 1", "actor": "Frontline Staff", "text": "Visible frontstage action." }],
+              "backstageSteps": [{ "step": "Step 1", "actor": "Frontline Staff", "text": "Invisible backstage preparation." }],
+              "support": [{ "actor": "System", "text": "Supporting platform or SOP." }],
+              "failPoint": "Sample experience breakdown risk.",
+              "mitigation": "Concrete design and inventory mitigation.",
+              "inventoryMapping": [{ "actor": "Frontline Staff", "action": "Sample operation", "items": ["Sample item"] }]
             }
           ],
-          "frontstageSteps": [{ "step": "Step 1", "actor": "Nhân viên", "text": "Hành động Frontstage." }],
-          "backstageSteps": [{ "step": "Step 1", "actor": "Nhân viên", "text": "Hành động Backstage." }],
-          "support": [{ "actor": "Hệ thống", "text": "Quy trình hỗ trợ." }],
-          "failPoint": "Mô tả điểm dễ gãy trải nghiệm.",
-          "mitigation": "Giải pháp khắc phục.",
-          "inventoryMapping": [{ "actor": "Nhân viên", "action": "Thao tác mẫu", "items": ["Vật tư mẫu"] }]
+          "inventoryCatalog": [
+            { "item": "Sample item", "cat": "Operations", "actor": "Frontline Staff", "action": "Sample operation", "stage": "S1", "cycle": "Daily" }
+          ],
+          "failPoints": [
+            { "stage": "S1", "title": "Sample Bottleneck", "impact": "Customer wait time rises.", "fix": "Standardize prep and buffer stock." }
+          ]
         }
-      ],
-      "inventoryCatalog": [
-        { "item": "Vật tư mẫu", "cat": "Vận hành", "actor": "Nhân viên", "action": "Thao tác mẫu", "stage": "S1", "cycle": "Hàng ngày" }
-      ],
-      "failPoints": [
-        { "stage": "S1", "title": "Điểm nghẽn mẫu", "impact": "Ảnh hưởng trải nghiệm.", "fix": "Giải pháp xử lý." }
-      ]
+      }
     };
-    /* === BLUEPRINT_DATA_END === */
+    /* === BLUEPRINT_PAYLOAD_END === */
 
-    const D = BLUEPRINT_DATA;
-    const STAGES = D.stages || [];
-    const ACTORS = D.actors || [];
-    const INVENTORY_CATALOG = D.inventoryCatalog || [];
-    const FAIL_POINTS = D.failPoints || [];
+    const I18N = {
+      en: {
+        badgeBlueprint: "Service Blueprint",
+        tabBlueprint: "1. Blueprint Matrix",
+        tabInventory: "2. Inventory Explorer",
+        tabBottlenecks: "3. Time & Bottlenecks (Fail Points)",
+        modelPrefix: "Business Model: ",
+        locationPrefix: "Location: ",
+        defaultOffPeak: "Off-peak",
+        defaultPeak: "Peak Hours",
+        filterActor: "Filter Actor:",
+        allActors: "All Actors",
+        allCats: "All Categories",
+        showFailPoints: "Show Fail Points",
+        legendSeq: "Sequential Flow",
+        legendStepPrefix: "Step",
+        legendScenarioTag: "Scenario / Branch",
+        legendScenario: "Alternative Branch",
+        legendHint: "Click any Stage column to inspect Action → Inventory below",
+        laneStage: "Stage",
+        laneDuration: "& Duration",
+        lanePhysicalSub: "Tangible touchpoints",
+        laneDigitalSub: "Digital touchpoints",
+        emptyPhysical: "— (No direct physical evidence)",
+        emptyDigital: "— (No direct digital touchpoint)",
+        laneGoalSub: "Drives customer actions ↓",
+        laneCustSub: "Step Flow by Scenario",
+        divInteraction: "▼ Line of Interaction — Direct Customer ↔ Frontstage Interaction",
+        laneFrontSub: "Visible staff steps",
+        divVisibility: "▼ Line of Visibility — Invisible to Customer Below This Line",
+        laneBackSub: "Behind-the-scenes steps",
+        divInternal: "▼ Line of Internal Interaction — Internal Systems, Supply Chain & Partners",
+        laneSupportSub: "IT, Supply Chain & Ops",
+        laneInv: "Required Inventory",
+        riskLabel: "Risk:",
+        stageInspectorBadge: "• Stage Inspector",
+        prevStage: "← Previous Stage",
+        nextStage: "Next Stage →",
+        goalAtStage: "Customer Goal at This Stage",
+        noneText: "None",
+        failPointTitle: "Fail Point (Experience Breakdown Risk)",
+        mitigationLabel: "Design Mitigation:",
+        mappingTitle: "Mapping: Actor → Action → Required Inventory Items",
+        invTitle: "Inventory Catalog by Actor & Action",
+        invSubtitle: "All consumables, equipment, space assets, and IT infrastructure required for each Actor to execute their Step Flow.",
+        invPlaceholder: "Search items, equipment, actions...",
+        invCols: ["Inventory Item", "Category", "Actor", "Supports Action", "Stage", "Replenishment / Management"],
+        invEmpty: "No inventory items match your filter.",
+        timeTitle: "Duration Breakdown by Stage",
+        timeSubPrefix: "Comparing operational & wait durations between",
+        timeSubAnd: "vs.",
+        bottleneckBadge: "Bottleneck",
+        fpTitle: "Key Experience Fail Points",
+        fpSubtitle: "Highest-risk breakdown points across the blueprint and operational mitigations.",
+        impactLabel: "Impact:",
+        fixLabel: "Mitigation:",
+        itemSingular: "item",
+        itemPlural: "items",
+        moreBadgeSuffix: "item"
+      },
+      vi: {
+        badgeBlueprint: "Service Blueprint",
+        tabBlueprint: "1. Blueprint Matrix",
+        tabInventory: "2. Inventory Explorer",
+        tabBottlenecks: "3. Thời gian & Điểm nghẽn (Fail Points)",
+        modelPrefix: "Business Model: ",
+        locationPrefix: "Địa điểm: ",
+        defaultOffPeak: "Giờ thường",
+        defaultPeak: "Giờ cao điểm",
+        filterActor: "Lọc Actor:",
+        allActors: "Tất cả Actors",
+        allCats: "Tất cả phân loại",
+        showFailPoints: "Hiện Fail Points",
+        legendSeq: "Luồng tuần tự",
+        legendStepPrefix: "Step",
+        legendScenarioTag: "Scenario / Nhánh",
+        legendScenario: "Kịch bản thay thế",
+        legendHint: "Nhấn vào bất kỳ cột Giai đoạn nào để xem chi tiết Action → Inventory bên dưới",
+        laneStage: "Giai đoạn",
+        laneDuration: "& Thời lượng",
+        lanePhysicalSub: "Bằng chứng vật lý",
+        laneDigitalSub: "Bằng chứng số / Online",
+        emptyPhysical: "— (Không có bằng chứng vật lý trực tiếp)",
+        emptyDigital: "— (Không có điểm chạm số trực tiếp)",
+        laneGoalSub: "Mục tiêu dẫn xuống Action ↓",
+        laneCustSub: "Luồng Step theo Scenario",
+        divInteraction: "▼ Line of Interaction — Ranh giới tương tác trực tiếp (Khách hàng ↔ Frontstage)",
+        laneFrontSub: "Step Flow khách thấy",
+        divVisibility: "▼ Line of Visibility — Ranh giới tầm nhìn (Khách không trực tiếp nhìn thấy bên dưới)",
+        laneBackSub: "Step Flow hậu trường",
+        divInternal: "▼ Line of Internal Interaction — Ranh giới hỗ trợ nội bộ & Hệ thống / Đối tác",
+        laneSupportSub: "Quy trình, IT & Chuỗi cung ứng",
+        laneInv: "Inventory Cần Có",
+        riskLabel: "Rủi ro:",
+        stageInspectorBadge: "• Chi tiết Giai đoạn",
+        prevStage: "← Giai đoạn trước",
+        nextStage: "Giai đoạn sau →",
+        goalAtStage: "Customer Goal tại giai đoạn này",
+        noneText: "Không có",
+        failPointTitle: "Fail Point (Điểm dễ gãy trải nghiệm)",
+        mitigationLabel: "Giải pháp thiết kế:",
+        mappingTitle: "Mapping: Actor → Action → Item cần có trong Inventory",
+        invTitle: "Danh mục Inventory theo Actor & Action",
+        invSubtitle: "Toàn bộ nguyên liệu tiêu hao, thiết bị, vật phẩm không gian và hạ tầng vận hành cần có để mỗi Actor thực thi đúng Step Flow.",
+        invPlaceholder: "Tìm vật tư, thiết bị, action...",
+        invCols: ["Item trong Inventory", "Phân loại", "Actor sử dụng", "Phục vụ Action", "Giai đoạn", "Chu kỳ bổ sung / Quản lý"],
+        invEmpty: "Không tìm thấy item nào khớp bộ lọc.",
+        timeTitle: "Phân bổ Thời gian theo Giai đoạn",
+        timeSubPrefix: "So sánh thời gian thao tác & chờ đợi giữa",
+        timeSubAnd: "và",
+        bottleneckBadge: "Bottleneck",
+        fpTitle: "Điểm dễ gãy trải nghiệm (Fail Points)",
+        fpSubtitle: "Các vị trí rủi ro cao nhất trên Service Blueprint và giải pháp xử lý bằng quy trình & inventory.",
+        impactLabel: "Tác động:",
+        fixLabel: "Cách khắc phục:",
+        itemSingular: "item",
+        itemPlural: "item",
+        moreBadgeSuffix: "item"
+      }
+    };
+
+    const LOCALES = BLUEPRINT_PAYLOAD.locales || {};
+    const LOCALE_KEYS = Object.keys(LOCALES);
+    const DEFAULT_LANG = LOCALES[BLUEPRINT_PAYLOAD.defaultLang]
+      ? BLUEPRINT_PAYLOAD.defaultLang
+      : (LOCALE_KEYS[0] || "en");
+
+    function normalizeLangAlias(raw) {
+      const code = String(raw || "").trim().toLowerCase();
+      if (!code) return null;
+      if (LOCALES[code]) return code;
+      if (code === "vn" && LOCALES.vi) return "vi";
+      if (code === "vi" && LOCALES.vn) return "vn";
+      return null;
+    }
+
+    function detectInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qHit = normalizeLangAlias(params.get("lang"));
+        if (qHit) return qHit;
+
+        const hash = String(window.location.hash || "").replace(/^#\/?/, "");
+        const hHit = normalizeLangAlias(hash);
+        if (hHit) return hHit;
+
+        const path = String(window.location.pathname || "").replace(/\/+$/, "");
+        const lastSeg = path.split("/").pop();
+        const pHit = normalizeLangAlias(lastSeg);
+        if (pHit) return pHit;
+      } catch (e) {}
+      return DEFAULT_LANG;
+    }
+
+    const initialData = LOCALES[DEFAULT_LANG] || {};
+    const initialStages = initialData.stages || [];
 
     let state = {
+      lang: detectInitialLang(),
       activeTab: "blueprint",
       mode: "offpeak",
       actorFilter: "all",
       showFailPoints: false,
-      selectedStageId: STAGES.length ? STAGES[0].id : 1
+      selectedStageId: initialStages.length ? initialStages[0].id : 1,
+      pinnedTooltipStageId: null
     };
+
+    function curData() {
+      return LOCALES[state.lang] || LOCALES[DEFAULT_LANG] || {};
+    }
+
+    function t(key) {
+      const custom = curData().uiLabels;
+      if (custom && custom[key] != null) return custom[key];
+      const dict = I18N[state.lang] || I18N.en;
+      if (dict && dict[key] != null) return dict[key];
+      return I18N.en[key] != null ? I18N.en[key] : key;
+    }
 
     function esc(str) {
       return String(str == null ? "" : str)
@@ -1026,9 +1188,21 @@
     }
 
     function actorBadgeClass(actorName) {
-      const lower = String(actorName || "").toLowerCase();
-      const found = ACTORS.find(a => lower.includes(a.name.toLowerCase()) || a.name.toLowerCase().includes(lower));
-      return found ? colorClass(found.color) : "tint-c6";
+      const lower = String(actorName || "").trim().toLowerCase();
+      if (!lower) return "tint-c6";
+      const actors = curData().actors || [];
+      const exact = actors.find(a => {
+        const an = String(a.name || "").trim().toLowerCase();
+        const aid = a.id != null ? String(a.id).trim().toLowerCase() : "";
+        return an === lower || (aid && aid === lower);
+      });
+      if (exact) return colorClass(exact.color);
+      if (lower.length < 2) return "tint-c6";
+      const partial = actors.find(a => {
+        const an = String(a.name || "").trim().toLowerCase();
+        return an.length >= 2 && (lower.includes(an) || an.includes(lower));
+      });
+      return partial ? colorClass(partial.color) : "tint-c6";
     }
 
     function matchesActor(actorName) {
@@ -1036,38 +1210,96 @@
       return String(actorName || "").toLowerCase().includes(state.actorFilter.toLowerCase());
     }
 
-    function initStaticUI() {
-      document.title = D.title || "Service Blueprint";
-      document.getElementById("meta-title").textContent = D.title || "Service Blueprint";
+    function formatItemCount(n) {
+      const word = n === 1 ? t("itemSingular") : t("itemPlural");
+      return `${n} ${word}`;
+    }
+
+    function renderLangSwitcher() {
+      const sw = document.getElementById("lang-switcher");
+      if (LOCALE_KEYS.length <= 1) {
+        sw.classList.add("hidden");
+        sw.innerHTML = "";
+        return;
+      }
+      sw.classList.remove("hidden");
+      sw.innerHTML = LOCALE_KEYS.map(code => {
+        const activeCls = state.lang === code ? "seg-btn active-offpeak" : "seg-btn";
+        return `<button type="button" data-lang="${esc(code)}" class="${activeCls}">${esc(code.toUpperCase())}</button>`;
+      }).join("");
+    }
+
+    function renderStaticUI() {
+      const D = curData();
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
+
+      document.documentElement.lang = state.lang;
+      document.title = D.title || t("badgeBlueprint");
+      document.getElementById("badge-blueprint").textContent = t("badgeBlueprint");
+      document.getElementById("meta-title").textContent = D.title || t("badgeBlueprint");
       document.getElementById("meta-subtitle").textContent = D.subtitle || "";
-      document.getElementById("meta-model").textContent = "Business Model: " + (D.businessModel || "—");
-      document.getElementById("meta-location").textContent = "Địa điểm: " + (D.location || "—");
-      document.getElementById("btn-offpeak").textContent = D.offPeakLabel || "Giờ thường";
-      document.getElementById("btn-peak").textContent = D.peakLabel || "Giờ cao điểm";
+      document.getElementById("meta-model").textContent = t("modelPrefix") + (D.businessModel || "—");
+      document.getElementById("meta-location").textContent = t("locationPrefix") + (D.location || "—");
+
+      document.getElementById("tab-btn-blueprint").textContent = t("tabBlueprint");
+      document.getElementById("tab-btn-inventory").textContent = t("tabInventory");
+      document.getElementById("tab-btn-bottlenecks").textContent = t("tabBottlenecks");
+
+      document.getElementById("btn-offpeak").textContent = offLabel;
+      document.getElementById("btn-peak").textContent = peakLabel;
+      document.getElementById("lbl-filter-actor").textContent = t("filterActor");
+      document.getElementById("btn-failpoints").textContent = t("showFailPoints");
+
+      renderLangSwitcher();
+
+      document.getElementById("legend-bar").innerHTML = `
+        <div class="legend-items">
+          <span class="legend-item"><span class="dash-sample dash-red"></span> Line of Interaction</span>
+          <span class="legend-item"><span class="dash-sample dash-blue"></span> Line of Visibility</span>
+          <span class="legend-item"><span class="dash-sample dash-purple"></span> Line of Internal Interaction</span>
+          <span class="legend-item"><span class="step-tag" style="margin:0;">${esc(t("legendStepPrefix"))} N</span> ${esc(t("legendSeq"))}</span>
+          <span class="legend-item"><span class="scenario-pill tint-c4">${esc(t("legendScenarioTag"))}</span> ${esc(t("legendScenario"))}</span>
+        </div>
+        <span class="legend-hint">${esc(t("legendHint"))}</span>
+      `;
 
       const actorFilter = document.getElementById("actor-filter");
-      actorFilter.innerHTML = `<option value="all">Tất cả Actors</option>` +
-        ACTORS.map(a => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("");
+      actorFilter.innerHTML = `<option value="all">${esc(t("allActors"))}</option>` +
+        (D.actors || []).map(a => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("");
+      actorFilter.value = state.actorFilter;
 
-      const cats = Array.from(new Set(INVENTORY_CATALOG.map(r => r.cat).filter(Boolean)));
-      document.getElementById("inv-cat").innerHTML = `<option value="all">Tất cả phân loại</option>` +
+      const invCatalog = D.inventoryCatalog || [];
+      document.getElementById("inv-title").textContent = t("invTitle");
+      document.getElementById("inv-subtitle").textContent = t("invSubtitle");
+      document.getElementById("inv-search").placeholder = t("invPlaceholder");
+
+      const cats = Array.from(new Set(invCatalog.map(r => r.cat).filter(Boolean)));
+      document.getElementById("inv-cat").innerHTML = `<option value="all">${esc(t("allCats"))}</option>` +
         cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
-      const invActors = Array.from(new Set(INVENTORY_CATALOG.map(r => r.actor).filter(Boolean)));
-      document.getElementById("inv-actor").innerHTML = `<option value="all">Tất cả Actors</option>` +
+      const invActors = Array.from(new Set(invCatalog.map(r => r.actor).filter(Boolean)));
+      document.getElementById("inv-actor").innerHTML = `<option value="all">${esc(t("allActors"))}</option>` +
         invActors.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
 
+      document.getElementById("inv-thead-row").innerHTML =
+        t("invCols").map(col => `<th>${esc(col)}</th>`).join("");
+
+      document.getElementById("time-title").textContent = t("timeTitle");
       document.getElementById("time-subtitle").textContent =
-        `So sánh thời gian thao tác & chờ đợi giữa ${D.offPeakLabel || "Giờ thường"} và ${D.peakLabel || "Giờ cao điểm"}.`;
+        `${t("timeSubPrefix")} ${offLabel} ${t("timeSubAnd")} ${peakLabel}.`;
 
       document.getElementById("bar-legend").innerHTML = `
-        <span class="legend-item"><span class="swatch" style="background:var(--primary)"></span> ${esc(D.offPeakLabel || "Giờ thường")}</span>
-        <span class="legend-item"><span class="swatch" style="background:var(--warning-bar)"></span> ${esc(D.peakLabel || "Giờ cao điểm")}${D.peakDescription ? " (" + esc(D.peakDescription) + ")" : ""}</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--primary)"></span> ${esc(offLabel)}</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--warning-bar)"></span> ${esc(peakLabel)}${D.peakDescription ? " (" + esc(D.peakDescription) + ")" : ""}</span>
       `;
+
+      document.getElementById("fp-title").textContent = t("fpTitle");
+      document.getElementById("fp-subtitle").textContent = t("fpSubtitle");
     }
 
     function renderKPIs() {
-      const kpis = D.kpis || [];
+      const kpis = curData().kpis || [];
       document.getElementById("kpi-grid").innerHTML = kpis.map(k => {
         const val = state.mode === "offpeak" ? (k.valueOffPeak || "") : (k.valuePeak || k.valueOffPeak || "");
         let cls = "kpi-val";
@@ -1102,7 +1334,7 @@
 
         const stepsHtml = (flow.steps || []).map((st, idx, arr) => `
           <div class="step-card">
-            <span class="step-tag">Step ${esc(st.num)}</span>
+            <span class="step-tag">${esc(t("legendStepPrefix"))} ${esc(st.num)}</span>
             <span>${esc(st.text)}</span>
           </div>
           ${idx < arr.length - 1 ? '<div class="step-arrow">↓</div>' : ""}
@@ -1131,23 +1363,24 @@
     }
 
     function renderBlueprint() {
+      const stages = curData().stages || [];
       const grid = document.getElementById("blueprint-grid");
-      grid.style.setProperty("--bp-min-w", `${175 + STAGES.length * 195}px`);
-      const colsStyle = `grid-template-columns: 175px repeat(${STAGES.length}, minmax(195px, 1fr));`;
-      const selCls = id => (id === state.selectedStageId ? "stage-col-selected" : "");
+      grid.style.setProperty("--bp-min-w", `${175 + stages.length * 195}px`);
+      const colsStyle = `grid-template-columns: 175px repeat(${stages.length}, minmax(195px, 1fr));`;
+      const selCls = id => (String(id) === String(state.selectedStageId) ? "stage-col-selected" : "");
 
       // Row 1: Stage & Duration
       let html = `<div class="bp-row bp-row-border-strong bp-row-header" style="${colsStyle}">
         <div class="lane-label bg-header">
-          <span>Giai đoạn</span>
-          <span class="lane-sub">&amp; Thời lượng</span>
+          <span>${esc(t("laneStage"))}</span>
+          <span class="lane-sub">${esc(t("laneDuration"))}</span>
         </div>`;
-      STAGES.forEach(s => {
+      stages.forEach(s => {
         const dur = state.mode === "offpeak" ? s.timeOffPeak : s.timePeak;
         const isPeakHot = state.mode === "peak" && s.isBottleneck;
         const failRing = (state.showFailPoints && s.isBottleneck) ? "fail-ring" : "";
         html += `
-          <button onclick="selectStage(${s.id})" class="stage-head-btn ${selCls(s.id)} ${failRing}">
+          <button type="button" data-stage-id="${esc(s.id)}" class="stage-head-btn ${selCls(s.id)} ${failRing}">
             <div class="stage-head-top">
               <span class="stage-code">${esc(s.code)}</span>
               <span class="dur-badge ${isPeakHot ? "is-peak-hot" : ""}">${esc(dur)}</span>
@@ -1158,46 +1391,46 @@
       });
       html += `</div>`;
 
-      // Row 2: Physical Evidence (Neutral Chips)
+      // Row 2: Physical Evidence
       html += `<div class="bp-row bp-row-border" style="${colsStyle}">
         <div class="lane-label">
           <span class="lane-title-flex"><span class="dot dot-physical"></span> Physical Evidence</span>
-          <span class="lane-sub">Bằng chứng vật lý</span>
+          <span class="lane-sub">${esc(t("lanePhysicalSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
+      stages.forEach(s => {
         const list = s.physicalEvidence || [];
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           ${list.length
             ? `<div class="chip-wrap">${list.map(tp => `<span class="chip-neutral">${esc(tp)}</span>`).join("")}</div>`
-            : `<span class="empty-note">— (Không có bằng chứng vật lý trực tiếp)</span>`}
+            : `<span class="empty-note">${esc(t("emptyPhysical"))}</span>`}
         </div>`;
       });
       html += `</div>`;
 
-      // Row 3: Digital Evidence (Unified Neutral Chips — Option 1)
+      // Row 3: Digital Evidence
       html += `<div class="bp-row bp-row-border-strong" style="${colsStyle}">
         <div class="lane-label">
           <span class="lane-title-flex"><span class="dot dot-digital"></span> Digital Evidence</span>
-          <span class="lane-sub">Bằng chứng số / Online</span>
+          <span class="lane-sub">${esc(t("laneDigitalSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
+      stages.forEach(s => {
         const list = s.digitalEvidence || [];
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           ${list.length
             ? `<div class="chip-wrap">${list.map(tp => `<span class="chip-neutral">${esc(tp)}</span>`).join("")}</div>`
-            : `<span class="empty-note">— (Không có điểm chạm số trực tiếp)</span>`}
+            : `<span class="empty-note">${esc(t("emptyDigital"))}</span>`}
         </div>`;
       });
       html += `</div>`;
 
-      // Row 4: Customer Goal (Directly above Customer Actions)
+      // Row 4: Customer Goal
       html += `<div class="bp-row bp-row-border bp-row-subtle" style="${colsStyle}">
         <div class="lane-label bg-subtle">
           <span style="color:var(--primary)">Customer Goal</span>
-          <span class="lane-sub">Mục tiêu dẫn xuống Action ↓</span>
+          <span class="lane-sub">${esc(t("laneGoalSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           <div class="goal-cell-inner">
             <div class="goal-box">${esc(s.goal)}</div>
             <div class="goal-arrow">↓</div>
@@ -1206,63 +1439,63 @@
       });
       html += `</div>`;
 
-      // Row 5: Customer Actions (Step Flow + Explicit Scenarios)
+      // Row 5: Customer Actions
       html += `<div class="bp-row" style="${colsStyle}">
         <div class="lane-label">
           <span>Customer Actions</span>
-          <span class="lane-sub">Luồng Step theo Scenario</span>
+          <span class="lane-sub">${esc(t("laneCustSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           ${renderCustomerFlowCell(s)}
         </div>`;
       });
       html += `</div>`;
 
       // Line of Interaction
-      html += `<div class="bp-divider line-interaction">▼ Line of Interaction — Ranh giới tương tác trực tiếp (Khách hàng ↔ Frontstage)</div>`;
+      html += `<div class="bp-divider line-interaction">${esc(t("divInteraction"))}</div>`;
 
       // Row 6: Frontstage Actions
       html += `<div class="bp-row" style="${colsStyle}">
         <div class="lane-label">
           <span>Frontstage Actions</span>
-          <span class="lane-sub">Step Flow khách thấy</span>
+          <span class="lane-sub">${esc(t("laneFrontSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           ${renderActorStepList(s.frontstageSteps, false)}
         </div>`;
       });
       html += `</div>`;
 
       // Line of Visibility
-      html += `<div class="bp-divider line-visibility">▼ Line of Visibility — Ranh giới tầm nhìn (Khách không trực tiếp nhìn thấy bên dưới)</div>`;
+      html += `<div class="bp-divider line-visibility">${esc(t("divVisibility"))}</div>`;
 
       // Row 7: Backstage Actions
       html += `<div class="bp-row" style="${colsStyle}">
         <div class="lane-label">
           <span>Backstage Actions</span>
-          <span class="lane-sub">Step Flow hậu trường</span>
+          <span class="lane-sub">${esc(t("laneBackSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
+      stages.forEach(s => {
         const failRing = (state.showFailPoints && s.isBottleneck) ? "fail-ring" : "";
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)} ${failRing}">
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)} ${failRing}">
           ${renderActorStepList(s.backstageSteps, true)}
         </div>`;
       });
       html += `</div>`;
 
       // Line of Internal Interaction
-      html += `<div class="bp-divider line-internal">▼ Line of Internal Interaction — Ranh giới hỗ trợ nội bộ &amp; Hệ thống / Đối tác</div>`;
+      html += `<div class="bp-divider line-internal">${esc(t("divInternal"))}</div>`;
 
       // Row 8: Support Processes
       html += `<div class="bp-row bp-row-border" style="${colsStyle}">
         <div class="lane-label">
           <span>Support Processes</span>
-          <span class="lane-sub">Quy trình, IT &amp; Chuỗi cung ứng</span>
+          <span class="lane-sub">${esc(t("laneSupportSub"))}</span>
         </div>`;
-      STAGES.forEach(s => {
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           <div class="support-stack">
             ${(s.support || []).map(item => {
               const cls = matchesActor(item.actor) ? "highlighted" : "dimmed";
@@ -1279,18 +1512,18 @@
       // Row 9: Inventory Preview
       html += `<div class="bp-row bp-row-subtle" style="${colsStyle}">
         <div class="lane-label bg-subtle">
-          <span>Inventory Cần Có</span>
+          <span>${esc(t("laneInv"))}</span>
         </div>`;
-      STAGES.forEach(s => {
+      stages.forEach(s => {
         const allItems = (s.inventoryMapping || []).flatMap(m => m.items || []);
         const preview = allItems.slice(0, 3);
         const extra = allItems.length - preview.length;
-        html += `<div onclick="selectStage(${s.id})" class="stage-cell ${selCls(s.id)}">
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
           <div class="chip-wrap">
             ${preview.map(it => `<span class="chip-card-neutral">${esc(it)}</span>`).join("")}
-            ${extra > 0 ? `<span class="actor-badge tint-primary inv-more-badge" data-stage-id="${esc(s.id)}" tabindex="0">+${extra} item</span>` : ""}
+            ${extra > 0 ? `<button type="button" class="actor-badge tint-primary inv-more-badge" data-stage-id="${esc(s.id)}">+${extra} ${esc(t("moreBadgeSuffix"))}</button>` : ""}
           </div>
-          ${state.showFailPoints && s.failPoint ? `<div class="fail-inline-box"><strong>Rủi ro:</strong> ${esc(s.failPoint)}</div>` : ""}
+          ${state.showFailPoints && s.failPoint ? `<div class="fail-inline-box"><strong>${esc(t("riskLabel"))}</strong> ${esc(s.failPoint)}</div>` : ""}
         </div>`;
       });
       html += `</div>`;
@@ -1301,31 +1534,37 @@
     }
 
     function renderInspector() {
-      const idx = STAGES.findIndex(st => st.id === state.selectedStageId);
-      const s = STAGES[idx >= 0 ? idx : 0];
+      const D = curData();
+      const stages = D.stages || [];
+      const foundIdx = stages.findIndex(st => String(st.id) === String(state.selectedStageId));
+      const idx = foundIdx >= 0 ? foundIdx : 0;
+      const s = stages[idx];
       if (!s) return;
-      const prevId = STAGES[idx > 0 ? idx - 1 : STAGES.length - 1].id;
-      const nextId = STAGES[idx < STAGES.length - 1 ? idx + 1 : 0].id;
+      state.selectedStageId = s.id;
+      const prevId = stages[idx > 0 ? idx - 1 : stages.length - 1].id;
+      const nextId = stages[idx < stages.length - 1 ? idx + 1 : 0].id;
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
 
       document.getElementById("stage-inspector").innerHTML = `
         <div class="inspector-head">
           <div>
             <div class="badge-row" style="margin-bottom:0;">
-              <span class="pill tint-primary">${esc(s.code)} • Chi tiết Giai đoạn</span>
-              <span class="muted-xs">${esc(D.offPeakLabel || "Thường")}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> | ${esc(D.peakLabel || "Cao điểm")}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong></span>
+              <span class="pill tint-primary">${esc(s.code)} ${esc(t("stageInspectorBadge"))}</span>
+              <span class="muted-xs">${esc(offLabel)}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> | ${esc(peakLabel)}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong></span>
             </div>
             <h3 class="inspector-title">${esc(s.name)}${s.en ? " (" + esc(s.en) + ")" : ""}</h3>
           </div>
           <div class="inspector-nav">
-            <button onclick="selectStage(${prevId})" class="btn-outline">← Giai đoạn trước</button>
-            <button onclick="selectStage(${nextId})" class="btn-outline">Giai đoạn sau →</button>
+            <button type="button" data-nav-stage-id="${esc(prevId)}" class="btn-outline">${esc(t("prevStage"))}</button>
+            <button type="button" data-nav-stage-id="${esc(nextId)}" class="btn-outline">${esc(t("nextStage"))}</button>
           </div>
         </div>
 
         <div class="grid-12">
           <div class="col-5 stack-12">
             <div class="panel-box is-primary">
-              <div class="eyebrow is-primary">Customer Goal tại giai đoạn này</div>
+              <div class="eyebrow is-primary">${esc(t("goalAtStage"))}</div>
               <div style="font-size:13.5px;">${esc(s.goal)}</div>
             </div>
 
@@ -1335,7 +1574,7 @@
                 <div class="chip-wrap">
                   ${(s.physicalEvidence || []).length
                     ? s.physicalEvidence.map(i => `<span class="chip-card-neutral">${esc(i)}</span>`).join("")
-                    : '<span class="empty-note">Không có</span>'}
+                    : `<span class="empty-note">${esc(t("noneText"))}</span>`}
                 </div>
               </div>
               <div class="panel-box">
@@ -1343,20 +1582,20 @@
                 <div class="chip-wrap">
                   ${(s.digitalEvidence || []).length
                     ? s.digitalEvidence.map(i => `<span class="chip-card-neutral">${esc(i)}</span>`).join("")
-                    : '<span class="empty-note">Không có</span>'}
+                    : `<span class="empty-note">${esc(t("noneText"))}</span>`}
                 </div>
               </div>
             </div>
 
             <div class="panel-box is-warning">
-              <div class="eyebrow is-warning">Fail Point (Điểm dễ gãy trải nghiệm)</div>
+              <div class="eyebrow is-warning">${esc(t("failPointTitle"))}</div>
               <div style="font-size:12.5px;">${esc(s.failPoint || "—")}</div>
-              ${s.mitigation ? `<div class="mitigation-row"><strong>Giải pháp thiết kế:</strong> ${esc(s.mitigation)}</div>` : ""}
+              ${s.mitigation ? `<div class="mitigation-row"><strong>${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</div>` : ""}
             </div>
           </div>
 
           <div class="col-7 stack-10">
-            <div class="eyebrow" style="margin-bottom:0;">Mapping: Actor → Action → Item cần có trong Inventory</div>
+            <div class="eyebrow" style="margin-bottom:0;">${esc(t("mappingTitle"))}</div>
             ${(s.inventoryMapping || []).map(m => `
               <div class="inv-map-card">
                 <div class="inv-map-head">
@@ -1374,28 +1613,33 @@
     }
 
     function selectStage(id) {
-      state.selectedStageId = id;
+      const stages = curData().stages || [];
+      const found = stages.find(s => String(s.id) === String(id));
+      if (!found) return;
+      state.selectedStageId = found.id;
       renderBlueprint();
     }
 
     function renderInventory() {
+      const invCatalog = curData().inventoryCatalog || [];
       const q = (document.getElementById("inv-search").value || "").toLowerCase().trim();
       const cat = document.getElementById("inv-cat").value;
       const actor = document.getElementById("inv-actor").value;
 
-      const filtered = INVENTORY_CATALOG.filter(row => {
+      const filtered = invCatalog.filter(row => {
         const matchQ = !q ||
           String(row.item || "").toLowerCase().includes(q) ||
           String(row.action || "").toLowerCase().includes(q) ||
           String(row.stage || "").toLowerCase().includes(q);
         const matchCat = cat === "all" || row.cat === cat;
-        const matchActor = actor === "all" || String(row.actor || "").includes(actor);
+        const matchActor = actor === "all" ||
+          String(row.actor || "").toLowerCase().includes(actor.toLowerCase());
         return matchQ && matchCat && matchActor;
       });
 
       const tbody = document.getElementById("inventory-tbody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">Không tìm thấy item nào khớp bộ lọc.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">${esc(t("invEmpty"))}</td></tr>`;
         return;
       }
 
@@ -1412,9 +1656,13 @@
     }
 
     function renderBottlenecks() {
-      const opStages = STAGES.filter(s => !s.isStayPhase);
+      const D = curData();
+      const stages = D.stages || [];
+      const opStages = stages.filter(s => !s.isStayPhase);
       const maxVal = Math.max(1, ...opStages.map(s => Math.max(Number(s.maxOff) || 0, Number(s.maxPeak) || 0)));
       const scale = maxVal * 1.08;
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
 
       let barsHtml = opStages.map(s => {
         const offPct = Math.min(100, ((Number(s.maxOff) || 0) / scale) * 100);
@@ -1424,11 +1672,11 @@
             <div class="bar-head">
               <span class="td-bold">
                 ${esc(s.name)}
-                ${s.isBottleneck ? '<span class="actor-badge tint-warning" style="margin-left:6px;">Bottleneck</span>' : ""}
+                ${s.isBottleneck ? `<span class="actor-badge tint-warning" style="margin-left:6px;">${esc(t("bottleneckBadge"))}</span>` : ""}
               </span>
               <span class="muted-xs" style="font-variant-numeric:tabular-nums;">
-                ${esc(D.offPeakLabel || "Thường")}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> •
-                ${esc(D.peakLabel || "Cao điểm")}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong>
+                ${esc(offLabel)}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> •
+                ${esc(peakLabel)}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong>
               </span>
             </div>
             <div class="bar-track"><div class="bar-fill-off" style="width:${offPct}%"></div></div>
@@ -1442,19 +1690,46 @@
       }
       document.getElementById("time-bars").innerHTML = barsHtml;
 
-      document.getElementById("failpoints-list").innerHTML = FAIL_POINTS.map((fp, idx) => `
+      document.getElementById("failpoints-list").innerHTML = (D.failPoints || []).map((fp, idx) => `
         <div class="fp-card">
           <div class="fp-head">
             <span class="fp-title">${idx + 1}. ${esc(fp.title)}</span>
             <span class="pill tint-warning" style="flex-shrink:0;">${esc(fp.stage)}</span>
           </div>
-          <div style="color:var(--muted);"><strong style="color:var(--fg);">Tác động:</strong> ${esc(fp.impact)}</div>
-          <div style="color:var(--muted);"><strong style="color:var(--success);">Cách khắc phục:</strong> ${esc(fp.fix)}</div>
+          <div style="color:var(--muted);"><strong style="color:var(--fg);">${esc(t("impactLabel"))}</strong> ${esc(fp.impact)}</div>
+          <div style="color:var(--muted);"><strong style="color:var(--success);">${esc(t("fixLabel"))}</strong> ${esc(fp.fix)}</div>
         </div>
       `).join("");
     }
 
+    function renderAll() {
+      renderStaticUI();
+      renderKPIs();
+      renderBlueprint();
+      renderInventory();
+      renderBottlenecks();
+    }
+
+    function switchLang(lang) {
+      const normalized = normalizeLangAlias(lang);
+      if (!normalized || state.lang === normalized) return;
+      hideInvTooltip();
+      state.lang = normalized;
+      state.actorFilter = "all";
+      document.getElementById("inv-search").value = "";
+      try {
+        if (window.location.protocol !== "file:") {
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", normalized === "vi" ? "vn" : normalized);
+          window.history.replaceState(null, "", url.toString());
+        }
+      } catch (e) {}
+      renderAll();
+    }
+
     function hideInvTooltip() {
+      state.pinnedTooltipStageId = null;
+      document.querySelectorAll(".inv-more-badge.is-pinned").forEach(el => el.classList.remove("is-pinned"));
       const tip = document.getElementById("inv-floating-tooltip");
       if (!tip) return;
       tip.classList.remove("is-visible", "place-right", "place-left");
@@ -1464,15 +1739,15 @@
       const tip = document.getElementById("inv-floating-tooltip");
       if (!tip || !badgeEl) return;
       const stageId = badgeEl.getAttribute("data-stage-id");
-      const st = STAGES.find(s => String(s.id) === String(stageId));
+      const st = (curData().stages || []).find(s => String(s.id) === String(stageId));
       if (!st) return;
       const allItems = (st.inventoryMapping || []).flatMap(m => m.items || []);
       if (!allItems.length) return;
 
       tip.innerHTML = `
         <div class="inv-tooltip-head">
-          <span><span class="inv-tooltip-code">${esc(st.code)}</span> • Inventory Cần Có</span>
-          <span>${allItems.length} item</span>
+          <span><span class="inv-tooltip-code">${esc(st.code)}</span> • ${esc(t("laneInv"))}</span>
+          <span>${esc(formatItemCount(allItems.length))}</span>
         </div>
         <div class="inv-tooltip-list">
           ${allItems.map(it => `<span class="chip-neutral">${esc(it)}</span>`).join("")}
@@ -1508,24 +1783,69 @@
 
     // Bind events
     const bpGridEl = document.getElementById("blueprint-grid");
+    bpGridEl.addEventListener("click", e => {
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) {
+        e.stopPropagation();
+        const sid = badge.getAttribute("data-stage-id");
+        if (String(state.pinnedTooltipStageId) === String(sid)) {
+          hideInvTooltip();
+        } else {
+          hideInvTooltip();
+          state.pinnedTooltipStageId = sid;
+          badge.classList.add("is-pinned");
+          showInvTooltip(badge);
+        }
+        return;
+      }
+      const target = e.target.closest("[data-stage-id]");
+      if (target) {
+        selectStage(target.getAttribute("data-stage-id"));
+      }
+    });
+
     bpGridEl.addEventListener("mouseover", e => {
+      if (state.pinnedTooltipStageId != null) return;
       const badge = e.target.closest(".inv-more-badge");
       if (badge) showInvTooltip(badge);
     });
     bpGridEl.addEventListener("mouseout", e => {
+      if (state.pinnedTooltipStageId != null) return;
       const badge = e.target.closest(".inv-more-badge");
       if (badge && !badge.contains(e.relatedTarget)) hideInvTooltip();
     });
     bpGridEl.addEventListener("focusin", e => {
+      if (state.pinnedTooltipStageId != null) return;
       const badge = e.target.closest(".inv-more-badge");
       if (badge) showInvTooltip(badge);
     });
     bpGridEl.addEventListener("focusout", e => {
+      if (state.pinnedTooltipStageId != null) return;
       if (e.target.closest(".inv-more-badge")) hideInvTooltip();
     });
+
+    document.getElementById("stage-inspector").addEventListener("click", e => {
+      const btn = e.target.closest("[data-nav-stage-id]");
+      if (btn) selectStage(btn.getAttribute("data-nav-stage-id"));
+    });
+
+    document.addEventListener("click", e => {
+      if (state.pinnedTooltipStageId != null && !e.target.closest(".inv-more-badge")) {
+        hideInvTooltip();
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") hideInvTooltip();
+    });
+
     window.addEventListener("scroll", hideInvTooltip, { passive: true });
     window.addEventListener("resize", hideInvTooltip);
     document.querySelector(".blueprint-scroll").addEventListener("scroll", hideInvTooltip, { passive: true });
+
+    document.getElementById("lang-switcher").addEventListener("click", e => {
+      const btn = e.target.closest("[data-lang]");
+      if (btn) switchLang(btn.getAttribute("data-lang"));
+    });
 
     document.querySelectorAll(".tabs .btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1570,11 +1890,7 @@
     document.getElementById("inv-cat").addEventListener("change", renderInventory);
     document.getElementById("inv-actor").addEventListener("change", renderInventory);
 
-    initStaticUI();
-    renderKPIs();
-    renderBlueprint();
-    renderInventory();
-    renderBottlenecks();
+    renderAll();
   </script>
 </body>
 </html>

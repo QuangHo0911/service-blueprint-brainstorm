@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
-"""Render a portable, Light-Theme-only standalone HTML Service Blueprint from JSON.
+"""Render or verify a portable, Light-Theme-only standalone HTML Service Blueprint from JSON.
 
 Usage:
-    python3 render_blueprint.py <input_data.json> <output.html>
+    python3 render_blueprint.py <input_data.json> <output.html> [--verify]
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import re
 import subprocess
 import sys
 from pathlib import Path
+from typing import Any
 
-REQUIRED_TOP_KEYS = [
+REQUIRED_TOP_KEYS = (
     "title",
     "businessModel",
     "location",
@@ -19,9 +23,9 @@ REQUIRED_TOP_KEYS = [
     "stages",
     "inventoryCatalog",
     "failPoints",
-]
+)
 
-REQUIRED_STAGE_KEYS = [
+REQUIRED_STAGE_KEYS = (
     "id",
     "code",
     "name",
@@ -35,94 +39,394 @@ REQUIRED_STAGE_KEYS = [
     "backstageSteps",
     "support",
     "inventoryMapping",
-]
+)
+
+VALID_COLORS = frozenset(
+    {"c1", "c2", "c3", "c4", "c5", "c6", "primary", "success", "warning", "error"}
+)
+VALID_KPI_ACCENTS = frozenset({"default", "primary", "warning", "dynamic"})
+
+PAYLOAD_MARKER_RX = re.compile(
+    r"/\* === BLUEPRINT_PAYLOAD_START === \*/.*?/\* === BLUEPRINT_PAYLOAD_END === \*/",
+    re.DOTALL,
+)
+SCRIPT_BLOCK_RX = re.compile(r"<script(?:\s[^>]*)?>(.*?)</script>", re.DOTALL)
 
 
-def validate_data(data: dict) -> list[str]:
-    errors = []
-    for k in REQUIRED_TOP_KEYS:
-        if k not in data:
-            errors.append(f"Missing top-level key: '{k}'")
+def _is_non_empty_str(val: Any) -> bool:
+    return isinstance(val, str) and bool(val.strip())
 
-    stages = data.get("stages", [])
-    if not isinstance(stages, list) or not stages:
-        errors.append("'stages' must be a non-empty list")
-    else:
-        for i, st in enumerate(stages):
-            for k in REQUIRED_STAGE_KEYS:
-                if k not in st:
-                    errors.append(f"Stage[{i}] ({st.get('code', '?')}) missing key: '{k}'")
-            for f_idx, fl in enumerate(st.get("customerFlows", [])):
-                if not isinstance(fl.get("steps"), list) or not fl["steps"]:
+
+def _is_valid_stage_id(val: Any) -> bool:
+    if isinstance(val, bool):
+        return False
+    if isinstance(val, int):
+        return True
+    return _is_non_empty_str(val)
+
+
+def _is_non_negative_number(val: Any) -> bool:
+    return not isinstance(val, bool) and isinstance(val, (int, float)) and val >= 0
+
+
+def _matches_declared_actor(actor_name: str, actors: list[dict[str, Any]]) -> bool:
+    lower = actor_name.strip().lower()
+    if not lower:
+        return True
+    for actor in actors:
+        aname = str(actor.get("name", "")).strip().lower()
+        aid = str(actor.get("id", "")).strip().lower()
+        if lower == aname or (aid and lower == aid):
+            return True
+    if len(lower) < 2:
+        return False
+    for actor in actors:
+        aname = str(actor.get("name", "")).strip().lower()
+        if len(aname) >= 2 and (lower in aname or aname in lower):
+            return True
+    return False
+
+
+def normalize_payload(raw: Any) -> tuple[dict[str, Any] | None, list[str]]:
+    """Normalize single-locale or multi-locale input JSON into {defaultLang, locales}."""
+    if not isinstance(raw, dict):
+        return None, ["Root JSON value must be an object"]
+
+    if "locales" in raw:
+        locales = raw.get("locales")
+        if not isinstance(locales, dict) or not locales:
+            return None, ["'locales' must be a non-empty object mapping locale codes to blueprints"]
+        clean_locales: dict[str, dict[str, Any]] = {}
+        errors: list[str] = []
+        for code, doc in locales.items():
+            if not _is_non_empty_str(code):
+                errors.append("Locale key in 'locales' must be a non-empty string")
+                continue
+            if not isinstance(doc, dict):
+                errors.append(f"locales['{code}'] must be a JSON object")
+                continue
+            clean_locales[code.strip().lower()] = doc
+        if errors:
+            return None, errors
+        default_lang = str(raw.get("defaultLang") or next(iter(clean_locales))).strip().lower()
+        if default_lang not in clean_locales:
+            return None, [
+                f"defaultLang '{default_lang}' is not present in locales ({', '.join(clean_locales)})"
+            ]
+        return {"defaultLang": default_lang, "locales": clean_locales}, []
+
+    lang = str(raw.get("lang") or "en").strip().lower() or "en"
+    return {"defaultLang": lang, "locales": {lang: raw}}, []
+
+
+def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
+    """Validate a single blueprint locale dictionary."""
+    errors: list[str] = []
+    p = f"[{prefix}] " if prefix else ""
+
+    for key in REQUIRED_TOP_KEYS:
+        if key not in data:
+            errors.append(f"{p}Missing top-level key: '{key}'")
+
+    for key in ("title", "businessModel", "location"):
+        if key in data and not _is_non_empty_str(data[key]):
+            errors.append(f"{p}'{key}' must be a non-empty string")
+
+    for list_key in ("inventoryCatalog", "failPoints"):
+        if list_key in data and not isinstance(data[list_key], list):
+            errors.append(f"{p}'{list_key}' must be a list")
+
+    kpis = data.get("kpis")
+    if kpis is not None:
+        if not isinstance(kpis, list):
+            errors.append(f"{p}'kpis' must be a list when provided")
+        else:
+            for k_idx, kpi in enumerate(kpis):
+                if not isinstance(kpi, dict) or not _is_non_empty_str(kpi.get("label")):
+                    errors.append(f"{p}kpis[{k_idx}] must be an object with a non-empty 'label'")
+                elif "accent" in kpi and kpi["accent"] not in VALID_KPI_ACCENTS:
                     errors.append(
-                        f"Stage[{i}] customerFlows[{f_idx}] must have a non-empty 'steps' list"
+                        f"{p}kpis[{k_idx}] invalid accent '{kpi['accent']}' "
+                        f"(allowed: {', '.join(sorted(VALID_KPI_ACCENTS))})"
                     )
+
+    actors = data.get("actors")
+    valid_actors: list[dict[str, Any]] = []
+    if not isinstance(actors, list) or not actors:
+        errors.append(f"{p}'actors' must be a non-empty list")
+    else:
+        for a_idx, actor in enumerate(actors):
+            if not isinstance(actor, dict) or not _is_non_empty_str(actor.get("name")):
+                errors.append(f"{p}actors[{a_idx}] must be an object with a non-empty 'name'")
+                continue
+            color = actor.get("color")
+            if color is not None and color not in VALID_COLORS:
+                errors.append(f"{p}actors[{a_idx}] invalid color '{color}'")
+            valid_actors.append(actor)
+
+    catalog_ids: set[str] = set()
+    if isinstance(data.get("inventoryCatalog"), list):
+        for c_idx, item in enumerate(data["inventoryCatalog"]):
+            if not isinstance(item, dict):
+                errors.append(f"{p}inventoryCatalog[{c_idx}] must be an object")
+                continue
+            if _is_non_empty_str(item.get("id")):
+                cid = item["id"].strip()
+                if cid in catalog_ids:
+                    errors.append(f"{p}Duplicate inventoryCatalog id '{cid}'")
+                catalog_ids.add(cid)
+            actor_name = item.get("actor", "")
+            if valid_actors and _is_non_empty_str(actor_name) and not _matches_declared_actor(actor_name, valid_actors):
+                errors.append(f"{p}inventoryCatalog[{c_idx}] references unknown actor '{actor_name}'")
+
+    stages = data.get("stages")
+    if not isinstance(stages, list) or not stages:
+        errors.append(f"{p}'stages' must be a non-empty list")
+    else:
+        seen_ids: set[str] = set()
+        seen_codes: set[str] = set()
+        for i, st in enumerate(stages):
+            if not isinstance(st, dict):
+                errors.append(f"{p}Stage[{i}] must be an object")
+                continue
+            code_label = st.get("code", "?")
+            for key in REQUIRED_STAGE_KEYS:
+                if key not in st:
+                    errors.append(f"{p}Stage[{i}] ({code_label}) missing key: '{key}'")
+
+            sid = st.get("id")
+            if "id" in st:
+                if not _is_valid_stage_id(sid):
+                    errors.append(f"{p}Stage[{i}] ({code_label}) 'id' must be an int or non-empty string")
+                else:
+                    sid_key = str(sid)
+                    if sid_key in seen_ids:
+                        errors.append(f"{p}Duplicate stage id: '{sid}'")
+                    seen_ids.add(sid_key)
+
+            scode = st.get("code")
+            if "code" in st:
+                if not _is_non_empty_str(scode):
+                    errors.append(f"{p}Stage[{i}] 'code' must be a non-empty string")
+                else:
+                    if scode in seen_codes:
+                        errors.append(f"{p}Duplicate stage code: '{scode}'")
+                    seen_codes.add(scode)
+
+            for num_key in ("maxOff", "maxPeak"):
+                if num_key in st and st[num_key] is not None and not _is_non_negative_number(st[num_key]):
+                    errors.append(f"{p}Stage[{i}] ({code_label}) '{num_key}' must be a non-negative number")
+
+            flows = st.get("customerFlows")
+            if not isinstance(flows, list) or not flows:
+                errors.append(f"{p}Stage[{i}] ({code_label}) 'customerFlows' must be a non-empty list")
+            else:
+                for f_idx, fl in enumerate(flows):
+                    if not isinstance(fl, dict):
+                        errors.append(f"{p}Stage[{i}] customerFlows[{f_idx}] must be an object")
+                        continue
+                    fl_color = fl.get("color")
+                    if fl_color is not None and fl_color not in VALID_COLORS:
+                        errors.append(f"{p}Stage[{i}] customerFlows[{f_idx}] invalid color '{fl_color}'")
+                    steps = fl.get("steps")
+                    if not isinstance(steps, list) or not steps:
+                        errors.append(
+                            f"{p}Stage[{i}] customerFlows[{f_idx}] must have a non-empty 'steps' list"
+                        )
+                    else:
+                        for s_idx, step in enumerate(steps):
+                            if not isinstance(step, dict) or not _is_non_empty_str(step.get("text")):
+                                errors.append(
+                                    f"{p}Stage[{i}] customerFlows[{f_idx}].steps[{s_idx}] must have non-empty 'text'"
+                                )
+
+            if valid_actors:
+                for arr_key in ("frontstageSteps", "backstageSteps", "support", "inventoryMapping"):
+                    entries = st.get(arr_key)
+                    if not isinstance(entries, list):
+                        if arr_key in st:
+                            errors.append(f"{p}Stage[{i}] ({code_label}) '{arr_key}' must be a list")
+                        continue
+                    for e_idx, entry in enumerate(entries):
+                        if not isinstance(entry, dict):
+                            errors.append(f"{p}Stage[{i}] {arr_key}[{e_idx}] must be an object")
+                            continue
+                        actor_val = entry.get("actor", "")
+                        if _is_non_empty_str(actor_val) and not _matches_declared_actor(actor_val, valid_actors):
+                            errors.append(
+                                f"{p}Stage[{i}] ({code_label}) {arr_key}[{e_idx}] references unknown actor '{actor_val}'"
+                            )
+                        if arr_key == "inventoryMapping" and catalog_ids and "catalogIds" in entry:
+                            cids = entry.get("catalogIds")
+                            if not isinstance(cids, list):
+                                errors.append(
+                                    f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}].catalogIds must be a list"
+                                )
+                            else:
+                                for cid in cids:
+                                    if cid not in catalog_ids:
+                                        errors.append(
+                                            f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}] unknown catalogId '{cid}'"
+                                        )
+
     return errors
 
 
-def main() -> int:
-    if len(sys.argv) != 3:
-        print("Usage: python3 render_blueprint.py <input_data.json> <output.html>", file=sys.stderr)
-        return 2
+def validate_payload(payload: dict[str, Any]) -> list[str]:
+    """Validate normalized multi-locale payload and cross-locale parity."""
+    errors: list[str] = []
+    locales: dict[str, dict[str, Any]] = payload["locales"]
+    for code, doc in locales.items():
+        errors.extend(validate_blueprint(doc, prefix=code if len(locales) > 1 else ""))
 
-    input_path = Path(sys.argv[1]).expanduser().resolve()
-    output_path = Path(sys.argv[2]).expanduser().resolve()
-    template_path = Path(__file__).resolve().parent.parent / "resources" / "blueprint-template.html"
+    if errors or len(locales) <= 1:
+        return errors
 
-    if not input_path.exists():
-        print(f"Error: Input JSON not found: {input_path}", file=sys.stderr)
-        return 1
-    if not template_path.exists():
-        print(f"Error: Template HTML not found: {template_path}", file=sys.stderr)
-        return 1
+    codes = list(locales.keys())
+    base_code = codes[0]
+    base = locales[base_code]
+    base_stage_sig = [(str(s["id"]), s["code"]) for s in base["stages"]]
 
-    data = json.loads(input_path.read_text(encoding="utf-8"))
-    errors = validate_data(data)
-    if errors:
-        print("Schema validation failed:", file=sys.stderr)
-        for e in errors:
-            print(f"  - {e}", file=sys.stderr)
-        return 1
+    for other_code in codes[1:]:
+        other = locales[other_code]
+        other_stage_sig = [(str(s["id"]), s["code"]) for s in other["stages"]]
+        if base_stage_sig != other_stage_sig:
+            errors.append(
+                f"Cross-locale stage mismatch between '{base_code}' {base_stage_sig} "
+                f"and '{other_code}' {other_stage_sig}"
+            )
+        for field in ("actors", "inventoryCatalog", "failPoints"):
+            if len(base[field]) != len(other[field]):
+                errors.append(
+                    f"Cross-locale '{field}' count mismatch: '{base_code}'={len(base[field])} "
+                    f"vs '{other_code}'={len(other[field])}"
+                )
 
-    template = template_path.read_text(encoding="utf-8")
-    # Safely serialize JSON for inline <script> context (prevent </script> breakout)
-    safe_json = json.dumps(data, ensure_ascii=False, indent=2).replace("</", "<\\/")
+    return errors
 
-    pattern = re.compile(
-        r"/\* === BLUEPRINT_DATA_START === \*/.*?/\* === BLUEPRINT_DATA_END === \*/",
-        re.DOTALL,
-    )
-    if not pattern.search(template):
-        print("Error: Template data markers not found.", file=sys.stderr)
-        return 1
 
+def validate_data(data: dict[str, Any]) -> list[str]:
+    """Public validation entry point supporting both single- and multi-locale dicts."""
+    payload, norm_errors = normalize_payload(data)
+    if norm_errors or payload is None:
+        return norm_errors
+    return validate_payload(payload)
+
+
+def serialize_payload_for_script(payload: dict[str, Any]) -> str:
+    """Safely serialize JSON for inline <script> embedding."""
+    raw = json.dumps(payload, ensure_ascii=False, indent=2)
+    return raw.replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+
+
+def render_html(payload: dict[str, Any], template_html: str) -> str:
+    """Inject validated payload into the HTML template."""
+    if not PAYLOAD_MARKER_RX.search(template_html):
+        raise ValueError("Template payload markers not found.")
+    safe_json = serialize_payload_for_script(payload)
+    indented_json = safe_json.replace("\n", "\n    ")
     replacement = (
-        "/* === BLUEPRINT_DATA_START === */\n"
-        f"    const BLUEPRINT_DATA = {safe_json};\n"
-        "    /* === BLUEPRINT_DATA_END === */"
+        "/* === BLUEPRINT_PAYLOAD_START === */\n"
+        f"    const BLUEPRINT_PAYLOAD = {indented_json};\n"
+        "    /* === BLUEPRINT_PAYLOAD_END === */"
     )
-    rendered = pattern.sub(lambda _: replacement, template, count=1)
+    return PAYLOAD_MARKER_RX.sub(lambda _: replacement, template_html, count=1)
 
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(rendered, encoding="utf-8")
 
-    # Optional JS syntax verification if node is available
-    m = re.search(r"<script>\s*(.*)\s*</script>", rendered, re.DOTALL)
-    if m:
+def check_inline_js(html_text: str) -> str | None:
+    """Verify syntax of every inline <script> block using node --check if available."""
+    blocks = [b.strip() for b in SCRIPT_BLOCK_RX.findall(html_text) if b.strip()]
+    if not blocks:
+        return "Missing inline <script> block"
+    for idx, block in enumerate(blocks):
         try:
             proc = subprocess.run(
                 ["node", "--check"],
-                input=m.group(1),
+                input=block,
                 text=True,
                 capture_output=True,
                 check=False,
             )
-            if proc.returncode != 0:
-                print(f"JS syntax check failed:\n{proc.stderr}", file=sys.stderr)
-                return 1
         except FileNotFoundError:
-            pass
+            return None
+        if proc.returncode != 0:
+            return f"JS syntax check failed in script block #{idx + 1}:\n{proc.stderr}"
+    return None
 
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Render or verify a standalone Light-Theme HTML Service Blueprint from JSON."
+    )
+    parser.add_argument("input_json", help="Path to input Service Blueprint JSON file")
+    parser.add_argument("output_html", help="Path to output standalone HTML file")
+    parser.add_argument(
+        "--verify",
+        action="store_true",
+        help="Verify that output HTML exists and is byte-identical to rendered output without writing",
+    )
+    args = parser.parse_args(argv)
+
+    input_path = Path(args.input_json).expanduser().resolve()
+    output_path = Path(args.output_html).expanduser().resolve()
+    template_path = Path(__file__).resolve().parent.parent / "resources" / "blueprint-template.html"
+
+    if not input_path.is_file():
+        print(f"Error: Input JSON not found: {input_path}", file=sys.stderr)
+        return 1
+    if not template_path.is_file():
+        print(f"Error: Template HTML not found: {template_path}", file=sys.stderr)
+        return 1
+
+    try:
+        raw_data = json.loads(input_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"Error: Invalid JSON in {input_path}: {exc}", file=sys.stderr)
+        return 1
+
+    payload, norm_errors = normalize_payload(raw_data)
+    if norm_errors or payload is None:
+        print("Schema validation failed:", file=sys.stderr)
+        for err in norm_errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    errors = validate_payload(payload)
+    if errors:
+        print("Schema validation failed:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    template_html = template_path.read_text(encoding="utf-8")
+    try:
+        rendered = render_html(payload, template_html)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+
+    js_err = check_inline_js(rendered)
+    if js_err:
+        print(js_err, file=sys.stderr)
+        return 1
+
+    if args.verify:
+        if not output_path.is_file():
+            print(f"Verification failed: Output HTML not found: {output_path}", file=sys.stderr)
+            return 1
+        existing = output_path.read_text(encoding="utf-8")
+        if existing != rendered:
+            print(
+                f"Verification failed: {output_path} differs from rendered {input_path}. "
+                "Re-run without --verify to regenerate.",
+                file=sys.stderr,
+            )
+            return 1
+        print(f"OK: Verified {output_path} matches {input_path}")
+        return 0
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(rendered, encoding="utf-8")
     print(f"OK: Rendered standalone Light-Theme Service Blueprint -> {output_path}")
     return 0
 
