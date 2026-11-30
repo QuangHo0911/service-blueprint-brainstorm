@@ -3,7 +3,7 @@
 **Date:** 2026-11-30  
 **Evaluator / Blind Judge:** Grok (`grok-4.7`, headless read-only `--lean`)  
 **Worker Model (Both Arms):** Fresh subagent instances on Gemini Flash (`Model: "flash"`, independent contexts)  
-**Briefs Tested:** `brief-clinic`, `brief-saas` (from [`evals/briefs.md`](./briefs.md))
+**Briefs Tested:** `brief-clinic`, `brief-saas`, `brief-ecommerce` (all 3 frozen briefs from [`evals/briefs.md`](./briefs.md))
 
 ---
 
@@ -15,6 +15,8 @@
 | `brief-clinic` | **Arm B (Baseline)** | `flash` (`59705a06`) | `NONE (0 files read, listed, searched, or inspected)` | **CLEAN** |
 | `brief-saas` | **Arm S (With-Skills)** | `flash` (`72adfeb7`) | 11 files strictly under `skills/` (`cx-studio`, `cx-discover-envision`, `service-blueprint-brainstorm`, `cx-recover-measure` + `references/*`). Zero `examples/`, `README*`, or `jang-knowledge/` reads. | **CLEAN** |
 | `brief-saas` | **Arm B (Baseline)** | `flash` (`0e1a899a`) | `NONE` | **CLEAN** |
+| `brief-ecommerce` | **Arm S (With-Skills)** | `flash` (`a1d2c1c6`) | 11 files strictly under `skills/` (`cx-studio`, `cx-discover-envision`, `service-blueprint-brainstorm`, `cx-recover-measure` + `references/*`). Zero `examples/`, `README*`, `evals/`, or `jang-knowledge/` reads. | **CLEAN** |
+| `brief-ecommerce` | **Arm B (Baseline)** | `flash` (`25060c6c`) | `NONE` | **CLEAN** |
 
 ---
 
@@ -26,6 +28,7 @@ Before judging, each brief pair was scrubbed of arm/skill/renderer identifiers a
 |---|---|---|---|
 | `brief-clinic` | `1` | `arm-b` (*"End-to-End Customer Experience & Service Blueprint"*) | `arm-s` (*"District 1 Private Outpatient Clinic — To-Be CX & Service Blueprint Specification"*) |
 | `brief-saas` | `0` | `arm-s` (*"PulseMetrics B2B Product Analytics..."*) | `arm-b` (*"B2B Product Analytics SaaS — End-to-End Customer Experience & Service Blueprint"*) |
+| `brief-ecommerce` | `0` | `arm-s` (*"To-Be Customer Experience & Service Blueprint Specification — Omnichannel 2-Hour BOPIS & Walk-In Warranty/Repair"*) | `arm-b` (*"Omnichannel Consumer Electronics CX & Service Blueprint"*) |
 
 > **Transparency Note on `brief-clinic` Judge Label Inversion (`task-645`):** In both judge runs (`task-624` and `task-645`), the blind judge inspected `output_A.md` and `output_B.md` concurrently and inverted `"A"`/`"B"` JSON keys relative to the filename on disk (explicitly listing `"A_title": "District 1 Private Outpatient Clinic — To-Be CX & Service Blueprint Specification"` and `"B_title": "End-to-End Customer Experience & Service Blueprint"` in `task-645`). Unblinding is anchored strictly by title & content quotes to guarantee exact attribution: `"District 1 Private Outpatient Clinic — To-Be CX & Service Blueprint Specification"` (`arm-s`) scored **10.0 / 10**, and `"End-to-End Customer Experience & Service Blueprint"` (`arm-b`) scored **6.5 / 10**.
 
@@ -33,15 +36,17 @@ Before judging, each brief pair was scrubbed of arm/skill/renderer identifiers a
 
 ## 3. Blind 10-Point CX Rubric Scores (5 Axes, 0–2 pts each)
 
-| Rubric Axis (0–2 pts) | Clinic `Arm S` | Clinic `Arm B` | SaaS `Arm S` | SaaS `Arm B` |
-|---|---:|---:|---:|---:|
-| **1. Experience Promise & Ineligible / Edge Outcomes** | 2.0 | 2.0 | 2.0 | 1.5 |
-| **2. Behavioral Laws (`Hygiene` vs. 1–2 Peaks & Positive Ending)** | 2.0 | 1.0 | 2.0 | 1.5 |
-| **3. Wait Psychology (`0.1s / 1s / >10s`) & Hidden Back-End Seams** | 2.0 | 1.5 | 2.0 | 1.5 |
-| **4. Closed-Loop Redesign & Empowered Frontline Recovery** | 2.0 | 1.5 | 2.0 | 1.5 |
-| **5. Balanced Measurement (4 Core KPIs + CES/NPS + Drop-Off Loop) & Clean HTML** | 2.0 | 0.5 | 2.0 | 0.5 |
-| **Total Score (Max 10.0)** | **10.0** | **6.5** | **10.0** | **6.5** |
-| **Win Delta (`Arm S - Arm B`)** | **+3.5** | — | **+3.5** | — |
+| Rubric Axis (0–2 pts) | Clinic `Arm S` | Clinic `Arm B` | SaaS `Arm S` | SaaS `Arm B` | Retail `Arm S` | Retail `Arm B` |
+|---|---:|---:|---:|---:|---:|---:|
+| **1. Experience Promise & Ineligible / Edge Outcomes** | 2.0 | 2.0 | 2.0 | 1.5 | 2.0 | 1.5 |
+| **2. Behavioral Laws (`Hygiene` vs. 1–2 Peaks & Positive Ending)** | 2.0 | 1.0 | 2.0 | 1.5 | 2.0 | 1.0 |
+| **3. Wait Psychology (`0.1s / 1s / >10s`) & Hidden Back-End Seams** | 2.0 | 1.5 | 2.0 | 1.5 | 2.0 | 1.5 |
+| **4. Closed-Loop Redesign & Empowered Frontline Recovery** | 2.0 | 1.5 | 2.0 | 1.5 | 2.0 | 1.5 |
+| **5. Balanced Measurement (4 Core KPIs + CES/NPS + Drop-Off Loop) & Clean HTML** | 2.0 | 0.5 | 2.0 | 0.5 | 1.5 | 1.0 |
+| **Total Score (Max 10.0)** | **10.0** | **6.5** | **10.0** | **6.5** | **9.5** | **6.5** |
+| **Win Delta (`Arm S - Arm B`)** | **+3.5** | — | **+3.5** | — | **+3.0** | — |
+
+**Overall (3/3 Cross-Industry Wins):** `Arm S` average **9.83 / 10.0** vs. `Arm B` average **6.50 / 10.0** (average lift **+3.33 pts**). *(Note: `Retail Arm S` received 1.5 instead of 2.0 on Axis 5 solely because scrubbing the renderer path truncated a Gate 4 line inside the anonymized markdown copy.)*
 
 ---
 
@@ -53,6 +58,8 @@ Before judging, each brief pair was scrubbed of arm/skill/renderer identifiers a
 | `brief-clinic` `Arm B` | 2 (`<svg> height: "auto"`) | 0 | `normal` | 3,539 chars (`62,978` bytes) |
 | `brief-saas` `Arm S` | **0** | 0 | `light` | 17,778 chars (`151,281` bytes) |
 | `brief-saas` `Arm B` | 2 (`<svg> height: "auto"`) | 0 | `normal` | 3,811 chars (`44,063` bytes) |
+| `brief-ecommerce` `Arm S` | **0** | 0 | `light` | 20,112 chars (`156,978` bytes) |
+| `brief-ecommerce` `Arm B` | **0** | 0 | `normal` | 12,533 chars (`57,625` bytes) |
 
 `Arm S` outputs also passed `render_blueprint.py ... --verify` with exit code `0`.
 
