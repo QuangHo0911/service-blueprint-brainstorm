@@ -1,133 +1,197 @@
 # Service Blueprint Design Rules & JSON Schema Reference
 
-Tài liệu tham khảo cho skill `service-blueprint-brainstorm`: bao gồm các quy tắc phân biệt khái niệm cốt lõi và chuẩn JSON đầu vào cho `scripts/render_blueprint.py`.
+Reference guide for `service-blueprint-brainstorm` covering core conceptual boundaries, anti-hallucination formatting rules, and the exact JSON input schema for `scripts/render_blueprint.py`.
 
 ---
 
-## 1. Quy tắc cốt lõi tránh sai lệch tư duy
+## 1. Core Design Rules
 
-### A. Phân biệt `Evidence` vs. `Inventory Item`
-| Tiêu chí | Evidence (Physical / Digital) | Inventory Item |
-| :--- | :--- | :--- |
-| **Góc nhìn** | **Khách hàng** (thứ khách nhìn/chạm/nghe/ngửi thấy để đánh giá chất lượng) | **Vận hành** (nguyên liệu, thiết bị, vật tư Actor cần để thực thi Action) |
-| **Vị trí trên Blueprint** | Tầng trên cùng (tách 2 hàng: `Physical Evidence` & `Digital Evidence`) | Phục vụ cả Frontstage, Backstage & Support |
-| **Ví dụ chỉ là Evidence** | Mùi hương, nhạc nền, độ mát điều hòa, đánh giá 4.8 sao Google Maps | *(Không kiểm kê như tồn kho)* |
-| **Ví dụ chỉ là Inventory** | *(Nằm dưới Line of Visibility — khách không thấy)* | Cuộn giấy in K80, tem decal, quỹ tiền lẻ đầu ca, đá viên dự trữ, bộ đàm, hóa chất vệ sinh |
-| **Vùng giao nhau** | Ly mang đi (đẹp, chắc tay?), thẻ rung (sạch, dễ nhận biết?) | Ly mang đi (tồn kho, COGS, Par level?), thẻ rung (số lượng bộ, kiểm đếm thất lạc?) |
+### A. `Evidence` vs. `Inventory Item`
+| Criterion | Evidence (Physical / Digital) | Inventory Item |
+|---|---|---|
+| **Perspective** | **Customer** (what the customer sees, touches, hears, or smells to judge quality) | **Operations** (consumables, equipment, space assets, and IT tools an Actor needs to execute an Action) |
+| **Blueprint placement** | Top two touchpoint lanes (`Physical Evidence` & `Digital Evidence`) | Operational layer mapped to Frontstage, Backstage & Support |
+| **Evidence-only examples** | Ambient scent, background music, AC comfort, 4.8-star Google Maps rating | *(Not stocked in inventory)* |
+| **Inventory-only examples** | *(Below Line of Visibility — hidden from customer)* | K80 thermal paper rolls, cup date stickers, opening cash float, backup 4G SIM, sanitizer |
+| **Overlap zone** | Take-away cup (clean print, sturdy feel?), buzzer pager (clean, intuitive?) | Take-away cup (Par level, unit cost?), buzzer pager (16–20 units, charging dock count?) |
 
-### B. Quy tắc viết `Action` theo `Step Flow` & Tách `Scenario`
-1. **Luôn viết tuần tự `Step 1 → Step 2 → Step 3...`** cho cả Customer Actions, Frontstage Actions và Backstage Actions.
-2. **Phát hiện & tách Scenario độc lập:** Nếu hành động B **không xảy ra nối tiếp sau** hành động A mà là một cách tiếp cận/nhánh phục vụ khác, phải tách thành object riêng trong `customerFlows`:
-   - 2 kịch bản khởi đầu độc lập (VD: `Scenario A: Tìm Online` vs. `Scenario B: Walk-in`): đặt `"connectorBefore": "hoặc"` cho Scenario B.
-   - 1 luồng chung rẽ thành 2 nhánh (VD: sau khi thanh toán xong thì rẽ thành `Nhánh A: Tại chỗ` vs. `Nhánh B: Mang đi`):
-     - Khối 1 (`Bước chung`): `"connectorBefore": null`
-     - Khối 2 (`Nhánh A`): `"connectorBefore": "↓ rẽ nhánh"`
-     - Khối 3 (`Nhánh B`): `"connectorBefore": "hoặc"`
+### B. Sequential `Step Flow` & `Scenario` Branching
+1. Always write actions sequentially: `Step 1 -> Step 2 -> Step 3...` in `customerFlows`, `frontstageSteps`, and `backstageSteps`.
+2. Never chain two mutually exclusive situations into sequential steps. Split them into separate objects inside `customerFlows`:
+   - **Independent entry scenarios** (e.g., *Online Discovery* vs. *Walk-in*): set `"connectorBefore": "or"` (or `"hoặc"` in Vietnamese) on Scenario B.
+   - **Mid-stage fork** (e.g., shared arrival then branching into *Dine-in* vs. *Take-away*):
+     - Shared block: `"connectorBefore": null`
+     - Branch A: `"connectorBefore": "↓ branch"` (or `"↓ rẽ nhánh"`)
+     - Branch B: `"connectorBefore": "or"` (or `"hoặc"`)
 
-### C. Quy tắc trực quan Light Theme (Đã chuẩn hóa)
-- **Chỉ dùng Light Theme** — tuyệt đối không chèn dark mode media query hay host CSS variables.
-- **Physical Evidence & Digital Evidence:** Chip ở cả 2 hàng đều dùng màu trung tính (nền sáng, chữ đen) để tránh lệch trọng số thị giác và tránh trùng màu với badge Actor/Scenario.
-- **Customer Goal** nằm trực tiếp phía trên **Customer Actions** kèm mũi tên `↓`.
+#### Right vs. Wrong `customerFlows` Example
+```json
+// WRONG: Chaining two mutually exclusive scenarios in one flow
+{
+  "customerFlows": [
+    {
+      "label": null,
+      "connectorBefore": null,
+      "steps": [
+        { "num": 1, "text": "Searches Google Maps reviews." },
+        { "num": 2, "text": "Walks past storefront by chance and enters." }
+      ]
+    }
+  ]
+}
+
+// RIGHT: Split independent paths with connectorBefore
+{
+  "customerFlows": [
+    {
+      "label": "Scenario A: Online Discovery",
+      "connectorBefore": null,
+      "color": "c1",
+      "steps": [{ "num": 1, "text": "Checks Google Maps ratings, menu, and parking notes." }]
+    },
+    {
+      "label": "Scenario B: Walk-in",
+      "connectorBefore": "or",
+      "color": "c4",
+      "steps": [{ "num": 1, "text": "Spots storefront signage and steps in." }]
+    }
+  ]
+}
+```
+
+### C. Visual Portability & Light-Theme Contract
+- **Light-Theme Only:** `color-scheme: light` with high-contrast neutral surfaces and zero dark-mode overrides or host CSS variables.
+- **Unified Neutral Evidence Chips:** Both `Physical Evidence` and `Digital Evidence` render neutral light chips (`--content` / `--card`) differentiated only by lane dot color (`--dot-physical` / `--dot-digital`) so they do not compete with colored Actor or Scenario badges.
+- **Goal-to-Action Alignment:** `Customer Goal` sits directly above `Customer Actions` with a downward arrow (`↓`).
 
 ---
 
-## 2. Cấu trúc JSON đầu vào (`data.json`)
+## 2. Input JSON Schema (`data.json`)
 
-File JSON truyền vào `scripts/render_blueprint.py` phải có cấu trúc sau:
+`scripts/render_blueprint.py` supports two input shapes:
+
+1. **Single-Locale Blueprint** (auto-wrapped into `{ "defaultLang": lang, "locales": { lang: data } }`):
+   Pass a single blueprint object with `"lang": "en"` (or `"vi"`, etc.). Include optional `"uiLabels"` to localize chrome into any language beyond built-in `en` and `vi`.
+2. **Multi-Locale Blueprint** (enables the `VI | EN` switcher in the toolbar):
+   ```json
+   {
+     "defaultLang": "vi",
+     "locales": {
+       "vi": { "...blueprint object..." },
+       "en": { "...blueprint object..." }
+     }
+   }
+   ```
+   When multiple locales are provided, `render_blueprint.py` enforces **cross-locale parity**: identical stage count, ordered stage `id`s and `code`s, `actors` count, `inventoryCatalog` count, and `failPoints` count.
+
+### Blueprint Object Schema
 
 ```json
 {
-  "title": "Service Blueprint — [Tên sản phẩm / dịch vụ]",
-  "subtitle": "Mô tả ngắn mô hình, đối tượng phục vụ và phạm vi quy trình.",
-  "businessModel": "VD: Counter-Service (Tại chỗ & Mang đi)",
-  "location": "VD: Việt Nam (Đô thị lớn / TP.HCM)",
-  "offPeakLabel": "Giờ thường",
-  "peakLabel": "Giờ cao điểm",
-  "peakDescription": "VD: 7h30–9h30, 12h30–14h, 19h30–21h30",
-  "timeUnit": "phút",
-  "stayPhaseNote": "Ghi chú cho giai đoạn khách tự chọn lưu lại (nếu có isStayPhase: true).",
+  "lang": "en",
+  "title": "Service Blueprint — [Product or Service Name]",
+  "subtitle": "Concise summary of service model, target customer, and scope.",
+  "businessModel": "e.g., Counter-Service (Dine-in & Take-away)",
+  "location": "e.g., Ho Chi Minh City, Vietnam",
+  "offPeakLabel": "Off-peak",
+  "peakLabel": "Peak Hours",
+  "peakDescription": "e.g., 7:30–9:30 AM, 12:30–2:00 PM",
+  "timeUnit": "min",
+  "stayPhaseNote": "Optional note explaining optional dwell stages where isStayPhase is true.",
+  "uiLabels": {
+    "badgeBlueprint": "Service Blueprint"
+  },
   "kpis": [
-    { "label": "Cấu trúc Blueprint", "valueOffPeak": "7 Stages • 9 Lanes", "valuePeak": "7 Stages • 9 Lanes", "accent": "default" },
-    { "label": "Luồng nhanh", "valueOffPeak": "6 – 11 phút", "valuePeak": "16 – 30 phút", "accent": "dynamic" }
+    {
+      "label": "Blueprint Structure",
+      "valueOffPeak": "7 Stages • 9 Lanes",
+      "valuePeak": "7 Stages • 9 Lanes",
+      "accent": "default"
+    },
+    {
+      "label": "Express Flow",
+      "valueOffPeak": "6 – 11 min",
+      "valuePeak": "16 – 30 min",
+      "accent": "dynamic"
+    }
   ],
   "actors": [
-    { "name": "Tên ngắn (khớp với field actor)", "label": "Tên hiển thị trên dropdown", "color": "c1" }
+    { "name": "Cashier", "label": "Cashier / Order", "color": "c1" },
+    { "name": "System", "label": "IT / Support Systems", "color": "c6" }
   ],
   "stages": [
     {
       "id": 1,
       "code": "S1",
-      "name": "1. Tên giai đoạn",
-      "en": "English Subtitle",
-      "goal": "Customer Goal tại giai đoạn này (dẫn xuống Action).",
-      "timeOffPeak": "2 – 5 phút",
-      "timePeak": "2 – 5 phút",
+      "name": "1. Stage Name",
+      "en": "Short Subtitle",
+      "goal": "Customer goal that motivates the actions below.",
+      "timeOffPeak": "2 – 5 min",
+      "timePeak": "2 – 5 min",
       "maxOff": 5,
       "maxPeak": 5,
       "isStayPhase": false,
       "isBottleneck": false,
-      "physicalEvidence": ["Mặt tiền & Biển hiệu"],
-      "digitalEvidence": ["Google Maps & Review"],
+      "physicalEvidence": ["Storefront signage"],
+      "digitalEvidence": ["Google Maps listing"],
       "customerFlows": [
         {
-          "label": "Scenario A: Tìm Online",
+          "label": "Scenario A: Online Discovery",
           "connectorBefore": null,
           "color": "c1",
           "steps": [
-            { "num": 1, "text": "Bước 1..." },
-            { "num": 2, "text": "Bước 2..." }
-          ]
-        },
-        {
-          "label": "Scenario B: Walk-in",
-          "connectorBefore": "hoặc",
-          "color": "c4",
-          "steps": [
-            { "num": 1, "text": "Bước 1..." }
+            { "num": 1, "text": "Step 1..." },
+            { "num": 2, "text": "Step 2..." }
           ]
         }
       ],
       "frontstageSteps": [
-        { "step": "Step 1", "actor": "Tên Actor", "text": "Hành động Frontstage..." }
+        { "step": "Step 1", "actor": "Cashier", "text": "Visible frontstage action..." }
       ],
       "backstageSteps": [
-        { "step": "Step 1", "actor": "Tên Actor", "text": "Hành động Backstage..." }
+        { "step": "Step 1", "actor": "Cashier", "text": "Hidden backstage action..." }
       ],
       "support": [
-        { "actor": "Hệ thống", "text": "Mô tả quy trình/hệ thống hỗ trợ..." }
+        { "actor": "System", "text": "Supporting platform or SOP..." }
       ],
-      "failPoint": "Rủi ro / điểm dễ gãy trải nghiệm tại giai đoạn này.",
-      "mitigation": "Giải pháp thiết kế để khắc phục.",
+      "failPoint": "Key breakdown risk at this stage.",
+      "mitigation": "Specific process or inventory mitigation.",
       "inventoryMapping": [
         {
-          "actor": "Tên Actor",
-          "action": "Action cụ thể",
-          "items": ["Item 1", "Item 2"]
+          "actor": "Cashier",
+          "action": "Specific action",
+          "items": ["Item 1", "Item 2"],
+          "catalogIds": ["inv-01"]
         }
       ]
     }
   ],
   "inventoryCatalog": [
     {
-      "item": "Tên vật tư / thiết bị / nguyên liệu",
-      "cat": "Nhóm phân loại",
-      "actor": "Tên Actor",
-      "action": "Phục vụ hành động gì",
-      "stage": "S1, S2 • Tên giai đoạn",
-      "cycle": "Chu kỳ bổ sung / kiểm tra"
+      "id": "inv-01",
+      "item": "Inventory item name",
+      "cat": "Category",
+      "actor": "Cashier",
+      "action": "Action supported",
+      "stage": "S1 • Stage Name",
+      "cycle": "Replenishment / inspection cycle"
     }
   ],
   "failPoints": [
     {
-      "stage": "S5 • Pha chế",
-      "title": "Tên điểm nghẽn",
-      "impact": "Tác động lên khách hàng / vận hành",
-      "fix": "Cách khắc phục cụ thể"
+      "stage": "S5 • Prep",
+      "title": "Bottleneck title",
+      "impact": "Customer or operational impact",
+      "fix": "Actionable fix"
     }
   ]
 }
 ```
 
-### Mã màu hợp lệ (`color`)
-- `c1` (Xanh dương), `c2` (Xanh lá/Ngọc), `c3` (Xanh cyan), `c4` (Tím), `c5` (Cam), `c6` (Xám xanh), `primary`, `success`, `warning`, `error`.
-- Field `accent` trong `kpis`: `"default"` (đen), `"primary"` (xanh dương), `"warning"` (cam), hoặc `"dynamic"` (tự đổi từ xanh dương ở Off-peak sang cam ở Peak).
+### Valid Tokens & Integrity Checks
+- **Allowed `color` values:** `c1` (Blue), `c2` (Emerald), `c3` (Cyan), `c4` (Purple), `c5` (Orange), `c6` (Slate), `primary`, `success`, `warning`, `error`.
+- **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
+- **Referential integrity enforced by `render_blueprint.py`:**
+  - `stage.id` and `stage.code` must be unique within a blueprint (`stage.id` accepts integer or non-empty string).
+  - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, and `inventoryCatalog` must match an entry in `actors[]`.
+  - If `inventoryCatalog` items define `id` and `inventoryMapping` defines `catalogIds`, every `catalogId` must exist in `inventoryCatalog`.

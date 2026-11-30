@@ -1,7 +1,13 @@
 {
   "name": "service-blueprint-brainstorm",
+  "displayName": "Service Blueprint Brainstorm",
   "version": "1.1.0",
   "description": "10-step Service Blueprint brainstorming Agent Skill that generates portable, Light-Theme-only interactive HTML blueprints for any product or service.",
+  "suggestedPrompts": [
+    "Use service-blueprint-brainstorm to co-brainstorm a Service Blueprint step by step for my product and export the standalone HTML.",
+    "Design a Service Blueprint for an appointment-based dental clinic in Ho Chi Minh City and export the Light-Theme HTML.",
+    "Map a B2B SaaS self-serve onboarding Service Blueprint with Off-peak vs. Peak durations and required operational inventory."
+  ],
   "author": {
     "name": "QuangHo0911",
     "url": "https://github.com/QuangHo0911"

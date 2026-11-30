@@ -1,6 +1,6 @@
 # Service Blueprint Brainstorm Skill
 
-[![Version](https://img.shields.io/badge/version-v1.0.0-2563eb)](https://github.com/QuangHo0911/service-blueprint-brainstorm/releases/tag/v1.0.0)
+[![Version](https://img.shields.io/badge/version-v1.1.0-2563eb)](https://github.com/QuangHo0911/service-blueprint-brainstorm/releases/tag/v1.1.0) <!-- x-release-please-version -->
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](./LICENSE)
 [![Platforms](https://img.shields.io/badge/works%20with-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20CLI%20%7C%20Antigravity-0f172a)](#installation)
 
@@ -120,11 +120,15 @@ service-blueprint-brainstorm/
 ├── .claude-plugin/                                 # Claude Code plugin & marketplace manifests
 ├── .cursor-plugin/                                 # Cursor plugin manifest
 ├── docs/demo-service-blueprint-en.png              # Demo screenshot
-├── examples/service-blueprint-cafe-vn-en.html      # Standalone interactive HTML demo
+├── examples/
+│   ├── cafe-vn-en.json                             # Canonical bilingual JSON source
+│   └── service-blueprint-cafe-vn-en.html           # Generated standalone interactive HTML demo
 └── skills/service-blueprint-brainstorm/
     ├── SKILL.md                                    # 10-step Agent Skill instructions
-    ├── resources/blueprint-template.html           # Zero-CDN Light-Theme HTML template
-    ├── scripts/render_blueprint.py                 # JSON validator & HTML renderer
+    ├── resources/blueprint-template.html           # Zero-CDN unified i18n Light-Theme template
+    ├── scripts/
+    │   ├── render_blueprint.py                     # Schema validator & HTML renderer (--verify)
+    │   └── tests/test_render_blueprint.py          # Unit & integration test suite
     └── references/design-rules-and-schema.md       # Evidence vs. Inventory rules & JSON schema
 ```
 

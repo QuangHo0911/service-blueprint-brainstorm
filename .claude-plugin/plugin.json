@@ -15,7 +15,5 @@
     "ux-design",
     "brainstorming"
   ],
-  "skills": [
-    "skills/service-blueprint-brainstorm/SKILL.md"
-  ]
+  "skills": "./skills/"
 }
