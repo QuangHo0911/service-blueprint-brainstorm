@@ -1,7 +1,7 @@
 {
   "name": "service-blueprint-brainstorm",
   "displayName": "CX Suite & Service Blueprint Brainstorm",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "End-to-end 4-skill Customer Experience (CX) Suite and Service Blueprint brainstorming plugin (discovery, Peak-End + effort blueprinting, recovery playbooks, and balanced measurement) generating portable Light-Theme HTML handbooks.",
   "suggestedPrompts": [
     "Use cx-studio to design the best end-to-end customer experience and export the To-Be Light-Theme CX Handbook HTML.",
