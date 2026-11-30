@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.2.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.1.0...v1.2.0) (2026-11-30)
+
+
+### Features
+
+* **cx-suite:** add 4-skill CX workflow, v1.2 handbook engine, SaaS demo, and A/B evals ([14742ce](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/14742cedae78f01c80ea06688687024d14ec0cde))
+* **cx-suite:** add 4-skill CX workflow, v1.2 handbook engine, SaaS demo, and A/B evals ([a8a0541](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/a8a054131993d96b0f3aec4f779d3bc33ebb31e6))
+* **ui:** redesign blueprint kit with monochrome single-font editorial system ([4baf4f8](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/4baf4f8cc483ffe683b89a9b4b320452833d2366))
+
+
+### Bug Fixes
+
+* unify i18n template, single-source renderer, and manifest compliance ([#3](https://github.com/QuangHo0911/service-blueprint-brainstorm/issues/3)) ([a3ffa4b](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/a3ffa4b196380c9a0b12ab60b05c15c3b815e5cb))
+
 ## [1.1.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.0.0...v1.1.0) (2026-11-29)
 
 
