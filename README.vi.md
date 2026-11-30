@@ -6,51 +6,36 @@
 
 [English](./README.md) | **Tiếng Việt**
 
-> Biến AI Agent thành **đối tác Service Design** có cấu trúc. Dẫn dắt brainstorm **Service Blueprint** chặt chẽ qua **10 bước tư duy** và xuất ra **file HTML tương tác Light Theme hoàn toàn độc lập** — mở trực tiếp trên mọi trình duyệt hoặc gửi đồng đội xem ngay mà không bị vỡ định dạng.
+> Biến AI Agent thành **đối tác Thiết kế Trải nghiệm Khách hàng (CX) & Service Blueprint** toàn diện. Đi từ **Lời hứa Trải nghiệm**, **Định luật Peak-End & Nỗ lực (CES)** và **Tâm lý Chờ đợi** xuống **Service Blueprint liền mạch**, **Kịch bản Khôi phục (Recovery)**, **Bảng điểm CX cân bằng** và xuất ra **CX Handbook HTML Light-Theme độc lập**.
 
 ---
 
-## Demo Đầu Ra
+## Demo Đầu Ra Trực Quan
 
-> **Ví dụ mẫu:** Quán cafe đô thị Việt Nam — Mô hình Counter-Service (Tại chỗ & Mang đi)  
-> **Xem Live Demo tương tác:** https://quangho0911.github.io/service-blueprint-brainstorm/examples/service-blueprint-cafe-vn-en.html  
-> **File HTML nguồn:** [`examples/service-blueprint-cafe-vn-en.html`](./examples/service-blueprint-cafe-vn-en.html)
+| Ngành nghề | Phạm vi | File JSON nguồn | HTML Độc lập |
+| :--- | :--- | :--- | :--- |
+| **Quán Cafe Đô Thị (VN/EN)** | To-Be Best-CX Counter-Service (Tại chỗ & Mang đi) | [`examples/cafe-vn-en.json`](./examples/cafe-vn-en.json) | [`examples/service-blueprint-cafe-vn-en.html`](./examples/service-blueprint-cafe-vn-en.html) |
+| **B2B PLG SaaS Onboarding (EN)** | Self-serve trial -> paid, chờ `0.1s/1s/10s`, rẽ nhánh Enterprise SSO | [`examples/saas-onboarding-en.json`](./examples/saas-onboarding-en.json) | [`examples/service-blueprint-saas-onboarding-en.html`](./examples/service-blueprint-saas-onboarding-en.html) |
 
 ![Demo Service Blueprint — Quán Cafe Đô Thị Việt Nam](./docs/demo-service-blueprint-en.png)
 
 ---
 
-## Vì sao nên dùng Skill này?
+## Bộ 4 Skill Thiết Kế CX
 
-Khi nhờ AI vẽ Service Blueprint theo cách thông thường, kết quả hay gặp các lỗi sau:
-- Trả lời chung chung, trộn lẫn nhiều mô hình kinh doanh khác nhau (ví dụ: order tại quầy vs. phục vụ tại bàn).
-- Gộp hai kịch bản độc lập (ví dụ: *tìm quán online* và *khách vãng lai đi ngang qua*) thành các bước nối tiếp trong cùng một luồng.
-- Bỏ sót bối cảnh bản địa (gửi xe máy, thanh toán VietQR, tắc nghẽn giờ cao điểm) và vật tư vận hành hậu trường.
-- Chỉ trả về bảng chữ Markdown khó trình bày cho đội ngũ hoặc khách hàng.
+| Skill | Vai trò | Đầu ra chính |
+| :--- | :--- | :--- |
+| **[`cx-studio`](./skills/cx-studio/SKILL.md)** | Điều phối tổng | Điều phối 4 chặng & cổng kiểm duyệt CX khép kín |
+| **[`cx-discover-envision`](./skills/cx-discover-envision/SKILL.md)** | Khám phá Outside-In | 3 tầng CX, Lời hứa Trải nghiệm, tách `Hygiene` vs. 1–2 `Signature Peak` + Kết thúc đẹp |
+| **[`service-blueprint-brainstorm`](./skills/service-blueprint-brainstorm/SKILL.md)** | Blueprint & HTML Engine | Evidence / Frontstage / Backstage / Support / Thiết kế chờ / Inventory + `render_blueprint.py` |
+| **[`cx-recover-measure`](./skills/cx-recover-measure/SKILL.md)** | Khôi phục & Đo lường | Kịch bản Recovery tuyến đầu <=60s, 4 KPI cốt lõi + CES/NPS, vòng lặp kiểm chứng điểm rơi |
 
-**`service-blueprint-brainstorm` giải quyết các vấn đề này** bằng khung tư duy **10 bước kỷ luật** và tự động sinh **file HTML độc lập** (không dùng CDN ngoài, không phụ thuộc biến giao diện của IDE — hiển thị đồng nhất trên Chrome, Safari, VS Code, Cursor và Antigravity).
-
----
-
-## Khung Tư Duy 10 Bước
-
-| Bước | Trọng tâm | Nội dung cần chốt |
-| :---: | :--- | :--- |
-| **1** | **Business Model** | Counter-service, Take-away, Table-service, SaaS, Phòng khám, Marketplace, O2O... |
-| **2** | **Địa điểm & Bối cảnh** | Phạm vi địa lý và đặc thù bản địa (VD Việt Nam: gửi xe máy, VietQR, Zalo OA vs. Global) |
-| **3** | **Actors** | Khách hàng, nhân sự Frontstage, nhân sự Backstage, hệ thống IT và đối tác ngoài |
-| **4** | **Customer Goals** | Mục tiêu chức năng & cảm xúc đặt **ngay phía trên** Customer Actions (`Goal ↓ Actions`) |
-| **5** | **Touchpoints (Evidence)** | Tách riêng 2 hàng **`Physical Evidence`** và **`Digital Evidence`** (đồng bộ chip màu trung tính) |
-| **6** | **Phân tầng dịch vụ** | 3 đường ranh giới chuẩn: `Line of Interaction`, `Line of Visibility`, `Line of Internal Interaction` |
-| **7** | **Action Step Flows** | Viết tuần tự `Step 1 ↓ Step 2...`, tách bạch từng **`Scenario / Nhánh`** (`hoặc` / `↓ rẽ nhánh`) |
-| **8** | **Thời lượng điểm chạm** | So sánh **Giờ thường vs. Giờ cao điểm** để lộ rõ **Bottlenecks & Fail Points** |
-| **9** | **Support Processes** | Hệ thống POS/IT, Chuỗi cung ứng, QA/SOP, Hạ tầng, CRM/Loyalty, Xếp ca nhân sự |
-| **10** | **Inventory Mapping** | Truy ngược `Actor → Action → Vật tư Inventory cần có` (gồm cả vật tư hậu trường khách không thấy) |
-
-### File HTML đầu ra gồm 3 góc nhìn tương tác
-1. **Blueprint Matrix:** Ma trận 9 hàng đầy đủ, có nút chuyển **Giờ thường / Cao điểm**, **lọc theo Actor**, bật **Fail Points**, và bảng **Chi tiết Giai đoạn** khi nhấn vào từng cột.
-2. **Inventory Explorer:** Bảng danh mục vật tư/thiết bị có ô tìm kiếm và bộ lọc theo Phân loại & Actor.
-3. **Thời gian & Điểm nghẽn:** Biểu đồ so sánh thời lượng vận hành và danh sách giải pháp xử lý rủi ro.
+### File CX Handbook HTML gồm các góc nhìn tương tác
+1. **Banner Lời hứa Trải nghiệm & Chân dung Khách hàng:** Hiển thị lời hứa cốt lõi và đầu ra cho cả nhóm khách ngoại lệ.
+2. **Blueprint Matrix:** Ma trận ngang đầy đủ, thêm hàng **Vai trò CX & Đường cảm xúc (`1–5`)**, chuyển **Giờ thường / Cao điểm**, lọc **Actor**, và **Stage Inspector** (`Thiết kế chờ đợi` + `Kịch bản Recovery`).
+3. **Inventory Explorer:** Danh mục vật tư/thiết bị tìm kiếm và lọc theo Phân loại & Actor.
+4. **Thời gian & Điểm nghẽn:** Biểu đồ so sánh thời lượng và giải pháp khép kín tích hợp thẳng vào quy trình To-Be.
+5. **CX Scorecard & Kiểm chứng:** Bảng KPI cốt lõi, kế hoạch nghiên cứu điểm rơi, danh mục Recovery tuyến đầu và xuất **Print / PDF, CSV, MD, JSON**.
 
 ---
 

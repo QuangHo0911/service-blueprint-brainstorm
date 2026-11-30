@@ -1,12 +1,12 @@
 {
   "name": "service-blueprint-brainstorm",
-  "displayName": "Service Blueprint Brainstorm",
+  "displayName": "CX Suite & Service Blueprint Brainstorm",
   "version": "1.1.0",
-  "description": "10-step Service Blueprint brainstorming Agent Skill that generates portable, Light-Theme-only interactive HTML blueprints for any product or service.",
+  "description": "End-to-end 4-skill Customer Experience (CX) Suite and Service Blueprint brainstorming plugin (discovery, Peak-End + effort blueprinting, recovery playbooks, and balanced measurement) generating portable Light-Theme HTML handbooks.",
   "suggestedPrompts": [
-    "Use service-blueprint-brainstorm to co-brainstorm a Service Blueprint step by step for my product and export the standalone HTML.",
-    "Design a Service Blueprint for an appointment-based dental clinic in Ho Chi Minh City and export the Light-Theme HTML.",
-    "Map a B2B SaaS self-serve onboarding Service Blueprint with Off-peak vs. Peak durations and required operational inventory."
+    "Use cx-studio to design the best end-to-end customer experience and export the To-Be Light-Theme CX Handbook HTML.",
+    "Use service-blueprint-brainstorm to design a Service Blueprint for an appointment-based dental clinic in Ho Chi Minh City and export the Light-Theme HTML.",
+    "Map a B2B SaaS self-serve onboarding Service Blueprint with 0.1s/1s/10s wait psychology, recovery playbooks, and a core CX scorecard."
   ],
   "author": {
     "name": "QuangHo0911",

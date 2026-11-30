@@ -820,6 +820,121 @@
     }
     .inv-tooltip-list .chip-neutral { max-width: 100%; }
 
+    /* Optional v1.2 CX Handbook Styles */
+    .promise-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6fe 100%);
+      border: 1px solid var(--primary-tint-bd);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .promise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .promise-headline {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 0;
+    }
+    .persona-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--primary-tint-bd);
+    }
+    .persona-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .persona-name { font-weight: 700; color: var(--fg); }
+    .persona-edge { font-size: 11.5px; color: var(--primary); }
+
+    .cx-cell-stack { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+    .cx-role-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .emo-bar-wrap { display: flex; align-items: center; gap: 6px; }
+    .emo-dots { display: inline-flex; gap: 3px; }
+    .emo-dot {
+      width: 12px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card-border);
+    }
+    .emo-dot.is-high { background: var(--success); }
+    .emo-dot.is-mid { background: var(--primary); }
+    .emo-dot.is-low { background: var(--warning-bar); }
+    .emo-score { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); font-size: 11px; }
+    .emo-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .cx-detail-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .cx-detail-box.is-recovery {
+      background: var(--success-tint-bg);
+      border-color: var(--success-tint-bd);
+    }
+    .wait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .wait-kv {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .wait-k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .wait-v { font-size: 12px; color: var(--fg); margin-top: 2px; }
+
+    .export-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-export {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .btn-export:hover { border-color: var(--primary); color: var(--primary); }
+
+    @media print {
+      body { padding: 0; background: #ffffff; }
+      .header-toolbar, .inspector-nav, .export-group, .inv-floating-tooltip { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .blueprint-scroll { overflow: visible; }
+      .bp-grid-wrap { width: 100%; min-width: 0; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -840,11 +955,14 @@
         <div id="kpi-grid" class="kpi-grid"></div>
       </div>
 
+      <div id="promise-banner" class="promise-banner hidden"></div>
+
       <div class="header-toolbar">
         <div class="tabs" role="tablist">
           <button id="tab-btn-blueprint" type="button" data-tab="blueprint" class="btn is-active"></button>
           <button id="tab-btn-inventory" type="button" data-tab="inventory" class="btn"></button>
           <button id="tab-btn-bottlenecks" type="button" data-tab="bottlenecks" class="btn"></button>
+          <button id="tab-btn-scorecard" type="button" data-tab="scorecard" class="btn hidden"></button>
         </div>
 
         <div class="controls">
@@ -860,6 +978,13 @@
             </label>
 
             <button id="btn-failpoints" type="button" class="btn-outline"></button>
+          </div>
+
+          <div class="export-group" id="export-controls">
+            <button id="btn-export-print" type="button" data-export="print" class="btn-export"></button>
+            <button id="btn-export-csv" type="button" data-export="csv" class="btn-export">CSV</button>
+            <button id="btn-export-md" type="button" data-export="md" class="btn-export">MD</button>
+            <button id="btn-export-json" type="button" data-export="json" class="btn-export">JSON</button>
           </div>
 
           <div id="lang-switcher" class="segmented hidden" aria-label="Language switcher"></div>
@@ -924,6 +1049,42 @@
             <p id="fp-subtitle" class="muted-xs"></p>
           </div>
           <div id="failpoints-list" class="stack-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CX SCORECARD, VALIDATION & RECOVERY PLAYBOOKS -->
+    <section id="tab-scorecard" class="hidden">
+      <div class="stack-12">
+        <div class="grid-12">
+          <div class="col-7 card card-pad stack-12">
+            <div>
+              <h2 id="sc-title" class="h2"></h2>
+              <p id="sc-subtitle" class="muted-xs"></p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr id="sc-thead-row"></tr></thead>
+                <tbody id="sc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-5 card card-pad stack-12">
+            <div>
+              <h2 id="val-title" class="h2"></h2>
+              <p id="val-subtitle" class="muted-xs"></p>
+            </div>
+            <div id="val-list" class="stack-10"></div>
+          </div>
+        </div>
+
+        <div class="card card-pad stack-12">
+          <div>
+            <h2 id="rec-dir-title" class="h2"></h2>
+            <p id="rec-dir-subtitle" class="muted-xs"></p>
+          </div>
+          <div id="rec-dir-list" class="wait-grid"></div>
         </div>
       </div>
     </section>
@@ -1052,7 +1213,37 @@
         fixLabel: "Mitigation:",
         itemSingular: "item",
         itemPlural: "items",
-        moreBadgeSuffix: "item"
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Validation",
+        promiseBadge: "Experience Promise",
+        edgeOutcomePrefix: "Ineligible / Edge Outcome:",
+        laneCxTitle: "CX Role & Emotion",
+        laneCxSub: "Peak-End & Effort",
+        roleHygiene: "Hygiene",
+        rolePeak: "★ Signature Peak",
+        roleEnding: "✓ Positive Ending",
+        waitDesignTitle: "Wait & Response Design",
+        waitPreAck: "Pre-Process Ack",
+        waitOccupied: "Occupied Strategy",
+        waitExplain: "Delay Explanation",
+        waitFeedback: ">10s Completion ETA",
+        recoveryTitle: "Empowered Recovery Playbook",
+        recTrigger: "Trigger:",
+        recOwner: "Owner:",
+        recSla: "SLA:",
+        recAction: "Action:",
+        recComp: "Make-Good:",
+        scTitle: "Core CX Scorecard",
+        scSubtitle: "Balanced service KPIs (Completion, CSAT, Cost, Digital Take-up) paired with effort & retention metrics.",
+        scCols: ["Metric", "Category", "Baseline", "Target", "Cadence", "Owner"],
+        valTitle: "Drop-Off Research & Validation Loop",
+        valSubtitle: "Quantitative stage drop-off signals wired directly to qualitative user research questions.",
+        valSignal: "Drop-off signal:",
+        valQuestion: "Research question:",
+        valMethod: "Method:",
+        recDirTitle: "Frontline Recovery Playbooks Directory",
+        recDirSubtitle: "Click any playbook stage badge to inspect full operational steps and inventory.",
+        exportPrint: "Print / PDF"
       },
       vi: {
         badgeBlueprint: "Service Blueprint",
@@ -1111,7 +1302,37 @@
         fixLabel: "Cách khắc phục:",
         itemSingular: "item",
         itemPlural: "item",
-        moreBadgeSuffix: "item"
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Kiểm chứng",
+        promiseBadge: "Lời hứa Trải nghiệm",
+        edgeOutcomePrefix: "Đầu ra ngoại lệ:",
+        laneCxTitle: "Vai trò CX & Cảm xúc",
+        laneCxSub: "Peak-End & Nỗ lực",
+        roleHygiene: "Hygiene (Tinh gọn)",
+        rolePeak: "★ Đỉnh trải nghiệm",
+        roleEnding: "✓ Kết thúc ấn tượng",
+        waitDesignTitle: "Thiết kế Chờ đợi & Phản hồi",
+        waitPreAck: "Xác nhận lúc đến",
+        waitOccupied: "Lấp thời gian chờ",
+        waitExplain: "Giải thích độ trễ",
+        waitFeedback: "Phản hồi >10s",
+        recoveryTitle: "Kịch bản Khôi phục Trải nghiệm (Recovery)",
+        recTrigger: "Kích hoạt:",
+        recOwner: "Chủ trì:",
+        recSla: "SLA:",
+        recAction: "Hành động:",
+        recComp: "Bù đắp:",
+        scTitle: "Bảng điểm CX Cốt lõi",
+        scSubtitle: "Cân bằng 4 KPI dịch vụ cốt lõi (Hoàn thành, CSAT, Chi phí, Tỷ lệ số) cùng CES và giữ chân khách hàng.",
+        scCols: ["Chỉ số", "Nhóm", "Hiện tại", "Mục tiêu", "Tần suất", "Phụ trách"],
+        valTitle: "Vòng lặp Nghiên cứu Điểm rơi",
+        valSubtitle: "Tín hiệu rơi rụng định lượng nối thẳng tới câu hỏi nghiên cứu người dùng định tính.",
+        valSignal: "Tín hiệu rơi rụng:",
+        valQuestion: "Câu hỏi nghiên cứu:",
+        valMethod: "Phương pháp:",
+        recDirTitle: "Danh mục Kịch bản Khôi phục Tuyến đầu",
+        recDirSubtitle: "Nhấn mã giai đoạn để chuyển thẳng tới Stage Inspector tương ứng.",
+        exportPrint: "In / PDF"
       }
     };
 
@@ -1245,6 +1466,17 @@
       document.getElementById("tab-btn-blueprint").textContent = t("tabBlueprint");
       document.getElementById("tab-btn-inventory").textContent = t("tabInventory");
       document.getElementById("tab-btn-bottlenecks").textContent = t("tabBottlenecks");
+      document.getElementById("tab-btn-scorecard").textContent = t("tabScorecard");
+      document.getElementById("btn-export-print").textContent = t("exportPrint");
+      const showScorecard = hasScorecardTab(D);
+      document.getElementById("tab-btn-scorecard").classList.toggle("hidden", !showScorecard);
+      if (!showScorecard && state.activeTab === "scorecard") {
+        state.activeTab = "blueprint";
+        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === "blueprint"));
+        document.getElementById("tab-blueprint").classList.remove("hidden");
+        document.getElementById("tab-scorecard").classList.add("hidden");
+        document.getElementById("blueprint-controls").classList.remove("hidden");
+      }
 
       document.getElementById("btn-offpeak").textContent = offLabel;
       document.getElementById("btn-peak").textContent = peakLabel;
@@ -1296,6 +1528,67 @@
 
       document.getElementById("fp-title").textContent = t("fpTitle");
       document.getElementById("fp-subtitle").textContent = t("fpSubtitle");
+      renderPromiseBanner();
+    }
+
+    function hasCxMatrixRow(stages) {
+      return (stages || []).some(s => s.cxRole || s.emotion != null || s.peakEndTag);
+    }
+
+    function hasScorecardTab(D) {
+      const hasRec = (D.stages || []).some(s => s.recoveryPlaybook);
+      return Boolean((D.cxScorecard || []).length || (D.validationPlan || []).length || hasRec);
+    }
+
+    function roleBadgeMeta(role) {
+      if (role === "signature-peak") return { cls: "tint-c2", label: t("rolePeak") };
+      if (role === "positive-ending") return { cls: "tint-c4", label: t("roleEnding") };
+      return { cls: "tint-c6", label: t("roleHygiene") };
+    }
+
+    function emotionMeterHtml(score) {
+      const val = Math.max(1, Math.min(5, Number(score) || 0));
+      if (!val) return "";
+      const barCls = val >= 4 ? "is-high" : (val === 3 ? "is-mid" : "is-low");
+      let dots = "";
+      for (let i = 1; i <= 5; i += 1) {
+        dots += `<span class="emo-dot ${i <= val ? barCls : ""}"></span>`;
+      }
+      return `<div class="emo-bar-wrap"><div class="emo-dots">${dots}</div><span class="emo-score">${val}/5</span></div>`;
+    }
+
+    function renderPromiseBanner() {
+      const D = curData();
+      const el = document.getElementById("promise-banner");
+      const ep = D.experiencePromise;
+      const personas = D.targetPersonas || [];
+      if (!ep && !personas.length) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      el.classList.remove("hidden");
+      const pillarsHtml = ep && (ep.pillars || []).length
+        ? `<div class="chip-wrap">${ep.pillars.map(p => `<span class="pill tint-primary">${esc(p)}</span>`).join("")}</div>`
+        : "";
+      const personasHtml = personas.length
+        ? `<div class="persona-strip">${personas.map(p => `
+            <div class="persona-card">
+              <div class="persona-name">${esc(p.name)}</div>
+              <div style="color:var(--muted);">${esc(p.jtbd)}</div>
+              ${p.edgeOutcome ? `<div class="persona-edge"><strong>${esc(t("edgeOutcomePrefix"))}</strong> ${esc(p.edgeOutcome)}</div>` : ""}
+            </div>`).join("")}</div>`
+        : "";
+      el.innerHTML = `
+        ${ep ? `<div class="promise-head">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="pill tint-c2">${esc(t("promiseBadge"))}</span>
+            <p class="promise-headline">${esc(ep.headline)}</p>
+          </div>
+          ${pillarsHtml}
+        </div>` : ""}
+        ${personasHtml}
+      `;
     }
 
     function renderKPIs() {
@@ -1390,6 +1683,29 @@
           </button>`;
       });
       html += `</div>`;
+
+      // Row 1b: Optional CX Role & Emotion Curve
+      if (hasCxMatrixRow(stages)) {
+        html += `<div class="bp-row bp-row-border bp-row-subtle" style="${colsStyle}">
+          <div class="lane-label bg-subtle">
+            <span style="color:var(--primary)">${esc(t("laneCxTitle"))}</span>
+            <span class="lane-sub">${esc(t("laneCxSub"))}</span>
+          </div>`;
+        stages.forEach(s => {
+          const meta = s.cxRole ? roleBadgeMeta(s.cxRole) : null;
+          html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+            <div class="cx-cell-stack">
+              <div class="cx-role-row">
+                ${meta ? `<span class="actor-badge ${meta.cls}">${esc(meta.label)}</span>` : ""}
+                ${s.peakEndTag ? `<span class="chip-neutral">${esc(s.peakEndTag)}</span>` : ""}
+              </div>
+              ${s.emotion != null ? emotionMeterHtml(s.emotion) : ""}
+              ${s.emotionNote ? `<div class="emo-note">${esc(s.emotionNote)}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
 
       // Row 2: Physical Evidence
       html += `<div class="bp-row bp-row-border" style="${colsStyle}">
@@ -1592,6 +1908,28 @@
               <div style="font-size:12.5px;">${esc(s.failPoint || "—")}</div>
               ${s.mitigation ? `<div class="mitigation-row"><strong>${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</div>` : ""}
             </div>
+
+            ${s.waitDesign ? `<div class="cx-detail-box">
+              <div class="eyebrow">${esc(t("waitDesignTitle"))}</div>
+              <div class="wait-grid">
+                ${s.waitDesign.preProcessAck ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitPreAck"))}</div><div class="wait-v">${esc(s.waitDesign.preProcessAck)}</div></div>` : ""}
+                ${s.waitDesign.occupiedStrategy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitOccupied"))}</div><div class="wait-v">${esc(s.waitDesign.occupiedStrategy)}</div></div>` : ""}
+                ${s.waitDesign.explanationCopy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitExplain"))}</div><div class="wait-v">${esc(s.waitDesign.explanationCopy)}</div></div>` : ""}
+                ${s.waitDesign.completionFeedback ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitFeedback"))}</div><div class="wait-v">${esc(s.waitDesign.completionFeedback)}</div></div>` : ""}
+              </div>
+            </div>` : ""}
+
+            ${s.recoveryPlaybook ? `<div class="cx-detail-box is-recovery">
+              <div class="eyebrow" style="color:var(--success);">${esc(t("recoveryTitle"))}</div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(s.recoveryPlaybook.trigger)}</div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <strong>${esc(t("recOwner"))}</strong>
+                <span class="actor-badge ${actorBadgeClass(s.recoveryPlaybook.owner)}">${esc(s.recoveryPlaybook.owner)}</span>
+                <span class="pill tint-primary">${esc(t("recSla"))} ${esc(s.recoveryPlaybook.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(s.recoveryPlaybook.action)}</div>
+              ${s.recoveryPlaybook.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(s.recoveryPlaybook.compensation)}</div>` : ""}
+            </div>` : ""}
           </div>
 
           <div class="col-7 stack-10">
@@ -1702,12 +2040,126 @@
       `).join("");
     }
 
+    function renderScorecardTab() {
+      const D = curData();
+      document.getElementById("sc-title").textContent = t("scTitle");
+      document.getElementById("sc-subtitle").textContent = t("scSubtitle");
+      document.getElementById("sc-thead-row").innerHTML = t("scCols").map(c => `<th>${esc(c)}</th>`).join("");
+      const scRows = D.cxScorecard || [];
+      document.getElementById("sc-tbody").innerHTML = scRows.length
+        ? scRows.map(r => `
+            <tr>
+              <td class="td-bold">${esc(r.metric)}</td>
+              <td><span class="chip-neutral nowrap">${esc(r.category || "KPI")}</span></td>
+              <td class="td-muted">${esc(r.baseline || "—")}</td>
+              <td><span class="actor-badge tint-c2 nowrap">${esc(r.target)}</span></td>
+              <td class="td-muted nowrap">${esc(r.cadence || "—")}</td>
+              <td class="td-muted">${esc(r.owner || "—")}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" class="td-muted" style="text-align:center;padding:18px;">—</td></tr>`;
+
+      document.getElementById("val-title").textContent = t("valTitle");
+      document.getElementById("val-subtitle").textContent = t("valSubtitle");
+      const valRows = D.validationPlan || [];
+      document.getElementById("val-list").innerHTML = valRows.length
+        ? valRows.map(v => `
+            <div class="fp-card">
+              <div class="fp-head">
+                <span class="pill tint-primary">${esc(v.stage)}</span>
+                ${v.cadence ? `<span class="muted-xs">${esc(v.cadence)}</span>` : ""}
+              </div>
+              <div><strong>${esc(t("valSignal"))}</strong> ${esc(v.dropOffSignal)}</div>
+              <div><strong>${esc(t("valQuestion"))}</strong> ${esc(v.researchQuestion)}</div>
+              ${v.method ? `<div class="muted-xs"><strong>${esc(t("valMethod"))}</strong> ${esc(v.method)}</div>` : ""}
+            </div>`).join("")
+        : `<div class="empty-note">—</div>`;
+
+      document.getElementById("rec-dir-title").textContent = t("recDirTitle");
+      document.getElementById("rec-dir-subtitle").textContent = t("recDirSubtitle");
+      const recStages = (D.stages || []).filter(s => s.recoveryPlaybook);
+      document.getElementById("rec-dir-list").innerHTML = recStages.length
+        ? recStages.map(s => {
+            const rp = s.recoveryPlaybook;
+            return `<div class="fp-card">
+              <div class="fp-head">
+                <button type="button" data-jump-stage-id="${esc(s.id)}" class="btn-export">${esc(s.code)} • ${esc(String(s.name || "").replace(/^\d+\.\s*/, ""))}</button>
+                <span class="pill tint-primary">${esc(rp.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(rp.trigger)}</div>
+              <div><strong>${esc(t("recOwner"))}</strong> <span class="actor-badge ${actorBadgeClass(rp.owner)}">${esc(rp.owner)}</span></div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(rp.action)}</div>
+              ${rp.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(rp.compensation)}</div>` : ""}
+            </div>`;
+          }).join("")
+        : `<div class="empty-note">—</div>`;
+    }
+
+    function csvCell(v) {
+      return `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    }
+
+    function triggerDownload(filename, mime, content) {
+      const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function exportCsv() {
+      const D = curData();
+      const rows = [["Section", "Stage/Code", "Title/Metric", "Owner/Target", "Details"]];
+      (D.stages || []).forEach(s => {
+        rows.push(["Stage", s.code, s.name, s.cxRole || "hygiene", `${s.goal} | Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`]);
+      });
+      (D.inventoryCatalog || []).forEach(r => {
+        rows.push(["Inventory", r.stage, r.item, r.actor, `${r.cat} | ${r.action} | ${r.cycle}`]);
+      });
+      (D.cxScorecard || []).forEach(m => {
+        rows.push(["Scorecard", m.category || "KPI", m.metric, m.target, `Baseline: ${m.baseline || "—"} | Cadence: ${m.cadence || "—"}`]);
+      });
+      const csv = rows.map(r => r.map(csvCell).join(",")).join("\n");
+      triggerDownload(`service-blueprint-${state.lang}.csv`, "text/csv", csv);
+    }
+
+    function exportMarkdown() {
+      const D = curData();
+      const out = [`# ${D.title || "Service Blueprint"}`, "", D.subtitle || ""];
+      if (D.experiencePromise) {
+        out.push("", `**${t("promiseBadge")}:** ${D.experiencePromise.headline}`);
+      }
+      out.push("", "## Stages");
+      (D.stages || []).forEach(s => {
+        out.push(`### ${s.code} — ${s.name}`, `- Goal: ${s.goal}`, `- Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`);
+        if (s.cxRole || s.emotion != null) out.push(`- CX Role: ${s.cxRole || "—"} | Emotion: ${s.emotion != null ? s.emotion + "/5" : "—"}`);
+        if (s.recoveryPlaybook) out.push(`- Recovery (${s.recoveryPlaybook.owner}, ${s.recoveryPlaybook.sla}): ${s.recoveryPlaybook.action}`);
+      });
+      if ((D.cxScorecard || []).length) {
+        out.push("", "## CX Scorecard");
+        D.cxScorecard.forEach(m => out.push(`- **${m.metric}**: Target ${m.target} (Baseline: ${m.baseline || "—"})`));
+      }
+      triggerDownload(`service-blueprint-${state.lang}.md`, "text/markdown", out.join("\n"));
+    }
+
+    function exportJson() {
+      triggerDownload(
+        `service-blueprint-${state.lang}.json`,
+        "application/json",
+        JSON.stringify(curData(), null, 2)
+      );
+    }
+
     function renderAll() {
       renderStaticUI();
       renderKPIs();
       renderBlueprint();
       renderInventory();
       renderBottlenecks();
+      renderScorecardTab();
     }
 
     function switchLang(lang) {
@@ -1855,8 +2307,27 @@
         document.getElementById("tab-blueprint").classList.toggle("hidden", state.activeTab !== "blueprint");
         document.getElementById("tab-inventory").classList.toggle("hidden", state.activeTab !== "inventory");
         document.getElementById("tab-bottlenecks").classList.toggle("hidden", state.activeTab !== "bottlenecks");
+        document.getElementById("tab-scorecard").classList.toggle("hidden", state.activeTab !== "scorecard");
         document.getElementById("blueprint-controls").classList.toggle("hidden", state.activeTab !== "blueprint");
       });
+    });
+
+    document.getElementById("export-controls").addEventListener("click", e => {
+      const btn = e.target.closest("[data-export]");
+      if (!btn) return;
+      const fmt = btn.getAttribute("data-export");
+      if (fmt === "print") window.print();
+      else if (fmt === "csv") exportCsv();
+      else if (fmt === "md") exportMarkdown();
+      else if (fmt === "json") exportJson();
+    });
+
+    document.getElementById("rec-dir-list").addEventListener("click", e => {
+      const btn = e.target.closest("[data-jump-stage-id]");
+      if (!btn) return;
+      const sid = btn.getAttribute("data-jump-stage-id");
+      document.getElementById("tab-btn-blueprint").click();
+      selectStage(sid);
     });
 
     document.getElementById("btn-offpeak").addEventListener("click", () => {

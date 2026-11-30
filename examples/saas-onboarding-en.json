@@ -1,0 +1,541 @@
+{
+  "lang": "en",
+  "title": "Service Blueprint — B2B SaaS Self-Serve Workspace Onboarding",
+  "subtitle": "To-Be Best-CX Handbook: Product-Led Growth (PLG) B2B SaaS onboarding engineered around an explicit Experience Promise, 0.1s/1.0s/>10s wait psychology, hidden CRM/Billing/Auth silos, Enterprise SSO ineligible redirect, and zero-transfer frontline recovery.",
+  "businessModel": "PLG B2B SaaS (Self-Serve Trial -> Paid Team)",
+  "location": "Global Cloud (Web App + Async Onboarding)",
+  "offPeakLabel": "Standard Load",
+  "peakLabel": "Launch / Billing Peak",
+  "peakDescription": "Monday morning cohorts & month-end invoice upgrades",
+  "timeUnit": "min",
+  "stayPhaseNote": "Stages S1–S5 complete active onboarding (~7–12 min total). Stage S6 tracks ongoing Week-1 habit adoption.",
+  "experiencePromise": {
+    "headline": "Reach first live team value in under 5 minutes—without repeating context, chasing stuck emails, or fighting billing/auth silos.",
+    "pillars": [
+      "Unified Auth + Billing + CRM State",
+      "<=1.0s Step Flow + >10s Honest ETA",
+      "Empowered First-Contact Recovery"
+    ],
+    "antiPatterns": [
+      "Never ask returning or upgraded users to re-verify across disconnected auth and billing portals",
+      "Never trap ineligible enterprise SSO/HIPAA evaluators in a broken self-serve loop"
+    ]
+  },
+  "targetPersonas": [
+    {
+      "name": "Engineering Lead (Self-Serve Champion)",
+      "jtbd": "Spin up a real workspace with sample data and invite 3 teammates before the next standup.",
+      "edgeOutcome": "If email magic link is blocked by strict corporate spam filter, instant passkey/OAuth swap keeps signup moving in <20s."
+    },
+    {
+      "name": "RevOps / Finance Buyer (Upgrade Decision)",
+      "jtbd": "Approve team seat expansion and download compliant tax invoice without support tickets.",
+      "edgeOutcome": "Single self-serve invoice link merges seat state & tax ID cleanly below the visibility line."
+    },
+    {
+      "name": "Enterprise Security / Regulated Evaluator (Ineligible for Self-Serve)",
+      "jtbd": "Assess SAML SSO, BAAs, or private VPC residency without discovering restrictions post-trial.",
+      "edgeOutcome": "Pre-signup domain/compliance check exits respectfully to booked 15-min Architecture Review + sandbox demo link (clear outcome)."
+    }
+  ],
+  "kpis": [
+    {
+      "label": "Blueprint Scope",
+      "valueOffPeak": "6 Stages • 9 Lanes",
+      "valuePeak": "6 Stages • 9 Lanes",
+      "accent": "default"
+    },
+    {
+      "label": "Time to First Value",
+      "valueOffPeak": "4 – 7 min",
+      "valuePeak": "7 – 12 min",
+      "accent": "dynamic"
+    },
+    {
+      "label": "Effort Target (CES)",
+      "valueOffPeak": "<= 1.4 / 7",
+      "valuePeak": "<= 1.6 / 7",
+      "accent": "primary"
+    },
+    {
+      "label": "Roles / Inventory",
+      "valueOffPeak": "5 Roles • 14 Items",
+      "valuePeak": "5 Roles • 14 Items",
+      "accent": "default"
+    }
+  ],
+  "actors": [
+    { "name": "Product UI", "label": "Web App / Interactive Flows", "color": "c1" },
+    { "name": "Onboarding Specialist", "label": "Onboarding Specialist", "color": "c2" },
+    { "name": "Support Concierge", "label": "Support Concierge (L1 Empowered)", "color": "c3" },
+    { "name": "Solutions Architect", "label": "Solutions Architect (Edge Redirects)", "color": "c4" },
+    { "name": "Platform Services", "label": "Auth, Provisioning & Billing APIs", "color": "c6" }
+  ],
+  "stages": [
+    {
+      "id": "s1-evaluate",
+      "code": "S1",
+      "name": "1. Intent & Eligibility Check",
+      "en": "Landing / Triage",
+      "cxRole": "hygiene",
+      "emotion": 4,
+      "peakEndTag": "Clear Outcome First",
+      "emotionNote": "Clear pricing, instant SSO eligibility check, zero bait-and-switch forms.",
+      "goal": "Confirm the product fits team workflow and compliance scope before committing signup effort.",
+      "timeOffPeak": "1 – 2 min",
+      "timePeak": "1 – 2 min",
+      "maxOff": 2,
+      "maxPeak": 2,
+      "isStayPhase": false,
+      "isBottleneck": false,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "Interactive product tour (no signup gate)",
+        "Transparent pricing & compliance matrix",
+        "Instant domain eligibility hint"
+      ],
+      "waitDesign": {
+        "preProcessAck": "<= 0.1s interactive tour response with zero gate.",
+        "explanationCopy": "Work email check surfaces compliance/SSO fit before account creation."
+      },
+      "customerFlows": [
+        {
+          "label": "Scenario A: Self-Serve Fit",
+          "connectorBefore": null,
+          "color": "c1",
+          "steps": [
+            { "num": 1, "text": "Explore live interactive demo sandbox directly on pricing/home page." },
+            { "num": 2, "text": "Click 'Start Team Workspace' with clear 14-day no-card terms." }
+          ]
+        },
+        {
+          "label": "Scenario B: Enterprise SSO / HIPAA Ineligible",
+          "connectorBefore": "or",
+          "color": "c4",
+          "steps": [
+            { "num": 1, "text": "Enters corporate domain requiring SAML SSO or HIPAA BAA." },
+            { "num": 2, "text": "Receives immediate clear redirect: instant calendar slot + read-only architecture sandbox." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Render live sandbox (<0.1s) and evaluate work-domain policies seamlessly during email entry." },
+        { "step": "Step 2", "actor": "Solutions Architect", "text": "Provide direct 15-min calendar + compliance brief for ineligible self-serve evaluators." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Platform Services", "text": "Query unified CRM + Tenant Policy lookup in a single backend call so user never re-answers questions." }
+      ],
+      "support": [
+        { "actor": "Platform Services", "text": "Edge CDN Tour Sandbox & Domain Policy Cache" }
+      ],
+      "failPoint": "Strict corporate evaluator discovers SAML/BAA block only after team already added data.",
+      "mitigation": "Upfront silent policy check routes regulated domains before workspace creation with full context passed to Solutions Architect.",
+      "inventoryMapping": [
+        {
+          "actor": "Platform Services",
+          "action": "Serve zero-latency sandbox & unified domain eligibility check",
+          "items": ["Edge Sandbox Snapshot", "Unified CRM-Auth Lookup API"],
+          "catalogIds": ["inv-01", "inv-02"]
+        }
+      ],
+      "recoveryPlaybook": {
+        "trigger": "Self-serve domain rule misfires or hides needed enterprise feature details.",
+        "owner": "Solutions Architect",
+        "sla": "<= 15 min live chat / callback",
+        "action": "Grant instant pre-seeded enterprise sandbox token with existing email context intact.",
+        "compensation": "Dedicated 30-day pilot workspace migration with zero data re-entry."
+      }
+    },
+    {
+      "id": "s2-verify-provision",
+      "code": "S2",
+      "name": "2. Passwordless Auth & Tenant Provision",
+      "en": "Auth & Provisioning",
+      "cxRole": "hygiene",
+      "emotion": 4,
+      "peakEndTag": "<10s Progress & Backup OTP",
+      "emotionNote": "OAuth/Passkey skips email delays; live step ETA removes provisioning anxiety.",
+      "goal": "Enter workspace cleanly without waiting on delayed verification emails or cryptic loading spinners.",
+      "timeOffPeak": "0.5 – 1 min",
+      "timePeak": "1 – 2 min",
+      "maxOff": 1,
+      "maxPeak": 2,
+      "isStayPhase": false,
+      "isBottleneck": true,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "Google / GitHub OAuth & Passkey buttons",
+        "Live provisioning stage tracker (>10s rule)",
+        "Instant 1-click backup OTP relay banner"
+      ],
+      "waitDesign": {
+        "preProcessAck": "<= 0.1s button feedback + immediate provisioning step confirmation.",
+        "occupiedStrategy": "Invite role presets pre-populated while tenant DB initializes in parallel.",
+        "explanationCopy": "Show honest stage label ('Preparing encryption keys & sample boards...').",
+        "completionFeedback": "Explicit progress bar + remaining-seconds ETA whenever cluster scale-up exceeds 10s."
+      },
+      "customerFlows": [
+        {
+          "label": null,
+          "connectorBefore": null,
+          "color": "c1",
+          "steps": [
+            { "num": 1, "text": "Authenticate via OAuth, Passkey, or 6-digit backup code." },
+            { "num": 2, "text": "Watch transparent progress bar with ETA if cold cluster takes >10s." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Present OAuth/Passkey primary path and show live multi-step ETA if provisioning >10s." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Platform Services", "text": "Pre-warm warm-pool tenant DB shards and sync Auth + CRM + Billing customer ID atomically." }
+      ],
+      "support": [
+        { "actor": "Platform Services", "text": "Dual-Provider Transactional Email Relay + Warm DB Shard Pool" }
+      ],
+      "failPoint": "Launch-day spike delays cold tenant DB >15s or corporate firewall quarantines verification link.",
+      "mitigation": "Maintain warm shard pool + DMARC-verified backup SMTP relay + explicit >10s ETA progress indicator.",
+      "inventoryMapping": [
+        {
+          "actor": "Platform Services",
+          "action": "Provision isolated workspace without >10s blank wait",
+          "items": ["Dual SMTP / Webhook Relay", "Pre-Warmed Tenant Shard Pool"],
+          "catalogIds": ["inv-03", "inv-04"]
+        }
+      ],
+      "recoveryPlaybook": {
+        "trigger": "OTP email fails delivery after 15s or tenant provision times out.",
+        "owner": "Support Concierge",
+        "sla": "<= 60s in-widget live fallback",
+        "action": "Trigger backup SMS/in-session token automatically and replay failed webhook silently—zero re-registration.",
+        "compensation": "Extend trial automatically by +7 days whenever signup friction flag triggers."
+      }
+    },
+    {
+      "id": "s3-first-value",
+      "code": "S3",
+      "name": "3. Pre-Seeded First Live Workflow",
+      "en": "Signature Aha Moment",
+      "cxRole": "signature-peak",
+      "emotion": 5,
+      "peakEndTag": "★ Peak #1: Instant Live Value",
+      "emotionNote": "Empty-state dread disappears: real domain template runs first output in <90 seconds.",
+      "goal": "Experience the product's core payoff with realistic domain data rather than staring at a blank canvas.",
+      "timeOffPeak": "1.5 – 3 min",
+      "timePeak": "2 – 4 min",
+      "maxOff": 3,
+      "maxPeak": 4,
+      "isStayPhase": false,
+      "isBottleneck": false,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "1-click role-matched template gallery",
+        "Live interactive result preview (<1.0s edits)",
+        "Non-blocking background importer banner"
+      ],
+      "waitDesign": {
+        "preProcessAck": "<= 1.0s instant template hydration keeping flow of thought uninterrupted.",
+        "occupiedStrategy": "Interactive guided highlight lets user run a real action in 3 clicks."
+      },
+      "customerFlows": [
+        {
+          "label": null,
+          "connectorBefore": null,
+          "color": "c2",
+          "steps": [
+            { "num": 1, "text": "Confirm role preset pre-selected from S1 context (never re-asked)." },
+            { "num": 2, "text": "Run live workflow in sandbox and see first celebratory output card." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Carry S1 role metadata automatically; render role-matched workflow and instant success state." },
+        { "step": "Step 2", "actor": "Onboarding Specialist", "text": "Surface optional 2-min Loom walkthrough matching exact selected template." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Platform Services", "text": "Index pre-computed sample dataset async while keeping main UI thread under 100ms response." }
+      ],
+      "support": [
+        { "actor": "Onboarding Specialist", "text": "Role-Template Library & Contextual Micro-Walkthrough CMS" }
+      ],
+      "failPoint": "User picks blank workspace or CSV import fails mid-way, killing momentum.",
+      "mitigation": "Offer safe sample-data toggle alongside forgiving column auto-mapper and rollback.",
+      "inventoryMapping": [
+        {
+          "actor": "Onboarding Specialist",
+          "action": "Deliver domain-tuned starter templates & forgiving importer",
+          "items": ["Role Template Catalog", "Async Schema Auto-Mapper", "Contextual 90s Video Clips"],
+          "catalogIds": ["inv-05", "inv-06", "inv-07"]
+        }
+      ],
+      "recoveryPlaybook": {
+        "trigger": "CSV/JSON import fails formatting check or integration OAuth returns permission error.",
+        "owner": "Onboarding Specialist",
+        "sla": "<= 15 min guided repair",
+        "action": "Preserve uploaded file intact, highlight exact bad column with 1-click fix preview, or auto-clean via Onboarding Concierge.",
+        "compensation": "Free white-glove data import + clean starter board configured on user's behalf."
+      }
+    },
+    {
+      "id": "s4-invite-collaborate",
+      "code": "S4",
+      "name": "4. Frictionless Team Invite & Permissions",
+      "en": "Collaboration",
+      "cxRole": "hygiene",
+      "emotion": 4,
+      "peakEndTag": "Shareable Link + Zero Bloat",
+      "emotionNote": "Co-workers join via Slack/copy-link cleanly without complex RBAC popups.",
+      "goal": "Bring 2–3 teammates into the live artifact without manual permission tables or resend loops.",
+      "timeOffPeak": "1 – 2 min",
+      "timePeak": "1.5 – 3 min",
+      "maxOff": 2,
+      "maxPeak": 3,
+      "isStayPhase": false,
+      "isBottleneck": false,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "1-click domain auto-join toggle",
+        "Copy shareable board link",
+        "Slack / Teams preview unfurl card"
+      ],
+      "waitDesign": {
+        "preProcessAck": "Instant copy toast (<0.1s) + live invited-member pending status badge."
+      },
+      "customerFlows": [
+        {
+          "label": null,
+          "connectorBefore": null,
+          "color": "c1",
+          "steps": [
+            { "num": 1, "text": "Paste teammate emails or toggle verified-domain instant join." },
+            { "num": 2, "text": "Share deep link directly to live board in Slack/Teams." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Validate emails inline and generate live deep-link unfurling real board context." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Platform Services", "text": "Sync invited seats into Auth + Notification queue automatically without hitting Billing lock." }
+      ],
+      "support": [
+        { "actor": "Platform Services", "text": "Deep-Link Router & Team Notification Queue" }
+      ],
+      "failPoint": "Teammate clicks deep link and lands on generic dashboard instead of tagged item.",
+      "mitigation": "Persist target route across OAuth/login state token so first paint lands directly on invited thread.",
+      "inventoryMapping": [
+        {
+          "actor": "Platform Services",
+          "action": "Route invited users straight to target resource after auth",
+          "items": ["Stateful OAuth Redirect Store", "Slack/Teams Rich Unfurl Service"],
+          "catalogIds": ["inv-08", "inv-09"]
+        }
+      ]
+    },
+    {
+      "id": "s5-upgrade-checkout",
+      "code": "S5",
+      "name": "5. Unified Self-Serve Upgrade & Invoice",
+      "en": "Upgrade / Billing",
+      "cxRole": "hygiene",
+      "emotion": 4,
+      "peakEndTag": "Zero Auth-Billing Silos",
+      "emotionNote": "Pre-filled org tax details & single checkout screen remove administrative friction.",
+      "goal": "Convert trial to paid plan cleanly and hand finance a compliant receipt in under 60 seconds.",
+      "timeOffPeak": "1 – 2 min",
+      "timePeak": "2 – 4 min",
+      "maxOff": 2,
+      "maxPeak": 4,
+      "isStayPhase": false,
+      "isBottleneck": true,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "Pre-filled billing drawer inside workspace",
+        "Instant PDF receipt & VAT/Tax ID field",
+        "Webhook confirmation toast (<3s)"
+      ],
+      "waitDesign": {
+        "preProcessAck": "Payment submission locks button cleanly and shows live bank/3DS confirmation state.",
+        "completionFeedback": "Explicit 10s webhook polling banner + instant receipt download button if 3DS delays."
+      },
+      "customerFlows": [
+        {
+          "label": "Scenario A: Card Self-Serve",
+          "connectorBefore": null,
+          "color": "c1",
+          "steps": [
+            { "num": 1, "text": "Review active seat count pre-calculated from workspace." },
+            { "num": 2, "text": "Complete card/Apple Pay inside workspace and download receipt." }
+          ]
+        },
+        {
+          "label": "Scenario B: Finance Payer Link",
+          "connectorBefore": "or",
+          "color": "c3",
+          "steps": [
+            { "num": 1, "text": "Generate secure 1-click checkout link for Finance (no account login needed)." },
+            { "num": 2, "text": "Finance completes payment and workspace unlocks automatically." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Render unified billing drawer inside main app and allow non-login Finance payment link." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Platform Services", "text": "Join Stripe subscription webhook + Workspace entitlement flags below Visibility Line." }
+      ],
+      "support": [
+        { "actor": "Platform Services", "text": "Stripe Billing Integration & Automated Tax Invoice PDF Generator" }
+      ],
+      "failPoint": "Paid invoice succeeds in Stripe during month-end burst, yet workspace remains locked as 'Free Trial'.",
+      "mitigation": "Idempotent optimistic unlock on payment intent + automatic reconciliation worker every 5s.",
+      "inventoryMapping": [
+        {
+          "actor": "Platform Services",
+          "action": "Keep workspace entitlement synchronized with payment state",
+          "items": ["Unified Billing-Entitlement Bridge", "Zero-Login Finance Checkout Link", "PDF Tax Invoice Generator"],
+          "catalogIds": ["inv-10", "inv-11", "inv-12"]
+        }
+      ],
+      "recoveryPlaybook": {
+        "trigger": "Card fails 3DS / billing mismatch or paid plan lags >10s to unlock seats.",
+        "owner": "Support Concierge",
+        "sla": "<= 5 min empowered chat",
+        "action": "View shared Stripe + Workspace timeline in one console; click 'Manual Grace Unlock 72h' immediately without escalating to Billing Ops.",
+        "compensation": "Zero service interruption + automatic pro-rata adjustment if duplicate charge occurs."
+      }
+    },
+    {
+      "id": "s6-celebrate-handoff",
+      "code": "S6",
+      "name": "6. Week-1 Milestone Summary & Support Handoff",
+      "en": "Positive Ending",
+      "cxRole": "positive-ending",
+      "emotion": 5,
+      "peakEndTag": "✓ Peak #2 & Positive Ending",
+      "emotionNote": "Tangible Week-1 recap proves ROI to the champion and closes onboarding on trust.",
+      "goal": "Lock in ongoing team habit and leave a lasting positive impression with clear ongoing support.",
+      "timeOffPeak": "1 – 2 min",
+      "timePeak": "1 – 2 min",
+      "maxOff": 2,
+      "maxPeak": 2,
+      "isStayPhase": true,
+      "isBottleneck": false,
+      "physicalEvidence": [],
+      "digitalEvidence": [
+        "Day-7 Shareable Team Win Recap Card",
+        "1-click CES micro-pulse (1 question)",
+        "Named Support Concierge quick-help badge"
+      ],
+      "waitDesign": {
+        "preProcessAck": "Instant 1-click inline summary with zero extra login or survey fatigue."
+      },
+      "customerFlows": [
+        {
+          "label": null,
+          "connectorBefore": null,
+          "color": "c2",
+          "steps": [
+            { "num": 1, "text": "Review Week-1 Team Win summary card (tasks shipped, active teammates)." },
+            { "num": 2, "text": "Tap single CES ease rating (optional) & bookmark 1-click Concierge help." }
+          ]
+        }
+      ],
+      "frontstageSteps": [
+        { "step": "Step 1", "actor": "Product UI", "text": "Show crisp Day-7 value summary + optional single-question CES pulse inside app." },
+        { "step": "Step 2", "actor": "Support Concierge", "text": "Trigger proactive human check-in only if CES score <= 3 or activation stalled." }
+      ],
+      "backstageSteps": [
+        { "step": "Step 1", "actor": "Onboarding Specialist", "text": "Audit weekly stage drop-off cohorts and feed friction fixes back into S2–S5 templates." }
+      ],
+      "support": [
+        { "actor": "Platform Services", "text": "Product Analytics Funnel + Shared Support Context Timeline" }
+      ],
+      "failPoint": "Automated lifecycle emails spam champions after team already activated or stalled.",
+      "mitigation": "State-aware messaging suppresses redundant setup tips once S3 & S4 milestones complete.",
+      "inventoryMapping": [
+        {
+          "actor": "Support Concierge",
+          "action": "Deliver proactive recovery on low CES without repeating tickets",
+          "items": ["Unified Support Timeline Console", "State-Aware Lifecycle Triggers"],
+          "catalogIds": ["inv-13", "inv-14"]
+        }
+      ],
+      "recoveryPlaybook": {
+        "trigger": "Champion scores CES <= 3 on Day-7 pulse or team invites drop to 0 active users.",
+        "owner": "Onboarding Specialist",
+        "sla": "<= 4 business hours personal async video + invite",
+        "action": "Send personalized 60s workspace Loom showing exact unblocked next click tailored to their workspace state—no generic FAQ links.",
+        "compensation": "Complimentary 15-min live workspace tune-up & trial extension if activation was blocked."
+      }
+    }
+  ],
+  "inventoryCatalog": [
+    { "id": "inv-01", "item": "Edge Sandbox Snapshot", "cat": "Interactive Demo", "actor": "Platform Services", "action": "Serve zero-gate product tour <= 0.1s", "stage": "S1 • Intent", "cycle": "Updated per release" },
+    { "id": "inv-02", "item": "Unified CRM-Auth Lookup API", "cat": "Backend Integration", "actor": "Platform Services", "action": "Detect enterprise SSO/compliance fit upfront", "stage": "S1 • Intent", "cycle": "Real-time / 99.95% SLA" },
+    { "id": "inv-03", "item": "Dual SMTP / Webhook Relay", "cat": "Auth Reliability", "actor": "Platform Services", "action": "Prevent trapped OTP/verification emails", "stage": "S2 • Auth", "cycle": "Auto-failover health check" },
+    { "id": "inv-04", "item": "Pre-Warmed Tenant Shard Pool", "cat": "Infrastructure", "actor": "Platform Services", "action": "Eliminate >10s blank provisioning delays", "stage": "S2 • Auth", "cycle": "Auto-scaled min 10 warm shards" },
+    { "id": "inv-05", "item": "Role Template Catalog", "cat": "Activation Content", "actor": "Onboarding Specialist", "action": "Eliminate blank-state cold start", "stage": "S3 • First Value", "cycle": "Bi-weekly conversion audit" },
+    { "id": "inv-06", "item": "Async Schema Auto-Mapper", "cat": "Data Ingestion", "actor": "Onboarding Specialist", "action": "Forgiving CSV/JSON import with undo", "stage": "S3 • First Value", "cycle": "Continuous error telemetry" },
+    { "id": "inv-07", "item": "Contextual 90s Video Clips", "cat": "Enablement Media", "actor": "Onboarding Specialist", "action": "In-app template guidance without docs hunting", "stage": "S3 • First Value", "cycle": "Updated on major UI shifts" },
+    { "id": "inv-08", "item": "Stateful OAuth Redirect Store", "cat": "Auth Routing", "actor": "Platform Services", "action": "Preserve deep-link target across signup", "stage": "S4 • Invite", "cycle": "Redis TTL 30 min" },
+    { "id": "inv-09", "item": "Slack/Teams Rich Unfurl Service", "cat": "Collaboration", "actor": "Platform Services", "action": "Show safe context preview on shared links", "stage": "S4 • Invite", "cycle": "Monitored hourly" },
+    { "id": "inv-10", "item": "Unified Billing-Entitlement Bridge", "cat": "Backend Integration", "actor": "Platform Services", "action": "Remove Auth vs Billing permission lag", "stage": "S5 • Upgrade", "cycle": "Idempotent 5s reconciler" },
+    { "id": "inv-11", "item": "Zero-Login Finance Checkout Link", "cat": "Self-Serve Billing", "actor": "Platform Services", "action": "Let Finance pay without workspace seats", "stage": "S5 • Upgrade", "cycle": "Signed expiring tokens" },
+    { "id": "inv-12", "item": "PDF Tax Invoice Generator", "cat": "Compliance", "actor": "Platform Services", "action": "Instant downloadable VAT/GST receipt", "stage": "S5 • Upgrade", "cycle": "Automated on invoice.paid" },
+    { "id": "inv-13", "item": "Unified Support Timeline Console", "cat": "Frontline Tooling", "actor": "Support Concierge", "action": "Grant L1 agents full context + 72h grace unlock", "stage": "S6 • Ending", "cycle": "Real-time event stream" },
+    { "id": "inv-14", "item": "State-Aware Lifecycle Triggers", "cat": "Lifecycle Ops", "actor": "Support Concierge", "action": "Suppress redundant setup nudges after activation", "stage": "S6 • Ending", "cycle": "Weekly cohort QA" }
+  ],
+  "failPoints": [
+    {
+      "stage": "S1 • Intent & Triage",
+      "title": "Enterprise security buyers trapped in unsupported self-serve flow",
+      "impact": "High-ACV buyers abandon in frustration after inviting teammates.",
+      "fix": "Silent domain/policy check in S1 routes regulated domains to Solutions Architect before workspace creation."
+    },
+    {
+      "stage": "S2 • Auth & Provisioning (Bottleneck)",
+      "title": "Verification email quarantine & cold DB waits >10s",
+      "impact": "Early signup drop-off spikes above 18% during launch spikes.",
+      "fix": "Warm tenant pool + OAuth/Passkey primary path + explicit >10s progress ETA + backup SMS/in-widget OTP."
+    },
+    {
+      "stage": "S5 • Upgrade (Bottleneck)",
+      "title": "Billing vs. Workspace entitlement lag after checkout",
+      "impact": "Paid teams remain blocked and flood public review / support queues.",
+      "fix": "Unified Billing-Entitlement Bridge + Support Concierge 1-click 72h grace unlock empowerment."
+    }
+  ],
+  "cxScorecard": [
+    { "metric": "Day-1 Activation Completion Rate (S1 -> S3)", "category": "GOV.UK Core KPI", "baseline": "54%", "target": ">= 76%", "cadence": "Weekly", "owner": "Onboarding Specialist" },
+    { "metric": "End-of-Week-1 Satisfaction (CSAT)", "category": "GOV.UK Core KPI", "baseline": "79%", "target": ">= 92%", "cadence": "Weekly", "owner": "Support Concierge" },
+    { "metric": "Support & Onboarding Cost per Active Account", "category": "GOV.UK Core KPI", "baseline": "$18.40", "target": "<= $11.50", "cadence": "Monthly", "owner": "Support Concierge" },
+    { "metric": "Self-Serve Checkout & Finance Link Digital Take-up", "category": "GOV.UK Core KPI", "baseline": "68%", "target": ">= 90%", "cadence": "Weekly", "owner": "Product UI" },
+    { "metric": "Onboarding Effort Score (CES 1–7, lower is better)", "category": "Effort Loyalty", "baseline": "3.1", "target": "<= 1.6", "cadence": "Bi-weekly", "owner": "Onboarding Specialist" },
+    { "metric": "Day-30 Team Retention / NPS", "category": "Relationship", "baseline": "61% / +34", "target": ">= 78% / >= +55", "cadence": "Monthly", "owner": "Onboarding Specialist" }
+  ],
+  "validationPlan": [
+    {
+      "stage": "S2 • Auth & Provision",
+      "dropOffSignal": "Signup verify-to-workspace drop-off > 12% or provision wait > 10s",
+      "researchQuestion": "Are users dropping due to corporate email blocks or uncertainty during >10s provisioning?",
+      "method": "Session replay + 5 rapid user interviews on failed auth domains",
+      "cadence": "Weekly"
+    },
+    {
+      "stage": "S3 • First Value",
+      "dropOffSignal": "CSV import errors > 5% or template exit under 60s",
+      "researchQuestion": "Which sample dataset fields mismatch customer mental models?",
+      "method": "5 usability tests on role-template gallery",
+      "cadence": "Bi-weekly"
+    },
+    {
+      "stage": "S5 • Upgrade",
+      "dropOffSignal": "Finance checkout link abandonment > 15% or unlock tickets > 2%",
+      "researchQuestion": "What missing invoice/tax compliance fields block Finance approvers?",
+      "method": "Async buyer intercept + Support Concierge tag review",
+      "cadence": "Monthly"
+    }
+  ]
+}

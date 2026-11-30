@@ -820,6 +820,121 @@
     }
     .inv-tooltip-list .chip-neutral { max-width: 100%; }
 
+    /* Optional v1.2 CX Handbook Styles */
+    .promise-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6fe 100%);
+      border: 1px solid var(--primary-tint-bd);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .promise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .promise-headline {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 0;
+    }
+    .persona-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--primary-tint-bd);
+    }
+    .persona-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .persona-name { font-weight: 700; color: var(--fg); }
+    .persona-edge { font-size: 11.5px; color: var(--primary); }
+
+    .cx-cell-stack { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+    .cx-role-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .emo-bar-wrap { display: flex; align-items: center; gap: 6px; }
+    .emo-dots { display: inline-flex; gap: 3px; }
+    .emo-dot {
+      width: 12px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card-border);
+    }
+    .emo-dot.is-high { background: var(--success); }
+    .emo-dot.is-mid { background: var(--primary); }
+    .emo-dot.is-low { background: var(--warning-bar); }
+    .emo-score { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); font-size: 11px; }
+    .emo-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .cx-detail-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .cx-detail-box.is-recovery {
+      background: var(--success-tint-bg);
+      border-color: var(--success-tint-bd);
+    }
+    .wait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .wait-kv {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .wait-k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .wait-v { font-size: 12px; color: var(--fg); margin-top: 2px; }
+
+    .export-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-export {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .btn-export:hover { border-color: var(--primary); color: var(--primary); }
+
+    @media print {
+      body { padding: 0; background: #ffffff; }
+      .header-toolbar, .inspector-nav, .export-group, .inv-floating-tooltip { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .blueprint-scroll { overflow: visible; }
+      .bp-grid-wrap { width: 100%; min-width: 0; }
+    }
+
     .hidden { display: none !important; }
   </style>
 </head>
@@ -840,11 +955,14 @@
         <div id="kpi-grid" class="kpi-grid"></div>
       </div>
 
+      <div id="promise-banner" class="promise-banner hidden"></div>
+
       <div class="header-toolbar">
         <div class="tabs" role="tablist">
           <button id="tab-btn-blueprint" type="button" data-tab="blueprint" class="btn is-active"></button>
           <button id="tab-btn-inventory" type="button" data-tab="inventory" class="btn"></button>
           <button id="tab-btn-bottlenecks" type="button" data-tab="bottlenecks" class="btn"></button>
+          <button id="tab-btn-scorecard" type="button" data-tab="scorecard" class="btn hidden"></button>
         </div>
 
         <div class="controls">
@@ -860,6 +978,13 @@
             </label>
 
             <button id="btn-failpoints" type="button" class="btn-outline"></button>
+          </div>
+
+          <div class="export-group" id="export-controls">
+            <button id="btn-export-print" type="button" data-export="print" class="btn-export"></button>
+            <button id="btn-export-csv" type="button" data-export="csv" class="btn-export">CSV</button>
+            <button id="btn-export-md" type="button" data-export="md" class="btn-export">MD</button>
+            <button id="btn-export-json" type="button" data-export="json" class="btn-export">JSON</button>
           </div>
 
           <div id="lang-switcher" class="segmented hidden" aria-label="Language switcher"></div>
@@ -927,6 +1052,42 @@
         </div>
       </div>
     </section>
+
+    <!-- TAB 4: CX SCORECARD, VALIDATION & RECOVERY PLAYBOOKS -->
+    <section id="tab-scorecard" class="hidden">
+      <div class="stack-12">
+        <div class="grid-12">
+          <div class="col-7 card card-pad stack-12">
+            <div>
+              <h2 id="sc-title" class="h2"></h2>
+              <p id="sc-subtitle" class="muted-xs"></p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr id="sc-thead-row"></tr></thead>
+                <tbody id="sc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-5 card card-pad stack-12">
+            <div>
+              <h2 id="val-title" class="h2"></h2>
+              <p id="val-subtitle" class="muted-xs"></p>
+            </div>
+            <div id="val-list" class="stack-10"></div>
+          </div>
+        </div>
+
+        <div class="card card-pad stack-12">
+          <div>
+            <h2 id="rec-dir-title" class="h2"></h2>
+            <p id="rec-dir-subtitle" class="muted-xs"></p>
+          </div>
+          <div id="rec-dir-list" class="wait-grid"></div>
+        </div>
+      </div>
+    </section>
   </div>
   <div id="inv-floating-tooltip" class="inv-floating-tooltip" role="tooltip"></div>
 
@@ -937,7 +1098,7 @@
       "locales": {
         "vi": {
           "title": "Service Blueprint — Quán Cafe ở Việt Nam",
-          "subtitle": "Bối cảnh: Quán cafe đô thị phục vụ tại chỗ (Dine-in) & mang đi (Take-away) theo mô hình đặt món tại quầy, nhận nước bằng thẻ rung, có bãi gửi xe máy và không gian ngồi làm việc/tụ tập. Các Action trình bày theo Step Flow tuần tự và tách rõ Scenario/Nhánh.",
+          "subtitle": "Bối cảnh To-Be Best-CX: Quán cafe đô thị phục vụ Tại chỗ (Dine-in) & Mang đi (Take-away) với Lời hứa Trải nghiệm rõ ràng, tách giai đoạn Hygiene tối giản nỗ lực vs. 2 Đỉnh trải nghiệm + Kết thúc ấm áp, tích hợp xử lý nghẽn S3/S5 trực tiếp vào luồng thao tác và kịch bản Recovery tuyến đầu.",
           "businessModel": "Counter-Service (Tại chỗ & Mang đi)",
           "location": "Việt Nam (Đô thị lớn)",
           "offPeakLabel": "Giờ thường",
@@ -1107,7 +1268,14 @@
                     "Zalo OA"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Tìm đường tức thì",
+              "emotionNote": "Thông tin giờ mở cửa, chỗ đậu xe và menu giá rõ ngay lần xem đầu.",
+              "waitDesign": {
+                "explanationCopy": "Hiển thị trước tình trạng chỗ ngồi & bãi xe trên Google Maps / Zalo OA."
+              }
             },
             {
               "id": 2,
@@ -1207,7 +1375,24 @@
                     "Kệ/rổ đựng áo mưa ướt trước cửa"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "signature-peak",
+              "emotion": 5,
+              "peakEndTag": "★ Peak #1: Đón tiếp dưới mưa & nắng",
+              "emotionNote": "Xóa lo âu chờ ngoài cửa nhờ đón ô và chào hỏi ngay trong 5 giây.",
+              "waitDesign": {
+                "preProcessAck": "Bảo vệ chào & phát thẻ xe ngay <= 5 giây khi vừa tấp vào lề.",
+                "occupiedStrategy": "Che ô đưa vào mái hiên khô ráo (ngày mưa) hoặc hướng dẫn làn Take-away nhanh.",
+                "explanationCopy": "Nếu bãi chính đầy, chỉ ngay bãi dự phòng đối tác cách 40m.",
+                "completionFeedback": "Trao thẻ xe kèm câu chúc ngắn & mở cửa bước vào không gian mát."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Bãi xe tràn vào giờ cao điểm hoặc mưa lớn không kịp che ô.",
+                "owner": "Bảo vệ",
+                "sla": "<= 30 giây tại cổng",
+                "action": "Ưu tiên dắt xe khách Take-away sát hiên, bật 3–4 ô lớn che liên tục và hướng dẫn xe ở lâu sang bãi đối tác có thẻ miễn phí.",
+                "compensation": "Khăn giấy khô miễn phí tại sảnh + ưu tiên nhận món nhanh từ Quản lý ca nếu khách bị ướt mưa."
+              }
             },
             {
               "id": 3,
@@ -1271,6 +1456,11 @@
                   "step": "Step 3",
                   "actor": "Thu ngân",
                   "text": "Đọc xác nhận lại toàn bộ đơn hàng + tổng tiền trước khi thanh toán."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "Thu ngân",
+                  "text": "Bật Tablet nhận đơn dọc hàng khi >5 khách & gợi ý làn Express Cold Brew cho khách vội."
                 }
               ],
               "backstageSteps": [
@@ -1283,6 +1473,11 @@
                   "step": "Step 2",
                   "actor": "Quản lý ca",
                   "text": "Khi hàng chờ > 5 người, mở thêm POS phụ hoặc cử nhân viên cầm tablet nhận order sớm."
+                },
+                {
+                  "step": "Step 2 (To-Be)",
+                  "actor": "Quản lý ca",
+                  "text": "Theo dõi cảnh báo Par-level nguyên liệu trên POS để ẩn/đổi món trên bảng số trước khi hết hẳn."
                 }
               ],
               "support": [
@@ -1312,7 +1507,23 @@
                     "Phần mềm POS đã nạp công thức & modifier"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Order dưới 90s",
+              "emotionNote": "Hàng di chuyển nhanh, có gợi ý món rót sẵn nếu khách đang vội.",
+              "waitDesign": {
+                "preProcessAck": "Thu ngân gật đầu chào hàng đang chờ và phát menu cầm tay để xem trước.",
+                "occupiedStrategy": "Xem bảng Best-seller & chọn sẵn mức đường/đá trên Standee khi còn đứng hàng.",
+                "explanationCopy": "Khi hàng > 5 người, Quản lý ca điều phối Tablet nhận order dọc hàng + báo ETA thật."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Khách xếp hàng > 3 phút hoặc món khách muốn đặt vừa hết giữa ca.",
+                "owner": "Thu ngân",
+                "sla": "<= 45 giây tại quầy",
+                "action": "Chủ động tách đơn Express (Cold Brew / Trà ủ sẵn <60s) hoặc cầm Tablet chốt món ngay trong hàng.",
+                "compensation": "Tặng thử ngụm nhỏ (tasting cup) món thay thế tương đương hoặc nâng size miễn phí nếu khách phải đổi món do hết hàng."
+              }
             },
             {
               "id": 4,
@@ -1443,7 +1654,22 @@
                     "Hệ thống Wi-Fi Mesh đa băng tần"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "1 chạm VietQR + Audio TingTing",
+              "emotionNote": "Xác nhận thanh toán tức thì không cần đợi kiểm tra màn hình chuyển khoản.",
+              "waitDesign": {
+                "preProcessAck": "Quét mã VietQR động hiển thị đúng số tiền trong <= 1s.",
+                "completionFeedback": "Loa TingTing báo 'Đã nhận' trong 1–2s kèm thẻ rung sáng đèn & số thứ tự rõ."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Mạng ngân hàng trễ >10s chưa báo tingting hoặc lỗi máy POS.",
+                "owner": "Thu ngân",
+                "sla": "<= 30 giây tại quầy",
+                "action": "Chuyển tức thì sang POS 4G dự phòng / đối chiếu mã giao dịch 1 lần, không bắt khách chuyển lại 2 lần.",
+                "compensation": "Đưa thẻ rung ngay để Barista pha song song trong lúc Quản lý ca kiểm tra đối soát hộ khách."
+              }
             },
             {
               "id": 5,
@@ -1523,6 +1749,11 @@
                   "step": "Step 3",
                   "actor": "Phục vụ",
                   "text": "Hỗ trợ bưng khay ra bàn cho khách đi nhóm đông, lớn tuổi hoặc bế trẻ nhỏ."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "Barista",
+                  "text": "Tách luồng 2 Barista (Nóng vs Lạnh), giữ nhịp ETA <6p tại chỗ và trao kèm lời chúc ngắn."
                 }
               ],
               "backstageSteps": [
@@ -1545,6 +1776,11 @@
                   "step": "Step 4",
                   "actor": "Phục vụ",
                   "text": "Châm thêm đá viên vào thùng bar, bổ sung ly/nắp/ống hút và nấu mẻ topping mới."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "Hệ thống",
+                  "text": "Tự động giới hạn đơn Delivery App khi hàng tại quầy vượt ngưỡng & giữ sẵn batch Cold Brew."
                 }
               ],
               "support": [
@@ -1586,7 +1822,24 @@
                     "Ống hút các cỡ, que khuấy, khăn giấy, gói đường"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "signature-peak",
+              "emotion": 5,
+              "peakEndTag": "★ Peak #2: Barista Craft & Minh bạch ETA",
+              "emotionNote": "Biến thời gian chờ 3–6p thành trải nghiệm xem pha chế trực quan & cầm ly đúng gu.",
+              "waitDesign": {
+                "preProcessAck": "Thẻ rung & màn hình POS hiển thị ngay số thứ tự đang pha chế (<2s sau thanh toán).",
+                "occupiedStrategy": "Khách quan sát quầy pha mở, hương cafe rang xay và nếm thử cold brew theo mùa.",
+                "explanationCopy": "Nếu đơn vượt 10 giây chờ hệ thống hoặc cao điểm >5 phút, hiển thị ETA dự kiến rõ ràng.",
+                "completionFeedback": "Thẻ rung + đèn chớp đồng thời gọi tên/chào thân thiện khi trao đúng ly vừa hoàn thiện."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Pha sai độ ngọt/đá, tràn nắp take-away hoặc chờ quá 8 phút giờ cao điểm.",
+                "owner": "Barista",
+                "sla": "<= 60 giây tại quầy trả món",
+                "action": "Xin lỗi trực tiếp 1 chạm, pha lại ngay ưu tiên hàng đầu không bắt khách quay lại xếp hàng thu ngân.",
+                "compensation": "Pha lại ly mới 100% + tặng 1 bánh quy / topping hoặc voucher 20% lần sau do Barista trao tận tay."
+              }
             },
             {
               "id": 6,
@@ -1709,7 +1962,21 @@
                     "Router Wi-Fi doanh nghiệp"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 5,
+              "peakEndTag": "Không gian tập trung không gián đoạn",
+              "emotionNote": "Wi-Fi ổn định, nhiều ổ cắm và nhà vệ sinh sạch đều đặn giúp khách ngồi trọn buổi thoải mái.",
+              "waitDesign": {
+                "occupiedStrategy": "Tự phục vụ nước lọc mát & Wi-Fi 1 chạm mượt mà."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Khách làm đổ nước, Wi-Fi gián đoạn cục bộ hoặc bàn ghế ồn/ẩm ướt.",
+                "owner": "Phục vụ",
+                "sla": "<= 2 phút tại bàn",
+                "action": "Mang bộ lau khô tức thì & chủ động chuyển khách sang bàn dự phòng yên tĩnh.",
+                "compensation": "Pha bù miễn phí phần nước bị đổ mà không tính thêm phí."
+              }
             },
             {
               "id": 7,
@@ -1812,7 +2079,21 @@
                     "Biểu mẫu khảo sát hài lòng (CSAT)"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "positive-ending",
+              "emotion": 5,
+              "peakEndTag": "✓ Kết thúc: Ra về nhẹ nhàng",
+              "emotionNote": "Dắt xe sẵn hướng đi, trao lại trải nghiệm tích cực để đọng lại ký ức đẹp cuối hành trình.",
+              "waitDesign": {
+                "preProcessAck": "Quầy trả khay 1 bước không cần chờ dọn; Bảo vệ nhận thẻ xe và dắt xe ra lối thoáng ngay."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Kẹt dắt xe ra khỏi bãi giờ tan tầm hoặc phản hồi chưa hài lòng lúc ra về.",
+                "owner": "Quản lý ca",
+                "sla": "<= 60 giây trước khi rời quán",
+                "action": "Hỗ trợ mở làn ra riêng cho xe đang vội; lắng nghe và xử lý hoàn thiện ngay trước khi khách rời cửa.",
+                "compensation": "Tặng mã ưu đãi đồ uống cho lần ghé tiếp theo để hóa giải ấn tượng cuối."
+              }
             }
           ],
           "inventoryCatalog": [
@@ -2145,11 +2426,113 @@
               "impact": "Phải báo hết món best-seller hoặc tạm dừng phục vụ đồ lạnh.",
               "fix": "Đặt ngưỡng tồn tối thiểu (Par level) trên POS, ký 2 NCC đá viên giao 2 khung giờ/ngày (sáng sớm & đầu giờ chiều)."
             }
+          ],
+          "experiencePromise": {
+            "headline": "Đón xe không ướt, gọi món dưới 90 giây, thấy rõ thời gian chờ và luôn ra về nhẹ nhàng hài lòng.",
+            "pillars": [
+              "Hygiene không ma sát",
+              "2 Đỉnh trải nghiệm (Đón tiếp & Handoff)",
+              "Khôi phục tại chỗ <= 60s"
+            ],
+            "antiPatterns": [
+              "Không bắt khách nhắc lại yêu cầu giữa Thu ngân và Barista",
+              "Không để khách chờ vượt 10 giây hoặc xếp hàng mù mờ không ETA"
+            ]
+          },
+          "targetPersonas": [
+            {
+              "name": "Dân văn phòng vội (Take-away)",
+              "jtbd": "Nhận đúng ly cafe ngon dưới 5 phút kịp giờ họp sáng.",
+              "edgeOutcome": "Nếu hàng >5 người, Thu ngân cầm máy tính bảng chốt đơn di động ngay hàng hoặc gợi ý món Cold Brew rót sẵn <60s."
+            },
+            {
+              "name": "Người làm việc từ xa (Dine-in 2–3h)",
+              "jtbd": "Ngồi yên tĩnh có Wi-Fi ổn định, ổ cắm và không bị làm phiền.",
+              "edgeOutcome": "Nếu tầng yên tĩnh hết bàn có ổ cắm, Phục vụ chỉ định ổ cắm dự phòng hoặc tặng phiếu ưu tiên góc làm việc."
+            },
+            {
+              "name": "Khách không đủ điều kiện (Xe quá khổ / Món hết nguyên liệu)",
+              "jtbd": "Không mất công đứng chờ vô ích khi xe ô tô hoặc món signature hết hàng.",
+              "edgeOutcome": "Bảo vệ chỉ dẫn bãi ô tô đối tác cách 40m; Thu ngân đề xuất 1 món tương đương kèm thử vị miễn phí thay vì chỉ báo 'hết'."
+            }
+          ],
+          "cxScorecard": [
+            {
+              "metric": "Tỷ lệ hoàn thành đơn không bỏ hàng (Completion Rate)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "88%",
+              "target": ">= 97%",
+              "cadence": "Hàng tuần",
+              "owner": "Quản lý ca"
+            },
+            {
+              "metric": "Hài lòng khách hàng (CSAT)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "4.4 / 5",
+              "target": ">= 4.8 / 5",
+              "cadence": "Hàng tuần",
+              "owner": "Quản lý ca"
+            },
+            {
+              "metric": "Chi phí vận hành trên mỗi đơn (Cost / Transaction)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "14,200đ",
+              "target": "<= 12,800đ",
+              "cadence": "Hàng tháng",
+              "owner": "Quản lý ca"
+            },
+            {
+              "metric": "Tỷ lệ sử dụng kênh số / VietQR & Pre-order (Digital Take-up)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "64%",
+              "target": ">= 85%",
+              "cadence": "Hàng tuần",
+              "owner": "Thu ngân"
+            },
+            {
+              "metric": "Chỉ số nỗ lực khách hàng (CES 1–7, càng thấp càng tốt)",
+              "category": "Effort Loyalty",
+              "baseline": "2.6",
+              "target": "<= 1.5",
+              "cadence": "2 tuần/lần",
+              "owner": "Quản lý ca"
+            },
+            {
+              "metric": "Tỷ lệ khách quay lại trong 30 ngày / NPS",
+              "category": "Relationship",
+              "baseline": "38% / +41",
+              "target": ">= 52% / >= +60",
+              "cadence": "Hàng tháng",
+              "owner": "Quản lý ca"
+            }
+          ],
+          "validationPlan": [
+            {
+              "stage": "S2 • Đỗ xe",
+              "dropOffSignal": "Khách quay đầu bỏ đi ở cổng > 3% vào giờ cao điểm hoặc trời mưa",
+              "researchQuestion": "Điều gì khiến khách ngại dừng xe (thiếu người đón 5s đầu hay không thấy chỗ trống)?",
+              "method": "Đếm quan sát tại cổng + hỏi nhanh 5 khách mới hàng tuần",
+              "cadence": "Hàng tuần"
+            },
+            {
+              "stage": "S3–S4 • Order",
+              "dropOffSignal": "Khách rời hàng khi > 4 người chờ hoặc lỗi QR > 2%",
+              "researchQuestion": "Khách vội sáng rời hàng vì thời gian chờ thực hay vì không rõ ETA?",
+              "method": "Log thời gian POS + phỏng vấn ngắn khách Take-away",
+              "cadence": "2 tuần/lần"
+            },
+            {
+              "stage": "S5–S6 • Quầy & Ngồi",
+              "dropOffSignal": "Chờ pha chế cao điểm > 8 phút hoặc rớt kết nối Wi-Fi tăng",
+              "researchQuestion": "Trải nghiệm Peak #2 có bù đắp được độ trễ khi quá tải app giao hàng không?",
+              "method": "Khảo sát QR trên thẻ rung + kiểm tra định kỳ 10 khách WFH",
+              "cadence": "Hàng tháng"
+            }
           ]
         },
         "en": {
           "title": "Service Blueprint — Vietnamese Urban Coffee Shop",
-          "subtitle": "Context: Urban Vietnamese coffee shop serving Dine-in & Take-away via counter ordering, pager pickup, motorbike parking, and work/social seating. Actions follow sequential Step Flows with explicit Scenario/Branch separation.",
+          "subtitle": "To-Be Best-CX Context: Urban Vietnamese coffee shop serving Dine-in & Take-away engineered around a clear Experience Promise, low-effort Hygiene stages + 2 Signature Peaks + Warm Ending, closed-loop S3/S5 bottleneck integration, and empowered frontline recovery playbooks.",
           "businessModel": "Counter-Service (Dine-in & Take-away)",
           "location": "Vietnam (Major Urban Area)",
           "offPeakLabel": "Off-peak",
@@ -2319,7 +2702,14 @@
                     "Zalo OA"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Instant clarity",
+              "emotionNote": "Hours, motorbike parking, outlets, and transparent menu prices verify fit on first glance.",
+              "waitDesign": {
+                "explanationCopy": "Surface live seating & parking notes cleanly across Google Maps and Zalo OA."
+              }
             },
             {
               "id": 2,
@@ -2419,7 +2809,24 @@
                     "Wet raincoat rack at entrance"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "signature-peak",
+              "emotion": 5,
+              "peakEndTag": "★ Peak #1: Umbrella & Warm Valet",
+              "emotionNote": "Pre-process curb anxiety vanishes when Security greets and shades guests within 5 seconds.",
+              "waitDesign": {
+                "preProcessAck": "Security greets guest and issues parking ticket within <= 5s of curb arrival.",
+                "occupiedStrategy": "Hold wide umbrella bridge into dry foyer on rainy days or point direct Take-away lane.",
+                "explanationCopy": "If primary bay is full, direct instantly to overflow partner bay 40m away.",
+                "completionFeedback": "Hand numbered tag with a warm nod and hold entry door open."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Parking lot overflows during rush or sudden downpour catches arrival.",
+                "owner": "Security",
+                "sla": "<= 30s at curb",
+                "action": "Prioritize curb bays for quick Take-away bikes, deploy 3–4 wide umbrellas continuously, and guide long-stay bikes to partner lot with validated pass.",
+                "compensation": "Offer complimentary dry towels inside entrance + priority drink expedite flag if guest got wet."
+              }
             },
             {
               "id": 3,
@@ -2483,6 +2890,11 @@
                   "step": "Step 3",
                   "actor": "Cashier",
                   "text": "Read back full order & total amount to confirm accuracy."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "Cashier",
+                  "text": "Line-bust >5 guest queues via mobile tablet & highlight <60s Express Cold Brew lane."
                 }
               ],
               "backstageSteps": [
@@ -2495,6 +2907,11 @@
                   "step": "Step 2",
                   "actor": "Shift Manager",
                   "text": "Open secondary POS or deploy queue-busting tablet when queue exceeds 5 guests."
+                },
+                {
+                  "step": "Step 2 (To-Be)",
+                  "actor": "Shift Manager",
+                  "text": "Monitor POS par-level alerts to hide or swap low-stock SKUs on menu board before sellout."
                 }
               ],
               "support": [
@@ -2524,7 +2941,23 @@
                     "POS software with recipe modifiers"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Sub-90s Ordering",
+              "emotionNote": "Queue flows cleanly with tablet line-busting and instant express Cold Brew option.",
+              "waitDesign": {
+                "preProcessAck": "Cashier makes eye contact and offers laminated menu in queue immediately.",
+                "occupiedStrategy": "Browse Best-seller + sweetness/ice presets while advancing in line.",
+                "explanationCopy": "When queue exceeds 5 guests, Cashier/Manager captures orders down the line with honest wait ETA."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Ordering queue exceeds 3 min wait or top-choice ingredient sells out mid-shift.",
+                "owner": "Cashier",
+                "sla": "<= 45s at queue",
+                "action": "Offer mobile tablet pre-order in line and route rushed guests to batched <60s Express Cold Brew.",
+                "compensation": "Offer complimentary tasting sip of closest alternative + free upsize on flavor swaps."
+              }
             },
             {
               "id": 4,
@@ -2654,7 +3087,22 @@
                     "High-capacity Mesh Wi-Fi"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "1-Tap VietQR + TingTing",
+              "emotionNote": "Instant audio confirmation removes awkward phone-screen verification pauses.",
+              "waitDesign": {
+                "preProcessAck": "Dynamic VietQR displays exact amount under 1s.",
+                "completionFeedback": "Audio Transfer Box announces payment within 1–2s and lights vibration pager."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Bank transfer confirmation lags >10s or main POS Wi-Fi blips.",
+                "owner": "Cashier",
+                "sla": "<= 30s at counter",
+                "action": "Fail over to 4G mPOS terminal immediately; never force guest to pay twice or wait at register.",
+                "compensation": "Start Barista drink ticket immediately while Shift Manager reconciles transfer log off-line."
+              }
             },
             {
               "id": 5,
@@ -2734,6 +3182,11 @@
                   "step": "Step 3",
                   "actor": "Floor Staff",
                   "text": "Proactively help carry trays for large groups, elderly guests, or parents with kids."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "Barista",
+                  "text": "Split hot vs. cold Barista stations during rush, surface live ETA, and deliver personalized handoff."
                 }
               ],
               "backstageSteps": [
@@ -2756,6 +3209,11 @@
                   "step": "Step 4",
                   "actor": "Floor Staff",
                   "text": "Refill bar ice bin, restock cups/lids/straws, and prep fresh topping batches."
+                },
+                {
+                  "step": "Step 3 (To-Be)",
+                  "actor": "System",
+                  "text": "Throttle concurrent Delivery App tickets during in-store peaks & pre-batch Cold Brew pitchers."
                 }
               ],
               "support": [
@@ -2798,7 +3256,24 @@
                     "Straws, stirrers, napkins, sugar packets"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "signature-peak",
+              "emotion": 5,
+              "peakEndTag": "★ Peak #2: Live Craft & Honest ETA",
+              "emotionNote": "Open espresso/cold-brew craft + clear ETA turns pickup wait into sensory theater.",
+              "waitDesign": {
+                "preProcessAck": "Pager and POS screen confirm active queue position within <2s of payment.",
+                "occupiedStrategy": "Watch open pour-over craft, fresh roast aroma, and optional seasonal tasting.",
+                "explanationCopy": "Whenever wait exceeds >10s digital feedback or peak rush approaches 5+ min, display honest ETA.",
+                "completionFeedback": "Synced pager chime + friendly name/order confirmation at handoff."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Wrong ice/sweetness ratio, leaky take-away lid, or peak wait exceeding 8 min.",
+                "owner": "Barista",
+                "sla": "<= 60s at handoff",
+                "action": "Own issue in one touch without bouncing guest back to Cashier; prioritize instant remake on front grouphead.",
+                "compensation": "Immediate fresh remake + complimentary cookie/topping or 20% return voucher."
+              }
             },
             {
               "id": 6,
@@ -2921,7 +3396,21 @@
                     "Enterprise Wi-Fi routers"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "hygiene",
+              "emotion": 5,
+              "peakEndTag": "Calm WFH Sanctuary",
+              "emotionNote": "Stable Mesh Wi-Fi, wall outlets, and hourly checked restrooms sustain deep focus.",
+              "waitDesign": {
+                "occupiedStrategy": "Self-serve chilled water station & seamless 1-tap Mesh Wi-Fi."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Spilled drink at table, localized Wi-Fi congestion, or noisy seating area.",
+                "owner": "Floor Staff",
+                "sla": "<= 2 min tableside",
+                "action": "Bring spill kit immediately and relocate laptop setup to reserved quiet-zone power seat.",
+                "compensation": "Complimentary refill of spilled beverage with zero charge."
+              }
             },
             {
               "id": 7,
@@ -3024,7 +3513,21 @@
                     "CSAT feedback form"
                   ]
                 }
-              ]
+              ],
+              "cxRole": "positive-ending",
+              "emotion": 5,
+              "peakEndTag": "✓ Ending: Effortless Exit",
+              "emotionNote": "Turned-around bike and genuine goodbye lock in a positive final memory.",
+              "waitDesign": {
+                "preProcessAck": "Single drop tray + Security retrieves & turns motorbike ready for exit <= 30s."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Exit lane congestion or unresolved dissatisfaction voiced on departure.",
+                "owner": "Shift Manager",
+                "sla": "<= 60s before exit",
+                "action": "Clear fast exit lane immediately; resolve feedback at door before customer leaves lot.",
+                "compensation": "Issue instant return-visit drink voucher so experience closes on goodwill."
+              }
             }
           ],
           "inventoryCatalog": [
@@ -3357,6 +3860,108 @@
               "impact": "Best-selling iced drinks go out of stock.",
               "fix": "Set POS par-level alerts; contract 2 ice drops/day (early morning & early afternoon)."
             }
+          ],
+          "experiencePromise": {
+            "headline": "Dry arrival handoff, <90s ordering, transparent live wait ETA, and a warm effortless farewell every visit.",
+            "pillars": [
+              "Frictionless Hygiene",
+              "2 Signature Peaks (Arrival & Craft Handoff)",
+              "Frontline Recovery <= 60s"
+            ],
+            "antiPatterns": [
+              "Never force guests to repeat orders across Cashier and Barista",
+              "Never leave waiting guests without live ETA feedback"
+            ]
+          },
+          "targetPersonas": [
+            {
+              "name": "Morning Commuter (Take-away)",
+              "jtbd": "Grab consistent specialty coffee in under 5 minutes before morning meetings.",
+              "edgeOutcome": "When queue >5, Cashier runs mobile line-busting tablet and offers 60s batched Cold Brew express lane."
+            },
+            {
+              "name": "Remote Worker (Dine-in 2–3h)",
+              "jtbd": "Work smoothly with fast Mesh Wi-Fi, wall power access, and quiet ambient comfort.",
+              "edgeOutcome": "When quiet zone is full, Floor Staff guides guest to backup surge outlet seating without dead ends."
+            },
+            {
+              "name": "Non-Standard / Edge Guest (Car parking or Out-of-Stock)",
+              "jtbd": "Receive an immediate, respectful alternative instead of wasted wait time.",
+              "edgeOutcome": "Security directs cars to partner lot 40m away; Cashier offers curated swap + complimentary sample instead of a blunt refusal."
+            }
+          ],
+          "cxScorecard": [
+            {
+              "metric": "End-to-End Order Completion Rate (No Queue Abandon)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "88%",
+              "target": ">= 97%",
+              "cadence": "Weekly",
+              "owner": "Shift Manager"
+            },
+            {
+              "metric": "User Satisfaction (CSAT)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "4.4 / 5",
+              "target": ">= 4.8 / 5",
+              "cadence": "Weekly",
+              "owner": "Shift Manager"
+            },
+            {
+              "metric": "Operational Cost per Transaction",
+              "category": "GOV.UK Core KPI",
+              "baseline": "$0.58",
+              "target": "<= $0.52",
+              "cadence": "Monthly",
+              "owner": "Shift Manager"
+            },
+            {
+              "metric": "Digital Take-up (VietQR + Express Pre-order)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "64%",
+              "target": ">= 85%",
+              "cadence": "Weekly",
+              "owner": "Cashier"
+            },
+            {
+              "metric": "Customer Effort Score (CES 1–7, lower is better)",
+              "category": "Effort Loyalty",
+              "baseline": "2.6",
+              "target": "<= 1.5",
+              "cadence": "Bi-weekly",
+              "owner": "Shift Manager"
+            },
+            {
+              "metric": "30-Day Repeat Return Rate / NPS",
+              "category": "Relationship",
+              "baseline": "38% / +41",
+              "target": ">= 52% / >= +60",
+              "cadence": "Monthly",
+              "owner": "Shift Manager"
+            }
+          ],
+          "validationPlan": [
+            {
+              "stage": "S2 • Parking",
+              "dropOffSignal": "Curb drive-off rate > 3% during morning peak or rain",
+              "researchQuestion": "Do guests leave due to missing 5s greeting or uncertainty about bike overflow space?",
+              "method": "Curb tally + 5 quick weekly guest intercepts",
+              "cadence": "Weekly"
+            },
+            {
+              "stage": "S3–S4 • Checkout",
+              "dropOffSignal": "Queue walk-away when line > 4 guests or QR confirmation lag > 2%",
+              "researchQuestion": "Are commuters abandoning due to actual prep speed or missing upfront ETA?",
+              "method": "POS timestamp audit + short commuter interviews",
+              "cadence": "Bi-weekly"
+            },
+            {
+              "stage": "S5–S6 • Bar & Stay",
+              "dropOffSignal": "Peak drink wait > 8 min or Wi-Fi support pings increase",
+              "researchQuestion": "Does transparent live ETA keep waiting comfortable under delivery rush?",
+              "method": "QR pulse on pager + monthly 10-user remote worker check-in",
+              "cadence": "Monthly"
+            }
           ]
         }
       }
@@ -3421,7 +4026,37 @@
         fixLabel: "Mitigation:",
         itemSingular: "item",
         itemPlural: "items",
-        moreBadgeSuffix: "item"
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Validation",
+        promiseBadge: "Experience Promise",
+        edgeOutcomePrefix: "Ineligible / Edge Outcome:",
+        laneCxTitle: "CX Role & Emotion",
+        laneCxSub: "Peak-End & Effort",
+        roleHygiene: "Hygiene",
+        rolePeak: "★ Signature Peak",
+        roleEnding: "✓ Positive Ending",
+        waitDesignTitle: "Wait & Response Design",
+        waitPreAck: "Pre-Process Ack",
+        waitOccupied: "Occupied Strategy",
+        waitExplain: "Delay Explanation",
+        waitFeedback: ">10s Completion ETA",
+        recoveryTitle: "Empowered Recovery Playbook",
+        recTrigger: "Trigger:",
+        recOwner: "Owner:",
+        recSla: "SLA:",
+        recAction: "Action:",
+        recComp: "Make-Good:",
+        scTitle: "Core CX Scorecard",
+        scSubtitle: "Balanced service KPIs (Completion, CSAT, Cost, Digital Take-up) paired with effort & retention metrics.",
+        scCols: ["Metric", "Category", "Baseline", "Target", "Cadence", "Owner"],
+        valTitle: "Drop-Off Research & Validation Loop",
+        valSubtitle: "Quantitative stage drop-off signals wired directly to qualitative user research questions.",
+        valSignal: "Drop-off signal:",
+        valQuestion: "Research question:",
+        valMethod: "Method:",
+        recDirTitle: "Frontline Recovery Playbooks Directory",
+        recDirSubtitle: "Click any playbook stage badge to inspect full operational steps and inventory.",
+        exportPrint: "Print / PDF"
       },
       vi: {
         badgeBlueprint: "Service Blueprint",
@@ -3480,7 +4115,37 @@
         fixLabel: "Cách khắc phục:",
         itemSingular: "item",
         itemPlural: "item",
-        moreBadgeSuffix: "item"
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Kiểm chứng",
+        promiseBadge: "Lời hứa Trải nghiệm",
+        edgeOutcomePrefix: "Đầu ra ngoại lệ:",
+        laneCxTitle: "Vai trò CX & Cảm xúc",
+        laneCxSub: "Peak-End & Nỗ lực",
+        roleHygiene: "Hygiene (Tinh gọn)",
+        rolePeak: "★ Đỉnh trải nghiệm",
+        roleEnding: "✓ Kết thúc ấn tượng",
+        waitDesignTitle: "Thiết kế Chờ đợi & Phản hồi",
+        waitPreAck: "Xác nhận lúc đến",
+        waitOccupied: "Lấp thời gian chờ",
+        waitExplain: "Giải thích độ trễ",
+        waitFeedback: "Phản hồi >10s",
+        recoveryTitle: "Kịch bản Khôi phục Trải nghiệm (Recovery)",
+        recTrigger: "Kích hoạt:",
+        recOwner: "Chủ trì:",
+        recSla: "SLA:",
+        recAction: "Hành động:",
+        recComp: "Bù đắp:",
+        scTitle: "Bảng điểm CX Cốt lõi",
+        scSubtitle: "Cân bằng 4 KPI dịch vụ cốt lõi (Hoàn thành, CSAT, Chi phí, Tỷ lệ số) cùng CES và giữ chân khách hàng.",
+        scCols: ["Chỉ số", "Nhóm", "Hiện tại", "Mục tiêu", "Tần suất", "Phụ trách"],
+        valTitle: "Vòng lặp Nghiên cứu Điểm rơi",
+        valSubtitle: "Tín hiệu rơi rụng định lượng nối thẳng tới câu hỏi nghiên cứu người dùng định tính.",
+        valSignal: "Tín hiệu rơi rụng:",
+        valQuestion: "Câu hỏi nghiên cứu:",
+        valMethod: "Phương pháp:",
+        recDirTitle: "Danh mục Kịch bản Khôi phục Tuyến đầu",
+        recDirSubtitle: "Nhấn mã giai đoạn để chuyển thẳng tới Stage Inspector tương ứng.",
+        exportPrint: "In / PDF"
       }
     };
 
@@ -3614,6 +4279,17 @@
       document.getElementById("tab-btn-blueprint").textContent = t("tabBlueprint");
       document.getElementById("tab-btn-inventory").textContent = t("tabInventory");
       document.getElementById("tab-btn-bottlenecks").textContent = t("tabBottlenecks");
+      document.getElementById("tab-btn-scorecard").textContent = t("tabScorecard");
+      document.getElementById("btn-export-print").textContent = t("exportPrint");
+      const showScorecard = hasScorecardTab(D);
+      document.getElementById("tab-btn-scorecard").classList.toggle("hidden", !showScorecard);
+      if (!showScorecard && state.activeTab === "scorecard") {
+        state.activeTab = "blueprint";
+        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === "blueprint"));
+        document.getElementById("tab-blueprint").classList.remove("hidden");
+        document.getElementById("tab-scorecard").classList.add("hidden");
+        document.getElementById("blueprint-controls").classList.remove("hidden");
+      }
 
       document.getElementById("btn-offpeak").textContent = offLabel;
       document.getElementById("btn-peak").textContent = peakLabel;
@@ -3665,6 +4341,67 @@
 
       document.getElementById("fp-title").textContent = t("fpTitle");
       document.getElementById("fp-subtitle").textContent = t("fpSubtitle");
+      renderPromiseBanner();
+    }
+
+    function hasCxMatrixRow(stages) {
+      return (stages || []).some(s => s.cxRole || s.emotion != null || s.peakEndTag);
+    }
+
+    function hasScorecardTab(D) {
+      const hasRec = (D.stages || []).some(s => s.recoveryPlaybook);
+      return Boolean((D.cxScorecard || []).length || (D.validationPlan || []).length || hasRec);
+    }
+
+    function roleBadgeMeta(role) {
+      if (role === "signature-peak") return { cls: "tint-c2", label: t("rolePeak") };
+      if (role === "positive-ending") return { cls: "tint-c4", label: t("roleEnding") };
+      return { cls: "tint-c6", label: t("roleHygiene") };
+    }
+
+    function emotionMeterHtml(score) {
+      const val = Math.max(1, Math.min(5, Number(score) || 0));
+      if (!val) return "";
+      const barCls = val >= 4 ? "is-high" : (val === 3 ? "is-mid" : "is-low");
+      let dots = "";
+      for (let i = 1; i <= 5; i += 1) {
+        dots += `<span class="emo-dot ${i <= val ? barCls : ""}"></span>`;
+      }
+      return `<div class="emo-bar-wrap"><div class="emo-dots">${dots}</div><span class="emo-score">${val}/5</span></div>`;
+    }
+
+    function renderPromiseBanner() {
+      const D = curData();
+      const el = document.getElementById("promise-banner");
+      const ep = D.experiencePromise;
+      const personas = D.targetPersonas || [];
+      if (!ep && !personas.length) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      el.classList.remove("hidden");
+      const pillarsHtml = ep && (ep.pillars || []).length
+        ? `<div class="chip-wrap">${ep.pillars.map(p => `<span class="pill tint-primary">${esc(p)}</span>`).join("")}</div>`
+        : "";
+      const personasHtml = personas.length
+        ? `<div class="persona-strip">${personas.map(p => `
+            <div class="persona-card">
+              <div class="persona-name">${esc(p.name)}</div>
+              <div style="color:var(--muted);">${esc(p.jtbd)}</div>
+              ${p.edgeOutcome ? `<div class="persona-edge"><strong>${esc(t("edgeOutcomePrefix"))}</strong> ${esc(p.edgeOutcome)}</div>` : ""}
+            </div>`).join("")}</div>`
+        : "";
+      el.innerHTML = `
+        ${ep ? `<div class="promise-head">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="pill tint-c2">${esc(t("promiseBadge"))}</span>
+            <p class="promise-headline">${esc(ep.headline)}</p>
+          </div>
+          ${pillarsHtml}
+        </div>` : ""}
+        ${personasHtml}
+      `;
     }
 
     function renderKPIs() {
@@ -3759,6 +4496,29 @@
           </button>`;
       });
       html += `</div>`;
+
+      // Row 1b: Optional CX Role & Emotion Curve
+      if (hasCxMatrixRow(stages)) {
+        html += `<div class="bp-row bp-row-border bp-row-subtle" style="${colsStyle}">
+          <div class="lane-label bg-subtle">
+            <span style="color:var(--primary)">${esc(t("laneCxTitle"))}</span>
+            <span class="lane-sub">${esc(t("laneCxSub"))}</span>
+          </div>`;
+        stages.forEach(s => {
+          const meta = s.cxRole ? roleBadgeMeta(s.cxRole) : null;
+          html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+            <div class="cx-cell-stack">
+              <div class="cx-role-row">
+                ${meta ? `<span class="actor-badge ${meta.cls}">${esc(meta.label)}</span>` : ""}
+                ${s.peakEndTag ? `<span class="chip-neutral">${esc(s.peakEndTag)}</span>` : ""}
+              </div>
+              ${s.emotion != null ? emotionMeterHtml(s.emotion) : ""}
+              ${s.emotionNote ? `<div class="emo-note">${esc(s.emotionNote)}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
 
       // Row 2: Physical Evidence
       html += `<div class="bp-row bp-row-border" style="${colsStyle}">
@@ -3961,6 +4721,28 @@
               <div style="font-size:12.5px;">${esc(s.failPoint || "—")}</div>
               ${s.mitigation ? `<div class="mitigation-row"><strong>${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</div>` : ""}
             </div>
+
+            ${s.waitDesign ? `<div class="cx-detail-box">
+              <div class="eyebrow">${esc(t("waitDesignTitle"))}</div>
+              <div class="wait-grid">
+                ${s.waitDesign.preProcessAck ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitPreAck"))}</div><div class="wait-v">${esc(s.waitDesign.preProcessAck)}</div></div>` : ""}
+                ${s.waitDesign.occupiedStrategy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitOccupied"))}</div><div class="wait-v">${esc(s.waitDesign.occupiedStrategy)}</div></div>` : ""}
+                ${s.waitDesign.explanationCopy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitExplain"))}</div><div class="wait-v">${esc(s.waitDesign.explanationCopy)}</div></div>` : ""}
+                ${s.waitDesign.completionFeedback ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitFeedback"))}</div><div class="wait-v">${esc(s.waitDesign.completionFeedback)}</div></div>` : ""}
+              </div>
+            </div>` : ""}
+
+            ${s.recoveryPlaybook ? `<div class="cx-detail-box is-recovery">
+              <div class="eyebrow" style="color:var(--success);">${esc(t("recoveryTitle"))}</div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(s.recoveryPlaybook.trigger)}</div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <strong>${esc(t("recOwner"))}</strong>
+                <span class="actor-badge ${actorBadgeClass(s.recoveryPlaybook.owner)}">${esc(s.recoveryPlaybook.owner)}</span>
+                <span class="pill tint-primary">${esc(t("recSla"))} ${esc(s.recoveryPlaybook.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(s.recoveryPlaybook.action)}</div>
+              ${s.recoveryPlaybook.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(s.recoveryPlaybook.compensation)}</div>` : ""}
+            </div>` : ""}
           </div>
 
           <div class="col-7 stack-10">
@@ -4071,12 +4853,126 @@
       `).join("");
     }
 
+    function renderScorecardTab() {
+      const D = curData();
+      document.getElementById("sc-title").textContent = t("scTitle");
+      document.getElementById("sc-subtitle").textContent = t("scSubtitle");
+      document.getElementById("sc-thead-row").innerHTML = t("scCols").map(c => `<th>${esc(c)}</th>`).join("");
+      const scRows = D.cxScorecard || [];
+      document.getElementById("sc-tbody").innerHTML = scRows.length
+        ? scRows.map(r => `
+            <tr>
+              <td class="td-bold">${esc(r.metric)}</td>
+              <td><span class="chip-neutral nowrap">${esc(r.category || "KPI")}</span></td>
+              <td class="td-muted">${esc(r.baseline || "—")}</td>
+              <td><span class="actor-badge tint-c2 nowrap">${esc(r.target)}</span></td>
+              <td class="td-muted nowrap">${esc(r.cadence || "—")}</td>
+              <td class="td-muted">${esc(r.owner || "—")}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" class="td-muted" style="text-align:center;padding:18px;">—</td></tr>`;
+
+      document.getElementById("val-title").textContent = t("valTitle");
+      document.getElementById("val-subtitle").textContent = t("valSubtitle");
+      const valRows = D.validationPlan || [];
+      document.getElementById("val-list").innerHTML = valRows.length
+        ? valRows.map(v => `
+            <div class="fp-card">
+              <div class="fp-head">
+                <span class="pill tint-primary">${esc(v.stage)}</span>
+                ${v.cadence ? `<span class="muted-xs">${esc(v.cadence)}</span>` : ""}
+              </div>
+              <div><strong>${esc(t("valSignal"))}</strong> ${esc(v.dropOffSignal)}</div>
+              <div><strong>${esc(t("valQuestion"))}</strong> ${esc(v.researchQuestion)}</div>
+              ${v.method ? `<div class="muted-xs"><strong>${esc(t("valMethod"))}</strong> ${esc(v.method)}</div>` : ""}
+            </div>`).join("")
+        : `<div class="empty-note">—</div>`;
+
+      document.getElementById("rec-dir-title").textContent = t("recDirTitle");
+      document.getElementById("rec-dir-subtitle").textContent = t("recDirSubtitle");
+      const recStages = (D.stages || []).filter(s => s.recoveryPlaybook);
+      document.getElementById("rec-dir-list").innerHTML = recStages.length
+        ? recStages.map(s => {
+            const rp = s.recoveryPlaybook;
+            return `<div class="fp-card">
+              <div class="fp-head">
+                <button type="button" data-jump-stage-id="${esc(s.id)}" class="btn-export">${esc(s.code)} • ${esc(String(s.name || "").replace(/^\d+\.\s*/, ""))}</button>
+                <span class="pill tint-primary">${esc(rp.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(rp.trigger)}</div>
+              <div><strong>${esc(t("recOwner"))}</strong> <span class="actor-badge ${actorBadgeClass(rp.owner)}">${esc(rp.owner)}</span></div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(rp.action)}</div>
+              ${rp.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(rp.compensation)}</div>` : ""}
+            </div>`;
+          }).join("")
+        : `<div class="empty-note">—</div>`;
+    }
+
+    function csvCell(v) {
+      return `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    }
+
+    function triggerDownload(filename, mime, content) {
+      const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function exportCsv() {
+      const D = curData();
+      const rows = [["Section", "Stage/Code", "Title/Metric", "Owner/Target", "Details"]];
+      (D.stages || []).forEach(s => {
+        rows.push(["Stage", s.code, s.name, s.cxRole || "hygiene", `${s.goal} | Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`]);
+      });
+      (D.inventoryCatalog || []).forEach(r => {
+        rows.push(["Inventory", r.stage, r.item, r.actor, `${r.cat} | ${r.action} | ${r.cycle}`]);
+      });
+      (D.cxScorecard || []).forEach(m => {
+        rows.push(["Scorecard", m.category || "KPI", m.metric, m.target, `Baseline: ${m.baseline || "—"} | Cadence: ${m.cadence || "—"}`]);
+      });
+      const csv = rows.map(r => r.map(csvCell).join(",")).join("\n");
+      triggerDownload(`service-blueprint-${state.lang}.csv`, "text/csv", csv);
+    }
+
+    function exportMarkdown() {
+      const D = curData();
+      const out = [`# ${D.title || "Service Blueprint"}`, "", D.subtitle || ""];
+      if (D.experiencePromise) {
+        out.push("", `**${t("promiseBadge")}:** ${D.experiencePromise.headline}`);
+      }
+      out.push("", "## Stages");
+      (D.stages || []).forEach(s => {
+        out.push(`### ${s.code} — ${s.name}`, `- Goal: ${s.goal}`, `- Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`);
+        if (s.cxRole || s.emotion != null) out.push(`- CX Role: ${s.cxRole || "—"} | Emotion: ${s.emotion != null ? s.emotion + "/5" : "—"}`);
+        if (s.recoveryPlaybook) out.push(`- Recovery (${s.recoveryPlaybook.owner}, ${s.recoveryPlaybook.sla}): ${s.recoveryPlaybook.action}`);
+      });
+      if ((D.cxScorecard || []).length) {
+        out.push("", "## CX Scorecard");
+        D.cxScorecard.forEach(m => out.push(`- **${m.metric}**: Target ${m.target} (Baseline: ${m.baseline || "—"})`));
+      }
+      triggerDownload(`service-blueprint-${state.lang}.md`, "text/markdown", out.join("\n"));
+    }
+
+    function exportJson() {
+      triggerDownload(
+        `service-blueprint-${state.lang}.json`,
+        "application/json",
+        JSON.stringify(curData(), null, 2)
+      );
+    }
+
     function renderAll() {
       renderStaticUI();
       renderKPIs();
       renderBlueprint();
       renderInventory();
       renderBottlenecks();
+      renderScorecardTab();
     }
 
     function switchLang(lang) {
@@ -4224,8 +5120,27 @@
         document.getElementById("tab-blueprint").classList.toggle("hidden", state.activeTab !== "blueprint");
         document.getElementById("tab-inventory").classList.toggle("hidden", state.activeTab !== "inventory");
         document.getElementById("tab-bottlenecks").classList.toggle("hidden", state.activeTab !== "bottlenecks");
+        document.getElementById("tab-scorecard").classList.toggle("hidden", state.activeTab !== "scorecard");
         document.getElementById("blueprint-controls").classList.toggle("hidden", state.activeTab !== "blueprint");
       });
+    });
+
+    document.getElementById("export-controls").addEventListener("click", e => {
+      const btn = e.target.closest("[data-export]");
+      if (!btn) return;
+      const fmt = btn.getAttribute("data-export");
+      if (fmt === "print") window.print();
+      else if (fmt === "csv") exportCsv();
+      else if (fmt === "md") exportMarkdown();
+      else if (fmt === "json") exportJson();
+    });
+
+    document.getElementById("rec-dir-list").addEventListener("click", e => {
+      const btn = e.target.closest("[data-jump-stage-id]");
+      if (!btn) return;
+      const sid = btn.getAttribute("data-jump-stage-id");
+      document.getElementById("tab-btn-blueprint").click();
+      selectStage(sid);
     });
 
     document.getElementById("btn-offpeak").addEventListener("click", () => {

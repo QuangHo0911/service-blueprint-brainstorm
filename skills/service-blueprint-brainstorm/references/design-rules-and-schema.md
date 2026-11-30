@@ -182,16 +182,77 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
       "stage": "S5 • Prep",
       "title": "Bottleneck title",
       "impact": "Customer or operational impact",
-      "fix": "Actionable fix"
+      "fix": "Actionable fix integrated into To-Be stage flow"
+    }
+  ],
+
+  "// OPTIONAL v1.2 CX HANDBOOK LAYERS (100% backward-compatible with v1.1)": "",
+  "experiencePromise": {
+    "headline": "One-sentence To-Be promise customers experience end-to-end.",
+    "pillars": ["Effortless Hygiene", "1-2 Signature Peaks", "Empowered Recovery"],
+    "antiPatterns": ["Never force repeated info across counters or channels."]
+  },
+  "targetPersonas": [
+    {
+      "name": "Commuter / Edge Case",
+      "jtbd": "Complete task rapidly with transparent ETA.",
+      "edgeOutcome": "Clear fallback or respectful redirect when ineligible/out-of-stock."
+    }
+  ],
+  "cxScorecard": [
+    {
+      "metric": "Completion Rate",
+      "category": "GOV.UK Core KPI",
+      "baseline": "82%",
+      "target": ">= 96%",
+      "cadence": "Weekly",
+      "owner": "Service Lead"
+    }
+  ],
+  "validationPlan": [
+    {
+      "stage": "S5",
+      "dropOffSignal": "Queue abandon > 4% or Peak wait > 7 min",
+      "researchQuestion": "Why do waiting guests feel uncertain before drink handoff?",
+      "method": "5-user intercept interviews + time-motion check",
+      "cadence": "Bi-weekly"
     }
   ]
 }
 ```
 
+### Optional v1.2 Per-Stage CX Fields (inside `stages[]`)
+Every `stage` in `stages[]` may optionally include:
+- `"cxRole"`: `"hygiene"` | `"signature-peak"` | `"positive-ending"`
+- `"emotion"`: integer `1`–`5` (visualizes the interactive CX Emotion Curve in the Blueprint matrix; optional `emotionPeak` or `emotionNote` string)
+- `"peakEndTag"`: short badge label highlighting Peak-End intent (e.g., `"Signature Peak #1"`, `"Positive Ending"`)
+- `"waitDesign"`:
+  ```json
+  {
+    "preProcessAck": "Immediate greeting / ticket confirmation <= 10s",
+    "occupiedStrategy": "Live tasting counter or progress view while waiting",
+    "explanationCopy": "Honest ETA shown above 10s delays",
+    "completionFeedback": "Chime + app alert when ready"
+  }
+  ```
+- `"recoveryPlaybook"`:
+  ```json
+  {
+    "trigger": "Observable failure trigger at this stage",
+    "owner": "Role name matching actors[]",
+    "sla": "<= 60s on-site",
+    "action": "Low-effort first-contact fix with zero transfers",
+    "compensation": "Clear goodwill / remake boundary"
+  }
+  ```
+
 ### Valid Tokens & Integrity Checks
 - **Allowed `color` values:** `c1` (Blue), `c2` (Emerald), `c3` (Cyan), `c4` (Purple), `c5` (Orange), `c6` (Slate), `primary`, `success`, `warning`, `error`.
 - **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
+- **Allowed `cxRole` values (when provided):** `hygiene`, `signature-peak`, `positive-ending`.
+- **Allowed `emotion` values (when provided):** integer `1` through `5`.
 - **Referential integrity enforced by `render_blueprint.py`:**
   - `stage.id` and `stage.code` must be unique within a blueprint (`stage.id` accepts integer or non-empty string).
-  - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, and `inventoryCatalog` must match an entry in `actors[]`.
+  - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, `inventoryCatalog`, and `recoveryPlaybook.owner` must match an entry in `actors[]`.
   - If `inventoryCatalog` items define `id` and `inventoryMapping` defines `catalogIds`, every `catalogId` must exist in `inventoryCatalog`.
+  - Cross-locale parity applies to `cxScorecard` and `validationPlan` counts when present across multiple locales.

@@ -45,6 +45,7 @@ VALID_COLORS = frozenset(
     {"c1", "c2", "c3", "c4", "c5", "c6", "primary", "success", "warning", "error"}
 )
 VALID_KPI_ACCENTS = frozenset({"default", "primary", "warning", "dynamic"})
+VALID_CX_ROLES = frozenset({"hygiene", "signature-peak", "positive-ending"})
 
 PAYLOAD_MARKER_RX = re.compile(
     r"/\* === BLUEPRINT_PAYLOAD_START === \*/.*?/\* === BLUEPRINT_PAYLOAD_END === \*/",
@@ -217,6 +218,36 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
                 if num_key in st and st[num_key] is not None and not _is_non_negative_number(st[num_key]):
                     errors.append(f"{p}Stage[{i}] ({code_label}) '{num_key}' must be a non-negative number")
 
+            if "cxRole" in st and st["cxRole"] is not None:
+                if st["cxRole"] not in VALID_CX_ROLES:
+                    errors.append(
+                        f"{p}Stage[{i}] ({code_label}) invalid cxRole '{st['cxRole']}' "
+                        f"(allowed: {', '.join(sorted(VALID_CX_ROLES))})"
+                    )
+
+            if "emotion" in st and st["emotion"] is not None:
+                emo = st["emotion"]
+                if isinstance(emo, bool) or not isinstance(emo, int) or emo < 1 or emo > 5:
+                    errors.append(f"{p}Stage[{i}] ({code_label}) 'emotion' must be an integer 1..5")
+
+            if "waitDesign" in st and st["waitDesign"] is not None and not isinstance(st["waitDesign"], dict):
+                errors.append(f"{p}Stage[{i}] ({code_label}) 'waitDesign' must be an object")
+
+            if "recoveryPlaybook" in st and st["recoveryPlaybook"] is not None:
+                rp = st["recoveryPlaybook"]
+                if not isinstance(rp, dict):
+                    errors.append(f"{p}Stage[{i}] ({code_label}) 'recoveryPlaybook' must be an object")
+                else:
+                    for req_rp in ("trigger", "owner", "sla", "action"):
+                        if not _is_non_empty_str(rp.get(req_rp)):
+                            errors.append(
+                                f"{p}Stage[{i}] ({code_label}) recoveryPlaybook missing '{req_rp}'"
+                            )
+                    if valid_actors and _is_non_empty_str(rp.get("owner")) and not _matches_declared_actor(rp["owner"], valid_actors):
+                        errors.append(
+                            f"{p}Stage[{i}] ({code_label}) recoveryPlaybook.owner references unknown actor '{rp['owner']}'"
+                        )
+
             flows = st.get("customerFlows")
             if not isinstance(flows, list) or not flows:
                 errors.append(f"{p}Stage[{i}] ({code_label}) 'customerFlows' must be a non-empty list")
@@ -269,6 +300,65 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
                                             f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}] unknown catalogId '{cid}'"
                                         )
 
+    if "experiencePromise" in data and data["experiencePromise"] is not None:
+        ep = data["experiencePromise"]
+        if not isinstance(ep, dict) or not _is_non_empty_str(ep.get("headline")):
+            errors.append(f"{p}'experiencePromise' must be an object with a non-empty 'headline'")
+        else:
+            for ep_list_key in ("pillars", "antiPatterns"):
+                if ep_list_key in ep and ep[ep_list_key] is not None:
+                    vals = ep[ep_list_key]
+                    if not isinstance(vals, list) or not all(_is_non_empty_str(v) for v in vals):
+                        errors.append(
+                            f"{p}experiencePromise.{ep_list_key} must be a list of non-empty strings"
+                        )
+
+    if "targetPersonas" in data and data["targetPersonas"] is not None:
+        personas = data["targetPersonas"]
+        if not isinstance(personas, list):
+            errors.append(f"{p}'targetPersonas' must be a list when provided")
+        else:
+            for p_idx, persona in enumerate(personas):
+                if (
+                    not isinstance(persona, dict)
+                    or not _is_non_empty_str(persona.get("name"))
+                    or not _is_non_empty_str(persona.get("jtbd"))
+                ):
+                    errors.append(
+                        f"{p}targetPersonas[{p_idx}] must have non-empty 'name' and 'jtbd'"
+                    )
+
+    if "cxScorecard" in data and data["cxScorecard"] is not None:
+        scorecard = data["cxScorecard"]
+        if not isinstance(scorecard, list):
+            errors.append(f"{p}'cxScorecard' must be a list when provided")
+        else:
+            for m_idx, row in enumerate(scorecard):
+                if (
+                    not isinstance(row, dict)
+                    or not _is_non_empty_str(row.get("metric"))
+                    or not _is_non_empty_str(row.get("target"))
+                ):
+                    errors.append(
+                        f"{p}cxScorecard[{m_idx}] must have non-empty 'metric' and 'target'"
+                    )
+
+    if "validationPlan" in data and data["validationPlan"] is not None:
+        vplan = data["validationPlan"]
+        if not isinstance(vplan, list):
+            errors.append(f"{p}'validationPlan' must be a list when provided")
+        else:
+            for v_idx, item in enumerate(vplan):
+                if (
+                    not isinstance(item, dict)
+                    or not _is_non_empty_str(item.get("stage"))
+                    or not _is_non_empty_str(item.get("dropOffSignal"))
+                    or not _is_non_empty_str(item.get("researchQuestion"))
+                ):
+                    errors.append(
+                        f"{p}validationPlan[{v_idx}] must have non-empty 'stage', 'dropOffSignal', and 'researchQuestion'"
+                    )
+
     return errors
 
 
@@ -301,6 +391,17 @@ def validate_payload(payload: dict[str, Any]) -> list[str]:
                     f"Cross-locale '{field}' count mismatch: '{base_code}'={len(base[field])} "
                     f"vs '{other_code}'={len(other[field])}"
                 )
+        for opt_list in ("targetPersonas", "cxScorecard", "validationPlan"):
+            base_len = len(base.get(opt_list) or [])
+            other_len = len(other.get(opt_list) or [])
+            if base_len != other_len:
+                errors.append(
+                    f"Cross-locale '{opt_list}' count mismatch: '{base_code}'={base_len} vs '{other_code}'={other_len}"
+                )
+        if bool(base.get("experiencePromise")) != bool(other.get("experiencePromise")):
+            errors.append(
+                f"Cross-locale 'experiencePromise' presence mismatch between '{base_code}' and '{other_code}'"
+            )
 
     return errors
 

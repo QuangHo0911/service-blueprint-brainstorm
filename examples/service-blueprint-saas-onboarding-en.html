@@ -1,0 +1,3193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Service Blueprint</title>
+  <style>
+    /* ==========================================================================
+       Standalone Portable Light-Theme Stylesheet (Zero External CDN Dependencies)
+       Designed to render identically in Antigravity Artifacts, Browsers, & IDEs.
+       ========================================================================== */
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --content: #f8fafc;
+      --content-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --placeholder: #94a3b8;
+
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --primary-tint-bg: #eff6ff;
+      --primary-tint-bd: #bfdbfe;
+
+      --secondary-bg: #f1f5f9;
+      --secondary-fg: #334155;
+
+      --success: #15803d;
+      --success-tint-bg: #f0fdf4;
+      --success-tint-bd: #bbf7d0;
+
+      --warning: #b45309;
+      --warning-bar: #d97706;
+      --warning-tint-bg: #fffbeb;
+      --warning-tint-bd: #fde68a;
+
+      --error: #dc2626;
+      --error-tint-bg: #fef2f2;
+      --error-tint-bd: #fecaca;
+
+      --line-interaction: #dc2626;
+      --line-visibility: #2563eb;
+      --line-internal: #7c3aed;
+
+      --dot-physical: #10b981;
+      --dot-digital: #2563eb;
+
+      --c1-bg: #eff6ff; --c1-bd: #bfdbfe; --c1-fg: #1d4ed8;
+      --c2-bg: #ecfdf5; --c2-bd: #a7f3d0; --c2-fg: #047857;
+      --c3-bg: #ecfeff; --c3-bd: #a5f3fc; --c3-fg: #0e7490;
+      --c4-bg: #f5f3ff; --c4-bd: #ddd6fe; --c4-fg: #6d28d9;
+      --c5-bg: #fff7ed; --c5-bd: #fed7aa; --c5-fg: #c2410c;
+      --c6-bg: #f1f5f9; --c6-bd: #cbd5e1; --c6-fg: #334155;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body { padding: 16px; }
+    @media (min-width: 768px) { body { padding: 24px; } }
+
+    .container {
+      max-width: 1640px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-pad { padding: 20px; }
+
+    /* Header */
+    .header-top {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .header-top {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      line-height: 1.35;
+    }
+
+    .h1 {
+      margin: 0 0 6px 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(130px, 1fr)); }
+    }
+
+    .kpi-box {
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val {
+      font-size: 15px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--fg);
+      margin-top: 2px;
+    }
+    .kpi-val.is-primary { color: var(--primary); }
+    .kpi-val.is-warning { color: var(--warning-bar); }
+
+    /* Toolbar */
+    .header-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--card-border);
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      background: var(--secondary-bg);
+      color: var(--secondary-fg);
+    }
+    .btn:hover { background: #e2e8f0; }
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn.is-active:hover { background: #1d4ed8; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--content-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg-btn.active-offpeak {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+    .seg-btn.active-peak {
+      background: var(--warning-bar);
+      color: #ffffff;
+    }
+
+    .control-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+    }
+
+    .select, .input {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    .select:focus, .input:focus { border-color: var(--primary); }
+    .input { width: 230px; }
+    .input::placeholder { color: var(--placeholder); }
+
+    .btn-outline {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-outline:hover { border-color: var(--primary); }
+    .btn-outline.active-warn {
+      background: var(--warning-tint-bg);
+      border-color: var(--warning-tint-bd);
+      color: var(--warning);
+    }
+
+    /* Color Tints */
+    .tint-primary { background: var(--primary-tint-bg); border-color: var(--primary-tint-bd); color: var(--primary); }
+    .tint-success { background: var(--success-tint-bg); border-color: var(--success-tint-bd); color: var(--success); }
+    .tint-warning { background: var(--warning-tint-bg); border-color: var(--warning-tint-bd); color: var(--warning); }
+    .tint-error   { background: var(--error-tint-bg);   border-color: var(--error-tint-bd);   color: var(--error); }
+    .tint-c1 { background: var(--c1-bg); border-color: var(--c1-bd); color: var(--c1-fg); }
+    .tint-c2 { background: var(--c2-bg); border-color: var(--c2-bd); color: var(--c2-fg); }
+    .tint-c3 { background: var(--c3-bg); border-color: var(--c3-bd); color: var(--c3-fg); }
+    .tint-c4 { background: var(--c4-bg); border-color: var(--c4-bd); color: var(--c4-fg); }
+    .tint-c5 { background: var(--c5-bg); border-color: var(--c5-bd); color: var(--c5-fg); }
+    .tint-c6 { background: var(--c6-bg); border-color: var(--c6-bd); color: var(--c6-fg); }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .dash-sample { width: 20px; height: 0; display: inline-block; }
+    .dash-red { border-top: 2px dashed var(--line-interaction); }
+    .dash-blue { border-top: 2px dashed var(--line-visibility); }
+    .dash-purple { border-top: 2px dashed var(--line-internal); }
+    .legend-hint { font-weight: 600; color: var(--primary); }
+
+    /* Blueprint Matrix */
+    .matrix-card { overflow: hidden; }
+    .blueprint-scroll { overflow-x: auto; }
+    .blueprint-scroll::-webkit-scrollbar { height: 10px; width: 10px; }
+    .blueprint-scroll::-webkit-scrollbar-track { background: var(--content-alt); }
+    .blueprint-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    .bp-grid-wrap {
+      width: max(100%, var(--bp-min-w, 100%));
+      min-width: min-content;
+    }
+    .bp-row { display: grid; width: 100%; }
+    .bp-row-border { border-bottom: 1px solid var(--card-border); }
+    .bp-row-border-strong { border-bottom: 1px solid var(--border); }
+    .bp-row-header { background: var(--content-alt); }
+    .bp-row-subtle { background: var(--content); }
+
+    .lane-label {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      padding: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 2px;
+    }
+    .lane-label.bg-header { background: var(--content-alt); justify-content: center; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .lane-label.bg-subtle { background: var(--content); }
+    .lane-sub { font-weight: 400; color: var(--muted); text-transform: none; letter-spacing: 0; }
+    .lane-title-flex { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .dot-physical { background: var(--dot-physical); }
+    .dot-digital  { background: var(--dot-digital); }
+
+    .stage-cell {
+      padding: 10px;
+      border-right: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .stage-cell:last-child { border-right: none; }
+
+    .stage-head-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--card-border);
+      padding: 12px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .stage-head-btn:last-child { border-right: none; }
+    .stage-head-btn:hover { background: var(--card); }
+
+    .stage-col-selected {
+      box-shadow: inset 0 0 0 2px var(--primary);
+      background-color: #f4f8ff !important;
+    }
+    .fail-ring { box-shadow: inset 0 0 0 2px var(--warning-bar); }
+    .stage-col-selected.fail-ring {
+      box-shadow: inset 0 0 0 2px var(--primary), inset 0 0 0 4px var(--warning-bar);
+    }
+
+    .stage-head-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .stage-code { font-size: 12px; font-weight: 700; color: var(--primary); }
+    .dur-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      white-space: nowrap;
+    }
+    .dur-badge.is-peak-hot {
+      background: var(--warning-tint-bg);
+      border-color: var(--warning-tint-bd);
+      color: var(--warning);
+    }
+    .stage-name { font-size: 12.5px; font-weight: 700; color: var(--fg); line-height: 1.35; }
+    .stage-en { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Neutral Evidence Chips (Unified Option 1 for Physical & Digital) */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-neutral {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      color: var(--fg);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .chip-card-neutral {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--fg);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .empty-note { font-size: 12px; font-style: italic; color: var(--muted); }
+
+    /* Customer Goal Row */
+    .goal-cell-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      gap: 6px;
+    }
+    .goal-box {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary-tint-bd);
+      background: var(--primary-tint-bg);
+      color: var(--fg);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+    .goal-arrow {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      user-select: none;
+    }
+
+    /* Step Flows & Scenarios */
+    .step-card {
+      padding: 8px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--fg);
+    }
+    .step-card.is-white { background: var(--card); }
+
+    .step-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--primary-tint-bd);
+      background: var(--primary-tint-bg);
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .step-tag-muted {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--secondary-bg);
+      color: var(--secondary-fg);
+    }
+
+    .step-arrow {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1;
+      margin: 3px 0;
+      user-select: none;
+    }
+
+    .scenario-box {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px dashed var(--border);
+      background: var(--card);
+    }
+    .scenario-head { margin-bottom: 6px; }
+    .scenario-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .branch-sep {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .branch-sep-line { height: 1px; flex: 1; background: var(--border); }
+    .branch-sep-text { font-weight: 700; text-transform: uppercase; font-size: 12px; }
+    .branch-sep-text.is-branch { color: var(--primary); }
+
+    .actor-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .actor-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .step-text { margin: 0; font-size: 12px; line-height: 1.45; }
+
+    /* Three Blueprint Lines */
+    .bp-divider {
+      width: 100%;
+      padding: 6px 12px;
+      background: var(--content-alt);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bp-divider.line-interaction { border-top: 2px dashed var(--line-interaction); color: var(--line-interaction); }
+    .bp-divider.line-visibility  { border-top: 2px dashed var(--line-visibility);  color: var(--line-visibility); }
+    .bp-divider.line-internal    { border-top: 2px dashed var(--line-internal);    color: var(--line-internal); }
+
+    .support-stack { display: flex; flex-direction: column; gap: 6px; }
+    .fail-inline-box {
+      margin-top: 6px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid var(--warning-tint-bd);
+      background: var(--warning-tint-bg);
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--fg);
+    }
+    .fail-inline-box strong { color: var(--warning); }
+
+    .dimmed { opacity: 0.28; transition: opacity 0.18s ease; }
+    .highlighted { opacity: 1; transition: opacity 0.18s ease; }
+
+    /* Stage Inspector */
+    .inspector-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .inspector-title { margin: 6px 0 0 0; font-size: 16px; font-weight: 700; }
+    .inspector-nav { display: flex; gap: 6px; }
+
+    .grid-12 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .col-5 { grid-column: span 5 / span 5; }
+      .col-7 { grid-column: span 7 / span 7; }
+    }
+
+    .stack-12 { display: flex; flex-direction: column; gap: 12px; }
+    .stack-10 { display: flex; flex-direction: column; gap: 10px; }
+
+    .panel-box {
+      padding: 14px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+    }
+    .panel-box.is-primary {
+      background: var(--primary-tint-bg);
+      border-color: var(--primary-tint-bd);
+    }
+    .panel-box.is-warning {
+      background: var(--warning-tint-bg);
+      border-color: var(--warning-tint-bd);
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .eyebrow.is-primary { color: var(--primary); }
+    .eyebrow.is-warning { color: var(--warning); }
+
+    .evidence-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      .evidence-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .mitigation-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--warning-tint-bd);
+      font-size: 12px;
+    }
+    .mitigation-row strong { color: var(--success); }
+
+    .inv-map-card {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+    }
+    .inv-map-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* Inventory Table */
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .h2 { margin: 0 0 4px 0; font-size: 17px; font-weight: 700; }
+    .muted-xs { margin: 0; font-size: 12px; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      text-align: left;
+    }
+    thead tr {
+      background: var(--content-alt);
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+    }
+    th { padding: 10px 12px; font-weight: 700; white-space: nowrap; }
+    td { padding: 10px 12px; border-bottom: 1px solid var(--card-border); vertical-align: top; }
+    tbody tr:hover { background: var(--content); }
+    .td-bold { font-weight: 600; color: var(--fg); }
+    .td-muted { color: var(--muted); }
+    .nowrap { white-space: nowrap; }
+
+    /* Bottleneck Bars */
+    .bar-group { display: flex; flex-direction: column; gap: 6px; }
+    .bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: var(--content-alt);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill-off { height: 100%; background: var(--primary); border-radius: 999px; }
+    .bar-fill-peak { height: 100%; background: var(--warning-bar); border-radius: 999px; }
+    .bar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .fp-card {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .fp-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .fp-title { font-weight: 700; color: var(--fg); }
+
+    /* Inventory +N Hover/Click Tooltip */
+    .inv-more-badge {
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease;
+    }
+    .inv-more-badge:hover,
+    .inv-more-badge:focus-visible,
+    .inv-more-badge.is-pinned {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      outline: none;
+    }
+    .inv-floating-tooltip {
+      position: fixed;
+      z-index: 1000;
+      width: max-content;
+      min-width: 190px;
+      max-width: min(300px, calc(100vw - 24px));
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.14s ease, visibility 0.14s ease;
+    }
+    .inv-floating-tooltip.is-visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    .inv-floating-tooltip::after {
+      content: "";
+      position: absolute;
+      top: var(--arrow-y, 50%);
+      width: 9px;
+      height: 9px;
+      background: var(--card);
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .inv-floating-tooltip.place-right::after {
+      left: -5px;
+      border-left: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .inv-floating-tooltip.place-left::after {
+      right: -5px;
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    .inv-tooltip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .inv-tooltip-code { color: var(--primary); }
+    .inv-tooltip-list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .inv-tooltip-list .chip-neutral { max-width: 100%; }
+
+    /* Optional v1.2 CX Handbook Styles */
+    .promise-banner {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #f8fbff 0%, #f1f6fe 100%);
+      border: 1px solid var(--primary-tint-bd);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .promise-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .promise-headline {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fg);
+      margin: 0;
+    }
+    .persona-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--primary-tint-bd);
+    }
+    .persona-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .persona-name { font-weight: 700; color: var(--fg); }
+    .persona-edge { font-size: 11.5px; color: var(--primary); }
+
+    .cx-cell-stack { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; }
+    .cx-role-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+    .emo-bar-wrap { display: flex; align-items: center; gap: 6px; }
+    .emo-dots { display: inline-flex; gap: 3px; }
+    .emo-dot {
+      width: 12px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--card-border);
+    }
+    .emo-dot.is-high { background: var(--success); }
+    .emo-dot.is-mid { background: var(--primary); }
+    .emo-dot.is-low { background: var(--warning-bar); }
+    .emo-score { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--fg); font-size: 11px; }
+    .emo-note { font-size: 11px; color: var(--muted); line-height: 1.35; }
+
+    .cx-detail-box {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .cx-detail-box.is-recovery {
+      background: var(--success-tint-bg);
+      border-color: var(--success-tint-bd);
+    }
+    .wait-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+    .wait-kv {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 7px;
+      padding: 7px 9px;
+    }
+    .wait-k { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .wait-v { font-size: 12px; color: var(--fg); margin-top: 2px; }
+
+    .export-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-export {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .btn-export:hover { border-color: var(--primary); color: var(--primary); }
+
+    @media print {
+      body { padding: 0; background: #ffffff; }
+      .header-toolbar, .inspector-nav, .export-group, .inv-floating-tooltip { display: none !important; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .blueprint-scroll { overflow: visible; }
+      .bp-grid-wrap { width: 100%; min-width: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="card card-pad">
+      <div class="header-top">
+        <div>
+          <div class="badge-row">
+            <span id="badge-blueprint" class="pill tint-primary"></span>
+            <span id="meta-model" class="pill tint-c2"></span>
+            <span id="meta-location" class="pill tint-c4"></span>
+          </div>
+          <h1 id="meta-title" class="h1"></h1>
+          <p id="meta-subtitle" class="subtitle"></p>
+        </div>
+        <div id="kpi-grid" class="kpi-grid"></div>
+      </div>
+
+      <div id="promise-banner" class="promise-banner hidden"></div>
+
+      <div class="header-toolbar">
+        <div class="tabs" role="tablist">
+          <button id="tab-btn-blueprint" type="button" data-tab="blueprint" class="btn is-active"></button>
+          <button id="tab-btn-inventory" type="button" data-tab="inventory" class="btn"></button>
+          <button id="tab-btn-bottlenecks" type="button" data-tab="bottlenecks" class="btn"></button>
+          <button id="tab-btn-scorecard" type="button" data-tab="scorecard" class="btn hidden"></button>
+        </div>
+
+        <div class="controls">
+          <div id="blueprint-controls" class="controls">
+            <div class="segmented">
+              <button id="btn-offpeak" type="button" class="seg-btn active-offpeak"></button>
+              <button id="btn-peak" type="button" class="seg-btn"></button>
+            </div>
+
+            <label class="control-label">
+              <span id="lbl-filter-actor"></span>
+              <select id="actor-filter" class="select"></select>
+            </label>
+
+            <button id="btn-failpoints" type="button" class="btn-outline"></button>
+          </div>
+
+          <div class="export-group" id="export-controls">
+            <button id="btn-export-print" type="button" data-export="print" class="btn-export"></button>
+            <button id="btn-export-csv" type="button" data-export="csv" class="btn-export">CSV</button>
+            <button id="btn-export-md" type="button" data-export="md" class="btn-export">MD</button>
+            <button id="btn-export-json" type="button" data-export="json" class="btn-export">JSON</button>
+          </div>
+
+          <div id="lang-switcher" class="segmented hidden" aria-label="Language switcher"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: BLUEPRINT MATRIX -->
+    <section id="tab-blueprint" class="stack-12">
+      <div id="legend-bar" class="legend"></div>
+
+      <div class="card matrix-card">
+        <div class="blueprint-scroll">
+          <div id="blueprint-grid" class="bp-grid-wrap"></div>
+        </div>
+      </div>
+
+      <div id="stage-inspector" class="card card-pad"></div>
+    </section>
+
+    <!-- TAB 2: INVENTORY EXPLORER -->
+    <section id="tab-inventory" class="hidden">
+      <div class="card card-pad">
+        <div class="section-head">
+          <div>
+            <h2 id="inv-title" class="h2"></h2>
+            <p id="inv-subtitle" class="muted-xs"></p>
+          </div>
+          <div class="controls">
+            <input id="inv-search" type="text" class="input" />
+            <select id="inv-cat" class="select"></select>
+            <select id="inv-actor" class="select"></select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="inv-thead-row"></tr>
+            </thead>
+            <tbody id="inventory-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BOTTLENECKS & TIME ANALYSIS -->
+    <section id="tab-bottlenecks" class="hidden">
+      <div class="grid-12">
+        <div class="col-7 card card-pad stack-12">
+          <div>
+            <h2 id="time-title" class="h2"></h2>
+            <p id="time-subtitle" class="muted-xs"></p>
+          </div>
+          <div id="time-bars" class="stack-12"></div>
+          <div id="bar-legend" class="bar-legend"></div>
+        </div>
+
+        <div class="col-5 card card-pad stack-12">
+          <div>
+            <h2 id="fp-title" class="h2"></h2>
+            <p id="fp-subtitle" class="muted-xs"></p>
+          </div>
+          <div id="failpoints-list" class="stack-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CX SCORECARD, VALIDATION & RECOVERY PLAYBOOKS -->
+    <section id="tab-scorecard" class="hidden">
+      <div class="stack-12">
+        <div class="grid-12">
+          <div class="col-7 card card-pad stack-12">
+            <div>
+              <h2 id="sc-title" class="h2"></h2>
+              <p id="sc-subtitle" class="muted-xs"></p>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr id="sc-thead-row"></tr></thead>
+                <tbody id="sc-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="col-5 card card-pad stack-12">
+            <div>
+              <h2 id="val-title" class="h2"></h2>
+              <p id="val-subtitle" class="muted-xs"></p>
+            </div>
+            <div id="val-list" class="stack-10"></div>
+          </div>
+        </div>
+
+        <div class="card card-pad stack-12">
+          <div>
+            <h2 id="rec-dir-title" class="h2"></h2>
+            <p id="rec-dir-subtitle" class="muted-xs"></p>
+          </div>
+          <div id="rec-dir-list" class="wait-grid"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="inv-floating-tooltip" class="inv-floating-tooltip" role="tooltip"></div>
+
+  <script>
+    /* === BLUEPRINT_PAYLOAD_START === */
+    const BLUEPRINT_PAYLOAD = {
+      "defaultLang": "en",
+      "locales": {
+        "en": {
+          "lang": "en",
+          "title": "Service Blueprint — B2B SaaS Self-Serve Workspace Onboarding",
+          "subtitle": "To-Be Best-CX Handbook: Product-Led Growth (PLG) B2B SaaS onboarding engineered around an explicit Experience Promise, 0.1s/1.0s/>10s wait psychology, hidden CRM/Billing/Auth silos, Enterprise SSO ineligible redirect, and zero-transfer frontline recovery.",
+          "businessModel": "PLG B2B SaaS (Self-Serve Trial -> Paid Team)",
+          "location": "Global Cloud (Web App + Async Onboarding)",
+          "offPeakLabel": "Standard Load",
+          "peakLabel": "Launch / Billing Peak",
+          "peakDescription": "Monday morning cohorts & month-end invoice upgrades",
+          "timeUnit": "min",
+          "stayPhaseNote": "Stages S1–S5 complete active onboarding (~7–12 min total). Stage S6 tracks ongoing Week-1 habit adoption.",
+          "experiencePromise": {
+            "headline": "Reach first live team value in under 5 minutes—without repeating context, chasing stuck emails, or fighting billing/auth silos.",
+            "pillars": [
+              "Unified Auth + Billing + CRM State",
+              "<=1.0s Step Flow + >10s Honest ETA",
+              "Empowered First-Contact Recovery"
+            ],
+            "antiPatterns": [
+              "Never ask returning or upgraded users to re-verify across disconnected auth and billing portals",
+              "Never trap ineligible enterprise SSO/HIPAA evaluators in a broken self-serve loop"
+            ]
+          },
+          "targetPersonas": [
+            {
+              "name": "Engineering Lead (Self-Serve Champion)",
+              "jtbd": "Spin up a real workspace with sample data and invite 3 teammates before the next standup.",
+              "edgeOutcome": "If email magic link is blocked by strict corporate spam filter, instant passkey/OAuth swap keeps signup moving in <20s."
+            },
+            {
+              "name": "RevOps / Finance Buyer (Upgrade Decision)",
+              "jtbd": "Approve team seat expansion and download compliant tax invoice without support tickets.",
+              "edgeOutcome": "Single self-serve invoice link merges seat state & tax ID cleanly below the visibility line."
+            },
+            {
+              "name": "Enterprise Security / Regulated Evaluator (Ineligible for Self-Serve)",
+              "jtbd": "Assess SAML SSO, BAAs, or private VPC residency without discovering restrictions post-trial.",
+              "edgeOutcome": "Pre-signup domain/compliance check exits respectfully to booked 15-min Architecture Review + sandbox demo link (clear outcome)."
+            }
+          ],
+          "kpis": [
+            {
+              "label": "Blueprint Scope",
+              "valueOffPeak": "6 Stages • 9 Lanes",
+              "valuePeak": "6 Stages • 9 Lanes",
+              "accent": "default"
+            },
+            {
+              "label": "Time to First Value",
+              "valueOffPeak": "4 – 7 min",
+              "valuePeak": "7 – 12 min",
+              "accent": "dynamic"
+            },
+            {
+              "label": "Effort Target (CES)",
+              "valueOffPeak": "<= 1.4 / 7",
+              "valuePeak": "<= 1.6 / 7",
+              "accent": "primary"
+            },
+            {
+              "label": "Roles / Inventory",
+              "valueOffPeak": "5 Roles • 14 Items",
+              "valuePeak": "5 Roles • 14 Items",
+              "accent": "default"
+            }
+          ],
+          "actors": [
+            {
+              "name": "Product UI",
+              "label": "Web App / Interactive Flows",
+              "color": "c1"
+            },
+            {
+              "name": "Onboarding Specialist",
+              "label": "Onboarding Specialist",
+              "color": "c2"
+            },
+            {
+              "name": "Support Concierge",
+              "label": "Support Concierge (L1 Empowered)",
+              "color": "c3"
+            },
+            {
+              "name": "Solutions Architect",
+              "label": "Solutions Architect (Edge Redirects)",
+              "color": "c4"
+            },
+            {
+              "name": "Platform Services",
+              "label": "Auth, Provisioning & Billing APIs",
+              "color": "c6"
+            }
+          ],
+          "stages": [
+            {
+              "id": "s1-evaluate",
+              "code": "S1",
+              "name": "1. Intent & Eligibility Check",
+              "en": "Landing / Triage",
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Clear Outcome First",
+              "emotionNote": "Clear pricing, instant SSO eligibility check, zero bait-and-switch forms.",
+              "goal": "Confirm the product fits team workflow and compliance scope before committing signup effort.",
+              "timeOffPeak": "1 – 2 min",
+              "timePeak": "1 – 2 min",
+              "maxOff": 2,
+              "maxPeak": 2,
+              "isStayPhase": false,
+              "isBottleneck": false,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "Interactive product tour (no signup gate)",
+                "Transparent pricing & compliance matrix",
+                "Instant domain eligibility hint"
+              ],
+              "waitDesign": {
+                "preProcessAck": "<= 0.1s interactive tour response with zero gate.",
+                "explanationCopy": "Work email check surfaces compliance/SSO fit before account creation."
+              },
+              "customerFlows": [
+                {
+                  "label": "Scenario A: Self-Serve Fit",
+                  "connectorBefore": null,
+                  "color": "c1",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Explore live interactive demo sandbox directly on pricing/home page."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Click 'Start Team Workspace' with clear 14-day no-card terms."
+                    }
+                  ]
+                },
+                {
+                  "label": "Scenario B: Enterprise SSO / HIPAA Ineligible",
+                  "connectorBefore": "or",
+                  "color": "c4",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Enters corporate domain requiring SAML SSO or HIPAA BAA."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Receives immediate clear redirect: instant calendar slot + read-only architecture sandbox."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Render live sandbox (<0.1s) and evaluate work-domain policies seamlessly during email entry."
+                },
+                {
+                  "step": "Step 2",
+                  "actor": "Solutions Architect",
+                  "text": "Provide direct 15-min calendar + compliance brief for ineligible self-serve evaluators."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Platform Services",
+                  "text": "Query unified CRM + Tenant Policy lookup in a single backend call so user never re-answers questions."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Platform Services",
+                  "text": "Edge CDN Tour Sandbox & Domain Policy Cache"
+                }
+              ],
+              "failPoint": "Strict corporate evaluator discovers SAML/BAA block only after team already added data.",
+              "mitigation": "Upfront silent policy check routes regulated domains before workspace creation with full context passed to Solutions Architect.",
+              "inventoryMapping": [
+                {
+                  "actor": "Platform Services",
+                  "action": "Serve zero-latency sandbox & unified domain eligibility check",
+                  "items": [
+                    "Edge Sandbox Snapshot",
+                    "Unified CRM-Auth Lookup API"
+                  ],
+                  "catalogIds": [
+                    "inv-01",
+                    "inv-02"
+                  ]
+                }
+              ],
+              "recoveryPlaybook": {
+                "trigger": "Self-serve domain rule misfires or hides needed enterprise feature details.",
+                "owner": "Solutions Architect",
+                "sla": "<= 15 min live chat / callback",
+                "action": "Grant instant pre-seeded enterprise sandbox token with existing email context intact.",
+                "compensation": "Dedicated 30-day pilot workspace migration with zero data re-entry."
+              }
+            },
+            {
+              "id": "s2-verify-provision",
+              "code": "S2",
+              "name": "2. Passwordless Auth & Tenant Provision",
+              "en": "Auth & Provisioning",
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "<10s Progress & Backup OTP",
+              "emotionNote": "OAuth/Passkey skips email delays; live step ETA removes provisioning anxiety.",
+              "goal": "Enter workspace cleanly without waiting on delayed verification emails or cryptic loading spinners.",
+              "timeOffPeak": "0.5 – 1 min",
+              "timePeak": "1 – 2 min",
+              "maxOff": 1,
+              "maxPeak": 2,
+              "isStayPhase": false,
+              "isBottleneck": true,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "Google / GitHub OAuth & Passkey buttons",
+                "Live provisioning stage tracker (>10s rule)",
+                "Instant 1-click backup OTP relay banner"
+              ],
+              "waitDesign": {
+                "preProcessAck": "<= 0.1s button feedback + immediate provisioning step confirmation.",
+                "occupiedStrategy": "Invite role presets pre-populated while tenant DB initializes in parallel.",
+                "explanationCopy": "Show honest stage label ('Preparing encryption keys & sample boards...').",
+                "completionFeedback": "Explicit progress bar + remaining-seconds ETA whenever cluster scale-up exceeds 10s."
+              },
+              "customerFlows": [
+                {
+                  "label": null,
+                  "connectorBefore": null,
+                  "color": "c1",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Authenticate via OAuth, Passkey, or 6-digit backup code."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Watch transparent progress bar with ETA if cold cluster takes >10s."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Present OAuth/Passkey primary path and show live multi-step ETA if provisioning >10s."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Platform Services",
+                  "text": "Pre-warm warm-pool tenant DB shards and sync Auth + CRM + Billing customer ID atomically."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Platform Services",
+                  "text": "Dual-Provider Transactional Email Relay + Warm DB Shard Pool"
+                }
+              ],
+              "failPoint": "Launch-day spike delays cold tenant DB >15s or corporate firewall quarantines verification link.",
+              "mitigation": "Maintain warm shard pool + DMARC-verified backup SMTP relay + explicit >10s ETA progress indicator.",
+              "inventoryMapping": [
+                {
+                  "actor": "Platform Services",
+                  "action": "Provision isolated workspace without >10s blank wait",
+                  "items": [
+                    "Dual SMTP / Webhook Relay",
+                    "Pre-Warmed Tenant Shard Pool"
+                  ],
+                  "catalogIds": [
+                    "inv-03",
+                    "inv-04"
+                  ]
+                }
+              ],
+              "recoveryPlaybook": {
+                "trigger": "OTP email fails delivery after 15s or tenant provision times out.",
+                "owner": "Support Concierge",
+                "sla": "<= 60s in-widget live fallback",
+                "action": "Trigger backup SMS/in-session token automatically and replay failed webhook silently—zero re-registration.",
+                "compensation": "Extend trial automatically by +7 days whenever signup friction flag triggers."
+              }
+            },
+            {
+              "id": "s3-first-value",
+              "code": "S3",
+              "name": "3. Pre-Seeded First Live Workflow",
+              "en": "Signature Aha Moment",
+              "cxRole": "signature-peak",
+              "emotion": 5,
+              "peakEndTag": "★ Peak #1: Instant Live Value",
+              "emotionNote": "Empty-state dread disappears: real domain template runs first output in <90 seconds.",
+              "goal": "Experience the product's core payoff with realistic domain data rather than staring at a blank canvas.",
+              "timeOffPeak": "1.5 – 3 min",
+              "timePeak": "2 – 4 min",
+              "maxOff": 3,
+              "maxPeak": 4,
+              "isStayPhase": false,
+              "isBottleneck": false,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "1-click role-matched template gallery",
+                "Live interactive result preview (<1.0s edits)",
+                "Non-blocking background importer banner"
+              ],
+              "waitDesign": {
+                "preProcessAck": "<= 1.0s instant template hydration keeping flow of thought uninterrupted.",
+                "occupiedStrategy": "Interactive guided highlight lets user run a real action in 3 clicks."
+              },
+              "customerFlows": [
+                {
+                  "label": null,
+                  "connectorBefore": null,
+                  "color": "c2",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Confirm role preset pre-selected from S1 context (never re-asked)."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Run live workflow in sandbox and see first celebratory output card."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Carry S1 role metadata automatically; render role-matched workflow and instant success state."
+                },
+                {
+                  "step": "Step 2",
+                  "actor": "Onboarding Specialist",
+                  "text": "Surface optional 2-min Loom walkthrough matching exact selected template."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Platform Services",
+                  "text": "Index pre-computed sample dataset async while keeping main UI thread under 100ms response."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Onboarding Specialist",
+                  "text": "Role-Template Library & Contextual Micro-Walkthrough CMS"
+                }
+              ],
+              "failPoint": "User picks blank workspace or CSV import fails mid-way, killing momentum.",
+              "mitigation": "Offer safe sample-data toggle alongside forgiving column auto-mapper and rollback.",
+              "inventoryMapping": [
+                {
+                  "actor": "Onboarding Specialist",
+                  "action": "Deliver domain-tuned starter templates & forgiving importer",
+                  "items": [
+                    "Role Template Catalog",
+                    "Async Schema Auto-Mapper",
+                    "Contextual 90s Video Clips"
+                  ],
+                  "catalogIds": [
+                    "inv-05",
+                    "inv-06",
+                    "inv-07"
+                  ]
+                }
+              ],
+              "recoveryPlaybook": {
+                "trigger": "CSV/JSON import fails formatting check or integration OAuth returns permission error.",
+                "owner": "Onboarding Specialist",
+                "sla": "<= 15 min guided repair",
+                "action": "Preserve uploaded file intact, highlight exact bad column with 1-click fix preview, or auto-clean via Onboarding Concierge.",
+                "compensation": "Free white-glove data import + clean starter board configured on user's behalf."
+              }
+            },
+            {
+              "id": "s4-invite-collaborate",
+              "code": "S4",
+              "name": "4. Frictionless Team Invite & Permissions",
+              "en": "Collaboration",
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Shareable Link + Zero Bloat",
+              "emotionNote": "Co-workers join via Slack/copy-link cleanly without complex RBAC popups.",
+              "goal": "Bring 2–3 teammates into the live artifact without manual permission tables or resend loops.",
+              "timeOffPeak": "1 – 2 min",
+              "timePeak": "1.5 – 3 min",
+              "maxOff": 2,
+              "maxPeak": 3,
+              "isStayPhase": false,
+              "isBottleneck": false,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "1-click domain auto-join toggle",
+                "Copy shareable board link",
+                "Slack / Teams preview unfurl card"
+              ],
+              "waitDesign": {
+                "preProcessAck": "Instant copy toast (<0.1s) + live invited-member pending status badge."
+              },
+              "customerFlows": [
+                {
+                  "label": null,
+                  "connectorBefore": null,
+                  "color": "c1",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Paste teammate emails or toggle verified-domain instant join."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Share deep link directly to live board in Slack/Teams."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Validate emails inline and generate live deep-link unfurling real board context."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Platform Services",
+                  "text": "Sync invited seats into Auth + Notification queue automatically without hitting Billing lock."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Platform Services",
+                  "text": "Deep-Link Router & Team Notification Queue"
+                }
+              ],
+              "failPoint": "Teammate clicks deep link and lands on generic dashboard instead of tagged item.",
+              "mitigation": "Persist target route across OAuth/login state token so first paint lands directly on invited thread.",
+              "inventoryMapping": [
+                {
+                  "actor": "Platform Services",
+                  "action": "Route invited users straight to target resource after auth",
+                  "items": [
+                    "Stateful OAuth Redirect Store",
+                    "Slack/Teams Rich Unfurl Service"
+                  ],
+                  "catalogIds": [
+                    "inv-08",
+                    "inv-09"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "s5-upgrade-checkout",
+              "code": "S5",
+              "name": "5. Unified Self-Serve Upgrade & Invoice",
+              "en": "Upgrade / Billing",
+              "cxRole": "hygiene",
+              "emotion": 4,
+              "peakEndTag": "Zero Auth-Billing Silos",
+              "emotionNote": "Pre-filled org tax details & single checkout screen remove administrative friction.",
+              "goal": "Convert trial to paid plan cleanly and hand finance a compliant receipt in under 60 seconds.",
+              "timeOffPeak": "1 – 2 min",
+              "timePeak": "2 – 4 min",
+              "maxOff": 2,
+              "maxPeak": 4,
+              "isStayPhase": false,
+              "isBottleneck": true,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "Pre-filled billing drawer inside workspace",
+                "Instant PDF receipt & VAT/Tax ID field",
+                "Webhook confirmation toast (<3s)"
+              ],
+              "waitDesign": {
+                "preProcessAck": "Payment submission locks button cleanly and shows live bank/3DS confirmation state.",
+                "completionFeedback": "Explicit 10s webhook polling banner + instant receipt download button if 3DS delays."
+              },
+              "customerFlows": [
+                {
+                  "label": "Scenario A: Card Self-Serve",
+                  "connectorBefore": null,
+                  "color": "c1",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Review active seat count pre-calculated from workspace."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Complete card/Apple Pay inside workspace and download receipt."
+                    }
+                  ]
+                },
+                {
+                  "label": "Scenario B: Finance Payer Link",
+                  "connectorBefore": "or",
+                  "color": "c3",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Generate secure 1-click checkout link for Finance (no account login needed)."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Finance completes payment and workspace unlocks automatically."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Render unified billing drawer inside main app and allow non-login Finance payment link."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Platform Services",
+                  "text": "Join Stripe subscription webhook + Workspace entitlement flags below Visibility Line."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Platform Services",
+                  "text": "Stripe Billing Integration & Automated Tax Invoice PDF Generator"
+                }
+              ],
+              "failPoint": "Paid invoice succeeds in Stripe during month-end burst, yet workspace remains locked as 'Free Trial'.",
+              "mitigation": "Idempotent optimistic unlock on payment intent + automatic reconciliation worker every 5s.",
+              "inventoryMapping": [
+                {
+                  "actor": "Platform Services",
+                  "action": "Keep workspace entitlement synchronized with payment state",
+                  "items": [
+                    "Unified Billing-Entitlement Bridge",
+                    "Zero-Login Finance Checkout Link",
+                    "PDF Tax Invoice Generator"
+                  ],
+                  "catalogIds": [
+                    "inv-10",
+                    "inv-11",
+                    "inv-12"
+                  ]
+                }
+              ],
+              "recoveryPlaybook": {
+                "trigger": "Card fails 3DS / billing mismatch or paid plan lags >10s to unlock seats.",
+                "owner": "Support Concierge",
+                "sla": "<= 5 min empowered chat",
+                "action": "View shared Stripe + Workspace timeline in one console; click 'Manual Grace Unlock 72h' immediately without escalating to Billing Ops.",
+                "compensation": "Zero service interruption + automatic pro-rata adjustment if duplicate charge occurs."
+              }
+            },
+            {
+              "id": "s6-celebrate-handoff",
+              "code": "S6",
+              "name": "6. Week-1 Milestone Summary & Support Handoff",
+              "en": "Positive Ending",
+              "cxRole": "positive-ending",
+              "emotion": 5,
+              "peakEndTag": "✓ Peak #2 & Positive Ending",
+              "emotionNote": "Tangible Week-1 recap proves ROI to the champion and closes onboarding on trust.",
+              "goal": "Lock in ongoing team habit and leave a lasting positive impression with clear ongoing support.",
+              "timeOffPeak": "1 – 2 min",
+              "timePeak": "1 – 2 min",
+              "maxOff": 2,
+              "maxPeak": 2,
+              "isStayPhase": true,
+              "isBottleneck": false,
+              "physicalEvidence": [],
+              "digitalEvidence": [
+                "Day-7 Shareable Team Win Recap Card",
+                "1-click CES micro-pulse (1 question)",
+                "Named Support Concierge quick-help badge"
+              ],
+              "waitDesign": {
+                "preProcessAck": "Instant 1-click inline summary with zero extra login or survey fatigue."
+              },
+              "customerFlows": [
+                {
+                  "label": null,
+                  "connectorBefore": null,
+                  "color": "c2",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Review Week-1 Team Win summary card (tasks shipped, active teammates)."
+                    },
+                    {
+                      "num": 2,
+                      "text": "Tap single CES ease rating (optional) & bookmark 1-click Concierge help."
+                    }
+                  ]
+                }
+              ],
+              "frontstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Product UI",
+                  "text": "Show crisp Day-7 value summary + optional single-question CES pulse inside app."
+                },
+                {
+                  "step": "Step 2",
+                  "actor": "Support Concierge",
+                  "text": "Trigger proactive human check-in only if CES score <= 3 or activation stalled."
+                }
+              ],
+              "backstageSteps": [
+                {
+                  "step": "Step 1",
+                  "actor": "Onboarding Specialist",
+                  "text": "Audit weekly stage drop-off cohorts and feed friction fixes back into S2–S5 templates."
+                }
+              ],
+              "support": [
+                {
+                  "actor": "Platform Services",
+                  "text": "Product Analytics Funnel + Shared Support Context Timeline"
+                }
+              ],
+              "failPoint": "Automated lifecycle emails spam champions after team already activated or stalled.",
+              "mitigation": "State-aware messaging suppresses redundant setup tips once S3 & S4 milestones complete.",
+              "inventoryMapping": [
+                {
+                  "actor": "Support Concierge",
+                  "action": "Deliver proactive recovery on low CES without repeating tickets",
+                  "items": [
+                    "Unified Support Timeline Console",
+                    "State-Aware Lifecycle Triggers"
+                  ],
+                  "catalogIds": [
+                    "inv-13",
+                    "inv-14"
+                  ]
+                }
+              ],
+              "recoveryPlaybook": {
+                "trigger": "Champion scores CES <= 3 on Day-7 pulse or team invites drop to 0 active users.",
+                "owner": "Onboarding Specialist",
+                "sla": "<= 4 business hours personal async video + invite",
+                "action": "Send personalized 60s workspace Loom showing exact unblocked next click tailored to their workspace state—no generic FAQ links.",
+                "compensation": "Complimentary 15-min live workspace tune-up & trial extension if activation was blocked."
+              }
+            }
+          ],
+          "inventoryCatalog": [
+            {
+              "id": "inv-01",
+              "item": "Edge Sandbox Snapshot",
+              "cat": "Interactive Demo",
+              "actor": "Platform Services",
+              "action": "Serve zero-gate product tour <= 0.1s",
+              "stage": "S1 • Intent",
+              "cycle": "Updated per release"
+            },
+            {
+              "id": "inv-02",
+              "item": "Unified CRM-Auth Lookup API",
+              "cat": "Backend Integration",
+              "actor": "Platform Services",
+              "action": "Detect enterprise SSO/compliance fit upfront",
+              "stage": "S1 • Intent",
+              "cycle": "Real-time / 99.95% SLA"
+            },
+            {
+              "id": "inv-03",
+              "item": "Dual SMTP / Webhook Relay",
+              "cat": "Auth Reliability",
+              "actor": "Platform Services",
+              "action": "Prevent trapped OTP/verification emails",
+              "stage": "S2 • Auth",
+              "cycle": "Auto-failover health check"
+            },
+            {
+              "id": "inv-04",
+              "item": "Pre-Warmed Tenant Shard Pool",
+              "cat": "Infrastructure",
+              "actor": "Platform Services",
+              "action": "Eliminate >10s blank provisioning delays",
+              "stage": "S2 • Auth",
+              "cycle": "Auto-scaled min 10 warm shards"
+            },
+            {
+              "id": "inv-05",
+              "item": "Role Template Catalog",
+              "cat": "Activation Content",
+              "actor": "Onboarding Specialist",
+              "action": "Eliminate blank-state cold start",
+              "stage": "S3 • First Value",
+              "cycle": "Bi-weekly conversion audit"
+            },
+            {
+              "id": "inv-06",
+              "item": "Async Schema Auto-Mapper",
+              "cat": "Data Ingestion",
+              "actor": "Onboarding Specialist",
+              "action": "Forgiving CSV/JSON import with undo",
+              "stage": "S3 • First Value",
+              "cycle": "Continuous error telemetry"
+            },
+            {
+              "id": "inv-07",
+              "item": "Contextual 90s Video Clips",
+              "cat": "Enablement Media",
+              "actor": "Onboarding Specialist",
+              "action": "In-app template guidance without docs hunting",
+              "stage": "S3 • First Value",
+              "cycle": "Updated on major UI shifts"
+            },
+            {
+              "id": "inv-08",
+              "item": "Stateful OAuth Redirect Store",
+              "cat": "Auth Routing",
+              "actor": "Platform Services",
+              "action": "Preserve deep-link target across signup",
+              "stage": "S4 • Invite",
+              "cycle": "Redis TTL 30 min"
+            },
+            {
+              "id": "inv-09",
+              "item": "Slack/Teams Rich Unfurl Service",
+              "cat": "Collaboration",
+              "actor": "Platform Services",
+              "action": "Show safe context preview on shared links",
+              "stage": "S4 • Invite",
+              "cycle": "Monitored hourly"
+            },
+            {
+              "id": "inv-10",
+              "item": "Unified Billing-Entitlement Bridge",
+              "cat": "Backend Integration",
+              "actor": "Platform Services",
+              "action": "Remove Auth vs Billing permission lag",
+              "stage": "S5 • Upgrade",
+              "cycle": "Idempotent 5s reconciler"
+            },
+            {
+              "id": "inv-11",
+              "item": "Zero-Login Finance Checkout Link",
+              "cat": "Self-Serve Billing",
+              "actor": "Platform Services",
+              "action": "Let Finance pay without workspace seats",
+              "stage": "S5 • Upgrade",
+              "cycle": "Signed expiring tokens"
+            },
+            {
+              "id": "inv-12",
+              "item": "PDF Tax Invoice Generator",
+              "cat": "Compliance",
+              "actor": "Platform Services",
+              "action": "Instant downloadable VAT/GST receipt",
+              "stage": "S5 • Upgrade",
+              "cycle": "Automated on invoice.paid"
+            },
+            {
+              "id": "inv-13",
+              "item": "Unified Support Timeline Console",
+              "cat": "Frontline Tooling",
+              "actor": "Support Concierge",
+              "action": "Grant L1 agents full context + 72h grace unlock",
+              "stage": "S6 • Ending",
+              "cycle": "Real-time event stream"
+            },
+            {
+              "id": "inv-14",
+              "item": "State-Aware Lifecycle Triggers",
+              "cat": "Lifecycle Ops",
+              "actor": "Support Concierge",
+              "action": "Suppress redundant setup nudges after activation",
+              "stage": "S6 • Ending",
+              "cycle": "Weekly cohort QA"
+            }
+          ],
+          "failPoints": [
+            {
+              "stage": "S1 • Intent & Triage",
+              "title": "Enterprise security buyers trapped in unsupported self-serve flow",
+              "impact": "High-ACV buyers abandon in frustration after inviting teammates.",
+              "fix": "Silent domain/policy check in S1 routes regulated domains to Solutions Architect before workspace creation."
+            },
+            {
+              "stage": "S2 • Auth & Provisioning (Bottleneck)",
+              "title": "Verification email quarantine & cold DB waits >10s",
+              "impact": "Early signup drop-off spikes above 18% during launch spikes.",
+              "fix": "Warm tenant pool + OAuth/Passkey primary path + explicit >10s progress ETA + backup SMS/in-widget OTP."
+            },
+            {
+              "stage": "S5 • Upgrade (Bottleneck)",
+              "title": "Billing vs. Workspace entitlement lag after checkout",
+              "impact": "Paid teams remain blocked and flood public review / support queues.",
+              "fix": "Unified Billing-Entitlement Bridge + Support Concierge 1-click 72h grace unlock empowerment."
+            }
+          ],
+          "cxScorecard": [
+            {
+              "metric": "Day-1 Activation Completion Rate (S1 -> S3)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "54%",
+              "target": ">= 76%",
+              "cadence": "Weekly",
+              "owner": "Onboarding Specialist"
+            },
+            {
+              "metric": "End-of-Week-1 Satisfaction (CSAT)",
+              "category": "GOV.UK Core KPI",
+              "baseline": "79%",
+              "target": ">= 92%",
+              "cadence": "Weekly",
+              "owner": "Support Concierge"
+            },
+            {
+              "metric": "Support & Onboarding Cost per Active Account",
+              "category": "GOV.UK Core KPI",
+              "baseline": "$18.40",
+              "target": "<= $11.50",
+              "cadence": "Monthly",
+              "owner": "Support Concierge"
+            },
+            {
+              "metric": "Self-Serve Checkout & Finance Link Digital Take-up",
+              "category": "GOV.UK Core KPI",
+              "baseline": "68%",
+              "target": ">= 90%",
+              "cadence": "Weekly",
+              "owner": "Product UI"
+            },
+            {
+              "metric": "Onboarding Effort Score (CES 1–7, lower is better)",
+              "category": "Effort Loyalty",
+              "baseline": "3.1",
+              "target": "<= 1.6",
+              "cadence": "Bi-weekly",
+              "owner": "Onboarding Specialist"
+            },
+            {
+              "metric": "Day-30 Team Retention / NPS",
+              "category": "Relationship",
+              "baseline": "61% / +34",
+              "target": ">= 78% / >= +55",
+              "cadence": "Monthly",
+              "owner": "Onboarding Specialist"
+            }
+          ],
+          "validationPlan": [
+            {
+              "stage": "S2 • Auth & Provision",
+              "dropOffSignal": "Signup verify-to-workspace drop-off > 12% or provision wait > 10s",
+              "researchQuestion": "Are users dropping due to corporate email blocks or uncertainty during >10s provisioning?",
+              "method": "Session replay + 5 rapid user interviews on failed auth domains",
+              "cadence": "Weekly"
+            },
+            {
+              "stage": "S3 • First Value",
+              "dropOffSignal": "CSV import errors > 5% or template exit under 60s",
+              "researchQuestion": "Which sample dataset fields mismatch customer mental models?",
+              "method": "5 usability tests on role-template gallery",
+              "cadence": "Bi-weekly"
+            },
+            {
+              "stage": "S5 • Upgrade",
+              "dropOffSignal": "Finance checkout link abandonment > 15% or unlock tickets > 2%",
+              "researchQuestion": "What missing invoice/tax compliance fields block Finance approvers?",
+              "method": "Async buyer intercept + Support Concierge tag review",
+              "cadence": "Monthly"
+            }
+          ]
+        }
+      }
+    };
+    /* === BLUEPRINT_PAYLOAD_END === */
+
+    const I18N = {
+      en: {
+        badgeBlueprint: "Service Blueprint",
+        tabBlueprint: "1. Blueprint Matrix",
+        tabInventory: "2. Inventory Explorer",
+        tabBottlenecks: "3. Time & Bottlenecks (Fail Points)",
+        modelPrefix: "Business Model: ",
+        locationPrefix: "Location: ",
+        defaultOffPeak: "Off-peak",
+        defaultPeak: "Peak Hours",
+        filterActor: "Filter Actor:",
+        allActors: "All Actors",
+        allCats: "All Categories",
+        showFailPoints: "Show Fail Points",
+        legendSeq: "Sequential Flow",
+        legendStepPrefix: "Step",
+        legendScenarioTag: "Scenario / Branch",
+        legendScenario: "Alternative Branch",
+        legendHint: "Click any Stage column to inspect Action → Inventory below",
+        laneStage: "Stage",
+        laneDuration: "& Duration",
+        lanePhysicalSub: "Tangible touchpoints",
+        laneDigitalSub: "Digital touchpoints",
+        emptyPhysical: "— (No direct physical evidence)",
+        emptyDigital: "— (No direct digital touchpoint)",
+        laneGoalSub: "Drives customer actions ↓",
+        laneCustSub: "Step Flow by Scenario",
+        divInteraction: "▼ Line of Interaction — Direct Customer ↔ Frontstage Interaction",
+        laneFrontSub: "Visible staff steps",
+        divVisibility: "▼ Line of Visibility — Invisible to Customer Below This Line",
+        laneBackSub: "Behind-the-scenes steps",
+        divInternal: "▼ Line of Internal Interaction — Internal Systems, Supply Chain & Partners",
+        laneSupportSub: "IT, Supply Chain & Ops",
+        laneInv: "Required Inventory",
+        riskLabel: "Risk:",
+        stageInspectorBadge: "• Stage Inspector",
+        prevStage: "← Previous Stage",
+        nextStage: "Next Stage →",
+        goalAtStage: "Customer Goal at This Stage",
+        noneText: "None",
+        failPointTitle: "Fail Point (Experience Breakdown Risk)",
+        mitigationLabel: "Design Mitigation:",
+        mappingTitle: "Mapping: Actor → Action → Required Inventory Items",
+        invTitle: "Inventory Catalog by Actor & Action",
+        invSubtitle: "All consumables, equipment, space assets, and IT infrastructure required for each Actor to execute their Step Flow.",
+        invPlaceholder: "Search items, equipment, actions...",
+        invCols: ["Inventory Item", "Category", "Actor", "Supports Action", "Stage", "Replenishment / Management"],
+        invEmpty: "No inventory items match your filter.",
+        timeTitle: "Duration Breakdown by Stage",
+        timeSubPrefix: "Comparing operational & wait durations between",
+        timeSubAnd: "vs.",
+        bottleneckBadge: "Bottleneck",
+        fpTitle: "Key Experience Fail Points",
+        fpSubtitle: "Highest-risk breakdown points across the blueprint and operational mitigations.",
+        impactLabel: "Impact:",
+        fixLabel: "Mitigation:",
+        itemSingular: "item",
+        itemPlural: "items",
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Validation",
+        promiseBadge: "Experience Promise",
+        edgeOutcomePrefix: "Ineligible / Edge Outcome:",
+        laneCxTitle: "CX Role & Emotion",
+        laneCxSub: "Peak-End & Effort",
+        roleHygiene: "Hygiene",
+        rolePeak: "★ Signature Peak",
+        roleEnding: "✓ Positive Ending",
+        waitDesignTitle: "Wait & Response Design",
+        waitPreAck: "Pre-Process Ack",
+        waitOccupied: "Occupied Strategy",
+        waitExplain: "Delay Explanation",
+        waitFeedback: ">10s Completion ETA",
+        recoveryTitle: "Empowered Recovery Playbook",
+        recTrigger: "Trigger:",
+        recOwner: "Owner:",
+        recSla: "SLA:",
+        recAction: "Action:",
+        recComp: "Make-Good:",
+        scTitle: "Core CX Scorecard",
+        scSubtitle: "Balanced service KPIs (Completion, CSAT, Cost, Digital Take-up) paired with effort & retention metrics.",
+        scCols: ["Metric", "Category", "Baseline", "Target", "Cadence", "Owner"],
+        valTitle: "Drop-Off Research & Validation Loop",
+        valSubtitle: "Quantitative stage drop-off signals wired directly to qualitative user research questions.",
+        valSignal: "Drop-off signal:",
+        valQuestion: "Research question:",
+        valMethod: "Method:",
+        recDirTitle: "Frontline Recovery Playbooks Directory",
+        recDirSubtitle: "Click any playbook stage badge to inspect full operational steps and inventory.",
+        exportPrint: "Print / PDF"
+      },
+      vi: {
+        badgeBlueprint: "Service Blueprint",
+        tabBlueprint: "1. Blueprint Matrix",
+        tabInventory: "2. Inventory Explorer",
+        tabBottlenecks: "3. Thời gian & Điểm nghẽn (Fail Points)",
+        modelPrefix: "Business Model: ",
+        locationPrefix: "Địa điểm: ",
+        defaultOffPeak: "Giờ thường",
+        defaultPeak: "Giờ cao điểm",
+        filterActor: "Lọc Actor:",
+        allActors: "Tất cả Actors",
+        allCats: "Tất cả phân loại",
+        showFailPoints: "Hiện Fail Points",
+        legendSeq: "Luồng tuần tự",
+        legendStepPrefix: "Step",
+        legendScenarioTag: "Scenario / Nhánh",
+        legendScenario: "Kịch bản thay thế",
+        legendHint: "Nhấn vào bất kỳ cột Giai đoạn nào để xem chi tiết Action → Inventory bên dưới",
+        laneStage: "Giai đoạn",
+        laneDuration: "& Thời lượng",
+        lanePhysicalSub: "Bằng chứng vật lý",
+        laneDigitalSub: "Bằng chứng số / Online",
+        emptyPhysical: "— (Không có bằng chứng vật lý trực tiếp)",
+        emptyDigital: "— (Không có điểm chạm số trực tiếp)",
+        laneGoalSub: "Mục tiêu dẫn xuống Action ↓",
+        laneCustSub: "Luồng Step theo Scenario",
+        divInteraction: "▼ Line of Interaction — Ranh giới tương tác trực tiếp (Khách hàng ↔ Frontstage)",
+        laneFrontSub: "Step Flow khách thấy",
+        divVisibility: "▼ Line of Visibility — Ranh giới tầm nhìn (Khách không trực tiếp nhìn thấy bên dưới)",
+        laneBackSub: "Step Flow hậu trường",
+        divInternal: "▼ Line of Internal Interaction — Ranh giới hỗ trợ nội bộ & Hệ thống / Đối tác",
+        laneSupportSub: "Quy trình, IT & Chuỗi cung ứng",
+        laneInv: "Inventory Cần Có",
+        riskLabel: "Rủi ro:",
+        stageInspectorBadge: "• Chi tiết Giai đoạn",
+        prevStage: "← Giai đoạn trước",
+        nextStage: "Giai đoạn sau →",
+        goalAtStage: "Customer Goal tại giai đoạn này",
+        noneText: "Không có",
+        failPointTitle: "Fail Point (Điểm dễ gãy trải nghiệm)",
+        mitigationLabel: "Giải pháp thiết kế:",
+        mappingTitle: "Mapping: Actor → Action → Item cần có trong Inventory",
+        invTitle: "Danh mục Inventory theo Actor & Action",
+        invSubtitle: "Toàn bộ nguyên liệu tiêu hao, thiết bị, vật phẩm không gian và hạ tầng vận hành cần có để mỗi Actor thực thi đúng Step Flow.",
+        invPlaceholder: "Tìm vật tư, thiết bị, action...",
+        invCols: ["Item trong Inventory", "Phân loại", "Actor sử dụng", "Phục vụ Action", "Giai đoạn", "Chu kỳ bổ sung / Quản lý"],
+        invEmpty: "Không tìm thấy item nào khớp bộ lọc.",
+        timeTitle: "Phân bổ Thời gian theo Giai đoạn",
+        timeSubPrefix: "So sánh thời gian thao tác & chờ đợi giữa",
+        timeSubAnd: "và",
+        bottleneckBadge: "Bottleneck",
+        fpTitle: "Điểm dễ gãy trải nghiệm (Fail Points)",
+        fpSubtitle: "Các vị trí rủi ro cao nhất trên Service Blueprint và giải pháp xử lý bằng quy trình & inventory.",
+        impactLabel: "Tác động:",
+        fixLabel: "Cách khắc phục:",
+        itemSingular: "item",
+        itemPlural: "item",
+        moreBadgeSuffix: "item",
+        tabScorecard: "4. CX Scorecard & Kiểm chứng",
+        promiseBadge: "Lời hứa Trải nghiệm",
+        edgeOutcomePrefix: "Đầu ra ngoại lệ:",
+        laneCxTitle: "Vai trò CX & Cảm xúc",
+        laneCxSub: "Peak-End & Nỗ lực",
+        roleHygiene: "Hygiene (Tinh gọn)",
+        rolePeak: "★ Đỉnh trải nghiệm",
+        roleEnding: "✓ Kết thúc ấn tượng",
+        waitDesignTitle: "Thiết kế Chờ đợi & Phản hồi",
+        waitPreAck: "Xác nhận lúc đến",
+        waitOccupied: "Lấp thời gian chờ",
+        waitExplain: "Giải thích độ trễ",
+        waitFeedback: "Phản hồi >10s",
+        recoveryTitle: "Kịch bản Khôi phục Trải nghiệm (Recovery)",
+        recTrigger: "Kích hoạt:",
+        recOwner: "Chủ trì:",
+        recSla: "SLA:",
+        recAction: "Hành động:",
+        recComp: "Bù đắp:",
+        scTitle: "Bảng điểm CX Cốt lõi",
+        scSubtitle: "Cân bằng 4 KPI dịch vụ cốt lõi (Hoàn thành, CSAT, Chi phí, Tỷ lệ số) cùng CES và giữ chân khách hàng.",
+        scCols: ["Chỉ số", "Nhóm", "Hiện tại", "Mục tiêu", "Tần suất", "Phụ trách"],
+        valTitle: "Vòng lặp Nghiên cứu Điểm rơi",
+        valSubtitle: "Tín hiệu rơi rụng định lượng nối thẳng tới câu hỏi nghiên cứu người dùng định tính.",
+        valSignal: "Tín hiệu rơi rụng:",
+        valQuestion: "Câu hỏi nghiên cứu:",
+        valMethod: "Phương pháp:",
+        recDirTitle: "Danh mục Kịch bản Khôi phục Tuyến đầu",
+        recDirSubtitle: "Nhấn mã giai đoạn để chuyển thẳng tới Stage Inspector tương ứng.",
+        exportPrint: "In / PDF"
+      }
+    };
+
+    const LOCALES = BLUEPRINT_PAYLOAD.locales || {};
+    const LOCALE_KEYS = Object.keys(LOCALES);
+    const DEFAULT_LANG = LOCALES[BLUEPRINT_PAYLOAD.defaultLang]
+      ? BLUEPRINT_PAYLOAD.defaultLang
+      : (LOCALE_KEYS[0] || "en");
+
+    function normalizeLangAlias(raw) {
+      const code = String(raw || "").trim().toLowerCase();
+      if (!code) return null;
+      if (LOCALES[code]) return code;
+      if (code === "vn" && LOCALES.vi) return "vi";
+      if (code === "vi" && LOCALES.vn) return "vn";
+      return null;
+    }
+
+    function detectInitialLang() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const qHit = normalizeLangAlias(params.get("lang"));
+        if (qHit) return qHit;
+
+        const hash = String(window.location.hash || "").replace(/^#\/?/, "");
+        const hHit = normalizeLangAlias(hash);
+        if (hHit) return hHit;
+
+        const path = String(window.location.pathname || "").replace(/\/+$/, "");
+        const lastSeg = path.split("/").pop();
+        const pHit = normalizeLangAlias(lastSeg);
+        if (pHit) return pHit;
+      } catch (e) {}
+      return DEFAULT_LANG;
+    }
+
+    const initialData = LOCALES[DEFAULT_LANG] || {};
+    const initialStages = initialData.stages || [];
+
+    let state = {
+      lang: detectInitialLang(),
+      activeTab: "blueprint",
+      mode: "offpeak",
+      actorFilter: "all",
+      showFailPoints: false,
+      selectedStageId: initialStages.length ? initialStages[0].id : 1,
+      pinnedTooltipStageId: null
+    };
+
+    function curData() {
+      return LOCALES[state.lang] || LOCALES[DEFAULT_LANG] || {};
+    }
+
+    function t(key) {
+      const custom = curData().uiLabels;
+      if (custom && custom[key] != null) return custom[key];
+      const dict = I18N[state.lang] || I18N.en;
+      if (dict && dict[key] != null) return dict[key];
+      return I18N.en[key] != null ? I18N.en[key] : key;
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function colorClass(code) {
+      const allowed = ["primary", "success", "warning", "error", "c1", "c2", "c3", "c4", "c5", "c6"];
+      return "tint-" + (allowed.includes(code) ? code : "c6");
+    }
+
+    function actorBadgeClass(actorName) {
+      const lower = String(actorName || "").trim().toLowerCase();
+      if (!lower) return "tint-c6";
+      const actors = curData().actors || [];
+      const exact = actors.find(a => {
+        const an = String(a.name || "").trim().toLowerCase();
+        const aid = a.id != null ? String(a.id).trim().toLowerCase() : "";
+        return an === lower || (aid && aid === lower);
+      });
+      if (exact) return colorClass(exact.color);
+      if (lower.length < 2) return "tint-c6";
+      const partial = actors.find(a => {
+        const an = String(a.name || "").trim().toLowerCase();
+        return an.length >= 2 && (lower.includes(an) || an.includes(lower));
+      });
+      return partial ? colorClass(partial.color) : "tint-c6";
+    }
+
+    function matchesActor(actorName) {
+      if (state.actorFilter === "all") return true;
+      return String(actorName || "").toLowerCase().includes(state.actorFilter.toLowerCase());
+    }
+
+    function formatItemCount(n) {
+      const word = n === 1 ? t("itemSingular") : t("itemPlural");
+      return `${n} ${word}`;
+    }
+
+    function renderLangSwitcher() {
+      const sw = document.getElementById("lang-switcher");
+      if (LOCALE_KEYS.length <= 1) {
+        sw.classList.add("hidden");
+        sw.innerHTML = "";
+        return;
+      }
+      sw.classList.remove("hidden");
+      sw.innerHTML = LOCALE_KEYS.map(code => {
+        const activeCls = state.lang === code ? "seg-btn active-offpeak" : "seg-btn";
+        return `<button type="button" data-lang="${esc(code)}" class="${activeCls}">${esc(code.toUpperCase())}</button>`;
+      }).join("");
+    }
+
+    function renderStaticUI() {
+      const D = curData();
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
+
+      document.documentElement.lang = state.lang;
+      document.title = D.title || t("badgeBlueprint");
+      document.getElementById("badge-blueprint").textContent = t("badgeBlueprint");
+      document.getElementById("meta-title").textContent = D.title || t("badgeBlueprint");
+      document.getElementById("meta-subtitle").textContent = D.subtitle || "";
+      document.getElementById("meta-model").textContent = t("modelPrefix") + (D.businessModel || "—");
+      document.getElementById("meta-location").textContent = t("locationPrefix") + (D.location || "—");
+
+      document.getElementById("tab-btn-blueprint").textContent = t("tabBlueprint");
+      document.getElementById("tab-btn-inventory").textContent = t("tabInventory");
+      document.getElementById("tab-btn-bottlenecks").textContent = t("tabBottlenecks");
+      document.getElementById("tab-btn-scorecard").textContent = t("tabScorecard");
+      document.getElementById("btn-export-print").textContent = t("exportPrint");
+      const showScorecard = hasScorecardTab(D);
+      document.getElementById("tab-btn-scorecard").classList.toggle("hidden", !showScorecard);
+      if (!showScorecard && state.activeTab === "scorecard") {
+        state.activeTab = "blueprint";
+        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === "blueprint"));
+        document.getElementById("tab-blueprint").classList.remove("hidden");
+        document.getElementById("tab-scorecard").classList.add("hidden");
+        document.getElementById("blueprint-controls").classList.remove("hidden");
+      }
+
+      document.getElementById("btn-offpeak").textContent = offLabel;
+      document.getElementById("btn-peak").textContent = peakLabel;
+      document.getElementById("lbl-filter-actor").textContent = t("filterActor");
+      document.getElementById("btn-failpoints").textContent = t("showFailPoints");
+
+      renderLangSwitcher();
+
+      document.getElementById("legend-bar").innerHTML = `
+        <div class="legend-items">
+          <span class="legend-item"><span class="dash-sample dash-red"></span> Line of Interaction</span>
+          <span class="legend-item"><span class="dash-sample dash-blue"></span> Line of Visibility</span>
+          <span class="legend-item"><span class="dash-sample dash-purple"></span> Line of Internal Interaction</span>
+          <span class="legend-item"><span class="step-tag" style="margin:0;">${esc(t("legendStepPrefix"))} N</span> ${esc(t("legendSeq"))}</span>
+          <span class="legend-item"><span class="scenario-pill tint-c4">${esc(t("legendScenarioTag"))}</span> ${esc(t("legendScenario"))}</span>
+        </div>
+        <span class="legend-hint">${esc(t("legendHint"))}</span>
+      `;
+
+      const actorFilter = document.getElementById("actor-filter");
+      actorFilter.innerHTML = `<option value="all">${esc(t("allActors"))}</option>` +
+        (D.actors || []).map(a => `<option value="${esc(a.name)}">${esc(a.label || a.name)}</option>`).join("");
+      actorFilter.value = state.actorFilter;
+
+      const invCatalog = D.inventoryCatalog || [];
+      document.getElementById("inv-title").textContent = t("invTitle");
+      document.getElementById("inv-subtitle").textContent = t("invSubtitle");
+      document.getElementById("inv-search").placeholder = t("invPlaceholder");
+
+      const cats = Array.from(new Set(invCatalog.map(r => r.cat).filter(Boolean)));
+      document.getElementById("inv-cat").innerHTML = `<option value="all">${esc(t("allCats"))}</option>` +
+        cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+      const invActors = Array.from(new Set(invCatalog.map(r => r.actor).filter(Boolean)));
+      document.getElementById("inv-actor").innerHTML = `<option value="all">${esc(t("allActors"))}</option>` +
+        invActors.map(a => `<option value="${esc(a)}">${esc(a)}</option>`).join("");
+
+      document.getElementById("inv-thead-row").innerHTML =
+        t("invCols").map(col => `<th>${esc(col)}</th>`).join("");
+
+      document.getElementById("time-title").textContent = t("timeTitle");
+      document.getElementById("time-subtitle").textContent =
+        `${t("timeSubPrefix")} ${offLabel} ${t("timeSubAnd")} ${peakLabel}.`;
+
+      document.getElementById("bar-legend").innerHTML = `
+        <span class="legend-item"><span class="swatch" style="background:var(--primary)"></span> ${esc(offLabel)}</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--warning-bar)"></span> ${esc(peakLabel)}${D.peakDescription ? " (" + esc(D.peakDescription) + ")" : ""}</span>
+      `;
+
+      document.getElementById("fp-title").textContent = t("fpTitle");
+      document.getElementById("fp-subtitle").textContent = t("fpSubtitle");
+      renderPromiseBanner();
+    }
+
+    function hasCxMatrixRow(stages) {
+      return (stages || []).some(s => s.cxRole || s.emotion != null || s.peakEndTag);
+    }
+
+    function hasScorecardTab(D) {
+      const hasRec = (D.stages || []).some(s => s.recoveryPlaybook);
+      return Boolean((D.cxScorecard || []).length || (D.validationPlan || []).length || hasRec);
+    }
+
+    function roleBadgeMeta(role) {
+      if (role === "signature-peak") return { cls: "tint-c2", label: t("rolePeak") };
+      if (role === "positive-ending") return { cls: "tint-c4", label: t("roleEnding") };
+      return { cls: "tint-c6", label: t("roleHygiene") };
+    }
+
+    function emotionMeterHtml(score) {
+      const val = Math.max(1, Math.min(5, Number(score) || 0));
+      if (!val) return "";
+      const barCls = val >= 4 ? "is-high" : (val === 3 ? "is-mid" : "is-low");
+      let dots = "";
+      for (let i = 1; i <= 5; i += 1) {
+        dots += `<span class="emo-dot ${i <= val ? barCls : ""}"></span>`;
+      }
+      return `<div class="emo-bar-wrap"><div class="emo-dots">${dots}</div><span class="emo-score">${val}/5</span></div>`;
+    }
+
+    function renderPromiseBanner() {
+      const D = curData();
+      const el = document.getElementById("promise-banner");
+      const ep = D.experiencePromise;
+      const personas = D.targetPersonas || [];
+      if (!ep && !personas.length) {
+        el.classList.add("hidden");
+        el.innerHTML = "";
+        return;
+      }
+      el.classList.remove("hidden");
+      const pillarsHtml = ep && (ep.pillars || []).length
+        ? `<div class="chip-wrap">${ep.pillars.map(p => `<span class="pill tint-primary">${esc(p)}</span>`).join("")}</div>`
+        : "";
+      const personasHtml = personas.length
+        ? `<div class="persona-strip">${personas.map(p => `
+            <div class="persona-card">
+              <div class="persona-name">${esc(p.name)}</div>
+              <div style="color:var(--muted);">${esc(p.jtbd)}</div>
+              ${p.edgeOutcome ? `<div class="persona-edge"><strong>${esc(t("edgeOutcomePrefix"))}</strong> ${esc(p.edgeOutcome)}</div>` : ""}
+            </div>`).join("")}</div>`
+        : "";
+      el.innerHTML = `
+        ${ep ? `<div class="promise-head">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+            <span class="pill tint-c2">${esc(t("promiseBadge"))}</span>
+            <p class="promise-headline">${esc(ep.headline)}</p>
+          </div>
+          ${pillarsHtml}
+        </div>` : ""}
+        ${personasHtml}
+      `;
+    }
+
+    function renderKPIs() {
+      const kpis = curData().kpis || [];
+      document.getElementById("kpi-grid").innerHTML = kpis.map(k => {
+        const val = state.mode === "offpeak" ? (k.valueOffPeak || "") : (k.valuePeak || k.valueOffPeak || "");
+        let cls = "kpi-val";
+        if (k.accent === "dynamic") {
+          cls += state.mode === "offpeak" ? " is-primary" : " is-warning";
+        } else if (k.accent === "primary") {
+          cls += " is-primary";
+        } else if (k.accent === "warning") {
+          cls += " is-warning";
+        }
+        return `<div class="kpi-box">
+          <div class="kpi-label">${esc(k.label)}</div>
+          <div class="${cls}">${esc(val)}</div>
+        </div>`;
+      }).join("");
+    }
+
+    function renderCustomerFlowCell(stage) {
+      const flows = stage.customerFlows || [];
+      return flows.map(flow => {
+        const sep = flow.connectorBefore
+          ? `<div class="branch-sep">
+               <div class="branch-sep-line"></div>
+               <span class="branch-sep-text ${flow.connectorBefore.includes("↓") ? "is-branch" : ""}">${esc(flow.connectorBefore)}</span>
+               <div class="branch-sep-line"></div>
+             </div>`
+          : "";
+
+        const head = flow.label
+          ? `<div class="scenario-head"><span class="scenario-pill ${colorClass(flow.color || "c4")}">${esc(flow.label)}</span></div>`
+          : "";
+
+        const stepsHtml = (flow.steps || []).map((st, idx, arr) => `
+          <div class="step-card">
+            <span class="step-tag">${esc(t("legendStepPrefix"))} ${esc(st.num)}</span>
+            <span>${esc(st.text)}</span>
+          </div>
+          ${idx < arr.length - 1 ? '<div class="step-arrow">↓</div>' : ""}
+        `).join("");
+
+        return `${sep}<div class="${flow.label ? "scenario-box" : ""}">${head}${stepsHtml}</div>`;
+      }).join("");
+    }
+
+    function renderActorStepList(steps, isBackstage) {
+      const list = steps || [];
+      if (!list.length) return `<span class="empty-note">—</span>`;
+      return list.map((item, idx) => {
+        const cls = matchesActor(item.actor) ? "highlighted" : "dimmed";
+        return `
+          <div class="step-card ${isBackstage ? "" : "is-white"} ${cls}">
+            <div class="actor-head">
+              <span class="step-tag-muted">${esc(item.step)}</span>
+              <span class="actor-badge ${actorBadgeClass(item.actor)}">${esc(item.actor)}</span>
+            </div>
+            <p class="step-text">${esc(item.text)}</p>
+          </div>
+          ${idx < list.length - 1 ? '<div class="step-arrow">↓</div>' : ""}
+        `;
+      }).join("");
+    }
+
+    function renderBlueprint() {
+      const stages = curData().stages || [];
+      const grid = document.getElementById("blueprint-grid");
+      grid.style.setProperty("--bp-min-w", `${175 + stages.length * 195}px`);
+      const colsStyle = `grid-template-columns: 175px repeat(${stages.length}, minmax(195px, 1fr));`;
+      const selCls = id => (String(id) === String(state.selectedStageId) ? "stage-col-selected" : "");
+
+      // Row 1: Stage & Duration
+      let html = `<div class="bp-row bp-row-border-strong bp-row-header" style="${colsStyle}">
+        <div class="lane-label bg-header">
+          <span>${esc(t("laneStage"))}</span>
+          <span class="lane-sub">${esc(t("laneDuration"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        const dur = state.mode === "offpeak" ? s.timeOffPeak : s.timePeak;
+        const isPeakHot = state.mode === "peak" && s.isBottleneck;
+        const failRing = (state.showFailPoints && s.isBottleneck) ? "fail-ring" : "";
+        html += `
+          <button type="button" data-stage-id="${esc(s.id)}" class="stage-head-btn ${selCls(s.id)} ${failRing}">
+            <div class="stage-head-top">
+              <span class="stage-code">${esc(s.code)}</span>
+              <span class="dur-badge ${isPeakHot ? "is-peak-hot" : ""}">${esc(dur)}</span>
+            </div>
+            <div class="stage-name">${esc(String(s.name || "").replace(/^\d+\.\s*/, ""))}</div>
+            <div class="stage-en">${esc(s.en || "")}</div>
+          </button>`;
+      });
+      html += `</div>`;
+
+      // Row 1b: Optional CX Role & Emotion Curve
+      if (hasCxMatrixRow(stages)) {
+        html += `<div class="bp-row bp-row-border bp-row-subtle" style="${colsStyle}">
+          <div class="lane-label bg-subtle">
+            <span style="color:var(--primary)">${esc(t("laneCxTitle"))}</span>
+            <span class="lane-sub">${esc(t("laneCxSub"))}</span>
+          </div>`;
+        stages.forEach(s => {
+          const meta = s.cxRole ? roleBadgeMeta(s.cxRole) : null;
+          html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+            <div class="cx-cell-stack">
+              <div class="cx-role-row">
+                ${meta ? `<span class="actor-badge ${meta.cls}">${esc(meta.label)}</span>` : ""}
+                ${s.peakEndTag ? `<span class="chip-neutral">${esc(s.peakEndTag)}</span>` : ""}
+              </div>
+              ${s.emotion != null ? emotionMeterHtml(s.emotion) : ""}
+              ${s.emotionNote ? `<div class="emo-note">${esc(s.emotionNote)}</div>` : ""}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      // Row 2: Physical Evidence
+      html += `<div class="bp-row bp-row-border" style="${colsStyle}">
+        <div class="lane-label">
+          <span class="lane-title-flex"><span class="dot dot-physical"></span> Physical Evidence</span>
+          <span class="lane-sub">${esc(t("lanePhysicalSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        const list = s.physicalEvidence || [];
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          ${list.length
+            ? `<div class="chip-wrap">${list.map(tp => `<span class="chip-neutral">${esc(tp)}</span>`).join("")}</div>`
+            : `<span class="empty-note">${esc(t("emptyPhysical"))}</span>`}
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Row 3: Digital Evidence
+      html += `<div class="bp-row bp-row-border-strong" style="${colsStyle}">
+        <div class="lane-label">
+          <span class="lane-title-flex"><span class="dot dot-digital"></span> Digital Evidence</span>
+          <span class="lane-sub">${esc(t("laneDigitalSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        const list = s.digitalEvidence || [];
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          ${list.length
+            ? `<div class="chip-wrap">${list.map(tp => `<span class="chip-neutral">${esc(tp)}</span>`).join("")}</div>`
+            : `<span class="empty-note">${esc(t("emptyDigital"))}</span>`}
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Row 4: Customer Goal
+      html += `<div class="bp-row bp-row-border bp-row-subtle" style="${colsStyle}">
+        <div class="lane-label bg-subtle">
+          <span style="color:var(--primary)">Customer Goal</span>
+          <span class="lane-sub">${esc(t("laneGoalSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          <div class="goal-cell-inner">
+            <div class="goal-box">${esc(s.goal)}</div>
+            <div class="goal-arrow">↓</div>
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Row 5: Customer Actions
+      html += `<div class="bp-row" style="${colsStyle}">
+        <div class="lane-label">
+          <span>Customer Actions</span>
+          <span class="lane-sub">${esc(t("laneCustSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          ${renderCustomerFlowCell(s)}
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Line of Interaction
+      html += `<div class="bp-divider line-interaction">${esc(t("divInteraction"))}</div>`;
+
+      // Row 6: Frontstage Actions
+      html += `<div class="bp-row" style="${colsStyle}">
+        <div class="lane-label">
+          <span>Frontstage Actions</span>
+          <span class="lane-sub">${esc(t("laneFrontSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          ${renderActorStepList(s.frontstageSteps, false)}
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Line of Visibility
+      html += `<div class="bp-divider line-visibility">${esc(t("divVisibility"))}</div>`;
+
+      // Row 7: Backstage Actions
+      html += `<div class="bp-row" style="${colsStyle}">
+        <div class="lane-label">
+          <span>Backstage Actions</span>
+          <span class="lane-sub">${esc(t("laneBackSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        const failRing = (state.showFailPoints && s.isBottleneck) ? "fail-ring" : "";
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)} ${failRing}">
+          ${renderActorStepList(s.backstageSteps, true)}
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Line of Internal Interaction
+      html += `<div class="bp-divider line-internal">${esc(t("divInternal"))}</div>`;
+
+      // Row 8: Support Processes
+      html += `<div class="bp-row bp-row-border" style="${colsStyle}">
+        <div class="lane-label">
+          <span>Support Processes</span>
+          <span class="lane-sub">${esc(t("laneSupportSub"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          <div class="support-stack">
+            ${(s.support || []).map(item => {
+              const cls = matchesActor(item.actor) ? "highlighted" : "dimmed";
+              return `<div class="step-card is-white ${cls}">
+                <div style="margin-bottom:4px;"><span class="actor-badge ${actorBadgeClass(item.actor)}">${esc(item.actor)}</span></div>
+                <div>${esc(item.text)}</div>
+              </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+      });
+      html += `</div>`;
+
+      // Row 9: Inventory Preview
+      html += `<div class="bp-row bp-row-subtle" style="${colsStyle}">
+        <div class="lane-label bg-subtle">
+          <span>${esc(t("laneInv"))}</span>
+        </div>`;
+      stages.forEach(s => {
+        const allItems = (s.inventoryMapping || []).flatMap(m => m.items || []);
+        const preview = allItems.slice(0, 3);
+        const extra = allItems.length - preview.length;
+        html += `<div data-stage-id="${esc(s.id)}" class="stage-cell ${selCls(s.id)}">
+          <div class="chip-wrap">
+            ${preview.map(it => `<span class="chip-card-neutral">${esc(it)}</span>`).join("")}
+            ${extra > 0 ? `<button type="button" class="actor-badge tint-primary inv-more-badge" data-stage-id="${esc(s.id)}">+${extra} ${esc(t("moreBadgeSuffix"))}</button>` : ""}
+          </div>
+          ${state.showFailPoints && s.failPoint ? `<div class="fail-inline-box"><strong>${esc(t("riskLabel"))}</strong> ${esc(s.failPoint)}</div>` : ""}
+        </div>`;
+      });
+      html += `</div>`;
+
+      hideInvTooltip();
+      grid.innerHTML = html;
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const D = curData();
+      const stages = D.stages || [];
+      const foundIdx = stages.findIndex(st => String(st.id) === String(state.selectedStageId));
+      const idx = foundIdx >= 0 ? foundIdx : 0;
+      const s = stages[idx];
+      if (!s) return;
+      state.selectedStageId = s.id;
+      const prevId = stages[idx > 0 ? idx - 1 : stages.length - 1].id;
+      const nextId = stages[idx < stages.length - 1 ? idx + 1 : 0].id;
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
+
+      document.getElementById("stage-inspector").innerHTML = `
+        <div class="inspector-head">
+          <div>
+            <div class="badge-row" style="margin-bottom:0;">
+              <span class="pill tint-primary">${esc(s.code)} ${esc(t("stageInspectorBadge"))}</span>
+              <span class="muted-xs">${esc(offLabel)}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> | ${esc(peakLabel)}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong></span>
+            </div>
+            <h3 class="inspector-title">${esc(s.name)}${s.en ? " (" + esc(s.en) + ")" : ""}</h3>
+          </div>
+          <div class="inspector-nav">
+            <button type="button" data-nav-stage-id="${esc(prevId)}" class="btn-outline">${esc(t("prevStage"))}</button>
+            <button type="button" data-nav-stage-id="${esc(nextId)}" class="btn-outline">${esc(t("nextStage"))}</button>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div class="col-5 stack-12">
+            <div class="panel-box is-primary">
+              <div class="eyebrow is-primary">${esc(t("goalAtStage"))}</div>
+              <div style="font-size:13.5px;">${esc(s.goal)}</div>
+            </div>
+
+            <div class="evidence-pair">
+              <div class="panel-box">
+                <div class="eyebrow"><span class="lane-title-flex"><span class="dot dot-physical"></span> Physical Evidence</span></div>
+                <div class="chip-wrap">
+                  ${(s.physicalEvidence || []).length
+                    ? s.physicalEvidence.map(i => `<span class="chip-card-neutral">${esc(i)}</span>`).join("")
+                    : `<span class="empty-note">${esc(t("noneText"))}</span>`}
+                </div>
+              </div>
+              <div class="panel-box">
+                <div class="eyebrow"><span class="lane-title-flex"><span class="dot dot-digital"></span> Digital Evidence</span></div>
+                <div class="chip-wrap">
+                  ${(s.digitalEvidence || []).length
+                    ? s.digitalEvidence.map(i => `<span class="chip-card-neutral">${esc(i)}</span>`).join("")
+                    : `<span class="empty-note">${esc(t("noneText"))}</span>`}
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-box is-warning">
+              <div class="eyebrow is-warning">${esc(t("failPointTitle"))}</div>
+              <div style="font-size:12.5px;">${esc(s.failPoint || "—")}</div>
+              ${s.mitigation ? `<div class="mitigation-row"><strong>${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</div>` : ""}
+            </div>
+
+            ${s.waitDesign ? `<div class="cx-detail-box">
+              <div class="eyebrow">${esc(t("waitDesignTitle"))}</div>
+              <div class="wait-grid">
+                ${s.waitDesign.preProcessAck ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitPreAck"))}</div><div class="wait-v">${esc(s.waitDesign.preProcessAck)}</div></div>` : ""}
+                ${s.waitDesign.occupiedStrategy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitOccupied"))}</div><div class="wait-v">${esc(s.waitDesign.occupiedStrategy)}</div></div>` : ""}
+                ${s.waitDesign.explanationCopy ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitExplain"))}</div><div class="wait-v">${esc(s.waitDesign.explanationCopy)}</div></div>` : ""}
+                ${s.waitDesign.completionFeedback ? `<div class="wait-kv"><div class="wait-k">${esc(t("waitFeedback"))}</div><div class="wait-v">${esc(s.waitDesign.completionFeedback)}</div></div>` : ""}
+              </div>
+            </div>` : ""}
+
+            ${s.recoveryPlaybook ? `<div class="cx-detail-box is-recovery">
+              <div class="eyebrow" style="color:var(--success);">${esc(t("recoveryTitle"))}</div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(s.recoveryPlaybook.trigger)}</div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;">
+                <strong>${esc(t("recOwner"))}</strong>
+                <span class="actor-badge ${actorBadgeClass(s.recoveryPlaybook.owner)}">${esc(s.recoveryPlaybook.owner)}</span>
+                <span class="pill tint-primary">${esc(t("recSla"))} ${esc(s.recoveryPlaybook.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(s.recoveryPlaybook.action)}</div>
+              ${s.recoveryPlaybook.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(s.recoveryPlaybook.compensation)}</div>` : ""}
+            </div>` : ""}
+          </div>
+
+          <div class="col-7 stack-10">
+            <div class="eyebrow" style="margin-bottom:0;">${esc(t("mappingTitle"))}</div>
+            ${(s.inventoryMapping || []).map(m => `
+              <div class="inv-map-card">
+                <div class="inv-map-head">
+                  <span class="actor-badge ${actorBadgeClass(m.actor)}">${esc(m.actor)}</span>
+                  <span>→ ${esc(m.action)}</span>
+                </div>
+                <div class="chip-wrap">
+                  ${(m.items || []).map(it => `<span class="chip-card-neutral">${esc(it)}</span>`).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectStage(id) {
+      const stages = curData().stages || [];
+      const found = stages.find(s => String(s.id) === String(id));
+      if (!found) return;
+      state.selectedStageId = found.id;
+      renderBlueprint();
+    }
+
+    function renderInventory() {
+      const invCatalog = curData().inventoryCatalog || [];
+      const q = (document.getElementById("inv-search").value || "").toLowerCase().trim();
+      const cat = document.getElementById("inv-cat").value;
+      const actor = document.getElementById("inv-actor").value;
+
+      const filtered = invCatalog.filter(row => {
+        const matchQ = !q ||
+          String(row.item || "").toLowerCase().includes(q) ||
+          String(row.action || "").toLowerCase().includes(q) ||
+          String(row.stage || "").toLowerCase().includes(q);
+        const matchCat = cat === "all" || row.cat === cat;
+        const matchActor = actor === "all" ||
+          String(row.actor || "").toLowerCase().includes(actor.toLowerCase());
+        return matchQ && matchCat && matchActor;
+      });
+
+      const tbody = document.getElementById("inventory-tbody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--muted);">${esc(t("invEmpty"))}</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(row => `
+        <tr>
+          <td class="td-bold">${esc(row.item)}</td>
+          <td><span class="chip-neutral nowrap">${esc(row.cat)}</span></td>
+          <td><span class="actor-badge ${actorBadgeClass(row.actor)}">${esc(row.actor)}</span></td>
+          <td class="td-muted">${esc(row.action)}</td>
+          <td class="td-bold nowrap">${esc(row.stage)}</td>
+          <td class="td-muted">${esc(row.cycle)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderBottlenecks() {
+      const D = curData();
+      const stages = D.stages || [];
+      const opStages = stages.filter(s => !s.isStayPhase);
+      const maxVal = Math.max(1, ...opStages.map(s => Math.max(Number(s.maxOff) || 0, Number(s.maxPeak) || 0)));
+      const scale = maxVal * 1.08;
+      const offLabel = D.offPeakLabel || t("defaultOffPeak");
+      const peakLabel = D.peakLabel || t("defaultPeak");
+
+      let barsHtml = opStages.map(s => {
+        const offPct = Math.min(100, ((Number(s.maxOff) || 0) / scale) * 100);
+        const peakPct = Math.min(100, ((Number(s.maxPeak) || 0) / scale) * 100);
+        return `
+          <div class="bar-group">
+            <div class="bar-head">
+              <span class="td-bold">
+                ${esc(s.name)}
+                ${s.isBottleneck ? `<span class="actor-badge tint-warning" style="margin-left:6px;">${esc(t("bottleneckBadge"))}</span>` : ""}
+              </span>
+              <span class="muted-xs" style="font-variant-numeric:tabular-nums;">
+                ${esc(offLabel)}: <strong style="color:var(--fg)">${esc(s.timeOffPeak)}</strong> •
+                ${esc(peakLabel)}: <strong style="color:${s.isBottleneck ? "var(--warning)" : "var(--fg)"}">${esc(s.timePeak)}</strong>
+              </span>
+            </div>
+            <div class="bar-track"><div class="bar-fill-off" style="width:${offPct}%"></div></div>
+            <div class="bar-track"><div class="bar-fill-peak" style="width:${peakPct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+
+      if (D.stayPhaseNote) {
+        barsHtml += `<div class="panel-box" style="font-size:12px;color:var(--muted);">${esc(D.stayPhaseNote)}</div>`;
+      }
+      document.getElementById("time-bars").innerHTML = barsHtml;
+
+      document.getElementById("failpoints-list").innerHTML = (D.failPoints || []).map((fp, idx) => `
+        <div class="fp-card">
+          <div class="fp-head">
+            <span class="fp-title">${idx + 1}. ${esc(fp.title)}</span>
+            <span class="pill tint-warning" style="flex-shrink:0;">${esc(fp.stage)}</span>
+          </div>
+          <div style="color:var(--muted);"><strong style="color:var(--fg);">${esc(t("impactLabel"))}</strong> ${esc(fp.impact)}</div>
+          <div style="color:var(--muted);"><strong style="color:var(--success);">${esc(t("fixLabel"))}</strong> ${esc(fp.fix)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderScorecardTab() {
+      const D = curData();
+      document.getElementById("sc-title").textContent = t("scTitle");
+      document.getElementById("sc-subtitle").textContent = t("scSubtitle");
+      document.getElementById("sc-thead-row").innerHTML = t("scCols").map(c => `<th>${esc(c)}</th>`).join("");
+      const scRows = D.cxScorecard || [];
+      document.getElementById("sc-tbody").innerHTML = scRows.length
+        ? scRows.map(r => `
+            <tr>
+              <td class="td-bold">${esc(r.metric)}</td>
+              <td><span class="chip-neutral nowrap">${esc(r.category || "KPI")}</span></td>
+              <td class="td-muted">${esc(r.baseline || "—")}</td>
+              <td><span class="actor-badge tint-c2 nowrap">${esc(r.target)}</span></td>
+              <td class="td-muted nowrap">${esc(r.cadence || "—")}</td>
+              <td class="td-muted">${esc(r.owner || "—")}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" class="td-muted" style="text-align:center;padding:18px;">—</td></tr>`;
+
+      document.getElementById("val-title").textContent = t("valTitle");
+      document.getElementById("val-subtitle").textContent = t("valSubtitle");
+      const valRows = D.validationPlan || [];
+      document.getElementById("val-list").innerHTML = valRows.length
+        ? valRows.map(v => `
+            <div class="fp-card">
+              <div class="fp-head">
+                <span class="pill tint-primary">${esc(v.stage)}</span>
+                ${v.cadence ? `<span class="muted-xs">${esc(v.cadence)}</span>` : ""}
+              </div>
+              <div><strong>${esc(t("valSignal"))}</strong> ${esc(v.dropOffSignal)}</div>
+              <div><strong>${esc(t("valQuestion"))}</strong> ${esc(v.researchQuestion)}</div>
+              ${v.method ? `<div class="muted-xs"><strong>${esc(t("valMethod"))}</strong> ${esc(v.method)}</div>` : ""}
+            </div>`).join("")
+        : `<div class="empty-note">—</div>`;
+
+      document.getElementById("rec-dir-title").textContent = t("recDirTitle");
+      document.getElementById("rec-dir-subtitle").textContent = t("recDirSubtitle");
+      const recStages = (D.stages || []).filter(s => s.recoveryPlaybook);
+      document.getElementById("rec-dir-list").innerHTML = recStages.length
+        ? recStages.map(s => {
+            const rp = s.recoveryPlaybook;
+            return `<div class="fp-card">
+              <div class="fp-head">
+                <button type="button" data-jump-stage-id="${esc(s.id)}" class="btn-export">${esc(s.code)} • ${esc(String(s.name || "").replace(/^\d+\.\s*/, ""))}</button>
+                <span class="pill tint-primary">${esc(rp.sla)}</span>
+              </div>
+              <div><strong>${esc(t("recTrigger"))}</strong> ${esc(rp.trigger)}</div>
+              <div><strong>${esc(t("recOwner"))}</strong> <span class="actor-badge ${actorBadgeClass(rp.owner)}">${esc(rp.owner)}</span></div>
+              <div><strong>${esc(t("recAction"))}</strong> ${esc(rp.action)}</div>
+              ${rp.compensation ? `<div><strong>${esc(t("recComp"))}</strong> ${esc(rp.compensation)}</div>` : ""}
+            </div>`;
+          }).join("")
+        : `<div class="empty-note">—</div>`;
+    }
+
+    function csvCell(v) {
+      return `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    }
+
+    function triggerDownload(filename, mime, content) {
+      const blob = new Blob([content], { type: mime + ";charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function exportCsv() {
+      const D = curData();
+      const rows = [["Section", "Stage/Code", "Title/Metric", "Owner/Target", "Details"]];
+      (D.stages || []).forEach(s => {
+        rows.push(["Stage", s.code, s.name, s.cxRole || "hygiene", `${s.goal} | Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`]);
+      });
+      (D.inventoryCatalog || []).forEach(r => {
+        rows.push(["Inventory", r.stage, r.item, r.actor, `${r.cat} | ${r.action} | ${r.cycle}`]);
+      });
+      (D.cxScorecard || []).forEach(m => {
+        rows.push(["Scorecard", m.category || "KPI", m.metric, m.target, `Baseline: ${m.baseline || "—"} | Cadence: ${m.cadence || "—"}`]);
+      });
+      const csv = rows.map(r => r.map(csvCell).join(",")).join("\n");
+      triggerDownload(`service-blueprint-${state.lang}.csv`, "text/csv", csv);
+    }
+
+    function exportMarkdown() {
+      const D = curData();
+      const out = [`# ${D.title || "Service Blueprint"}`, "", D.subtitle || ""];
+      if (D.experiencePromise) {
+        out.push("", `**${t("promiseBadge")}:** ${D.experiencePromise.headline}`);
+      }
+      out.push("", "## Stages");
+      (D.stages || []).forEach(s => {
+        out.push(`### ${s.code} — ${s.name}`, `- Goal: ${s.goal}`, `- Off-peak: ${s.timeOffPeak} | Peak: ${s.timePeak}`);
+        if (s.cxRole || s.emotion != null) out.push(`- CX Role: ${s.cxRole || "—"} | Emotion: ${s.emotion != null ? s.emotion + "/5" : "—"}`);
+        if (s.recoveryPlaybook) out.push(`- Recovery (${s.recoveryPlaybook.owner}, ${s.recoveryPlaybook.sla}): ${s.recoveryPlaybook.action}`);
+      });
+      if ((D.cxScorecard || []).length) {
+        out.push("", "## CX Scorecard");
+        D.cxScorecard.forEach(m => out.push(`- **${m.metric}**: Target ${m.target} (Baseline: ${m.baseline || "—"})`));
+      }
+      triggerDownload(`service-blueprint-${state.lang}.md`, "text/markdown", out.join("\n"));
+    }
+
+    function exportJson() {
+      triggerDownload(
+        `service-blueprint-${state.lang}.json`,
+        "application/json",
+        JSON.stringify(curData(), null, 2)
+      );
+    }
+
+    function renderAll() {
+      renderStaticUI();
+      renderKPIs();
+      renderBlueprint();
+      renderInventory();
+      renderBottlenecks();
+      renderScorecardTab();
+    }
+
+    function switchLang(lang) {
+      const normalized = normalizeLangAlias(lang);
+      if (!normalized || state.lang === normalized) return;
+      hideInvTooltip();
+      state.lang = normalized;
+      state.actorFilter = "all";
+      document.getElementById("inv-search").value = "";
+      try {
+        if (window.location.protocol !== "file:") {
+          const url = new URL(window.location.href);
+          url.searchParams.set("lang", normalized === "vi" ? "vn" : normalized);
+          window.history.replaceState(null, "", url.toString());
+        }
+      } catch (e) {}
+      renderAll();
+    }
+
+    function hideInvTooltip() {
+      state.pinnedTooltipStageId = null;
+      document.querySelectorAll(".inv-more-badge.is-pinned").forEach(el => el.classList.remove("is-pinned"));
+      const tip = document.getElementById("inv-floating-tooltip");
+      if (!tip) return;
+      tip.classList.remove("is-visible", "place-right", "place-left");
+    }
+
+    function showInvTooltip(badgeEl) {
+      const tip = document.getElementById("inv-floating-tooltip");
+      if (!tip || !badgeEl) return;
+      const stageId = badgeEl.getAttribute("data-stage-id");
+      const st = (curData().stages || []).find(s => String(s.id) === String(stageId));
+      if (!st) return;
+      const allItems = (st.inventoryMapping || []).flatMap(m => m.items || []);
+      if (!allItems.length) return;
+
+      tip.innerHTML = `
+        <div class="inv-tooltip-head">
+          <span><span class="inv-tooltip-code">${esc(st.code)}</span> • ${esc(t("laneInv"))}</span>
+          <span>${esc(formatItemCount(allItems.length))}</span>
+        </div>
+        <div class="inv-tooltip-list">
+          ${allItems.map(it => `<span class="chip-neutral">${esc(it)}</span>`).join("")}
+        </div>
+      `;
+
+      tip.style.left = "0px";
+      tip.style.top = "0px";
+      const cellEl = badgeEl.closest(".stage-cell") || badgeEl;
+      const cRect = cellEl.getBoundingClientRect();
+      const bRect = badgeEl.getBoundingClientRect();
+      const tRect = tip.getBoundingClientRect();
+      const gap = 10;
+      const margin = 12;
+
+      let place = "place-right";
+      let left = cRect.right + gap;
+      if (left + tRect.width > window.innerWidth - margin) {
+        place = "place-left";
+        left = Math.max(margin, cRect.left - tRect.width - gap);
+      }
+
+      const bCenterY = bRect.top + bRect.height / 2;
+      const top = Math.max(margin, Math.min(bCenterY - tRect.height / 2, window.innerHeight - tRect.height - margin));
+      const arrowY = Math.max(16, Math.min(bCenterY - top, tRect.height - 16));
+
+      tip.style.left = `${Math.round(left)}px`;
+      tip.style.top = `${Math.round(top)}px`;
+      tip.style.setProperty("--arrow-y", `${Math.round(arrowY)}px`);
+      tip.classList.remove("place-right", "place-left");
+      tip.classList.add(place, "is-visible");
+    }
+
+    // Bind events
+    const bpGridEl = document.getElementById("blueprint-grid");
+    bpGridEl.addEventListener("click", e => {
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) {
+        e.stopPropagation();
+        const sid = badge.getAttribute("data-stage-id");
+        if (String(state.pinnedTooltipStageId) === String(sid)) {
+          hideInvTooltip();
+        } else {
+          hideInvTooltip();
+          state.pinnedTooltipStageId = sid;
+          badge.classList.add("is-pinned");
+          showInvTooltip(badge);
+        }
+        return;
+      }
+      const target = e.target.closest("[data-stage-id]");
+      if (target) {
+        selectStage(target.getAttribute("data-stage-id"));
+      }
+    });
+
+    bpGridEl.addEventListener("mouseover", e => {
+      if (state.pinnedTooltipStageId != null) return;
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) showInvTooltip(badge);
+    });
+    bpGridEl.addEventListener("mouseout", e => {
+      if (state.pinnedTooltipStageId != null) return;
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge && !badge.contains(e.relatedTarget)) hideInvTooltip();
+    });
+    bpGridEl.addEventListener("focusin", e => {
+      if (state.pinnedTooltipStageId != null) return;
+      const badge = e.target.closest(".inv-more-badge");
+      if (badge) showInvTooltip(badge);
+    });
+    bpGridEl.addEventListener("focusout", e => {
+      if (state.pinnedTooltipStageId != null) return;
+      if (e.target.closest(".inv-more-badge")) hideInvTooltip();
+    });
+
+    document.getElementById("stage-inspector").addEventListener("click", e => {
+      const btn = e.target.closest("[data-nav-stage-id]");
+      if (btn) selectStage(btn.getAttribute("data-nav-stage-id"));
+    });
+
+    document.addEventListener("click", e => {
+      if (state.pinnedTooltipStageId != null && !e.target.closest(".inv-more-badge")) {
+        hideInvTooltip();
+      }
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") hideInvTooltip();
+    });
+
+    window.addEventListener("scroll", hideInvTooltip, { passive: true });
+    window.addEventListener("resize", hideInvTooltip);
+    document.querySelector(".blueprint-scroll").addEventListener("scroll", hideInvTooltip, { passive: true });
+
+    document.getElementById("lang-switcher").addEventListener("click", e => {
+      const btn = e.target.closest("[data-lang]");
+      if (btn) switchLang(btn.getAttribute("data-lang"));
+    });
+
+    document.querySelectorAll(".tabs .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        hideInvTooltip();
+        state.activeTab = btn.dataset.tab;
+        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.toggle("is-active", b.dataset.tab === state.activeTab));
+        document.getElementById("tab-blueprint").classList.toggle("hidden", state.activeTab !== "blueprint");
+        document.getElementById("tab-inventory").classList.toggle("hidden", state.activeTab !== "inventory");
+        document.getElementById("tab-bottlenecks").classList.toggle("hidden", state.activeTab !== "bottlenecks");
+        document.getElementById("tab-scorecard").classList.toggle("hidden", state.activeTab !== "scorecard");
+        document.getElementById("blueprint-controls").classList.toggle("hidden", state.activeTab !== "blueprint");
+      });
+    });
+
+    document.getElementById("export-controls").addEventListener("click", e => {
+      const btn = e.target.closest("[data-export]");
+      if (!btn) return;
+      const fmt = btn.getAttribute("data-export");
+      if (fmt === "print") window.print();
+      else if (fmt === "csv") exportCsv();
+      else if (fmt === "md") exportMarkdown();
+      else if (fmt === "json") exportJson();
+    });
+
+    document.getElementById("rec-dir-list").addEventListener("click", e => {
+      const btn = e.target.closest("[data-jump-stage-id]");
+      if (!btn) return;
+      const sid = btn.getAttribute("data-jump-stage-id");
+      document.getElementById("tab-btn-blueprint").click();
+      selectStage(sid);
+    });
+
+    document.getElementById("btn-offpeak").addEventListener("click", () => {
+      state.mode = "offpeak";
+      document.getElementById("btn-offpeak").className = "seg-btn active-offpeak";
+      document.getElementById("btn-peak").className = "seg-btn";
+      renderKPIs();
+      renderBlueprint();
+    });
+
+    document.getElementById("btn-peak").addEventListener("click", () => {
+      state.mode = "peak";
+      document.getElementById("btn-offpeak").className = "seg-btn";
+      document.getElementById("btn-peak").className = "seg-btn active-peak";
+      renderKPIs();
+      renderBlueprint();
+    });
+
+    document.getElementById("actor-filter").addEventListener("change", e => {
+      state.actorFilter = e.target.value;
+      renderBlueprint();
+    });
+
+    document.getElementById("btn-failpoints").addEventListener("click", e => {
+      state.showFailPoints = !state.showFailPoints;
+      e.target.classList.toggle("active-warn", state.showFailPoints);
+      renderBlueprint();
+    });
+
+    document.getElementById("inv-search").addEventListener("input", renderInventory);
+    document.getElementById("inv-cat").addEventListener("change", renderInventory);
+    document.getElementById("inv-actor").addEventListener("change", renderInventory);
+
+    renderAll();
+  </script>
+</body>
+</html>
