@@ -59,10 +59,14 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
 }
 ```
 
-### C. Visual Portability & Light-Theme Contract
-- **Light-Theme Only:** `color-scheme: light` with high-contrast neutral surfaces and zero dark-mode overrides or host CSS variables.
-- **Unified Neutral Evidence Chips:** Both `Physical Evidence` and `Digital Evidence` render neutral light chips (`--content` / `--card`) differentiated only by lane dot color (`--dot-physical` / `--dot-digital`) so they do not compete with colored Actor or Scenario badges.
-- **Goal-to-Action Alignment:** `Customer Goal` sits directly above `Customer Actions` with a downward arrow (`↓`).
+### C. Visual Portability & Monochrome Light-Theme Contract
+- **Light-Theme Only:** `color-scheme: light` monochrome zinc hierarchy (`#fafafa` / `#ffffff` / `#f4f4f5`) with one accessible vermilion accent (`#b83f0a`), hairline `1px` separation, zero gradients, zero box shadows, zero purple chrome, and zero external CDN requests.
+- **Single Font Family & 5-Step Modular Type Scale:** Strictly one `--font-sans` font stack (`"Be Vietnam Pro", ... sans-serif`) with zero monospace fonts anywhere in CSS or JS chrome; numeric data uses `font-variant-numeric: tabular-nums`. Modular scale: `--fs-xs` (`12px` strictly for badges, pills, table headers, subtitles, tags, and eyebrow metadata), `--fs-sm` (`14px` for matrix cells, compact buttons, tabs, tables, cards, and inspector text), `--fs-base` (`16px` base body and `<input>` to prevent iOS Safari auto-zoom), `--fs-lg` (`20px`), and `--fs-xl` (`24px` mobile / `28px` desktop).
+- **Zero Repetition & Clean Hierarchy:** Masthead utility bar (`.masthead-top`) pairs `Service Blueprint · <businessModel> · <location>` with export and language controls; `H1` strips redundant `"Service Blueprint — "` prefixes; sticky `.shell-rail` stays a single row on desktop with tabs and blueprint filters only; `#legend-bar` renders structural line keys without duplicate actor filter chips; `CX Role` cells render `peakEndTag` as semibold ink titles rather than competing pills; Stage Inspector deduplicates stage numbers and keeps one uppercase kicker (`Experience Promise`) page-wide.
+- **Custom Accessible Controls (`native 0`) & Concentric Radius (`radius 0`):** All dropdowns use custom accessible `.ds-select` listbox components (zero native `<select>` elements and zero `title` tooltips on interactive curve nodes). Strictly 4 border-radius tokens (`4px`, `8px`, `12px`, `9999px`) with concentric nesting (`4px` inside `8px` with `4px` padding), zero card-in-card wrappers, and flush square matrix geometry.
+- **Unified Neutral Evidence & Actor Chips:** Physical/Digital Evidence render neutral chips with colored lane indicator dots; Actors render crisp neutral pills with semantic dot indicators so badges never compete with Peak-End highlights.
+- **Geometric SVG Standard & `es:designer` Gate Compliance:** Crisp uniform-stroke inline SVG icons (zero emoji icons or decorative shadows), `>= 44×44px` touch targets at `<= 1024px`, `@media (hover: hover)` guards on all hover rules, base-10 z-index scale (`10/20/30/40/50`), zero `100vw` widths, `requestAnimationFrame`-throttled scroll handlers, and `scroll-margin-top` on deep-linked sections.
+- **Goal-to-Action Alignment:** `Customer Goal` sits directly above `Customer Actions` with a downward arrow icon (`↓`).
 
 ---
 
@@ -247,7 +251,7 @@ Every `stage` in `stages[]` may optionally include:
   ```
 
 ### Valid Tokens & Integrity Checks
-- **Allowed `color` values:** `c1` (Blue), `c2` (Emerald), `c3` (Cyan), `c4` (Purple), `c5` (Orange), `c6` (Slate), `primary`, `success`, `warning`, `error`.
+- **Allowed `color` values:** `c1` (Ink / Primary), `c2` (Forest / Success), `c3` (Teal), `c4` (Zinc / Secondary), `c5` (Vermilion Accent), `c6` (Slate / System), `primary`, `success`, `warning`, `error` (mapped onto neutral pills with semantic dot indicators on the monochrome + single orange accent surface).
 - **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
 - **Allowed `cxRole` values (when provided):** `hygiene`, `signature-peak`, `positive-ending`.
 - **Allowed `emotion` values (when provided):** integer `1` through `5`.

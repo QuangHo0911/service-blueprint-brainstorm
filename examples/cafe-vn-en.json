@@ -3,7 +3,7 @@
   "locales": {
     "vi": {
       "title": "Service Blueprint — Quán Cafe ở Việt Nam",
-      "subtitle": "Bối cảnh To-Be Best-CX: Quán cafe đô thị phục vụ Tại chỗ (Dine-in) & Mang đi (Take-away) với Lời hứa Trải nghiệm rõ ràng, tách giai đoạn Hygiene tối giản nỗ lực vs. 2 Đỉnh trải nghiệm + Kết thúc ấm áp, tích hợp xử lý nghẽn S3/S5 trực tiếp vào luồng thao tác và kịch bản Recovery tuyến đầu.",
+      "subtitle": "Quán cafe đô thị phục vụ Tại chỗ (Dine-in) & Mang đi (Take-away) qua 3 khung cao điểm sáng, trưa và tối.",
       "businessModel": "Counter-Service (Tại chỗ & Mang đi)",
       "location": "Việt Nam (Đô thị lớn)",
       "offPeakLabel": "Giờ thường",
@@ -14,26 +14,26 @@
       "kpis": [
         {
           "label": "Cấu trúc Blueprint",
-          "valueOffPeak": "7 Stages • 9 Lanes",
-          "valuePeak": "7 Stages • 9 Lanes",
+          "valueOffPeak": "7 Stages • 10 Lanes",
+          "valuePeak": "7 Stages • 10 Lanes",
           "accent": "default"
         },
         {
-          "label": "Take-away (Tổng)",
+          "label": "Take-away (Tại quán)",
           "valueOffPeak": "6 – 11 phút",
           "valuePeak": "16 – 30 phút",
           "accent": "dynamic"
         },
         {
-          "label": "Dine-in (Tổng)",
-          "valueOffPeak": "55 – 190 phút",
-          "valuePeak": "65 – 155 phút",
+          "label": "Dine-in (S1–S7)",
+          "valueOffPeak": "54 – 198 phút",
+          "valuePeak": "66 – 161 phút",
           "accent": "default"
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "7 Vai trò • 33 Mục",
-          "valuePeak": "7 Vai trò • 33 Mục",
+          "valueOffPeak": "6 Vai trò • 33 Mục",
+          "valuePeak": "6 Vai trò • 33 Mục",
           "accent": "default"
         }
       ],
@@ -283,7 +283,7 @@
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
-          "peakEndTag": "★ Peak #1: Đón tiếp dưới mưa & nắng",
+          "peakEndTag": "Đón tiếp dưới mưa & nắng",
           "emotionNote": "Xóa lo âu chờ ngoài cửa nhờ đón ô và chào hỏi ngay trong 5 giây.",
           "waitDesign": {
             "preProcessAck": "Bảo vệ chào & phát thẻ xe ngay <= 5 giây khi vừa tấp vào lề.",
@@ -363,7 +363,7 @@
               "text": "Đọc xác nhận lại toàn bộ đơn hàng + tổng tiền trước khi thanh toán."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 4 (To-Be)",
               "actor": "Thu ngân",
               "text": "Bật Tablet nhận đơn dọc hàng khi >5 khách & gợi ý làn Express Cold Brew cho khách vội."
             }
@@ -380,7 +380,7 @@
               "text": "Khi hàng chờ > 5 người, mở thêm POS phụ hoặc cử nhân viên cầm tablet nhận order sớm."
             },
             {
-              "step": "Step 2 (To-Be)",
+              "step": "Step 3 (To-Be)",
               "actor": "Quản lý ca",
               "text": "Theo dõi cảnh báo Par-level nguyên liệu trên POS để ẩn/đổi món trên bảng số trước khi hết hẳn."
             }
@@ -656,7 +656,7 @@
               "text": "Hỗ trợ bưng khay ra bàn cho khách đi nhóm đông, lớn tuổi hoặc bế trẻ nhỏ."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 4 (To-Be)",
               "actor": "Barista",
               "text": "Tách luồng 2 Barista (Nóng vs Lạnh), giữ nhịp ETA <6p tại chỗ và trao kèm lời chúc ngắn."
             }
@@ -683,7 +683,7 @@
               "text": "Châm thêm đá viên vào thùng bar, bổ sung ly/nắp/ống hút và nấu mẻ topping mới."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 5 (To-Be)",
               "actor": "Hệ thống",
               "text": "Tự động giới hạn đơn Delivery App khi hàng tại quầy vượt ngưỡng & giữ sẵn batch Cold Brew."
             }
@@ -694,7 +694,7 @@
               "text": "Máy in tem dán ly tự động, SOP công thức chuẩn hóa, Hệ thống lọc nước RO, Quy trình sơ chế đầu ca (Prep & Shelf-life)."
             }
           ],
-          "failPoint": "Nghẽn cổ chai lớn nhất: Đơn tại quán bị dồn chung với 10–15 đơn GrabFood/ShopeeFood giờ cao điểm khiến khách chờ quá 12–15 phút; hoặc hết đá viên/sữa.",
+          "failPoint": "Nghẽn cổ chai lớn nhất: Đơn tại quán bị dồn chung với 10–15 đơn GrabFood / ShopeeFood giờ cao điểm khiến khách chờ quá 12–15 phút; hoặc hết đá viên/sữa.",
           "mitigation": "Tách luồng 2 Barista giờ cao điểm (1 máy espresso/nóng, 1 trà/đá xay) hoặc tách kênh Delivery; ủ sẵn cốt cà phê phin & cốt trà định chuẩn.",
           "inventoryMapping": [
             {
@@ -730,8 +730,8 @@
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
-          "peakEndTag": "★ Peak #2: Barista Craft & Minh bạch ETA",
-          "emotionNote": "Biến thời gian chờ 3–6p thành trải nghiệm xem pha chế trực quan & cầm ly đúng gu.",
+          "peakEndTag": "Barista Craft & Minh bạch ETA",
+          "emotionNote": "Biến thời gian chờ 3–5p thành trải nghiệm xem pha chế trực quan & cầm ly đúng gu.",
           "waitDesign": {
             "preProcessAck": "Thẻ rung & màn hình POS hiển thị ngay số thứ tự đang pha chế (<2s sau thanh toán).",
             "occupiedStrategy": "Khách quan sát quầy pha mở, hương cafe rang xay và nếm thử cold brew theo mùa.",
@@ -987,7 +987,7 @@
           ],
           "cxRole": "positive-ending",
           "emotion": 5,
-          "peakEndTag": "✓ Kết thúc: Ra về nhẹ nhàng",
+          "peakEndTag": "Ra về nhẹ nhàng",
           "emotionNote": "Dắt xe sẵn hướng đi, trao lại trải nghiệm tích cực để đọng lại ký ức đẹp cuối hành trình.",
           "waitDesign": {
             "preProcessAck": "Quầy trả khay 1 bước không cần chờ dọn; Bảo vệ nhận thẻ xe và dắt xe ra lối thoáng ngay."
@@ -1364,7 +1364,7 @@
       "cxScorecard": [
         {
           "metric": "Tỷ lệ hoàn thành đơn không bỏ hàng (Completion Rate)",
-          "category": "GOV.UK Core KPI",
+          "category": "KPI Cốt lõi",
           "baseline": "88%",
           "target": ">= 97%",
           "cadence": "Hàng tuần",
@@ -1372,7 +1372,7 @@
         },
         {
           "metric": "Hài lòng khách hàng (CSAT)",
-          "category": "GOV.UK Core KPI",
+          "category": "KPI Cốt lõi",
           "baseline": "4.4 / 5",
           "target": ">= 4.8 / 5",
           "cadence": "Hàng tuần",
@@ -1380,7 +1380,7 @@
         },
         {
           "metric": "Chi phí vận hành trên mỗi đơn (Cost / Transaction)",
-          "category": "GOV.UK Core KPI",
+          "category": "KPI Cốt lõi",
           "baseline": "14,200đ",
           "target": "<= 12,800đ",
           "cadence": "Hàng tháng",
@@ -1388,7 +1388,7 @@
         },
         {
           "metric": "Tỷ lệ sử dụng kênh số / VietQR & Pre-order (Digital Take-up)",
-          "category": "GOV.UK Core KPI",
+          "category": "KPI Cốt lõi",
           "baseline": "64%",
           "target": ">= 85%",
           "cadence": "Hàng tuần",
@@ -1437,7 +1437,7 @@
     },
     "en": {
       "title": "Service Blueprint — Vietnamese Urban Coffee Shop",
-      "subtitle": "To-Be Best-CX Context: Urban Vietnamese coffee shop serving Dine-in & Take-away engineered around a clear Experience Promise, low-effort Hygiene stages + 2 Signature Peaks + Warm Ending, closed-loop S3/S5 bottleneck integration, and empowered frontline recovery playbooks.",
+      "subtitle": "Urban Vietnamese coffee shop serving Dine-in & Take-away across morning, lunch, and evening rush windows.",
       "businessModel": "Counter-Service (Dine-in & Take-away)",
       "location": "Vietnam (Major Urban Area)",
       "offPeakLabel": "Off-peak",
@@ -1448,26 +1448,26 @@
       "kpis": [
         {
           "label": "Blueprint Structure",
-          "valueOffPeak": "7 Stages • 9 Lanes",
-          "valuePeak": "7 Stages • 9 Lanes",
+          "valueOffPeak": "7 Stages • 10 Lanes",
+          "valuePeak": "7 Stages • 10 Lanes",
           "accent": "default"
         },
         {
-          "label": "Take-away (Total)",
+          "label": "Take-away (On-site)",
           "valueOffPeak": "6 – 11 min",
           "valuePeak": "16 – 30 min",
           "accent": "dynamic"
         },
         {
-          "label": "Dine-in (Total)",
-          "valueOffPeak": "55 – 190 min",
-          "valuePeak": "65 – 155 min",
+          "label": "Dine-in (S1–S7)",
+          "valueOffPeak": "54 – 198 min",
+          "valuePeak": "66 – 161 min",
           "accent": "default"
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "7 Roles • 33 Items",
-          "valuePeak": "7 Roles • 33 Items",
+          "valueOffPeak": "6 Roles • 33 Items",
+          "valuePeak": "6 Roles • 33 Items",
           "accent": "default"
         }
       ],
@@ -1717,7 +1717,7 @@
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
-          "peakEndTag": "★ Peak #1: Umbrella & Warm Valet",
+          "peakEndTag": "Umbrella & Warm Valet",
           "emotionNote": "Pre-process curb anxiety vanishes when Security greets and shades guests within 5 seconds.",
           "waitDesign": {
             "preProcessAck": "Security greets guest and issues parking ticket within <= 5s of curb arrival.",
@@ -1797,7 +1797,7 @@
               "text": "Read back full order & total amount to confirm accuracy."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 4 (To-Be)",
               "actor": "Cashier",
               "text": "Line-bust >5 guest queues via mobile tablet & highlight <60s Express Cold Brew lane."
             }
@@ -1814,7 +1814,7 @@
               "text": "Open secondary POS or deploy queue-busting tablet when queue exceeds 5 guests."
             },
             {
-              "step": "Step 2 (To-Be)",
+              "step": "Step 3 (To-Be)",
               "actor": "Shift Manager",
               "text": "Monitor POS par-level alerts to hide or swap low-stock SKUs on menu board before sellout."
             }
@@ -2089,7 +2089,7 @@
               "text": "Proactively help carry trays for large groups, elderly guests, or parents with kids."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 4 (To-Be)",
               "actor": "Barista",
               "text": "Split hot vs. cold Barista stations during rush, surface live ETA, and deliver personalized handoff."
             }
@@ -2116,7 +2116,7 @@
               "text": "Refill bar ice bin, restock cups/lids/straws, and prep fresh topping batches."
             },
             {
-              "step": "Step 3 (To-Be)",
+              "step": "Step 5 (To-Be)",
               "actor": "System",
               "text": "Throttle concurrent Delivery App tickets during in-store peaks & pre-batch Cold Brew pitchers."
             }
@@ -2127,7 +2127,7 @@
               "text": "Auto cup-label printer, standardized recipe SOPs, RO water filtration, morning prep & shelf-life labeling."
             }
           ],
-          "failPoint": "Biggest bottleneck: In-store orders collide with 10–15 GrabFood/ShopeeFood delivery orders at peak, pushing waits to 12–15+ min.",
+          "failPoint": "Biggest bottleneck: In-store orders collide with 10–15 GrabFood / ShopeeFood delivery orders at peak, pushing waits to 12–15+ min.",
           "mitigation": "Split 2 Baristas at peak (hot/espresso vs. cold/tea) or separate delivery queue; pre-batch phin coffee & tea bases.",
           "inventoryMapping": [
             {
@@ -2164,7 +2164,7 @@
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
-          "peakEndTag": "★ Peak #2: Live Craft & Honest ETA",
+          "peakEndTag": "Live Craft & Honest ETA",
           "emotionNote": "Open espresso/cold-brew craft + clear ETA turns pickup wait into sensory theater.",
           "waitDesign": {
             "preProcessAck": "Pager and POS screen confirm active queue position within <2s of payment.",
@@ -2421,7 +2421,7 @@
           ],
           "cxRole": "positive-ending",
           "emotion": 5,
-          "peakEndTag": "✓ Ending: Effortless Exit",
+          "peakEndTag": "Effortless Exit",
           "emotionNote": "Turned-around bike and genuine goodbye lock in a positive final memory.",
           "waitDesign": {
             "preProcessAck": "Single drop tray + Security retrieves & turns motorbike ready for exit <= 30s."
@@ -2798,7 +2798,7 @@
       "cxScorecard": [
         {
           "metric": "End-to-End Order Completion Rate (No Queue Abandon)",
-          "category": "GOV.UK Core KPI",
+          "category": "Core Service KPI",
           "baseline": "88%",
           "target": ">= 97%",
           "cadence": "Weekly",
@@ -2806,7 +2806,7 @@
         },
         {
           "metric": "User Satisfaction (CSAT)",
-          "category": "GOV.UK Core KPI",
+          "category": "Core Service KPI",
           "baseline": "4.4 / 5",
           "target": ">= 4.8 / 5",
           "cadence": "Weekly",
@@ -2814,7 +2814,7 @@
         },
         {
           "metric": "Operational Cost per Transaction",
-          "category": "GOV.UK Core KPI",
+          "category": "Core Service KPI",
           "baseline": "$0.58",
           "target": "<= $0.52",
           "cadence": "Monthly",
@@ -2822,7 +2822,7 @@
         },
         {
           "metric": "Digital Take-up (VietQR + Express Pre-order)",
-          "category": "GOV.UK Core KPI",
+          "category": "Core Service KPI",
           "baseline": "64%",
           "target": ">= 85%",
           "cadence": "Weekly",
