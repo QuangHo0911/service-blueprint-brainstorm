@@ -32,8 +32,8 @@
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "6 Vai trò • 153 Mục",
-          "valuePeak": "6 Vai trò • 153 Mục",
+          "valueOffPeak": "6 Vai trò • 161 Mục",
+          "valuePeak": "6 Vai trò • 161 Mục",
           "accent": "default"
         }
       ],
@@ -350,7 +350,7 @@
                 },
                 {
                   "num": 2,
-                  "text": "Báo nhanh nhu cầu Tại quán hay Mang đi, kiểm tra rút chìa khóa xe, cất nón bảo hiểm/tư trang (cất áo mưa ướt & lau khô bằng khăn giấy nếu trời mưa) và nhận thẻ giữ xe."
+                  "text": "Báo nhanh đi chung hay đi riêng và nhu cầu Tại quán hay Mang đi, kiểm tra rút chìa khóa xe, cất nón bảo hiểm/tư trang (cất áo mưa ướt & lau khô bằng khăn giấy nếu trời mưa) và nhận thẻ giữ xe."
                 },
                 {
                   "num": 3,
@@ -363,7 +363,7 @@
             {
               "step": "Step 1",
               "actor": "Bảo vệ",
-              "text": "Ra hiệu đón trong <= 5s và hỏi nhanh khách dùng tại quán hay mang đi để hướng dẫn dừng đúng làn (làn ngoài cho khách Take-away vội, làn trong cho khách ngồi lâu)."
+              "text": "Ra hiệu đón trong <= 5s và hỏi theo quy trình 2 bước: (1) Hỏi phân loại đi chung nhóm hay đi riêng (nếu đi nhóm 4–6 xe chỉ hỏi đại diện 1 lần & gom đậu liền kề) → (2) Hỏi dùng tại quán hay mang đi để hướng dẫn dừng đúng làn (làn ngoài Take-away, làn trong Dine-in)."
             },
             {
               "step": "Step 2",
@@ -385,7 +385,7 @@
             {
               "step": "Step 2",
               "actor": "Bảo vệ",
-              "text": "Chủ động kích hoạt & điều phối sang bãi gửi xe liên kết dự phòng khi bãi chính gần đầy (~85–90% công suất), báo bộ đàm sang bãi đối tác, phát phiếu/tem gửi xe miễn phí & chỉ hướng cho khách."
+              "text": "Chủ động hướng dẫn khách gửi xe bên bãi gửi xe liên kết đối tác (cách 40m) khi bãi chính gần đầy (~85–90% công suất), báo bộ đàm sang bãi đối tác, phát phiếu/tem gửi xe miễn phí & chỉ hướng rõ ràng."
             },
             {
               "step": "Step 3",
@@ -399,12 +399,12 @@
               "text": "Camera an ninh bãi xe, hợp đồng bãi xe liên kết dự phòng, bộ đàm nội bộ."
             }
           ],
-          "failPoint": "Giờ cao điểm nhiều xe hoặc nhóm 4–6 xe tấp vào cùng lúc khiến bảo vệ không kịp hỏi phân luồng Take-away/Dine-in hoặc kích hoạt bãi đối tác trễ làm kẹt lề đường; khách vội dễ quên rút chìa khóa xe; mưa tạt ngang gây trơn trượt ngay cửa nếu thiếu thảm chống trượt & khăn giấy lau khô; hoặc thiếu chỉ dẫn nhanh sang bãi ô tô đối tác và bảo vệ thái độ gắt gỏng làm khách bỏ đi ngay từ cổng.",
-          "mitigation": "Dựng khung mái che cứng mờ cố định che nắng mưa toàn bãi; hỏi nhanh Tại quán/Mang đi & kiểm tra nhắc rút chìa khóa ngay tại cổng; bảo vệ chủ động kích hoạt bãi đối tác từ ngưỡng 85–90% sức chứa; bố trí thảm chống trượt, kệ áo mưa, hộp khăn giấy khô, thùng rác ngay cửa và 2–3 ô lớn dự phòng.",
+          "failPoint": "4 nhóm rủi ro tại cổng: ùn ứ phân luồng giờ cao điểm/nhóm đông, thiếu bảng chỉ dẫn bãi ô tô đối tác, thái độ bảo vệ gắt gỏng và quên chìa khóa/quá tải thảm & khăn giấy khi mưa lớn.",
+          "mitigation": "Quy trình hỏi 2 bước (đi chung/riêng → tại quán/mang đi), bảng hướng dẫn sang bãi ô tô đối tác dễ thấy ngay từ đường, hướng dẫn gửi xe bên bãi đối tác từ ngưỡng 85–90%, khung mái che cứng mờ cố định và bổ sung định kỳ thảm chống trượt/khăn giấy khô.",
           "inventoryMapping": [
             {
               "actor": "Bảo vệ",
-              "action": "Điều phối, nhận giữ xe máy & kích hoạt bãi đối tác",
+              "action": "Điều phối, nhận giữ xe máy & hướng dẫn gửi xe bên bãi đối tác",
               "items": [
                 "Biển báo bãi giữ xe máy miễn phí / bãi ô tô đối tác 40m",
                 "Thẻ giữ xe nhựa cứng / vé giấy",
@@ -462,18 +462,64 @@
           "peakEndTag": "Đỉnh #1 • Đón tiếp cá nhân hóa",
           "emotionNote": "Đón tiếp trong 5 giây đầu, hỏi nhanh phân luồng Take-away/Dine-in, nhắc rút chìa khóa xe, đậu xe mát mẻ khô ráo dưới mái che cứng mờ và có sẵn khăn giấy khô khi trời mưa tạo ấn tượng chu đáo ngay từ cổng.",
           "waitDesign": {
-            "preProcessAck": "Bảo vệ chào, hỏi nhanh Tại quán/Mang đi & phát thẻ xe ngay <= 5 giây khi khách vừa tấp vào dưới mái che.",
+            "preProcessAck": "Bảo vệ chào và hỏi 2 bước (đi chung/riêng → tại quán/mang đi) + phát thẻ xe ngay <= 5 giây dưới mái che.",
             "occupiedStrategy": "Đậu xe gọn dưới khung mái che cứng mờ (không lo nắng gắt hay mưa ướt), cất áo mưa & lau khô tay bằng khăn giấy ngay trước cửa.",
-            "explanationCopy": "Khi bãi chính đạt 85–90% hoặc khách đi ô tô, bảo vệ chủ động chỉ ngay bãi đối tác cách 40m kèm phiếu miễn phí.",
+            "explanationCopy": "Khi bãi chính đạt 85–90% hoặc khách đi ô tô, bảng hướng dẫn & bảo vệ chỉ ngay sang bãi đối tác cách 40m kèm phiếu miễn phí.",
             "completionFeedback": "Nhắc rút chìa khóa an toàn, trao thẻ xe, mở cửa chào và hướng dẫn thẳng vào quầy Order."
           },
           "recoveryPlaybook": {
             "trigger": "Bãi xe tràn vào giờ cao điểm, mưa tạt ngang làm ướt sảnh cửa hoặc khách quên rút chìa khóa/cần hỗ trợ khẩn.",
             "owner": "Bảo vệ",
             "sla": "<= 30 giây tại cổng",
-            "action": "Chủ động điều phối xe ngồi lâu sang bãi đối tác kèm phiếu miễn phí, giữ làn ngoài sát mái che cho Take-away, đưa khăn giấy khô lau mưa và báo bộ đàm Quản lý ca nếu phát sinh sự cố đặc biệt.",
+            "action": "Ưu tiên giữ làn ngoài sát mái che cho Take-away, hướng dẫn xe ngồi lâu sang bãi đối tác kèm phiếu miễn phí, đưa khăn giấy khô lau mưa và báo bộ đàm Quản lý ca nếu phát sinh sự cố đặc biệt.",
             "compensation": "Phát phiếu gửi xe miễn phí bãi đối tác + khăn giấy khô tại sảnh; Quản lý ca hỗ trợ ưu tiên nhận món nhanh nếu khách bị ướt mưa nặng."
-          }
+          },
+          "failPointsList": [
+            {
+              "title": "Ùn ứ & rối phân luồng giờ cao điểm (nhiều xe / nhóm 4–6 xe)",
+              "failPoint": "Giờ cao điểm nhiều xe hoặc nhóm 4–6 xe tấp vào cùng lúc khiến bảo vệ không kịp hỏi phân luồng hoặc hướng dẫn gửi xe bên bãi đối tác trễ, làm kẹt lề đường.",
+              "mitigation": "Áp dụng quy trình hỏi 2 bước tuần tự: (1) Đi chung hay đi riêng? → (2) Dùng tại quán hay mang đi?; chủ động hướng dẫn gửi xe bên bãi đối tác từ ngưỡng bãi chính đạt ~85–90%.",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 30 giây tại cổng",
+                "action": "Ưu tiên giữ làn ngoài sát mái che cho khách Take-away, hướng dẫn xe ngồi lâu sang bãi đối tác cách 40m kèm phát phiếu gửi xe miễn phí; báo bộ đàm Quản lý ca nếu cả 2 bãi đều đầy.",
+                "compensation": "Phát phiếu gửi xe miễn phí tại bãi đối tác."
+              }
+            },
+            {
+              "title": "Khách đi ô tô không thấy lối sang bãi đối tác",
+              "failPoint": "Thiếu chỉ dẫn rõ ràng ngay ngoài cổng khiến khách đi ô tô loay hoay chặn lề đường rồi bỏ đi.",
+              "mitigation": "Chuẩn bị và đặt bảng hướng dẫn sang bãi ô tô đối tác (mũi tên chỉ hướng, cách 40m, miễn phí) ở vị trí dễ nhìn thấy ngay từ ngoài đường.",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 15 giây tại cổng",
+                "action": "Chủ động ra tiếp cận trực tiếp, chỉ hướng sang bãi ô tô đối tác cách 40m kèm phát phiếu gửi xe miễn phí và che ô hỗ trợ nếu trời mưa.",
+                "compensation": "Phát phiếu gửi xe miễn phí bãi đối tác + hỗ trợ che ô đưa vào cửa khi mưa."
+              }
+            },
+            {
+              "title": "Thái độ bảo vệ gắt gỏng giờ cao điểm",
+              "failPoint": "Áp lực dắt và xếp xe đông giờ cao điểm khiến bảo vệ ra hiệu/nói chuyện cọc cằn làm khách mất thiện cảm và bỏ đi ngay từ cổng.",
+              "mitigation": "Chuẩn hóa câu chào & câu hỏi 2 bước ngắn gọn, phân làn Take-away/Dine-in giảm áp lực dắt xe, bố trí luân phiên nghỉ giữa khung cao điểm.",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 60 giây khi nhận phản ánh",
+                "action": "Trực tiếp ra xin lỗi khách ngay tại sảnh/bàn, tiếp nhận góp ý và xử lý nhắc nhở nhân sự ngay sau ca.",
+                "compensation": "Ưu tiên pha chế nhanh cho đơn hiện tại hoặc tặng mã ưu đãi lần ghé sau."
+              }
+            },
+            {
+              "title": "Quên chìa khóa xe / Thảm & khăn giấy quá tải lúc mưa lớn",
+              "failPoint": "Khách vội quên rút chìa khóa hoặc quên tắt smartkey (bảo vệ đông quá lỡ bỏ sót bước liếc kiểm tra); mưa lớn tạt ngang làm thảm chống trượt sũng nước hoặc hộp khăn giấy hết giữa ca gây trơn trượt.",
+              "mitigation": "Duy trì bước kiểm tra nhanh ổ khóa xe ở Step 2 trước khi khách vào cửa; kiểm tra thay thảm chống trượt và châm hộp khăn giấy khô định kỳ trong ngày mưa.",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 2 phút tại sảnh cửa",
+                "action": "Cất giữ chìa khóa an toàn tại bốt & báo bộ đàm Thu ngân tìm chủ xe theo biển số; lau khô sàn/thay thảm dự phòng và châm ngay hộp khăn giấy mới.",
+                "compensation": "Trao lại chìa khóa tận tay khách kèm lời nhắc an toàn; Quản lý ca hỗ trợ ưu tiên ra món nếu khách bị ướt mưa nặng."
+              }
+            }
+          ]
         },
         {
           "id": 3,
@@ -490,12 +536,13 @@
           "physicalEvidence": [
             "Không gian hàng chờ (Queue)",
             "Quầy thu ngân",
-            "Menu bảng treo & Menu bàn",
+            "Menu bảng treo & Menu bàn (có tag Best-seller / Dairy-free / Dị ứng)",
+            "Bảng tra cứu thành phần & dị ứng tại quầy",
             "Tủ mát trưng bày bánh ngọt"
           ],
           "digitalEvidence": [
-            "Màn hình phụ POS hiển thị đơn đang nhập",
-            "QR Menu điện tử (nếu có)"
+            "Màn hình phụ POS hiển thị đơn & ghi chú dị ứng đang nhập",
+            "Standee QR Menu điện tử tại quầy"
           ],
           "customerFlows": [
             {
@@ -505,19 +552,19 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Xếp hàng tại quầy, đọc menu bảng treo / menu cầm tay và xem tủ bánh."
+                  "text": "Xếp hàng tại quầy, đọc menu bảng treo / menu cầm tay / QR Menu và xem tủ bánh."
                 },
                 {
                   "num": 2,
-                  "text": "Hỏi thu ngân tư vấn món best-seller / ít ngọt / không caffeine (nếu cần)."
+                  "text": "Hỏi thu ngân tư vấn món best-seller, ít ngọt, không caffeine, đồ uống dairy-free (sữa hạt) hoặc kiểm tra thành phần dị ứng (sữa bò, các loại hạt, gluten trong bánh...) nếu cần."
                 },
                 {
                   "num": 3,
-                  "text": "Đọc đơn (món, size, mức đường/đá, bánh kèm) và báo Tại chỗ hay Mang đi."
+                  "text": "Chọn món và trả lời nhanh các tùy chỉnh (size, Tại chỗ hay Mang đi, mức đường/đá, đổi sữa hạt/lưu ý dị ứng, bánh kèm có hâm nóng hay không)."
                 },
                 {
                   "num": 4,
-                  "text": "Kiểm tra lại danh sách món & ghi chú trên màn hình phụ POS để xác nhận."
+                  "text": "Kiểm tra lại danh sách món, mức đường/đá & ghi chú dị ứng trên màn hình phụ POS để xác nhận."
                 }
               ]
             }
@@ -526,22 +573,22 @@
             {
               "step": "Step 1",
               "actor": "Thu ngân",
-              "text": "Chào ngắn gọn trong <= 10s, hỗ trợ tư vấn nhanh nếu khách hỏi (không ép upsell làm mất thời gian)."
+              "text": "Chào ngắn gọn trong <= 10s, hỗ trợ tư vấn nhanh theo nhu cầu (best-seller, ít ngọt, không caffeine, đồ uống dairy-free / sữa hạt — không ép upsell làm mất thời gian)."
             },
             {
               "step": "Step 2",
               "actor": "Thu ngân",
-              "text": "Nhập nhanh đơn & modifier (đường/đá/Tại chỗ hay Mang đi) lên POS để màn hình phụ hiển thị tức thì (<= 1s)."
+              "text": "Hỏi chốt đơn theo trình tự 3 bước gọn: (1) Size & Dùng tại chỗ hay Mang đi → (2) Mức đường / mức đá → (3) Nhu cầu đổi sữa hạt (dairy-free) & lưu ý dị ứng (sữa bò, hạt, gluten...); tra cứu Allergen Sheet nếu khách hỏi và nhập toàn bộ modifier + tag cảnh báo dị ứng lên POS để màn hình phụ hiển thị tức thì (<= 1s)."
             },
             {
               "step": "Step 3",
               "actor": "Thu ngân",
-              "text": "Xác nhận gọn tổng món + tổng tiền; ghi chú nhanh nhu cầu chỗ ngồi (nếu khách báo ngồi sân ngoài trời) để không phải hỏi lại."
+              "text": "Xác nhận gọn tổng món, ghi chú đường/đá/dị ứng (và có hâm nóng bánh kèm hay không) + tổng tiền cùng khách trên màn hình phụ POS."
             },
             {
               "step": "Step 4 (To-Be)",
               "actor": "Thu ngân",
-              "text": "Khi hàng > 5 khách, bật Tablet nhận đơn dọc hàng & gợi ý làn Express Cold Brew rót sẵn < 60s cho khách vội."
+              "text": "Khi hàng > 5 khách, bật Tablet nhận đơn dọc hàng, báo rõ ETA thực tế và gợi ý các món pha nhanh < 60 giây (Cold Brew / Cà phê sữa đá cốt phin / Trà ủ sẵn) cho khách đang vội."
             }
           ],
           "backstageSteps": [
@@ -567,15 +614,17 @@
               "text": "Phần mềm POS (iPOS / KiotViet / Sapo) cấu hình sẵn modifier (đường/đá/topping) & combo upsell."
             }
           ],
-          "failPoint": "Hàng chờ dồn ứ giờ sáng (7h30–9h) vì khách phân vân lâu; hoặc thu ngân nhập sai ghi chú ít đá/mang đi khiến phải làm lại.",
-          "mitigation": "Thiết kế menu có tag Best-seller/Signature rõ ràng; bật màn hình phụ cho khách tự kiểm tra lại đơn trước khi bấm thanh toán.",
+          "failPoint": "5 nhóm rủi ro tại quầy Order: ùn ứ hàng chờ sáng, nhập sai modifier đường/đá/mang đi, bỏ sót/tư vấn sai dị ứng & dairy-free, nhận đơn xong mới báo hết món (86-list) và lỗi POS/tủ bánh.",
+          "mitigation": "Menu gắn tag trực quan (Best-seller/Dairy-free/Dị ứng), quy trình hỏi chốt 3 bước + kiểm tra trên màn hình phụ POS, trang bị Allergen Sheet, đồng bộ 86-list sớm từ Barista và dự phòng Tablet 4G nhận đơn dọc hàng.",
           "inventoryMapping": [
             {
               "actor": "Thu ngân",
-              "action": "Tư vấn & trưng bày sản phẩm",
+              "action": "Tư vấn, tra cứu dị ứng & trưng bày sản phẩm",
               "items": [
                 "Menu bảng đèn treo tường",
                 "Menu cầm tay để bàn",
+                "Standee/Bảng QR Menu điện tử tại quầy",
+                "Bảng tra cứu thành phần / dị ứng (Allergen Sheet)",
                 "Tủ mát kính trưng bày bánh",
                 "Kẹp gắp bánh",
                 "Khay trưng bày bánh",
@@ -584,6 +633,8 @@
               "catalogIds": [
                 "inv-42",
                 "inv-43",
+                "inv-156",
+                "inv-154",
                 "inv-44",
                 "inv-45",
                 "inv-46",
@@ -607,6 +658,32 @@
               ]
             },
             {
+              "actor": "Barista",
+              "action": "Báo sớm danh sách món sắp hết nguyên liệu (86-list)",
+              "items": [
+                "Bộ đàm liên lạc nội bộ",
+                "Phần mềm POS (cấu hình sẵn công thức / modifier)"
+              ],
+              "catalogIds": [
+                "inv-41",
+                "inv-50"
+              ]
+            },
+            {
+              "actor": "Quản lý ca",
+              "action": "Mở POS phụ dọc hàng & giám sát ngưỡng tồn Par-level",
+              "items": [
+                "Laptop / iPad / Điện thoại công việc (bật thông báo)",
+                "Phần mềm POS (cấu hình sẵn công thức / modifier)",
+                "Tablet nhận đơn dọc hàng giờ cao điểm"
+              ],
+              "catalogIds": [
+                "inv-21",
+                "inv-50",
+                "inv-51"
+              ]
+            },
+            {
               "actor": "Hệ thống",
               "action": "Đồng bộ tồn kho nguyên liệu & ẩn món tạm hết",
               "items": [
@@ -622,17 +699,73 @@
           "peakEndTag": "Mức 3 • Order nhanh, ít sức",
           "emotionNote": "Giúp khách hoàn thành JTBD chọn & chốt món nhanh (<= 90s giờ thường, <= 3–5p cao điểm), không upsell rườm rà hay màu mè.",
           "waitDesign": {
-            "preProcessAck": "Thu ngân gật đầu chào trong <= 10s và phát menu cầm tay để khách chọn sẵn khi đứng hàng.",
-            "occupiedStrategy": "Xem tag Best-seller / Pha nhanh trên bảng treo trong lúc chờ tới lượt.",
-            "explanationCopy": "Giữ ngưỡng <= 90s giờ thường; cao điểm > 3 phút bật Tablet chốt đơn dọc hàng & báo ETA thật."
+            "preProcessAck": "Thu ngân gật đầu chào trong <= 10s và phát menu cầm tay để khách chọn sẵn (kèm tag Best-seller / Dairy-free) khi đứng hàng.",
+            "occupiedStrategy": "Xem tag Best-seller / Pha nhanh < 60s / Dairy-free trên bảng treo hoặc quét QR Menu trong lúc chờ tới lượt.",
+            "explanationCopy": "Giữ ngưỡng <= 90s giờ thường; cao điểm > 3 phút bật Tablet chốt đơn dọc hàng, báo ETA thật & gợi ý món pha nhanh < 60 giây."
           },
           "recoveryPlaybook": {
-            "trigger": "Khách xếp hàng > 3 phút hoặc món khách muốn đặt vừa hết giữa ca.",
+            "trigger": "Khách xếp hàng > 3 phút, món khách chọn vừa hết giữa ca hoặc phát sinh sai sót ghi chú dị ứng/đường đá.",
             "owner": "Thu ngân",
             "sla": "<= 45 giây tại quầy",
-            "action": "Chủ động tách đơn Express (Cold Brew / Trà ủ sẵn <60s) hoặc cầm Tablet chốt món ngay trong hàng.",
-            "compensation": "Tặng thử ngụm nhỏ (tasting cup) món thay thế tương đương hoặc nâng size miễn phí nếu khách phải đổi món do hết hàng."
-          }
+            "action": "Cầm Tablet chốt món dọc hàng & gợi ý món pha nhanh < 60s (Cold Brew / Cốt phin / Trà ủ sẵn); xin lỗi lịch sự & gợi ý món gu tương đương nếu hết món; sửa bill/báo Barista ưu tiên làm lại ngay nếu sai ghi chú.",
+            "compensation": "Xin lỗi lịch sự, ưu tiên làm lại đúng yêu cầu nếu sai đơn (không bắt xếp hàng lại)."
+          },
+          "failPointsList": [
+            {
+              "title": "Hàng chờ dồn ứ giờ cao điểm sáng (7h30–9h30)",
+              "failPoint": "Khách mới phân vân đọc menu lâu tại quầy hoặc hàng dài > 5 người khiến khách vội (dân văn phòng) bỏ hàng ra về.",
+              "mitigation": "Gắn tag trực quan Best-seller / Pha nhanh trên bảng menu treo & menu cầm tay; phát menu cầm tay và bật Tablet nhận đơn dọc hàng khi > 5 khách.",
+              "recovery": {
+                "owner": "Thu ngân",
+                "sla": "<= 45 giây tại hàng chờ",
+                "action": "Chủ động bước ra chốt đơn sớm bằng Tablet dọc hàng, báo rõ thời gian chờ dự kiến (ETA) và gợi ý các món pha nhanh < 60 giây (Cold Brew / Cà phê sữa đá cốt phin / Trà ủ sẵn) cho khách đang vội.",
+                "compensation": "Ưu tiên ra món pha nhanh < 60 giây ngay sau khi thanh toán."
+              }
+            },
+            {
+              "title": "Nhập sai modifier (đường / đá / size / Tại chỗ vs. Mang đi)",
+              "failPoint": "Thu ngân nghe nhầm hoặc quên hỏi mức đường/đá/tại chỗ hay mang đi khiến Barista pha sai và phải làm lại ở S5.",
+              "mitigation": "Áp dụng quy trình hỏi chốt 3 bước chuẩn và yêu cầu khách nhìn xác nhận trực tiếp trên màn hình phụ POS trước khi chốt thanh toán.",
+              "recovery": {
+                "owner": "Thu ngân",
+                "sla": "<= 30 giây tại quầy",
+                "action": "Cập nhật/điều chỉnh bill ngay trên POS nếu Barista chưa pha; nếu đã pha sai thì báo Barista ưu tiên làm lại ngay không bắt khách xếp hàng lại.",
+                "compensation": "Ưu tiên làm lại đúng yêu cầu, không bắt khách xếp hàng lại."
+              }
+            },
+            {
+              "title": "Bỏ sót hoặc tư vấn sai thông tin dị ứng / dairy-free",
+              "failPoint": "Thu ngân quên hỏi dị ứng hoặc đoán sai thành phần sữa bò/hạt/gluten trong đồ uống & bánh, gây rủi ro sức khỏe và mất uy tín quán.",
+              "mitigation": "Bắt buộc hỏi xác nhận nhu cầu dairy-free & dị ứng ở Step 2; tra cứu Bảng thành phần & dị ứng (Allergen Sheet) tại quầy; in nổi bật tag cảnh báo dị ứng lên tem ly cho Barista.",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 60 giây khi phát hiện",
+                "action": "Lập tức thu hồi món nếu có nguy cơ lẫn dị ứng nguyên, xin lỗi trực tiếp và yêu cầu Barista vệ sinh dụng cụ riêng pha lại ly an toàn 100%.",
+                "compensation": "Miễn phí ly/bánh thay thế an toàn + tặng voucher xin lỗi."
+              }
+            },
+            {
+              "title": "Nhận đơn xong mới báo hết món (86-list chậm)",
+              "failPoint": "Barista hoặc POS không cập nhật kịp món hết nguyên liệu khiến khách chọn xong, sắp trả tiền mới nghe báo hết món muốn uống.",
+              "mitigation": "Barista báo sớm 86-list qua bộ đàm/POS khi nguyên liệu chạm ngưỡng Par-level; Quản lý ca ẩn món hết đồng bộ trên POS, bảng menu & menu số trước khi hết hẳn.",
+              "recovery": {
+                "owner": "Thu ngân",
+                "sla": "<= 45 giây tại quầy",
+                "action": "Xin lỗi lịch sự, gọn gàng và gợi ý ngay 1–2 món có hương vị/gu tương đương đang có sẵn để khách chọn nhanh không làm chậm hàng chờ."
+              }
+            },
+            {
+              "title": "Lỗi máy POS / mất đồng bộ màn hình phụ hoặc tủ bánh mờ kính",
+              "failPoint": "Máy POS chính treo/lag làm ngưng toàn bộ hàng chờ; hoặc tủ bánh đọng sương mờ/hết kẹp gắp sạch làm khách ngại gọi kèm bánh.",
+              "mitigation": "Kiểm tra kết nối POS, màn hình phụ & Tablet 4G dự phòng đầu ca; lau kính tủ bánh & thay kẹp gắp sạch theo ca.",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 60 giây tại quầy",
+                "action": "Chuyển tức thì sang Tablet POS dự phòng chạy 4G để tiếp tục nhận đơn không làm ngắt quãng hàng chờ.",
+                "compensation": "Thông báo minh bạch thời gian chờ và ưu tiên xuất đơn ngay khi hệ thống đồng bộ."
+              }
+            }
+          ]
         },
         {
           "id": 4,
@@ -733,8 +866,8 @@
               "text": "Cổng thanh toán VietQR liên kết ngân hàng + Loa đọc số tiền; CRM tích điểm theo SĐT/Zalo; Trừ kho tự động (BOM)."
             }
           ],
-          "failPoint": "App ngân hàng lag / khách gửi ảnh chuyển khoản giả; thiếu tiền lẻ thối; thẻ rung hết pin hoặc khách tìm không thấy bàn có ổ cắm.",
-          "mitigation": "Dùng VietQR động tích hợp POS + Loa TingTing báo tiền vào tức thì; chuẩn bị định mức tiền lẻ đầu ca; sạc đầy đế thẻ rung liên tục.",
+          "failPoint": "5 nhóm rủi ro tại bước thanh toán & chọn chỗ: chuyển khoản/mPOS trễ mạng, ảnh chuyển khoản giả, thiếu tiền lẻ thối, thẻ rung hết pin/hết giấy bill K80 và hết bàn sạch/ổ cắm giờ cao điểm.",
+          "mitigation": "VietQR động tích hợp POS + Loa TingTing + 4G failover, quỹ tiền lẻ đầu ca, sạc thẻ rung liên tục & trữ sẵn cuộn K80, biển phân khu ngồi rõ ràng cùng Phục vụ dẫn bàn & ổ điện nối dài dự phòng.",
           "inventoryMapping": [
             {
               "actor": "Thu ngân",
@@ -814,7 +947,59 @@
             "sla": "<= 30 giây tại quầy",
             "action": "Chuyển tức thì sang POS 4G dự phòng / đối chiếu mã giao dịch 1 lần, không bắt khách chuyển lại 2 lần.",
             "compensation": "Đưa thẻ rung ngay để Barista pha song song trong lúc Quản lý ca kiểm tra đối soát hộ khách."
-          }
+          },
+          "failPointsList": [
+            {
+              "title": "App ngân hàng lag / chuyển khoản treo (> 10s) hoặc lỗi mPOS",
+              "failPoint": "Mạng ngân hàng hoặc kết nối POS bị trễ > 10s chưa báo loa TingTing, hoặc máy quẹt thẻ mPOS mất sóng làm dồn hàng chờ và khiến khách lo bị trừ tiền 2 lần.",
+              "mitigation": "Dùng VietQR động tích hợp POS + Loa TingTing báo tiền vào tức thì; sạc đầy mPOS hàng đêm và dự phòng SIM 4G failover cho POS.",
+              "recovery": {
+                "owner": "Thu ngân",
+                "sla": "<= 30 giây tại quầy",
+                "action": "Chuyển tức thì sang POS 4G dự phòng hoặc chụp đối chiếu mã giao dịch 1 lần — tuyệt đối không bắt khách chuyển lại 2 lần; trao thẻ rung để Barista pha song song trong lúc Quản lý ca kiểm tra đối soát hộ khách."
+              }
+            },
+            {
+              "title": "Rủi ro ảnh chụp màn hình chuyển khoản giả",
+              "failPoint": "Khách đưa ảnh chụp màn hình chuyển khoản giả/đã chỉnh sửa lúc quầy đông khiến thu ngân dễ duyệt nhầm gây thất thoát doanh thu.",
+              "mitigation": "Xác nhận thanh toán bắt buộc qua âm thanh Loa TingTing báo số tiền vào thực tế hoặc trạng thái Đã thanh toán tự động từ VietQR động trên POS (không chỉ nhìn ảnh màn hình điện thoại khách).",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 60 giây tại quầy",
+                "action": "Lịch sự mời khách đứng nép sang cạnh quầy để cùng kiểm tra đối soát sao kê ngân hàng trực tiếp, giữ thái độ bình tĩnh tôn trọng và không làm ùn hàng chờ phía sau."
+              }
+            },
+            {
+              "title": "Thiếu tiền lẻ thối khi khách trả tờ mệnh giá lớn",
+              "failPoint": "Két thu ngân hết tiền lẻ (1k–50k) giữa ca sáng/trưa khiến thu ngân phải chạy đi đổi, làm khựng hàng chờ thanh toán.",
+              "mitigation": "Chuẩn bị quỹ tiền lẻ định mức cố định đầu mỗi ngày và Quản lý ca chủ động châm bổ sung khi tồn tiền lẻ xuống thấp giữa ca.",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 45 giây tại quầy",
+                "action": "Bổ sung tiền lẻ ngay từ quỹ dự phòng tại két quản lý hoặc gợi ý khách quét VietQR nhanh nếu khách thuận tiện."
+              }
+            },
+            {
+              "title": "Thẻ rung (Pager) hết pin hoặc hết giấy in hóa đơn K80",
+              "failPoint": "Thẻ rung hết pin khiến khách không nhận được tín hiệu ra lấy nước; hoặc máy in bill hết giấy K80 giữa ca làm khách không thấy mật khẩu Wi-Fi in trên hóa đơn.",
+              "mitigation": "Cắm sạc đầy đế thẻ rung liên tục ngay sau khi thu hồi; luôn trữ sẵn 5–10 cuộn giấy in nhiệt K80 ngay ngăn dưới quầy.",
+              "recovery": {
+                "owner": "Thu ngân",
+                "sla": "<= 30 giây tại quầy",
+                "action": "Đổi ngay thẻ rung đầy pin khác (hoặc ghi tên/số bill để gọi trực tiếp nếu thiếu thẻ), thay cuộn giấy K80 dự phòng dưới quầy và đọc/chỉ pass Wi-Fi ngay cho khách."
+              }
+            },
+            {
+              "title": "Khách khó tìm bàn trống sạch, bàn có ổ cắm hoặc kết nối Wi-Fi",
+              "failPoint": "Giờ cao điểm quán đông khiến khách đi lòng vòng tìm chỗ ngồi, bàn gần ổ cắm cố định đã kín hoặc không vào được Wi-Fi ngay khi ngồi xuống.",
+              "mitigation": "Đặt biển phân khu rõ ràng (Làm việc / Nhóm / Hút thuốc ngoài trời), in sẵn pass Wi-Fi trên hóa đơn, dọn bàn < 2 phút và trang bị sẵn ổ điện nối dài 3–5m ở mỗi tầng.",
+              "recovery": {
+                "owner": "Phục vụ",
+                "sla": "<= 60 giây tại sảnh",
+                "action": "Chủ động dẫn khách đến bàn trống đã lau sạch phù hợp nhu cầu, mang ngay ổ điện nối dài 3–5m nếu bàn xa ổ cắm cố định và hỗ trợ kiểm tra kết nối Wi-Fi Mesh."
+              }
+            }
+          ]
         },
         {
           "id": 5,
@@ -833,6 +1018,7 @@
             "Quầy Pick-up & Quầy bar mở",
             "Gạt tàn sạch mang tận bàn (khách hút thuốc)",
             "Ổ điện nối dài di động 3–5m (khách laptop ngồi xa ổ)",
+            "Khay đựng nước uống sạch cho thú cưng (khách mang pet)",
             "Tem dán món trên ly & Khay phục vụ / Túi mang đi",
             "Quầy Condiment (ống hút, giấy, đường)"
           ],
@@ -845,7 +1031,7 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Ngồi chờ tại bàn (hoặc đứng đợi take-away) trong lúc quầy bar pha chế; bất ngờ được Phục vụ chủ động mang đúng vật dụng theo nhu cầu (gạt tàn sạch nếu ngồi hút thuốc ngoài trời; ổ điện nối dài nếu mở laptop xa ổ cắm)."
+                  "text": "Ngồi chờ tại bàn (hoặc đứng đợi take-away) trong lúc quầy bar pha chế; bất ngờ được Phục vụ chủ động mang đúng vật dụng theo nhu cầu (gạt tàn sạch nếu ngồi hút thuốc ngoài trời; ổ điện nối dài nếu mở laptop xa ổ cắm; khay đựng nước lọc sạch nếu dắt theo thú cưng)."
                 },
                 {
                   "num": 2,
@@ -864,7 +1050,7 @@
               "steps": [
                 {
                   "num": 4,
-                  "text": "Mang khay đồ uống & bánh quay lại bàn đã có sẵn nguồn điện / gạt tàn tiện nghi."
+                  "text": "Mang khay đồ uống & bánh quay lại bàn đã có sẵn nguồn điện / gạt tàn / khay nước cho thú cưng tiện nghi."
                 }
               ]
             },
@@ -884,7 +1070,7 @@
             {
               "step": "Step 1 (Delight)",
               "actor": "Phục vụ",
-              "text": "Quan sát chủ động trong lúc khách chờ nước (<= 60s): mang ngay gạt tàn sạch (có lót nước chống bay tro) cho khách hút thuốc ngoài trời; mang ổ điện nối dài 3–5m cắm gọn tận bàn cho khách mở laptop ngồi xa ổ cố định."
+              "text": "Quan sát chủ động trong lúc khách chờ nước (<= 60s): mang ngay gạt tàn sạch (có lót nước chống bay tro) cho khách hút thuốc ngoài trời; mang ổ điện nối dài 3–5m cắm gọn tận bàn cho khách mở laptop ngồi xa ổ cố định; và mang khay đựng nước lọc sạch đặt dưới chân bàn nếu khách dắt theo thú cưng (pet)."
             },
             {
               "step": "Step 2",
@@ -894,7 +1080,7 @@
             {
               "step": "Step 3",
               "actor": "Barista",
-              "text": "Thu lại thẻ rung, mỉm cười trao khay nước đúng gu (hoặc túi mang đi) kèm lời chúc ngắn; tách luồng 2 Barista (Nóng vs Lạnh) giờ cao điểm."
+              "text": "Thu lại thẻ rung, đối chiếu & đọc xác nhận đúng món, số lượng và ghi chú đặc biệt (đường/đá/dairy-free/dị ứng) so với bill, rồi mỉm cười trao khay nước đúng gu (hoặc túi mang đi) kèm lời chúc ngắn; tách luồng 2 Barista (Nóng vs Lạnh) giờ cao điểm."
             },
             {
               "step": "Step 4",
@@ -921,7 +1107,7 @@
             {
               "step": "Step 4 (Delight Prep)",
               "actor": "Phục vụ",
-              "text": "Luôn chuẩn bị sẵn khay gạt tàn đã rửa sạch & bộ ổ điện nối dài cuộn gọn (đã kiểm tra an toàn) tại trạm mỗi tầng để mang ra trong <= 60s; đồng thời châm đá viên, ly/nắp và topping cho quầy Bar."
+              "text": "Luôn chuẩn bị sẵn khay gạt tàn đã rửa sạch, bộ ổ điện nối dài cuộn gọn (đã kiểm tra an toàn) & khay đựng nước cho thú cưng (đã rửa riêng sạch sẽ) tại trạm mỗi tầng để mang ra trong <= 60s; đồng thời châm đá viên, ly/nắp và topping cho quầy Bar."
             },
             {
               "step": "Step 5 (To-Be)",
@@ -994,7 +1180,8 @@
                 "Tamper nén cà phê",
                 "Lò vi sóng / Lò nướng hâm bánh",
                 "Khăn lau bar phân màu",
-                "Tem dán hạn sử dụng (Date sticker)"
+                "Tem dán hạn sử dụng (Date sticker)",
+                "Bình ủ cà phê lạnh Cold Brew"
               ],
               "catalogIds": [
                 "inv-80",
@@ -1013,7 +1200,8 @@
                 "inv-93",
                 "inv-94",
                 "inv-95",
-                "inv-96"
+                "inv-96",
+                "inv-157"
               ]
             },
             {
@@ -1089,21 +1277,23 @@
               "action": "Cá nhân hóa tiện ích lúc chờ (Delight Kit)",
               "items": [
                 "Gạt tàn thuốc lá inox/gốm chống gió (khu ngoài trời)",
-                "Ổ điện nối dài di động 3–5m (chống quá tải)"
+                "Ổ điện nối dài di động 3–5m (chống quá tải)",
+                "Khay đựng nước uống cho thú cưng (pet)"
               ],
               "catalogIds": [
                 "inv-119",
-                "inv-120"
+                "inv-120",
+                "inv-158"
               ]
             }
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
           "peakEndTag": "Đỉnh #2 • Cá nhân hóa lúc chờ & Craft",
-          "emotionNote": "Chủ động mang gạt tàn cho khách hút thuốc và ổ điện nối dài cho khách laptop ngồi xa ngay trong lúc chờ nước, cộng hưởng cùng ly đồ uống chuẩn gu.",
+          "emotionNote": "Chủ động mang gạt tàn cho khách hút thuốc, ổ điện nối dài cho khách laptop ngồi xa và khay nước sạch cho khách dắt thú cưng ngay trong lúc chờ nước, cộng hưởng cùng ly đồ uống chuẩn gu được đối chiếu đúng bill.",
           "waitDesign": {
             "preProcessAck": "Thẻ rung & màn hình POS hiển thị số thứ tự trong <= 2s sau thanh toán.",
-            "occupiedStrategy": "Biến 3–5 phút chờ thành bất ngờ tích cực: chủ động mang gạt tàn (khách hút thuốc), ổ điện nối dài (khách laptop ngồi xa), hoặc xem quầy Bar pha chế mở.",
+            "occupiedStrategy": "Biến 3–5 phút chờ thành bất ngờ tích cực: chủ động mang gạt tàn (khách hút thuốc), ổ điện nối dài (khách laptop ngồi xa), khay đựng nước cho thú cưng (khách mang pet), hoặc xem quầy Bar pha chế mở.",
             "explanationCopy": "Giờ thường 3–5 phút; nếu cao điểm dự kiến > 5–7 phút bắt buộc báo trước ETA rõ ràng.",
             "completionFeedback": "Thẻ rung + đèn chớp đồng thời Barista chào thân thiện khi trao đúng ly vừa hoàn thiện."
           },
@@ -1111,7 +1301,7 @@
             "trigger": "Pha sai độ ngọt/đá, tràn nắp take-away hoặc chờ quá 8 phút giờ cao điểm.",
             "owner": "Barista",
             "sla": "<= 60 giây tại quầy trả món",
-            "action": "Xin lỗi trực tiếp 1 chạm, pha lại ngay ưu tiên hàng đầu không bắt khách quay lại xếp hàng thu ngân.",
+            "action": "Barista trực tiếp xin lỗi tại quầy trả món và ưu tiên pha lại ly mới ngay lập tức (nhảy lên đầu hàng máy pha), không bắt khách quay lại xếp hàng ở quầy thu ngân để hủy/in lại bill; sau đó nội bộ tự ghi nhận hao hụt với Thu ngân.",
             "compensation": "Pha lại ly mới 100% + tặng 1 bánh quy / topping hoặc voucher 20% lần sau do Barista trao tận tay."
           }
         },
@@ -1174,7 +1364,7 @@
             {
               "step": "Step 1",
               "actor": "Phục vụ",
-              "text": "Đi tuần không gian định kỳ, châm trà đá miễn phí, thay gạt tàn sạch (nếu đầy ở khu ngoài trời) & xin phép thu dọn ly rỗng/giấy rác."
+              "text": "Đi tuần không gian định kỳ, châm trà đá miễn phí, châm thêm nước cho khay thú cưng nếu cạn, thay gạt tàn sạch (nếu đầy ở khu ngoài trời) & xin phép thu dọn ly rỗng/giấy rác."
             },
             {
               "step": "Step 2",
@@ -1220,7 +1410,8 @@
                 "Bình xịt cồn lau bàn",
                 "Khăn lau bàn chuyên dụng",
                 "Thùng rác phân loại trong quán",
-                "Túi rác lớn trong quán"
+                "Túi rác lớn trong quán",
+                "Khay đựng nước uống cho thú cưng (pet)"
               ],
               "catalogIds": [
                 "inv-78",
@@ -1231,7 +1422,8 @@
                 "inv-124",
                 "inv-125",
                 "inv-126",
-                "inv-127"
+                "inv-127",
+                "inv-158"
               ]
             },
             {
@@ -1288,7 +1480,7 @@
           "cxRole": "hygiene",
           "emotion": 4,
           "peakEndTag": "Mức 4 • Ngồi lâu an tâm, ổn định",
-          "emotionNote": "Không gian mát, Wi-Fi Mesh ổn định, ổ điện/gạt tàn luôn sẵn sàng và WC sạch định kỳ giúp khách ngồi trọn buổi thoải mái, không bị gián đoạn.",
+          "emotionNote": "Không gian mát, Wi-Fi Mesh ổn định, ổ điện/gạt tàn/khay nước thú cưng luôn sẵn sàng và WC sạch định kỳ giúp khách ngồi trọn buổi thoải mái, không bị gián đoạn.",
           "waitDesign": {
             "occupiedStrategy": "Tự phục vụ nước lọc/trà đá mát, Wi-Fi Mesh 1 chạm ổn định & chủ động thay gạt tàn/dọn bàn kín đáo không làm phiền."
           },
@@ -1307,15 +1499,17 @@
           "en": "Departure & Post-service",
           "goal": "Lấy xe nhanh chóng không phải chờ lâu; cảm thấy hài lòng và có động lực quay lại lần sau.",
           "timeOffPeak": "1 – 2 phút",
-          "timePeak": "3 – 6 phút",
+          "timePeak": "2 – 3 phút",
           "maxOff": 2,
-          "maxPeak": 6,
+          "maxPeak": 3,
           "isStayPhase": false,
           "isBottleneck": false,
           "physicalEvidence": [
             "Cửa ra vào",
             "Quầy tự thu gom ly (nếu có)",
-            "Bãi giữ xe & Thẻ xe trả lại"
+            "Bãi giữ xe & Thẻ xe trả lại",
+            "Khăn lau hạ nhiệt / lau mưa yên xe, tay lái & gương",
+            "Gậy & áo phản quang hỗ trợ giao thông buổi tối"
           ],
           "digitalEvidence": [
             "Tin nhắn cảm ơn & điểm tích lũy Zalo OA",
@@ -1330,11 +1524,11 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Thu dọn laptop/tư trang, rời bàn (mang khay ra quầy thu gom nếu có) và đi ra cửa."
+                  "text": "Thu dọn laptop/tư trang, rời bàn (mang khay ra quầy thu gom nếu có); báo nhanh mẫu xe/biển số cho Phục vụ (nếu có gửi xe) để báo bộ đàm lấy xe trước, rồi đi ra cửa."
                 },
                 {
                   "num": 2,
-                  "text": "Đưa thẻ giữ xe cho bảo vệ, nhận xe máy và di chuyển rời quán."
+                  "text": "Đưa thẻ giữ xe cho bảo vệ, báo hướng di chuyển (trái/phải), nhận xe đã dắt sẵn & lau mát/lau khô yên xe, rồi chạy ra đường theo tín hiệu hỗ trợ giao thông."
                 },
                 {
                   "num": 3,
@@ -1347,27 +1541,47 @@
             {
               "step": "Step 1",
               "actor": "Phục vụ",
-              "text": "Nhìn lướt bàn nhắc nhẹ nếu khách quên sạc laptop/tư trang, thu gọn ổ điện nối dài & mỉm cười chào cảm ơn."
+              "text": "Nhìn lướt mặt bàn/ổ cắm nhắc nhẹ nếu khách quên sạc laptop hoặc tư trang; hỏi khéo khách có gửi xe máy không (mẫu xe, màu xe, biển số) để báo bộ đàm trước cho Bảo vệ chuẩn bị dắt xe sẵn."
             },
             {
               "step": "Step 2",
-              "actor": "Thu ngân",
-              "text": "Cúi đầu cảm ơn và chào tạm biệt ấm áp khi khách đi ngang cửa."
+              "actor": "Phục vụ",
+              "text": "Mỉm cười cảm ơn, chào tạm biệt và chúc khách một ngày tốt lành (linh hoạt theo khung sáng/trưa/tối); thu gọn ổ điện nối dài & khay nước thú cưng."
             },
             {
               "step": "Step 3",
+              "actor": "Thu ngân",
+              "text": "Cúi đầu cảm ơn và chào tạm biệt ấm áp khi khách đi ngang cửa (hỗ trợ hỏi nhanh biển số & báo bộ đàm cho Bảo vệ nếu khách ngồi tầng trệt chưa gặp Phục vụ)."
+            },
+            {
+              "step": "Step 4",
               "actor": "Bảo vệ",
-              "text": "Thu lại thẻ xe, che ô hỗ trợ nếu khách đi từ bãi đối tác khi trời mưa, dắt xe quay đầu sẵn hướng ra đường & hỗ trợ quan sát giao thông."
+              "text": "Thu lại thẻ giữ xe đối chiếu (che ô hỗ trợ nếu khách đi từ bãi đối tác khi trời mưa), hỏi khách chạy về hướng nào (trái/phải) để dắt và quay đầu xe đúng hướng khách định đi."
+            },
+            {
+              "step": "Step 5",
+              "actor": "Bảo vệ",
+              "text": "Quan sát luồng xe trên đường và chủ động báo hiệu giao thông (ra hiệu tay, còi điều phối / gậy & áo phản quang buổi tối) để khách chạy xe từ quán nhập làn ra đường an toàn."
+            },
+            {
+              "step": "Step 6",
+              "actor": "Bảo vệ",
+              "text": "Mỉm cười cảm ơn, chào tạm biệt và chúc khách một ngày tốt lành khi khách di chuyển rời quán."
             }
           ],
           "backstageSteps": [
             {
               "step": "Step 1",
-              "actor": "Phục vụ",
-              "text": "Dọn sạch ly, thu hồi & vệ sinh gạt tàn / cuộn gọn ổ điện nối dài về trạm tầng, lau cồn mặt bàn (< 2 phút) sẵn sàng đón khách mới."
+              "actor": "Bảo vệ",
+              "text": "Nhận tín hiệu bộ đàm từ Phục vụ/Thu ngân, tìm và dắt sẵn xe khách ra khu vực thoáng; kiểm tra yên xe & 2 tay lái — nếu nóng thì lấy khăn ướt lau hạ nhiệt rồi lấy khăn khô lau lại thêm 1 lần cho ráo; nếu trời mưa thì lấy khăn khô lau sạch yên xe, 2 tay lái và mặt gương chiếu hậu."
             },
             {
               "step": "Step 2",
+              "actor": "Phục vụ",
+              "text": "Dọn sạch ly, thu hồi & vệ sinh gạt tàn / rửa riêng khay đựng nước thú cưng / cuộn gọn ổ điện nối dài về trạm tầng, lau cồn mặt bàn (< 2 phút) sẵn sàng đón khách mới."
+            },
+            {
+              "step": "Step 3",
               "actor": "Quản lý ca",
               "text": "(Cuối ca) Đóng ca POS, đối soát tiền mặt & chuyển khoản, kiểm kê tồn kho & đặt hàng hôm sau."
             }
@@ -1378,41 +1592,65 @@
               "text": "CRM tự động gửi tin nhắn cảm ơn + điểm tích lũy + mã ưu đãi qua Zalo OA; Báo cáo doanh thu & kho cuối ngày."
             }
           ],
-          "failPoint": "Xe của khách bị kẹt sâu bên trong 3–4 lớp xe khác khiến khách phải đợi 5–6 phút dưới nắng; hoặc nhân viên quên dọn bàn cũ.",
-          "mitigation": "Bảo vệ sắp xếp chừa lối đi giữa các hàng xe; khách đưa thẻ sớm 1 phút hoặc báo qua bộ đàm cho quán có hầm xe.",
+          "failPoint": "5 nhóm rủi ro lúc rời quán: báo bộ đàm trễ/kẹt xe giờ cao điểm, khách bỏ quên tư trang tại bàn, yên xe còn nóng/khăn lau bẩn, mất an toàn khi nhập làn ra đường và khách làm mất thẻ giữ xe.",
+          "mitigation": "Phục vụ hỏi biển số & báo bộ đàm lấy xe trước khi khách rời bàn, kiểm tra lau hạ nhiệt/lau mưa 2 bước bằng khăn sạch đậy kín, hỏi hướng đi quay đầu xe sẵn và tách riêng bước Bảo vệ báo hiệu giao thông (kèm gậy & áo phản quang buổi tối).",
           "inventoryMapping": [
             {
               "actor": "Phục vụ",
-              "action": "Thu hồi tiện ích & dọn sạch mặt bàn < 2 phút",
+              "action": "Báo bộ đàm lấy xe trước, thu hồi tiện ích & dọn bàn < 2 phút",
               "items": [
+                "Bộ đàm liên lạc nội bộ",
                 "Ổ điện nối dài di động 3–5m (chống quá tải)",
                 "Khay thu dọn ly bẩn",
                 "Bình xịt cồn lau bàn",
-                "Khăn lau bàn chuyên dụng"
+                "Khăn lau bàn chuyên dụng",
+                "Khay đựng nước uống cho thú cưng (pet)"
               ],
               "catalogIds": [
+                "inv-41",
                 "inv-120",
                 "inv-123",
                 "inv-124",
-                "inv-125"
+                "inv-125",
+                "inv-158"
+              ]
+            },
+            {
+              "actor": "Thu ngân",
+              "action": "Hỗ trợ báo bộ đàm chuẩn bị xe cho khách tầng trệt",
+              "items": [
+                "Bộ đàm liên lạc nội bộ"
+              ],
+              "catalogIds": [
+                "inv-41"
               ]
             },
             {
               "actor": "Bảo vệ",
-              "action": "Trả xe & hỗ trợ khách ra đường an toàn",
+              "action": "Chuẩn bị xe, lau hạ nhiệt/lau mưa, trả xe đúng hướng & báo hiệu giao thông",
               "items": [
+                "Bộ đàm liên lạc nội bộ",
                 "Thẻ giữ xe nhựa cứng / vé giấy",
-                "Còi điều phối bãi xe",
-                "Ô/dù cầm tay cỡ lớn",
                 "Hộp/khay thu hồi thẻ giữ xe",
-                "Gậy phản quang điều phối (buổi tối)"
+                "Ô/dù cầm tay cỡ lớn",
+                "Khăn ướt chuyên dụng lau hạ nhiệt yên xe/tay lái",
+                "Khăn khô microfiber lau yên xe/tay lái/mặt gương",
+                "Hộp/xô có nắp đựng nước mát tại chốt bảo vệ",
+                "Còi điều phối bãi xe",
+                "Gậy phản quang điều phối (buổi tối)",
+                "Áo ghi-lê phản quang bảo vệ (buổi tối)"
               ],
               "catalogIds": [
+                "inv-41",
                 "inv-33",
-                "inv-35",
-                "inv-39",
                 "inv-143",
-                "inv-144"
+                "inv-39",
+                "inv-159",
+                "inv-160",
+                "inv-161",
+                "inv-35",
+                "inv-144",
+                "inv-162"
               ]
             },
             {
@@ -1449,17 +1687,69 @@
           "cxRole": "positive-ending",
           "emotion": 5,
           "peakEndTag": "Kết đẹp • Tiễn chu đáo & ấm áp",
-          "emotionNote": "Nhắc nhẹ đồ cá nhân/sạc laptop, dắt sẵn xe quay đầu ra đường & lời chào ấm áp chốt lại ký ức đẹp nhất khi rời quán.",
+          "emotionNote": "Nhắc tư trang, báo bộ đàm lấy xe sẵn, lau hạ nhiệt/lau mưa yên xe & tay lái, quay đầu đúng hướng đi, báo hiệu giao thông an toàn và lời chúc một ngày tốt lành chốt lại ký ức đẹp nhất khi rời quán.",
           "waitDesign": {
-            "preProcessAck": "Quầy trả khay 1 bước không chờ dọn; Bảo vệ nhận thẻ và dắt xe ra lối thoáng trong <= 1–2 phút (cao điểm <= 3 phút)."
+            "preProcessAck": "Phục vụ hỏi biển số & báo bộ đàm trước khi khách rời bàn nên Bảo vệ dắt sẵn & lau xe trong lúc khách đi ra cửa (chờ thực tế <= 1–2 phút, cao điểm <= 2–3 phút)."
           },
           "recoveryPlaybook": {
-            "trigger": "Kẹt dắt xe ra khỏi bãi giờ tan tầm hoặc phản hồi chưa hài lòng lúc ra về.",
+            "trigger": "Kẹt dắt xe ra khỏi bãi giờ tan tầm, khách quên tư trang, mất thẻ xe hoặc phản hồi chưa hài lòng lúc ra về.",
             "owner": "Quản lý ca",
             "sla": "<= 60 giây trước khi rời quán",
-            "action": "Hỗ trợ mở làn ra riêng cho xe đang vội; lắng nghe và xử lý hoàn thiện ngay trước khi khách rời cửa.",
-            "compensation": "Tặng mã ưu đãi đồ uống cho lần ghé tiếp theo để hóa giải ấn tượng cuối."
-          }
+            "action": "Ra phụ Bảo vệ dắt xe chắn bên ngoài / phụ báo hiệu giao thông để kéo nhanh xe cho khách; lắng nghe và xử lý dứt điểm mọi góp ý ngay trước khi khách rời cửa.",
+            "compensation": "Tặng mã ưu đãi đồ uống cho lần ghé tiếp theo nếu khách gặp sự cố không hài lòng lúc ra về."
+          },
+          "failPointsList": [
+            {
+              "title": "Báo bộ đàm trễ / nhầm biển số hoặc xe kẹt sâu giờ cao điểm",
+              "failPoint": "Phục vụ tầng trên không kịp hỏi/báo bộ đàm hoặc bộ đàm rè nghe nhầm biển số khiến khách ra tới cổng vẫn phải chờ 4–6 phút lấy xe.",
+              "mitigation": "Chừa lối đi giữa các hàng xe; Phục vụ hỏi sớm khi khách bắt đầu thu đồ và đọc rõ mẫu xe + màu + 4 số cuối biển số qua bộ đàm.",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 60 giây tại bãi xe",
+                "action": "Xin lỗi nhanh và ưu tiên kéo xe khách đang đợi ra trước; nếu nhiều khách ra cùng lúc thì Quản lý ca ra phụ dắt xe chắn bên ngoài / phụ báo hiệu giao thông để kéo nhanh xe cho khách."
+              }
+            },
+            {
+              "title": "Khách bỏ quên tư trang / sạc laptop / điện thoại tại bàn",
+              "failPoint": "Khách vội ra về bỏ quên sạc laptop dưới ổ cắm hoặc đồ cá nhân trên bàn.",
+              "mitigation": "Phục vụ bắt buộc nhìn lướt mặt bàn và khu vực ổ cắm ngay khi khách đứng dậy (Step 1) để nhắc nhẹ trước khi khách rời cửa.",
+              "recovery": {
+                "owner": "Phục vụ",
+                "sla": "<= 30 giây khi phát hiện",
+                "action": "Chạy ra bãi xe trao lại ngay nếu khách chưa rời quán; nếu khách đã đi thì niêm phong ghi sổ Lost & Found và báo Quản lý ca tra SĐT tích điểm Zalo OA/camera để chủ động liên hệ trả lại."
+              }
+            },
+            {
+              "title": "Yên xe/tay lái còn nóng hoặc khăn lau bám bụi làm dơ quần áo khách",
+              "failPoint": "Bảo vệ quên kiểm tra nhiệt độ yên xe đậu ngoài nắng, hoặc dùng khăn lau bám bụi đường lau lên yên làm dơ quần/váy khách.",
+              "mitigation": "Giữ khăn ướt & khăn khô sạch trong hộp/xô đậy nắp kín tại chốt bảo vệ, giặt thay khăn mỗi nửa ca và luôn thực hiện đủ 2 bước (khăn ướt hạ nhiệt → khăn khô lau ráo).",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 30 giây tại bãi xe",
+                "action": "Xin lỗi và lau lại ngay bằng khăn khô sạch mới; đưa thêm khăn giấy khô tại sảnh nếu yên xe còn ẩm."
+              }
+            },
+            {
+              "title": "Mất an toàn khi khách chạy xe nhập làn ra đường (đông xe / buổi tối)",
+              "failPoint": "Đường trước quán đông xe chạy nhanh hoặc thiếu tầm nhìn buổi tối dễ gây va chạm khi khách lùi/quay xe ra đường.",
+              "mitigation": "Luôn hỏi khách chạy hướng nào để quay đầu xe sẵn đúng chiều và tách riêng bước Bảo vệ đứng mép đường báo hiệu giao thông bằng còi, gậy & áo phản quang buổi tối.",
+              "recovery": {
+                "owner": "Bảo vệ",
+                "sla": "<= 15 giây tại mép đường",
+                "action": "Ra hiệu giữ khách chờ qua đợt xe chạy nhanh, chủ động đứng chắn góc quan sát bằng gậy/áo phản quang và chỉ ra tín hiệu cho khách nhập làn khi an toàn 100%."
+              }
+            },
+            {
+              "title": "Khách làm mất thẻ giữ xe lúc lấy xe",
+              "failPoint": "Khách không tìm thấy thẻ giữ xe nên lo lắng và mất thời gian xác minh ngoài bãi xe.",
+              "mitigation": "Dùng thẻ nhựa cứng có móc khóa dễ cất cùng chìa khóa xe; kiểm đếm thẻ theo ca.",
+              "recovery": {
+                "owner": "Quản lý ca",
+                "sla": "<= 2 phút tại chốt bãi xe",
+                "action": "Mời khách đứng mát dưới mái che, đối chiếu giấy tờ xe/CCCD cùng camera bãi xe lúc gửi để xác minh chính chủ và giải quyết nhanh gọn, minh bạch."
+              }
+            }
+          ]
         }
       ],
       "inventoryCatalog": [
@@ -2818,7 +3108,7 @@
           "item": "Phiếu/tem gửi xe miễn phí bãi đối tác",
           "cat": "Bãi xe & Không gian",
           "actor": "Bảo vệ",
-          "action": "Phát cho khách khi kích hoạt điều phối sang bãi gửi xe liên kết dự phòng",
+          "action": "Phát cho khách khi hướng dẫn gửi xe bên bãi gửi xe liên kết đối tác",
           "stage": "S2 • Gửi xe (Cao điểm)",
           "cycle": "Kiểm tồn đầu ca; đối soát quyết toán với bãi đối tác cuối tháng"
         },
@@ -2839,6 +3129,78 @@
           "action": "Thu gom khăn giấy lau mưa gọn sạch ngay sảnh cửa vào",
           "stage": "S2 • Đến quán & Gửi xe",
           "cycle": "Đổ rác/thay túi khi đầy 2/3; lau sạch cuối ngày"
+        },
+        {
+          "id": "inv-154",
+          "item": "Bảng tra cứu thành phần / dị ứng (Allergen Sheet)",
+          "cat": "IT / POS & Vận hành",
+          "actor": "Thu ngân",
+          "action": "Tra cứu chính xác thành phần sữa bò/hạt/gluten/caffeine khi tư vấn khách",
+          "stage": "S3 • Xem Menu & Order",
+          "cycle": "Cập nhật ngay mỗi khi ra món mới hoặc đổi công thức/nhà cung cấp bánh"
+        },
+        {
+          "id": "inv-156",
+          "item": "Standee/Bảng QR Menu điện tử tại quầy",
+          "cat": "Bãi xe & Không gian",
+          "actor": "Thu ngân",
+          "action": "Cho khách quét xem menu đầy đủ (giá/dairy-free/món hết) khi xếp hàng",
+          "stage": "S3 • Xem Menu & Order",
+          "cycle": "Cố định tại quầy; lau sạch hàng ngày"
+        },
+        {
+          "id": "inv-157",
+          "item": "Bình ủ cà phê lạnh Cold Brew",
+          "cat": "Máy móc & Dụng cụ Bar",
+          "actor": "Barista",
+          "action": "Ủ sẵn mẻ Cold Brew phục vụ rót nhanh < 60 giây giờ cao điểm sáng",
+          "stage": "S5 • Pha chế",
+          "cycle": "Ủ mới mỗi 16–24 tiếng; cọ rửa tiệt trùng sau mỗi mẻ"
+        },
+        {
+          "id": "inv-158",
+          "item": "Khay đựng nước uống cho thú cưng (pet)",
+          "cat": "Bao bì & Phục vụ",
+          "actor": "Phục vụ",
+          "action": "Rót nước lọc mang tận bàn cho khách dắt thú cưng lúc chờ nước & thu hồi rửa riêng sau khi khách rời đi",
+          "stage": "S5, S6, S7 • Chờ pha chế → Rời đi",
+          "cycle": "Rửa sạch bằng dung dịch chuyên dụng tách biệt đồ khách, lau khô xếp sẵn tại trạm khu pet sau mỗi lượt"
+        },
+        {
+          "id": "inv-159",
+          "item": "Khăn ướt chuyên dụng lau hạ nhiệt yên xe/tay lái",
+          "cat": "Bãi xe & Không gian",
+          "actor": "Bảo vệ",
+          "action": "Lau hạ nhiệt tức thì yên xe và 2 tay lái bị nắng nóng trước khi khách lên xe",
+          "stage": "S7 • Rời quán & Trả xe",
+          "cycle": "Giặt sạch/thay mới mỗi nửa ca; bảo quản trong xô nước mát đậy nắp"
+        },
+        {
+          "id": "inv-160",
+          "item": "Khăn khô microfiber lau yên xe/tay lái/mặt gương",
+          "cat": "Bãi xe & Không gian",
+          "actor": "Bảo vệ",
+          "action": "Lau ráo sau bước hạ nhiệt hoặc lau khô yên xe, 2 tay lái, mặt gương khi trời mưa",
+          "stage": "S7 • Rời quán & Trả xe",
+          "cycle": "Giặt sạch/thay mới mỗi nửa ca (tách riêng khỏi khăn vệ sinh trong quán)"
+        },
+        {
+          "id": "inv-161",
+          "item": "Hộp/xô có nắp đựng nước mát tại chốt bảo vệ",
+          "cat": "Bãi xe & Không gian",
+          "actor": "Bảo vệ",
+          "action": "Giữ nước sạch và khăn lau hạ nhiệt luôn mát, không bám bụi đường",
+          "stage": "S7 • Rời quán & Trả xe",
+          "cycle": "Thay nước mát mỗi nửa ca; cọ rửa sạch cuối ngày"
+        },
+        {
+          "id": "inv-162",
+          "item": "Áo ghi-lê phản quang bảo vệ (buổi tối)",
+          "cat": "Bãi xe & Không gian",
+          "actor": "Bảo vệ",
+          "action": "Tăng độ nhận diện từ xa khi đứng mép đường báo hiệu giao thông buổi tối",
+          "stage": "S7 • Hỗ trợ giao thông",
+          "cycle": "Mặc bắt buộc từ 17h30; giặt sạch định kỳ hàng tuần"
         }
       ],
       "failPoints": [
@@ -2846,7 +3208,7 @@
           "stage": "S2 • Gửi xe",
           "title": "Quá tải bãi xe giờ cao điểm & trời mưa",
           "impact": "Khách bỏ đi ngay trước khi bước vào quán (mất doanh thu từ bước đầu).",
-          "fix": "Dựng khung mái che cứng mờ cố định; hỏi nhanh Tại quán/Mang đi để tách làn; bảo vệ chủ động kích hoạt bãi đối tác từ ngưỡng 85–90%; trang bị thảm chống trượt, hộp khăn giấy khô, thùng rác trước cửa và 2–3 ô lớn dự phòng."
+          "fix": "Dựng khung mái che cứng mờ cố định; hỏi 2 bước (đi chung/riêng → tại quán/mang đi) để tách làn; đặt bảng hướng dẫn sang bãi ô tô đối tác dễ thấy ngay từ đường & bảo vệ hướng dẫn gửi xe bên bãi đối tác từ ngưỡng 85–90%; trang bị thảm chống trượt, hộp khăn giấy khô, thùng rác trước cửa và 2–3 ô lớn dự phòng."
         },
         {
           "stage": "S3–S4 • Order & Thanh toán",
@@ -2905,7 +3267,7 @@
         {
           "name": "Khách đi ô tô / Đi nhóm đông / Gặp món tạm hết",
           "jtbd": "Được điều phối chỗ đậu xe thuận tiện hoặc có món thay thế ngon ngay mà không mất công chờ vô ích.",
-          "edgeOutcome": "Bảo vệ chủ động chỉ dẫn bãi ô tô/bãi đối tác cách 40m kèm phiếu miễn phí; Thu ngân đề xuất 1 món tương đương kèm thử vị miễn phí thay vì chỉ báo 'hết'."
+          "edgeOutcome": "Bảo vệ chủ động chỉ dẫn bãi ô tô/bãi đối tác cách 40m kèm phiếu miễn phí; Thu ngân xin lỗi lịch sự và đề xuất ngay 1–2 món có gu tương đương đang có sẵn thay vì chỉ báo 'hết'."
         }
       ],
       "cxScorecard": [
@@ -3013,8 +3375,8 @@
         },
         {
           "label": "Actors / Inventory",
-          "valueOffPeak": "6 Roles • 153 Items",
-          "valuePeak": "6 Roles • 153 Items",
+          "valueOffPeak": "6 Roles • 161 Items",
+          "valuePeak": "6 Roles • 161 Items",
           "accent": "default"
         }
       ],
@@ -3331,7 +3693,7 @@
                 },
                 {
                   "num": 2,
-                  "text": "Quickly tell security Dine-in or Take-away, confirm bike key is removed, stow helmet/gear (store wet raincoat & wipe dry with tissues if raining), and take parking card."
+                  "text": "Quickly tell security whether arriving solo or in a group and Dine-in or Take-away, confirm bike key is removed, stow helmet/gear (store wet raincoat & wipe dry with tissues if raining), and take parking card."
                 },
                 {
                   "num": 3,
@@ -3344,7 +3706,7 @@
             {
               "step": "Step 1",
               "actor": "Security",
-              "text": "Wave welcome within <= 5s and ask briefly whether the guest is Dine-in or Take-away to route them into the right lane (front lane for quick Take-away, inner lane for Dine-in)."
+              "text": "Wave welcome within <= 5s and follow a 2-step routing prompt: (1) Ask solo vs. group arrival (for 4–6 bike groups, confirm once with the lead rider & park together) -> (2) Ask Dine-in vs. Take-away to guide into the right lane (front lane for Take-away, inner lane for Dine-in)."
             },
             {
               "step": "Step 2",
@@ -3366,7 +3728,7 @@
             {
               "step": "Step 2",
               "actor": "Security",
-              "text": "Proactively activate and route overflow bikes to the partner parking lot once the main lot hits ~85–90% capacity: radio the partner lot, issue complimentary vouchers, and guide guests clearly."
+              "text": "Proactively guide guests to park at the partner overflow lot (40m away) once the main lot hits ~85–90% capacity: radio the partner lot, issue complimentary parking vouchers, and point clearly to the route."
             },
             {
               "step": "Step 3",
@@ -3380,12 +3742,12 @@
               "text": "Parking CCTV surveillance, partner overflow parking agreement, internal walkie-talkies."
             }
           ],
-          "failPoint": "Multiple bikes or 4–6 bike groups arriving together at peak cause security to skip the Dine-in/Take-away routing question or activate the overflow lot too late, creating curb congestion; rushed guests forget keys in the ignition; windblown rain makes the glass entrance slippery without anti-slip mats & dry tissues; or unclear car-lot directions and curt attitude drive guests away at the gate.",
-          "mitigation": "Install a fixed frosted rigid canopy sheltering the lot from sun and rain; ask Dine-in/Take-away & run a quick key-check at the curb; empower security to trigger the partner lot at 85–90% load; stock anti-slip mats, raincoat rack, dry tissue box, entrance bin, and 2–3 backup umbrellas.",
+          "failPoint": "4 distinct curb risks: peak/group routing confusion, unclear car-lot signage, curt security attitude under rush, and forgotten ignition keys or rain-soaked mats/empty tissues.",
+          "mitigation": "2-step questioning script (solo/group -> Dine-in/Take-away), high-visibility partner car-lot sign from the street, guiding overflow guests to the partner lot at 85–90%, fixed frosted canopy, and routine mat/tissue checks.",
           "inventoryMapping": [
             {
               "actor": "Security",
-              "action": "Direct, receive motorbikes & activate overflow partner lot",
+              "action": "Direct, receive motorbikes & guide guests to partner overflow lot",
               "items": [
                 "\"Free Motorbike Parking / 40m Partner Car Lot\" curb sign",
                 "Rigid plastic parking cards / paper tickets",
@@ -3443,18 +3805,64 @@
           "peakEndTag": "Peak #1 • Personalized Arrival",
           "emotionNote": "5-second greeting, quick Dine-in/Take-away lane routing, proactive key-removal check, cool dry shelter under the frosted canopy, and dry tissues ready after removing raincoats make arrival effortless.",
           "waitDesign": {
-            "preProcessAck": "Security greets, asks Dine-in/Take-away, and hands out parking card within <= 5s under the canopy.",
+            "preProcessAck": "Security greets, asks the 2-step prompt (solo/group -> Dine-in/Take-away), and hands out parking card within <= 5s under the canopy.",
             "occupiedStrategy": "Park comfortably under the fixed frosted rigid canopy (shielded from sun/rain), stow raincoats, and wipe dry with entrance tissues.",
-            "explanationCopy": "When the main lot hits 85–90% or guests arrive by car, security immediately directs them to the 40m partner lot with a complimentary voucher.",
+            "explanationCopy": "When the main lot hits 85–90% or guests arrive by car, curbside signage & security immediately guide them to the 40m partner lot with a free voucher.",
             "completionFeedback": "Verify key removal, hand over ticket, open the glass door, and direct guests smoothly to the Order counter."
           },
           "recoveryPlaybook": {
             "trigger": "Peak lot overflow, windblown rain wetting the entrance, forgotten ignition key, or curbside incident.",
             "owner": "Security",
             "sla": "<= 30s at entrance",
-            "action": "Route staying bikes to the partner lot with free vouchers, keep outer canopy lane for Take-away, hand over dry tissues immediately, and radio Shift Manager for escalations.",
+            "action": "Keep outer canopy lane for Take-away, guide staying bikes to the partner lot with free vouchers, offer dry rain tissues immediately, and radio Shift Manager for escalations.",
             "compensation": "Complimentary partner lot parking voucher + dry entrance tissues; Shift Manager prioritizes drink prep if a guest got soaked in heavy rain."
-          }
+          },
+          "failPointsList": [
+            {
+              "title": "Peak-hour & group (4–6 bikes) routing congestion",
+              "failPoint": "Multiple bikes or 4–6 bike groups arriving together overwhelm security, skipping Dine-in/Take-away routing or delaying overflow guidance to the partner lot and jamming the curb.",
+              "mitigation": "Run a strict 2-step prompt: (1) Solo or together as a group? -> (2) Dine-in or Take-away?; proactively guide overflow bikes to the partner parking lot once the main lot reaches ~85–90%.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 30s at entrance",
+                "action": "Keep the outer canopy lane for Take-away, guide Dine-in bikes to the 40m partner lot with free parking vouchers, and radio Shift Manager if both lots fill up.",
+                "compensation": "Complimentary parking voucher for the partner lot."
+              }
+            },
+            {
+              "title": "Car drivers cannot spot the partner parking lot",
+              "failPoint": "Missing visible directions outside the entrance leaves car drivers hesitating in street traffic before driving away.",
+              "mitigation": "Prepare and place a high-visibility partner car-lot directional sign (arrow, 40m distance, free parking) readable straight from the road.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 15s at entrance",
+                "action": "Step out immediately to guide the driver toward the 40m partner lot, hand over a complimentary parking voucher, and escort with an umbrella in rain.",
+                "compensation": "Complimentary partner lot parking voucher + umbrella escort in rain."
+              }
+            },
+            {
+              "title": "Curt security attitude during peak rush",
+              "failPoint": "Heavy motorbike maneuvering pressure causes abrupt gestures or curt tone from security, driving guests away at the gate.",
+              "mitigation": "Standardize short warm greeting + 2-step prompt, split lanes to cut bike-shuffling fatigue, and rotate brief peak-hour breaks.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 60s upon feedback",
+                "action": "Apologize personally at the entrance/table, acknowledge feedback, and coach staff immediately post-shift.",
+                "compensation": "Priority drink preparation on current order or return-visit voucher."
+              }
+            },
+            {
+              "title": "Forgotten bike keys / Rain-soaked mats & empty tissues",
+              "failPoint": "Rushed guests leave keys or smartkeys on the bike (missed during rush), or heavy windblown rain saturates the floor mat / empties the tissue box mid-shift.",
+              "mitigation": "Keep the Step 2 ignition key check before entry and inspect/refresh anti-slip floor mats and dry tissue boxes regularly on rainy days.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 2 min at entrance",
+                "action": "Safekeep forgotten keys at the booth & radio Cashier to locate the owner by plate number; wipe/swap wet floor mat and restock a fresh tissue box immediately.",
+                "compensation": "Hand-deliver keys safely to the guest; Shift Manager prioritizes drink prep if a guest got heavily soaked."
+              }
+            }
+          ]
         },
         {
           "id": 3,
@@ -3469,14 +3877,15 @@
           "isStayPhase": false,
           "isBottleneck": true,
           "physicalEvidence": [
-            "Queue Area",
-            "Cashier Counter",
-            "Wall Menu Board & Counter Menu",
-            "Pastry Display Chiller"
+            "Queue Space",
+            "Order Counter",
+            "Backlit Wall & Tabletop Menus (Best-seller / Dairy-free / Allergen tags)",
+            "Countertop Allergen & Ingredient Reference Sheet",
+            "Glass Pastry Display Chiller"
           ],
           "digitalEvidence": [
-            "Customer-Facing POS Display",
-            "QR Digital Menu (optional)"
+            "Customer-Facing POS Secondary Display (showing items & allergy notes)",
+            "Countertop Digital QR Menu Standee"
           ],
           "customerFlows": [
             {
@@ -3486,19 +3895,19 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Queue at counter, scan wall menu board and pastry display."
+                  "text": "Queue at counter, browse backlit wall menu / handheld menu / QR menu and check the pastry chiller."
                 },
                 {
                   "num": 2,
-                  "text": "Ask cashier for best-sellers, less-sweet, or non-caffeine recommendations."
+                  "text": "Ask cashier for best-seller, low-sugar, caffeine-free, dairy-free (plant milk) recommendations or check allergens (dairy, nuts, gluten in pastries) if needed."
                 },
                 {
                   "num": 3,
-                  "text": "Place order (drink, size, sugar/ice level, pastry) and state Dine-in or Take-away."
+                  "text": "Place order and confirm customizations (size, Dine-in vs. Take-away, sugar/ice level, plant milk/allergy notes, pastry warming preference)."
                 },
                 {
                   "num": 4,
-                  "text": "Verify items & modifiers on customer-facing POS screen."
+                  "text": "Verify item list, sugar/ice levels & allergy notes on the customer-facing POS display."
                 }
               ]
             }
@@ -3507,22 +3916,22 @@
             {
               "step": "Step 1",
               "actor": "Cashier",
-              "text": "Acknowledges within <= 10s and gives concise recommendations only when asked (no pushy upsell friction)."
+              "text": "Greet briefly within <= 10s and offer quick recommendations when asked (best-seller, low-sugar, caffeine-free, dairy-free / plant milk—zero pushy upsells)."
             },
             {
               "step": "Step 2",
               "actor": "Cashier",
-              "text": "Rapidly enters order and modifiers (sugar/ice/Dine-in vs Take-away) on POS with <= 1s customer-facing display confirmation."
+              "text": "Confirm customizations in a crisp 3-step prompt: (1) Size & Dine-in vs. Take-away -> (2) Sugar / ice level -> (3) Plant milk (dairy-free) swap & allergen check (dairy, nuts, gluten); consult Allergen Sheet when asked and ring modifiers + bold allergy tag into POS for instant (<= 1s) customer display."
             },
             {
               "step": "Step 3",
               "actor": "Cashier",
-              "text": "Confirms total items and price cleanly; flags outdoor seating preference if mentioned so guests never repeat themselves."
+              "text": "Confirm total items, sugar/ice/allergy notes (plus pastry warming preference) and order total with the guest on the customer POS display."
             },
             {
               "step": "Step 4 (To-Be)",
               "actor": "Cashier",
-              "text": "When queue > 5 guests, triggers mobile tablet line-busting and offers < 60s Express Cold Brew lane for commuters."
+              "text": "When queue > 5 guests, launch mobile queue-busting tablet, share honest ETA, and suggest < 60s quick-pour drinks (Cold Brew / batched Phin iced coffee / pre-brewed tea) for rushed guests."
             }
           ],
           "backstageSteps": [
@@ -3548,15 +3957,17 @@
               "text": "POS software (iPOS / KiotViet / Sapo) pre-configured with modifiers & upsell combos."
             }
           ],
-          "failPoint": "Morning rush queue bottleneck (7:30–9:00 AM) or wrong ice/take-away modifier causing drink remakes.",
-          "mitigation": "Highlight Best-Seller/Signature tags on menu; use customer-facing POS screen for visual confirmation before payment.",
+          "failPoint": "5 ordering risks: morning queue buildup, wrong sugar/ice/take-away modifiers, missed dairy-free/allergen checks, late out-of-stock (86-list) alerts, and POS freeze or fogged pastry display.",
+          "mitigation": "Menu tags (Best-seller/Dairy-free/Allergens), 3-step confirmation script + customer POS display check, countertop Allergen Sheet, proactive Barista 86-list alerts, and 4G failover queue-busting tablet.",
           "inventoryMapping": [
             {
               "actor": "Cashier",
-              "action": "Guide choices & display pastries",
+              "action": "Advise on drinks/allergens & display pastries",
               "items": [
                 "Backlit wall menu board",
                 "Handheld/tabletop menu",
+                "Countertop digital QR menu standee",
+                "Ingredient / allergen reference sheet",
                 "Glass pastry display chiller",
                 "Pastry tongs",
                 "Pastry display tray",
@@ -3565,6 +3976,8 @@
               "catalogIds": [
                 "inv-42",
                 "inv-43",
+                "inv-156",
+                "inv-154",
                 "inv-44",
                 "inv-45",
                 "inv-46",
@@ -3588,6 +4001,32 @@
               ]
             },
             {
+              "actor": "Barista",
+              "action": "Call early out-of-stock (86-list) alerts to counter",
+              "items": [
+                "Internal walkie-talkie",
+                "POS software (preloaded recipes / modifiers)"
+              ],
+              "catalogIds": [
+                "inv-41",
+                "inv-50"
+              ]
+            },
+            {
+              "actor": "Shift Manager",
+              "action": "Deploy queue-busting POS & monitor par-level stock alerts",
+              "items": [
+                "Work laptop / iPad / store phone (push alerts enabled)",
+                "POS software (preloaded recipes / modifiers)",
+                "Line-busting order tablet (peak hours)"
+              ],
+              "catalogIds": [
+                "inv-21",
+                "inv-50",
+                "inv-51"
+              ]
+            },
+            {
               "actor": "System",
               "action": "Sync stock par-levels & hide 86-list items",
               "items": [
@@ -3603,17 +4042,73 @@
           "peakEndTag": "Level 3 • Fast Low-Effort Order",
           "emotionNote": "Helps guests complete drink selection and ordering quickly with minimal effort (<= 90s off-peak, <= 3–5m peak) and zero pushy upsells.",
           "waitDesign": {
-            "preProcessAck": "Cashier nods/greets within <= 10s and hands handheld menus to queued guests.",
-            "occupiedStrategy": "Guests scan Best-seller / Quick-pour tags on overhead menu while queueing.",
-            "explanationCopy": "Keeps ordering <= 90s off-peak; > 3 min peak triggers tablet line-busting with honest ETA."
+            "preProcessAck": "Cashier nods a greeting within <= 10s and hands out handheld menus (tagged Best-seller / Dairy-free) while guests stand in line.",
+            "occupiedStrategy": "Browse Best-seller / < 60s Quick-pour / Dairy-free tags on the wall menu or scan the countertop QR menu while waiting.",
+            "explanationCopy": "Target <= 90s off-peak; if peak wait > 3 min, deploy queue-busting tablet, share honest ETA & suggest < 60s quick-pour drinks."
           },
           "recoveryPlaybook": {
-            "trigger": "Ordering queue exceeds 3 min wait or top-choice ingredient sells out mid-shift.",
+            "trigger": "Queue exceeds 3 minutes, chosen drink sells out mid-shift, or an allergen/modifier error occurs.",
             "owner": "Cashier",
-            "sla": "<= 45s at queue",
-            "action": "Offer mobile tablet pre-order in line and route rushed guests to batched <60s Express Cold Brew.",
-            "compensation": "Offer complimentary tasting sip of closest alternative + free upsize on flavor swaps."
-          }
+            "sla": "<= 45s at counter",
+            "action": "Pre-ring in line via tablet & suggest < 60s quick-pour drinks (Cold Brew / batched Phin / pre-brewed tea); apologize politely & recommend a comparable in-stock swap on sold-out items; edit POS / prioritize remake on modifier errors.",
+            "compensation": "Polite apology and priority exact remake on order errors (zero re-queuing)."
+          },
+          "failPointsList": [
+            {
+              "title": "Morning rush queue buildup (7:30–9:30 AM)",
+              "failPoint": "First-time guests hesitate over the menu at the register or lines exceed 5 guests, causing rushed office commuters to abandon the queue.",
+              "mitigation": "Highlight Best-seller / Quick-pour tags on wall and handheld menus; hand out menus in line and deploy the queue-busting tablet once lines exceed 5 guests.",
+              "recovery": {
+                "owner": "Cashier",
+                "sla": "<= 45s in queue",
+                "action": "Step into the line with the tablet to pre-ring orders, state an honest ETA, and suggest < 60s quick-pour drinks (Cold Brew / batched Phin iced coffee / pre-brewed tea) for rushed commuters.",
+                "compensation": "Immediate < 60s quick-pour handoff right after checkout."
+              }
+            },
+            {
+              "title": "Wrong drink modifiers (sugar / ice / size / Dine-in vs. Take-away)",
+              "failPoint": "Cashier mishears or skips asking sugar/ice/take-away preferences, forcing Barista remakes in S5.",
+              "mitigation": "Follow the 3-step confirmation script and invite the guest to verify all modifiers on the customer-facing POS display before payment.",
+              "recovery": {
+                "owner": "Cashier",
+                "sla": "<= 30s at counter",
+                "action": "Edit the POS ticket immediately before brewing starts; if already brewed wrong, ask Barista to prioritize a remake immediately without re-queuing.",
+                "compensation": "Priority exact remake without making the guest re-queue."
+              }
+            },
+            {
+              "title": "Missed or inaccurate allergen / dairy-free guidance",
+              "failPoint": "Cashier skips allergen checks or guesses dairy/nut/gluten ingredients in drinks or pastries, risking guest safety and trust.",
+              "mitigation": "Mandate the Step 2 dairy-free & allergen check, reference the countertop Allergen Sheet, and print bold allergy warnings on Barista cup labels.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 60s upon detection",
+                "action": "Immediately pull any questionable drink/pastry, apologize directly, and instruct Barista to sanitize dedicated tools for a 100% safe remake.",
+                "compensation": "Complimentary safe replacement drink/pastry + goodwill voucher."
+              }
+            },
+            {
+              "title": "Late out-of-stock (86-list) discovery at checkout",
+              "failPoint": "Barista or POS fails to flag depleted stock in time, so guests learn their chosen item is sold out only after queuing.",
+              "mitigation": "Barista calls early 86-list alerts via radio/POS at par-level thresholds; Shift Manager hides depleted items across POS, wall menu, and digital menu proactively.",
+              "recovery": {
+                "owner": "Cashier",
+                "sla": "<= 45s at counter",
+                "action": "Apologize politely and suggest 1–2 comparable in-stock drinks right away so the guest can swap fast without slowing the queue."
+              }
+            },
+            {
+              "title": "POS freeze / customer display disconnect or fogged pastry chiller",
+              "failPoint": "Main POS terminal lags and stalls the entire queue, or a fogged chiller / missing clean tongs discourages pastry add-ons.",
+              "mitigation": "Verify POS, secondary screen, and 4G backup tablet at shift open; wipe chiller glass and swap clean pastry tongs each shift.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 60s at counter",
+                "action": "Switch immediately to the 4G failover order tablet so queue intake continues uninterrupted.",
+                "compensation": "Communicate transparent ETA and prioritize ticket dispatch once synced."
+              }
+            }
+          ]
         },
         {
           "id": 4,
@@ -3714,8 +4209,8 @@
               "text": "Dynamic VietQR gateway + instant audio payment box; CRM loyalty sync; automatic BOM inventory deduction."
             }
           ],
-          "failPoint": "Slow banking app / fake transfer screenshots; lack of small change; dead pager battery; no seats with outlets.",
-          "mitigation": "Use POS-linked dynamic VietQR + audio confirmation box; maintain fixed opening cash float; keep pagers docked.",
+          "failPoint": "5 payment & seating risks: bank app/mPOS lag, fake transfer screenshots, missing cash change, dead pagers/empty K80 paper rolls, and scarce clean seats/outlets at peak.",
+          "mitigation": "POS-linked dynamic VietQR + TingTing audio box + 4G failover, daily change float, continuous pager charging & spare K80 rolls, clear zone signage with proactive Floor Staff seating and portable extension cords.",
           "inventoryMapping": [
             {
               "actor": "Cashier",
@@ -3795,7 +4290,59 @@
             "sla": "<= 30s at counter",
             "action": "Fail over to 4G mPOS terminal immediately; never force guest to pay twice or wait at register.",
             "compensation": "Start Barista drink ticket immediately while Shift Manager reconciles transfer log off-line."
-          }
+          },
+          "failPointsList": [
+            {
+              "title": "Bank app lag / pending transfer (> 10s) or mPOS drop",
+              "failPoint": "Banking network or POS delays > 10s without TingTing audio confirmation, or mPOS card reader drops signal, stalling the line and worrying guests about double charges.",
+              "mitigation": "Use POS-linked dynamic VietQR + instant TingTing audio box; charge mPOS nightly and keep a 4G failover SIM ready for POS.",
+              "recovery": {
+                "owner": "Cashier",
+                "sla": "<= 30s at counter",
+                "action": "Switch immediately to 4G backup POS or log the transaction reference once—never ask the guest to pay twice; hand over the pager so Barista starts brewing while Shift Manager verifies reconciliation."
+              }
+            },
+            {
+              "title": "Fake bank-transfer screenshot risk",
+              "failPoint": "Edited or fake transfer screenshots shown during rush can slip past a busy cashier and cause revenue leakage.",
+              "mitigation": "Confirm transfers strictly via TingTing live audio readout or automatic POS VietQR paid status rather than relying solely on a phone screenshot.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 60s at counter",
+                "action": "Politely invite the guest slightly aside to review live bank statement confirmation together calmly without blocking the checkout queue."
+              }
+            },
+            {
+              "title": "Running out of small change bills mid-shift",
+              "failPoint": "Cash drawer runs out of small bills (1k–50k) during rush, forcing the cashier to hunt for change and stalling checkout.",
+              "mitigation": "Prepare a fixed daily opening change float and have Shift Manager replenish small bills before running low mid-shift.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 45s at counter",
+                "action": "Swap in small bills immediately from the manager backup float or offer quick VietQR transfer if convenient for the guest."
+              }
+            },
+            {
+              "title": "Dead vibration pager or empty K80 receipt paper roll",
+              "failPoint": "Uncharged pagers fail to alert waiting guests, or an empty K80 thermal roll prevents printing the Wi-Fi password on the receipt.",
+              "mitigation": "Dock returned pagers continuously on the charger and store 5–10 spare K80 thermal rolls directly under the counter.",
+              "recovery": {
+                "owner": "Cashier",
+                "sla": "<= 30s at counter",
+                "action": "Swap to a fully charged pager immediately (or note guest name/order number for call-out), load a spare K80 roll under the counter, and share the Wi-Fi password directly."
+              }
+            },
+            {
+              "title": "Hard to find clean seating, power outlets, or Wi-Fi connection",
+              "failPoint": "Peak crowds leave guests wandering for a clean table, wall-outlet seats occupied, or struggling to connect to Wi-Fi upon sitting down.",
+              "mitigation": "Display clear zone signage (Work / Group / Outdoor smoking), print Wi-Fi password on receipts, turn tables in < 2 min, and stock 3–5m extension cords on every floor.",
+              "recovery": {
+                "owner": "Floor Staff",
+                "sla": "<= 60s on floor",
+                "action": "Proactively escort guests to a freshly sanitized table matching their needs, bring a portable 3–5m extension cord if far from fixed outlets, and assist with Mesh Wi-Fi connection."
+              }
+            }
+          ]
         },
         {
           "id": 5,
@@ -3814,6 +4361,7 @@
             "Pick-up counter & open espresso bar",
             "Clean ashtray brought to table (outdoor smoking guests)",
             "Portable 3–5m extension cord (laptop guests far from wall outlets)",
+            "Clean pet drinking water bowl (for guests with pets)",
             "Drink cup label & serving tray / take-away bag",
             "Condiment bar (straws, napkins, syrup)"
           ],
@@ -3826,7 +4374,7 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Waits at table (or take-away bench) while bar prepares drinks; delighted as Floor Staff proactively delivers segment-specific care without being asked (clean ashtray for outdoor smokers; portable extension cord for laptop guests far from outlets)."
+                  "text": "Wait at table (or take-away bench) while the bar prepares drinks; delighted as Floor Staff proactively brings tailored essentials (clean ashtray for outdoor smokers; portable extension cord for laptop guests far from outlets; fresh pet water bowl for guests bringing pets)."
                 },
                 {
                   "num": 2,
@@ -3845,7 +4393,7 @@
               "steps": [
                 {
                   "num": 4,
-                  "text": "Carries drink & pastry tray back to their table already equipped with power or ashtray."
+                  "text": "Carry drinks & pastries back to a table already equipped with power / ashtray / pet water bowl."
                 }
               ]
             },
@@ -3865,7 +4413,7 @@
             {
               "step": "Step 1 (Delight)",
               "actor": "Floor Staff",
-              "text": "Proactively scans seated guests while drinks are being made (<= 60s): brings a clean windproof ashtray to outdoor smoking guests and plugs in a portable 3–5m surge extension cord for laptop guests sitting far from fixed wall outlets."
+              "text": "Scan the room proactively during drink wait (<= 60s): bring a clean water-lined ashtray for outdoor smokers; plug in a 3–5m surge extension cord neatly for laptop guests seated far from fixed outlets; and place a fresh pet drinking water bowl by the table if the guest brought a pet."
             },
             {
               "step": "Step 2",
@@ -3875,7 +4423,7 @@
             {
               "step": "Step 3",
               "actor": "Barista",
-              "text": "Collects pager, smiles, hands over crafted drink tray or sealed bag with a brief warm send-off; runs dual-barista Hot/Cold split during peak."
+              "text": "Collect pager, double-check & confirm exact drink names, quantities, and special notes (sugar/ice/dairy-free/allergens) against the bill, then hand over the tray (or take-away bag) with a warm smile; split 2 Baristas (Hot vs. Cold) during peak."
             },
             {
               "step": "Step 4",
@@ -3902,7 +4450,7 @@
             {
               "step": "Step 4 (Delight Prep)",
               "actor": "Floor Staff",
-              "text": "Keeps cleaned windproof ashtrays and safety-checked coiled extension cords stocked at each floor station for <= 60s delivery; also replenishes bar ice, cups, lids, and toppings."
+              "text": "Keep clean ashtrays, neatly coiled safety-checked extension cords & separately sanitized pet water bowls staged on every floor for <= 60s delivery; simultaneously restock bar ice, cups/lids, and toppings."
             },
             {
               "step": "Step 5 (To-Be)",
@@ -3975,7 +4523,8 @@
                 "Espresso tamper",
                 "Microwave / Mini convection pastry oven",
                 "Color-coded bar sanitation towels",
-                "Shelf-life date stickers"
+                "Shelf-life date stickers",
+                "Cold Brew steeping pitcher/dispenser"
               ],
               "catalogIds": [
                 "inv-80",
@@ -3994,7 +4543,8 @@
                 "inv-93",
                 "inv-94",
                 "inv-95",
-                "inv-96"
+                "inv-96",
+                "inv-157"
               ]
             },
             {
@@ -4070,21 +4620,23 @@
               "action": "Deliver proactive wait-time delight kit",
               "items": [
                 "Windproof stainless/ceramic ashtray (outdoor smoking patio)",
-                "Portable 3–5m surge-protected extension cord"
+                "Portable 3–5m surge-protected extension cord",
+                "Pet drinking water bowl"
               ],
               "catalogIds": [
                 "inv-119",
-                "inv-120"
+                "inv-120",
+                "inv-158"
               ]
             }
           ],
           "cxRole": "signature-peak",
           "emotion": 5,
           "peakEndTag": "Peak #2 • Personalized Wait Delight",
-          "emotionNote": "Proactively bringing a clean ashtray to outdoor smokers and a portable extension cord to laptop guests seated far from wall outlets during the drink wait creates a memorable signature peak.",
+          "emotionNote": "Proactively delivering ashtrays for outdoor smokers, extension cords for laptop workers, and fresh water bowls for pets during the wait, paired with bill-verified drinks crafted to spec.",
           "waitDesign": {
             "preProcessAck": "Pager and POS screen confirm queue number in <= 2s after payment.",
-            "occupiedStrategy": "Turns the 3–5 min wait into a tailored delight: proactive ashtray delivery (outdoor smokers), portable extension cord setup (laptop guests), or open espresso bar craft.",
+            "occupiedStrategy": "Turn the 3–5 min wait into a positive surprise: proactively deliver ashtrays (smokers), extension cords (laptop guests), pet water bowls (guests with pets), or open-bar craft viewing.",
             "explanationCopy": "Off-peak 3–5 min; if peak ETA exceeds 5–7 min, proactively communicates honest wait time.",
             "completionFeedback": "Pager flashes/beeps paired with a warm barista greeting upon handing over the crafted drink."
           },
@@ -4092,7 +4644,7 @@
             "trigger": "Wrong ice/sweetness ratio, leaky take-away lid, or peak wait exceeding 8 min.",
             "owner": "Barista",
             "sla": "<= 60s at handoff",
-            "action": "Own issue in one touch without bouncing guest back to Cashier; prioritize instant remake on front grouphead.",
+            "action": "Barista apologizes directly at the pickup counter and prioritizes a fresh remake immediately at the front of the bar queue—never forcing the guest back to the cashier line to void/reprint the receipt; waste adjustment is logged internally afterward.",
             "compensation": "Immediate fresh remake + complimentary cookie/topping or 20% return voucher."
           }
         },
@@ -4155,7 +4707,7 @@
             {
               "step": "Step 1",
               "actor": "Floor Staff",
-              "text": "Patrols floors unobtrusively to refill free iced tea, swap full outdoor ashtrays for clean ones, and politely clear empty cups."
+              "text": "Walk the floor periodically, refill complimentary iced tea, top up pet water bowls if low, swap full outdoor ashtrays & ask permission before clearing empty cups/napkins."
             },
             {
               "step": "Step 2",
@@ -4201,7 +4753,8 @@
                 "Table sanitizing alcohol spray",
                 "Dedicated table-wiping cloths",
                 "Indoor sorted waste bins",
-                "Large indoor trash liners"
+                "Large indoor trash liners",
+                "Pet drinking water bowl"
               ],
               "catalogIds": [
                 "inv-78",
@@ -4212,7 +4765,8 @@
                 "inv-124",
                 "inv-125",
                 "inv-126",
-                "inv-127"
+                "inv-127",
+                "inv-158"
               ]
             },
             {
@@ -4269,7 +4823,7 @@
           "cxRole": "hygiene",
           "emotion": 4,
           "peakEndTag": "Level 4 • Calm Uninterrupted Stay",
-          "emotionNote": "Reliable Mesh Wi-Fi, steady power access, refreshed iced tea/ashtrays, and hourly cleaned restrooms sustain comfortable focus throughout long stays.",
+          "emotionNote": "Cool AC, reliable Mesh Wi-Fi, ready extension cords/ashtrays/pet water bowls, and spotless hourly-checked restrooms keep long sessions uninterrupted.",
           "waitDesign": {
             "occupiedStrategy": "Self-serve chilled water/tea, seamless Mesh Wi-Fi, and discreet table/ashtray refreshes without disturbing focus."
           },
@@ -4288,15 +4842,17 @@
           "en": "Exit & Retention",
           "goal": "Retrieve motorbike quickly without waiting, leave satisfied, and feel motivated to return.",
           "timeOffPeak": "1 – 2 min",
-          "timePeak": "3 – 6 min",
+          "timePeak": "2 – 3 min",
           "maxOff": 2,
-          "maxPeak": 6,
+          "maxPeak": 3,
           "isStayPhase": false,
           "isBottleneck": false,
           "physicalEvidence": [
             "Exit Door",
-            "Self-Bussing Station (if any)",
-            "Parking Lot & Returned Card"
+            "Self-Return Tray Station (if applicable)",
+            "Parking Lot & Returned Ticket",
+            "Cooling / Rain-Wipe Cloths for Seat, Grips & Mirrors",
+            "Evening Reflective Traffic Baton & Safety Vest"
           ],
           "digitalEvidence": [
             "Zalo OA Thank-You & Points Message",
@@ -4311,15 +4867,15 @@
               "steps": [
                 {
                   "num": 1,
-                  "text": "Pack laptop/belongings, leave table (drop tray at bussing station if applicable), and exit."
+                  "text": "Pack laptop/belongings, leave table (return tray if applicable), share bike model/plate with Floor Staff (if parked) to radio ahead, and walk to the exit."
                 },
                 {
                   "num": 2,
-                  "text": "Hand parking card to security, retrieve motorbike, and depart."
+                  "text": "Hand parking card to security, state exit direction (left/right), receive pre-staged bike with cooled/dried seat, and merge into traffic safely as signaled."
                 },
                 {
                   "num": 3,
-                  "text": "(Post-visit) Receive loyalty points/voucher on Zalo OA; optionally post a Google review."
+                  "text": "(Post-visit) Receive loyalty points/voucher via Zalo OA; leave optional Google Maps review."
                 }
               ]
             }
@@ -4328,29 +4884,49 @@
             {
               "step": "Step 1",
               "actor": "Floor Staff",
-              "text": "Glances at departing table to gently remind guests of any forgotten laptop charger/belongings, coils extension cord, and bids a warm farewell."
+              "text": "Glance over table/outlets to remind guests of laptop chargers or belongings; politely ask if they parked a motorbike (model, color, plate) to radio Security ahead to pre-stage the bike."
             },
             {
               "step": "Step 2",
-              "actor": "Cashier",
-              "text": "Nods, smiles, and thanks the guest sincerely as they pass the exit."
+              "actor": "Floor Staff",
+              "text": "Thank the guest warmly, say goodbye, and wish them a great day (adapted to morning/afternoon/evening); gather extension cords & pet water bowls."
             },
             {
               "step": "Step 3",
+              "actor": "Cashier",
+              "text": "Bow with a warm thank-you and farewell as the guest passes the door (and radio Security if a ground-floor guest has not yet passed Floor Staff)."
+            },
+            {
+              "step": "Step 4",
               "actor": "Security",
-              "text": "Collects parking ticket, escorts with umbrella if walking to the partner lot in rain, pre-turns motorbike facing the road, and spots traffic safely."
+              "text": "Collect and verify parking card (escort with umbrella if walking to the partner lot in rain), ask which direction the guest is heading (left/right), and position the bike facing the exact exit direction."
+            },
+            {
+              "step": "Step 5",
+              "actor": "Security",
+              "text": "Watch oncoming traffic at the curb and actively signal vehicles (hand signals, whistle, evening reflective baton & vest) so the guest merges onto the road safely."
+            },
+            {
+              "step": "Step 6",
+              "actor": "Security",
+              "text": "Smile, thank the guest, say goodbye, and wish them a great day as they ride off."
             }
           ],
           "backstageSteps": [
             {
               "step": "Step 1",
-              "actor": "Floor Staff",
-              "text": "Clears remaining glassware, washes outdoor ashtrays, returns coiled extension cords to floor station, and sanitizes tables (< 2 min) for next guests."
+              "actor": "Security",
+              "text": "Receive radio call from Floor Staff/Cashier, retrieve and pre-stage the bike in an open spot; check seat & handlebar grips—if hot, wipe down with a damp cooling cloth then finish dry with a clean microfiber cloth; if raining, wipe seat, both grips, and side mirrors dry."
             },
             {
               "step": "Step 2",
+              "actor": "Floor Staff",
+              "text": "Clear glassware, collect & clean ashtrays / wash pet water bowls separately / recoil extension cords to floor station, and alcohol-wipe tabletops (< 2 min) ready for the next guest."
+            },
+            {
+              "step": "Step 3",
               "actor": "Shift Manager",
-              "text": "(End of shift) Close POS register, reconcile cash/QR transfers, count inventory, and order next-day stock."
+              "text": "(Shift close) Close POS shift, reconcile cash & transfers, count inventory & place next-day supplier orders."
             }
           ],
           "support": [
@@ -4359,41 +4935,65 @@
               "text": "CRM auto-sends thank-you + loyalty points + voucher via Zalo OA; daily sales & inventory report."
             }
           ],
-          "failPoint": "Motorbike trapped 3–4 rows deep forces a 5–6 min wait in the sun; tables left dirty after peak.",
-          "mitigation": "Maintain clear aisles between bike rows; use walkie-talkie for basement lots to pull bikes ahead of time.",
+          "failPoint": "5 departure risks: delayed/misheard radio bike call at peak, forgotten belongings at table, hot seat or dusty wipe cloth, unsafe road merge in rush/night traffic, and lost parking card.",
+          "mitigation": "Floor Staff radios bike details before table exit, 2-step clean-cloth cooling/drying check, ask travel direction to pre-turn bike, and dedicated curbside traffic signaling with evening baton & reflective vest.",
           "inventoryMapping": [
             {
               "actor": "Floor Staff",
-              "action": "Recover table amenities & sanitize tables < 2 min",
+              "action": "Radio ahead for bike prep, recover amenities & turn tables < 2 min",
               "items": [
+                "Internal walkie-talkie",
                 "Portable 3–5m surge-protected extension cord",
                 "Bussing tubs/trays",
                 "Table sanitizing alcohol spray",
-                "Dedicated table-wiping cloths"
+                "Dedicated table-wiping cloths",
+                "Pet drinking water bowl"
               ],
               "catalogIds": [
+                "inv-41",
                 "inv-120",
                 "inv-123",
                 "inv-124",
-                "inv-125"
+                "inv-125",
+                "inv-158"
+              ]
+            },
+            {
+              "actor": "Cashier",
+              "action": "Radio Security to pre-stage bikes for ground-floor guests",
+              "items": [
+                "Internal walkie-talkie"
+              ],
+              "catalogIds": [
+                "inv-41"
               ]
             },
             {
               "actor": "Security",
-              "action": "Return motorbikes & assist safe street exit",
+              "action": "Pre-stage bikes, cool/dry seat & grips, position by exit direction & signal traffic",
               "items": [
+                "Internal walkie-talkie",
                 "Rigid plastic parking cards / paper tickets",
-                "Traffic coordination whistle",
-                "Large weather umbrella",
                 "Returned parking card tray/box",
-                "Reflective traffic baton (evening)"
+                "Large weather umbrella",
+                "Damp cooling cloth for motorbike seat/grips",
+                "Dry microfiber cloth for seat/grips/mirrors",
+                "Lidded cool-water bucket at security booth",
+                "Traffic coordination whistle",
+                "Reflective traffic baton (evening)",
+                "High-visibility reflective safety vest (evening)"
               ],
               "catalogIds": [
+                "inv-41",
                 "inv-33",
-                "inv-35",
-                "inv-39",
                 "inv-143",
-                "inv-144"
+                "inv-39",
+                "inv-159",
+                "inv-160",
+                "inv-161",
+                "inv-35",
+                "inv-144",
+                "inv-162"
               ]
             },
             {
@@ -4430,17 +5030,69 @@
           "cxRole": "positive-ending",
           "emotion": 5,
           "peakEndTag": "Positive Ending • Warm Farewell",
-          "emotionNote": "Gentle reminder for chargers/belongings, pre-turned motorbike facing traffic, and a genuine goodbye lock in the strongest final memory.",
+          "emotionNote": "Belongings reminder, radio pre-staged bike, cooled/dried seat & grips, pre-turned in the exact exit direction, safe curbside traffic signaling, and a warm wish for a great day close the journey on its highest note.",
           "waitDesign": {
-            "preProcessAck": "1-step tray drop-off with zero waiting; Security retrieves and turns bike in <= 1–2 min (<= 3 min peak)."
+            "preProcessAck": "Floor Staff radios plate details as the guest leaves the table so Security pre-stages & wipes the bike while they walk out (<= 1–2 min off-peak, <= 2–3 min peak)."
           },
           "recoveryPlaybook": {
-            "trigger": "Exit lane congestion or unresolved dissatisfaction voiced on departure.",
+            "trigger": "Rush-hour bike retrieval jam, forgotten item, lost ticket, or departure dissatisfaction.",
             "owner": "Shift Manager",
-            "sla": "<= 60s before exit",
-            "action": "Clear fast exit lane immediately; resolve feedback at door before customer leaves lot.",
-            "compensation": "Issue instant return-visit drink voucher so experience closes on goodwill."
-          }
+            "sla": "<= 60s before departure",
+            "action": "Step out to help Security move outer blocking bikes / assist traffic signaling to release the bike rapidly; listen and resolve any issue before the guest departs.",
+            "compensation": "Offer a return-visit drink voucher if the guest experienced departure friction."
+          },
+          "failPointsList": [
+            {
+              "title": "Delayed/misheard radio call or deeply blocked bike at peak",
+              "failPoint": "Floor Staff misses the radio call or static garbles the plate number, leaving the guest waiting 4–6 min at the curb.",
+              "mitigation": "Keep clear walkways between bike rows; Floor Staff calls early as guests pack up using model + color + last 4 plate digits.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 60s at lot",
+                "action": "Apologize briskly and prioritize pulling the waiting guest's bike first; if several guests exit at once, Shift Manager steps out to help move outer blocking bikes / assist traffic signaling."
+              }
+            },
+            {
+              "title": "Forgotten belongings / laptop charger / phone at table",
+              "failPoint": "Rushed guests leave laptop chargers plugged under tables or personal items behind.",
+              "mitigation": "Mandate Floor Staff tabletop + outlet sweep the moment guests stand up (Step 1) before they reach the door.",
+              "recovery": {
+                "owner": "Floor Staff",
+                "sla": "<= 30s upon spotting",
+                "action": "Run to the parking lot immediately if the guest is still on site; if already gone, seal & log in Lost & Found and have Shift Manager check Zalo OA loyalty phone / CCTV to contact the guest."
+              }
+            },
+            {
+              "title": "Still-hot seat/grips or dusty cloth staining guest clothes",
+              "failPoint": "Security forgets the seat temperature check on sun-exposed bikes or uses a dusty cloth that soils guest clothing.",
+              "mitigation": "Keep damp and dry cloths inside lidded clean containers at the booth, swap fresh cloths every half-shift, and run the 2-step damp-cool -> dry-wipe sequence.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 30s at lot",
+                "action": "Apologize and re-wipe immediately with a fresh dry microfiber cloth; offer dry entrance tissues if any dampness remains."
+              }
+            },
+            {
+              "title": "Unsafe road merge during heavy traffic or at night",
+              "failPoint": "Fast street traffic or low night visibility creates collision risk while guests turn out of the lot.",
+              "mitigation": "Ask exit direction to pre-turn the bike accurately and dedicate Step 5 to curbside traffic signaling with whistle, reflective baton & evening safety vest.",
+              "recovery": {
+                "owner": "Security",
+                "sla": "<= 15s at curb",
+                "action": "Signal the guest to pause until fast vehicles pass, stand visibly with reflective baton/vest, and wave them out only when the lane is 100% clear."
+              }
+            },
+            {
+              "title": "Lost parking card upon departure",
+              "failPoint": "Guest cannot locate their parking card, causing stress and verification delay outdoors.",
+              "mitigation": "Use sturdy keychain-loop plastic parking cards easy to keep with bike keys; audit card counts each shift.",
+              "recovery": {
+                "owner": "Shift Manager",
+                "sla": "<= 2 min at lot",
+                "action": "Invite the guest under the shaded canopy, verify vehicle registration/ID against arrival CCTV footage, and release the bike smoothly and transparently."
+              }
+            }
+          ]
         }
       ],
       "inventoryCatalog": [
@@ -5799,7 +6451,7 @@
           "item": "Partner overflow lot complimentary parking voucher",
           "cat": "Parking & Space",
           "actor": "Security",
-          "action": "Issue free parking pass when activating overflow partner lot",
+          "action": "Issue free parking pass when guiding guests to the partner overflow lot",
           "stage": "S2 • Parking (Peak)",
           "cycle": "Check stock at shift open; settle monthly with partner lot"
         },
@@ -5820,6 +6472,78 @@
           "action": "Collect used rain-wipe tissues neatly right outside the doorway",
           "stage": "S2 • Arrival & Parking",
           "cycle": "Empty/replace liner at 2/3 full; wipe clean nightly"
+        },
+        {
+          "id": "inv-154",
+          "item": "Ingredient / allergen reference sheet",
+          "cat": "IT / POS & Ops",
+          "actor": "Cashier",
+          "action": "Verify dairy/nut/gluten/caffeine content accurately when advising guests",
+          "stage": "S3 • Menu & Ordering",
+          "cycle": "Update immediately on any new drink or pastry vendor/recipe change"
+        },
+        {
+          "id": "inv-156",
+          "item": "Countertop digital QR menu standee",
+          "cat": "Parking & Space",
+          "actor": "Cashier",
+          "action": "Let queuing guests scan full menu (prices/dairy-free/sold-out status)",
+          "stage": "S3 • Menu & Ordering",
+          "cycle": "Fixed at counter; wipe clean daily"
+        },
+        {
+          "id": "inv-157",
+          "item": "Cold Brew steeping pitcher/dispenser",
+          "cat": "Bar Equipment",
+          "actor": "Barista",
+          "action": "Steep ready-to-pour Cold Brew batches for < 60s morning rush service",
+          "stage": "S5 • Prep",
+          "cycle": "Steep fresh every 16–24 hrs; sanitize thoroughly after each batch"
+        },
+        {
+          "id": "inv-158",
+          "item": "Pet drinking water bowl",
+          "cat": "Packaging & Serving",
+          "actor": "Floor Staff",
+          "action": "Fill with filtered water for pet-owning guests during drink wait & collect for separate sanitization after exit",
+          "stage": "S5, S6, S7 • Prep → Departure",
+          "cycle": "Wash separately from guest glassware with dedicated sanitizer, dry & restock at pet-zone station after each visit"
+        },
+        {
+          "id": "inv-159",
+          "item": "Damp cooling cloth for motorbike seat/grips",
+          "cat": "Parking & Space",
+          "actor": "Security",
+          "action": "Cool down sun-heated motorbike seats and handlebar grips before guest mounts",
+          "stage": "S7 • Departure & Exit",
+          "cycle": "Wash/swap every half-shift; keep in lidded cool-water bucket"
+        },
+        {
+          "id": "inv-160",
+          "item": "Dry microfiber cloth for seat/grips/mirrors",
+          "cat": "Parking & Space",
+          "actor": "Security",
+          "action": "Wipe dry after cooling pass or dry rain off seat, handlebar grips & side mirrors",
+          "stage": "S7 • Departure & Exit",
+          "cycle": "Wash/swap every half-shift (kept strictly separate from indoor cleaning cloths)"
+        },
+        {
+          "id": "inv-161",
+          "item": "Lidded cool-water bucket at security booth",
+          "cat": "Parking & Space",
+          "actor": "Security",
+          "action": "Keep clean cool water and damp cooling cloths dust-free at the parking post",
+          "stage": "S7 • Departure & Exit",
+          "cycle": "Refresh cool water every half-shift; scrub clean nightly"
+        },
+        {
+          "id": "inv-162",
+          "item": "High-visibility reflective safety vest (evening)",
+          "cat": "Parking & Space",
+          "actor": "Security",
+          "action": "Increase long-range visibility when signaling oncoming street traffic at night",
+          "stage": "S7 • Traffic Support",
+          "cycle": "Mandatory after 5:30 PM; wash weekly"
         }
       ],
       "failPoints": [
@@ -5827,7 +6551,7 @@
           "stage": "S2 • Parking",
           "title": "Peak-hour parking overflow & heavy rain",
           "impact": "Customers leave before even entering the shop.",
-          "fix": "Install fixed frosted rigid canopy; ask Dine-in/Take-away to split lanes; empower security to activate overflow lot at 85–90%; stock anti-slip entrance mat, dry tissue box, entrance trash bin, and 2–3 backup umbrellas."
+          "fix": "Install fixed frosted rigid canopy; use 2-step routing prompt (solo/group -> Dine-in/Take-away); display clear partner car-lot signage from the street & guide overflow bikes to the partner lot at 85–90%; stock anti-slip mat, dry tissue box, entrance bin, and 2–3 backup umbrellas."
         },
         {
           "stage": "S3–S4 • Checkout",
@@ -5886,7 +6610,7 @@
         {
           "name": "Car Driver / Group Arrival / Sold-Out Drink Scenario",
           "jtbd": "Get smooth parking guidance or an appealing drink swap right away without wasted wait time.",
-          "edgeOutcome": "Security proactively directs cars/overflow bikes to the 40m partner lot with free vouchers; Cashier offers a curated swap + complimentary sample instead of a blunt refusal."
+          "edgeOutcome": "Security proactively directs cars/overflow bikes to the 40m partner lot with free vouchers; Cashier apologizes politely and suggests 1–2 comparable in-stock drinks instead of a blunt refusal."
         }
       ],
       "cxScorecard": [

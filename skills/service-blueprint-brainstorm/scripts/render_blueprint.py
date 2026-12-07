@@ -299,6 +299,35 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
                             f"{p}Stage[{i}] ({code_label}) recoveryPlaybook.owner references unknown actor '{rp['owner']}'"
                         )
 
+            if "failPointsList" in st and st["failPointsList"] is not None:
+                fpl = st["failPointsList"]
+                if not isinstance(fpl, list) or not fpl:
+                    errors.append(f"{p}Stage[{i}] ({code_label}) 'failPointsList' must be a non-empty list when provided")
+                else:
+                    for fp_idx, fp_item in enumerate(fpl):
+                        if not isinstance(fp_item, dict):
+                            errors.append(f"{p}Stage[{i}] ({code_label}) failPointsList[{fp_idx}] must be an object")
+                            continue
+                        for req_fp in ("title", "failPoint", "mitigation"):
+                            if not _is_non_empty_str(fp_item.get(req_fp)):
+                                errors.append(
+                                    f"{p}Stage[{i}] ({code_label}) failPointsList[{fp_idx}] missing '{req_fp}'"
+                                )
+                        rec = fp_item.get("recovery")
+                        if rec is not None:
+                            if not isinstance(rec, dict):
+                                errors.append(f"{p}Stage[{i}] ({code_label}) failPointsList[{fp_idx}].recovery must be an object")
+                            else:
+                                for req_r in ("owner", "sla", "action"):
+                                    if not _is_non_empty_str(rec.get(req_r)):
+                                        errors.append(
+                                            f"{p}Stage[{i}] ({code_label}) failPointsList[{fp_idx}].recovery missing '{req_r}'"
+                                        )
+                                if valid_actors and _is_non_empty_str(rec.get("owner")) and not _matches_declared_actor(rec["owner"], valid_actors):
+                                    errors.append(
+                                        f"{p}Stage[{i}] ({code_label}) failPointsList[{fp_idx}].recovery.owner references unknown actor '{rec['owner']}'"
+                                    )
+
             flows = st.get("customerFlows")
             if not isinstance(flows, list) or not flows:
                 errors.append(f"{p}Stage[{i}] ({code_label}) 'customerFlows' must be a non-empty list")
@@ -543,6 +572,13 @@ def validate_payload(payload: dict[str, Any]) -> list[str]:
                             f"IG-04 cross-locale inventoryMapping[{m_idx}].catalogIds mismatch at {code}: "
                             f"'{base_code}'={bm.get('catalogIds')} vs '{other_code}'={om.get('catalogIds')}"
                         )
+                bfpl = bst.get("failPointsList") or []
+                ofpl = ost.get("failPointsList") or []
+                if len(bfpl) != len(ofpl):
+                    errors.append(
+                        f"Cross-locale failPointsList count mismatch at {code}: "
+                        f"'{base_code}'={len(bfpl)} vs '{other_code}'={len(ofpl)}"
+                    )
 
     return errors
 
