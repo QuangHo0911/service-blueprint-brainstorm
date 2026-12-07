@@ -3458,12 +3458,13 @@
             <h3 class="drawer-section-title">${esc(t("inventoryAllocatedTitle"))}</h3>
             ${(s.inventoryMapping || []).length ? `<div>
               ${s.inventoryMapping.map(m => {
-                const cids = (m.catalogIds || []).join(", ");
+                const itemCount = (m.items || []).length;
+                const countLabel = `${itemCount} ${itemCount === 1 ? t("invCountSingular") : t("invCountPlural")}`;
                 return `<div class="drawer-inv-row">
                   <div class="drawer-inv-head">
                     <span class="actor-badge ${actorToneClass(m.actor)}"><span class="actor-dot"></span>${esc(m.actor)}</span>
                     <span>${esc(m.action)}</span>
-                    ${cids ? `<span class="pill num-cell">${esc(cids)}</span>` : ""}
+                    ${itemCount ? `<span class="pill num-cell">${esc(countLabel)}</span>` : ""}
                   </div>
                   <div class="chip-wrap">
                     ${(m.items || []).map(it => `<span class="chip-neutral">${esc(it)}</span>`).join("")}

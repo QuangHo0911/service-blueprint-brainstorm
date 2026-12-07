@@ -52,6 +52,37 @@ PAYLOAD_MARKER_RX = re.compile(
     re.DOTALL,
 )
 SCRIPT_BLOCK_RX = re.compile(r"<script(?:\s[^>]*)?>(.*?)</script>", re.DOTALL)
+BUNDLED_ITEM_RX = re.compile(
+    r"(?<!\d),(?!\d)|;|\s+&\s+|\s+\+\s+|\s+(?:và|and|kèm)\s+",
+    re.IGNORECASE,
+)
+RAW_INV_ID_RX = re.compile(r"\binv-\d+\b", re.IGNORECASE)
+UI_CATALOG_ID_REF_RX = re.compile(r"\bcatalogIds\b")
+
+
+def check_atomic_inventory_item(text: str) -> str | None:
+    """Return the offending separator if an inventory item bundles multiple items, else None."""
+    match = BUNDLED_ITEM_RX.search(text)
+    if match:
+        return match.group(0).strip() or match.group(0)
+    return None
+
+
+def check_no_inventory_ids_in_ui(html_text: str) -> str | None:
+    """IG-05: Ensure rendered HTML UI chrome never displays internal inventory IDs."""
+    chrome = PAYLOAD_MARKER_RX.sub("", html_text)
+    if UI_CATALOG_ID_REF_RX.search(chrome):
+        return (
+            "IG-05 HTML UI gate failed: template/HTML UI chrome references 'catalogIds' "
+            "(internal inventory IDs must not be rendered in HTML UI)"
+        )
+    raw_id = RAW_INV_ID_RX.search(chrome)
+    if raw_id:
+        return (
+            f"IG-05 HTML UI gate failed: raw inventory ID '{raw_id.group(0)}' found in HTML UI chrome "
+            "(internal inventory IDs must not be rendered in HTML UI)"
+        )
+    return None
 
 
 def _is_non_empty_str(val: Any) -> bool:
@@ -171,7 +202,25 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
             if not isinstance(item, dict):
                 errors.append(f"{p}inventoryCatalog[{c_idx}] must be an object")
                 continue
-            if _is_non_empty_str(item.get("id")):
+            item_name = item.get("item")
+            if not _is_non_empty_str(item_name):
+                errors.append(f"{p}inventoryCatalog[{c_idx}] must have a non-empty 'item'")
+            else:
+                bad_sep = check_atomic_inventory_item(item_name)
+                if bad_sep is not None:
+                    errors.append(
+                        f"{p}IG-01 inventoryCatalog[{c_idx}] non-atomic item '{item_name}' "
+                        f"(separator '{bad_sep}' — split into separate atomic items)"
+                    )
+                raw_id_m = RAW_INV_ID_RX.search(item_name)
+                if raw_id_m is not None:
+                    errors.append(
+                        f"{p}IG-05 inventoryCatalog[{c_idx}] leaks raw inventory ID '{raw_id_m.group(0)}' "
+                        f"inside display text '{item_name}'"
+                    )
+            if not _is_non_empty_str(item.get("id")):
+                errors.append(f"{p}IG-03 inventoryCatalog[{c_idx}] missing required non-empty 'id'")
+            else:
                 cid = item["id"].strip()
                 if cid in catalog_ids:
                     errors.append(f"{p}Duplicate inventoryCatalog id '{cid}'")
@@ -179,6 +228,8 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
             actor_name = item.get("actor", "")
             if valid_actors and _is_non_empty_str(actor_name) and not _matches_declared_actor(actor_name, valid_actors):
                 errors.append(f"{p}inventoryCatalog[{c_idx}] references unknown actor '{actor_name}'")
+
+    referenced_catalog_ids: set[str] = set()
 
     stages = data.get("stages")
     if not isinstance(stages, list) or not stages:
@@ -272,6 +323,14 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
                                 )
 
             if valid_actors:
+                stage_acting_actors: list[dict[str, Any]] = []
+                for lane_key in ("frontstageSteps", "backstageSteps", "support"):
+                    lane_entries = st.get(lane_key)
+                    if isinstance(lane_entries, list):
+                        for le in lane_entries:
+                            if isinstance(le, dict) and _is_non_empty_str(le.get("actor")):
+                                stage_acting_actors.append({"name": le["actor"].strip()})
+
                 for arr_key in ("frontstageSteps", "backstageSteps", "support", "inventoryMapping"):
                     entries = st.get(arr_key)
                     if not isinstance(entries, list):
@@ -287,18 +346,76 @@ def validate_blueprint(data: dict[str, Any], prefix: str = "") -> list[str]:
                             errors.append(
                                 f"{p}Stage[{i}] ({code_label}) {arr_key}[{e_idx}] references unknown actor '{actor_val}'"
                             )
-                        if arr_key == "inventoryMapping" and catalog_ids and "catalogIds" in entry:
-                            cids = entry.get("catalogIds")
-                            if not isinstance(cids, list):
+                        if arr_key == "inventoryMapping":
+                            if (
+                                _is_non_empty_str(actor_val)
+                                and stage_acting_actors
+                                and not _matches_declared_actor(actor_val, stage_acting_actors)
+                            ):
                                 errors.append(
-                                    f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}].catalogIds must be a list"
+                                    f"{p}Stage[{i}] ({code_label}) IG-02 actor mismatch: "
+                                    f"inventoryMapping[{e_idx}] actor '{actor_val}' has no action in "
+                                    "frontstageSteps/backstageSteps/support of this stage"
+                                )
+                            items_list = entry.get("items")
+                            if not isinstance(items_list, list) or not items_list:
+                                errors.append(
+                                    f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}].items "
+                                    "must be a non-empty list"
                                 )
                             else:
+                                for item_idx, it_val in enumerate(items_list):
+                                    if not _is_non_empty_str(it_val):
+                                        errors.append(
+                                            f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}].items[{item_idx}] "
+                                            "must be a non-empty string"
+                                        )
+                                    else:
+                                        bad_sep = check_atomic_inventory_item(it_val)
+                                        if bad_sep is not None:
+                                            errors.append(
+                                                f"{p}Stage[{i}] ({code_label}) IG-01 inventoryMapping[{e_idx}].items[{item_idx}] "
+                                                f"non-atomic item '{it_val}' (separator '{bad_sep}' — split into separate atomic items)"
+                                            )
+                                        raw_id_m = RAW_INV_ID_RX.search(it_val)
+                                        if raw_id_m is not None:
+                                            errors.append(
+                                                f"{p}Stage[{i}] ({code_label}) IG-05 inventoryMapping[{e_idx}].items[{item_idx}] "
+                                                f"leaks raw inventory ID '{raw_id_m.group(0)}' inside display text '{it_val}'"
+                                            )
+                            cids = entry.get("catalogIds")
+                            if not isinstance(cids, list) or not cids:
+                                errors.append(
+                                    f"{p}Stage[{i}] ({code_label}) IG-03 inventoryMapping[{e_idx}] "
+                                    "must declare non-empty 'catalogIds' matching 'items' 1-to-1"
+                                )
+                            else:
+                                if isinstance(items_list, list) and len(cids) != len(items_list):
+                                    errors.append(
+                                        f"{p}Stage[{i}] ({code_label}) IG-03 inventoryMapping[{e_idx}] "
+                                        f"1-to-1 mismatch: {len(items_list)} items vs {len(cids)} catalogIds"
+                                    )
+                                seen_entry_cids: set[str] = set()
                                 for cid in cids:
-                                    if cid not in catalog_ids:
+                                    if not _is_non_empty_str(cid) or cid not in catalog_ids:
                                         errors.append(
                                             f"{p}Stage[{i}] ({code_label}) inventoryMapping[{e_idx}] unknown catalogId '{cid}'"
                                         )
+                                    else:
+                                        if cid in seen_entry_cids:
+                                            errors.append(
+                                                f"{p}Stage[{i}] ({code_label}) IG-03 inventoryMapping[{e_idx}] "
+                                                f"duplicate catalogId '{cid}'"
+                                            )
+                                        seen_entry_cids.add(cid)
+                                        referenced_catalog_ids.add(cid)
+
+        orphan_catalog_ids = sorted(catalog_ids - referenced_catalog_ids)
+        if orphan_catalog_ids:
+            errors.append(
+                f"{p}IG-03 orphan inventoryCatalog ids not referenced by any stage: "
+                f"{', '.join(orphan_catalog_ids)}"
+            )
 
     if "experiencePromise" in data and data["experiencePromise"] is not None:
         ep = data["experiencePromise"]
@@ -402,6 +519,30 @@ def validate_payload(payload: dict[str, Any]) -> list[str]:
             errors.append(
                 f"Cross-locale 'experiencePromise' presence mismatch between '{base_code}' and '{other_code}'"
             )
+        if base_stage_sig == other_stage_sig:
+            for s_idx, (bst, ost) in enumerate(zip(base["stages"], other["stages"])):
+                bm_list = bst.get("inventoryMapping") or []
+                om_list = ost.get("inventoryMapping") or []
+                code = bst.get("code", f"S{s_idx + 1}")
+                if len(bm_list) != len(om_list):
+                    errors.append(
+                        f"IG-04 cross-locale inventoryMapping count mismatch at {code}: "
+                        f"'{base_code}'={len(bm_list)} vs '{other_code}'={len(om_list)}"
+                    )
+                    continue
+                for m_idx, (bm, om) in enumerate(zip(bm_list, om_list)):
+                    b_items = bm.get("items") or []
+                    o_items = om.get("items") or []
+                    if len(b_items) != len(o_items):
+                        errors.append(
+                            f"IG-04 cross-locale inventoryMapping[{m_idx}].items count mismatch at {code}: "
+                            f"'{base_code}'={len(b_items)} vs '{other_code}'={len(o_items)}"
+                        )
+                    if bm.get("catalogIds") != om.get("catalogIds"):
+                        errors.append(
+                            f"IG-04 cross-locale inventoryMapping[{m_idx}].catalogIds mismatch at {code}: "
+                            f"'{base_code}'={bm.get('catalogIds')} vs '{other_code}'={om.get('catalogIds')}"
+                        )
 
     return errors
 
@@ -509,6 +650,11 @@ def main(argv: list[str] | None = None) -> int:
     js_err = check_inline_js(rendered)
     if js_err:
         print(js_err, file=sys.stderr)
+        return 1
+
+    ui_id_err = check_no_inventory_ids_in_ui(rendered)
+    if ui_id_err:
+        print(ui_id_err, file=sys.stderr)
         return 1
 
     if args.verify:

@@ -88,7 +88,7 @@ def make_sample_blueprint(lang: str = "en", stage_id: int | str = 1) -> dict:
                         "actor": "Billing System",
                         "action": "Provision trial workspace",
                         "items": ["Transactional email relay", "Tenant DB template"],
-                        "catalogIds": ["inv-1"],
+                        "catalogIds": ["inv-1", "inv-2"],
                     }
                 ],
             }
@@ -102,7 +102,16 @@ def make_sample_blueprint(lang: str = "en", stage_id: int | str = 1) -> dict:
                 "action": "Send instant verification code",
                 "stage": "S1",
                 "cycle": "99.9% SLA",
-            }
+            },
+            {
+                "id": "inv-2",
+                "item": "Tenant DB template",
+                "cat": "Infrastructure",
+                "actor": "Billing System",
+                "action": "Provision isolated trial schema",
+                "stage": "S1",
+                "cycle": "Versioned per release",
+            },
         ],
         "failPoints": [
             {
@@ -216,8 +225,73 @@ class RenderBlueprintTests(unittest.TestCase):
                 "en": make_sample_blueprint(lang="en"),
             },
         }
-        bad_parity["locales"]["en"]["inventoryCatalog"] = []
+        bad_parity["locales"]["en"]["inventoryCatalog"] = [bad_parity["locales"]["en"]["inventoryCatalog"][0]]
+        bad_parity["locales"]["en"]["stages"][0]["inventoryMapping"][0]["items"] = ["Transactional email relay"]
+        bad_parity["locales"]["en"]["stages"][0]["inventoryMapping"][0]["catalogIds"] = ["inv-1"]
         self.assertTrue(any("Cross-locale 'inventoryCatalog'" in e for e in rb.validate_data(bad_parity)))
+
+    def test_inventory_allocation_gates_ig01_to_ig04(self) -> None:
+        # IG-01: Reject bundled multi-item strings (comma, &, +, và/and/kèm, hidden list in parens)
+        for bad_label in (
+            "Chổi quét sân/vỉa hè, đồ hốt rác & túi rác ngoài trời",
+            "Nước xịt kính & cây gạt kính",
+            "Máy in bill + cuộn giấy K80",
+            "Bình tưới và kéo tỉa cây",
+            "Thẻ rung kèm đế sạc",
+            "Bộ vệ sinh (chổi, khăn, thang)",
+            "Broom and dustpan",
+        ):
+            bad_doc = make_sample_blueprint()
+            bad_doc["inventoryCatalog"][0]["item"] = bad_label
+            errs = rb.validate_data(bad_doc)
+            self.assertTrue(any("IG-01" in e for e in errs), f"Expected IG-01 failure for '{bad_label}', got {errs}")
+
+        # IG-01: Allow single-role alternatives with '/' and abbreviations like F&B / Wi-Fi
+        ok_doc = make_sample_blueprint()
+        ok_doc["inventoryCatalog"][0]["item"] = "Chổi quét sân/vỉa hè"
+        ok_doc["inventoryCatalog"][1]["item"] = "Laptop / iPad công việc (Wi-Fi F&B)"
+        ok_doc["stages"][0]["inventoryMapping"][0]["items"] = [
+            "Chổi quét sân/vỉa hè",
+            "Laptop / iPad công việc (Wi-Fi F&B)",
+        ]
+        self.assertEqual(rb.validate_data(ok_doc), [])
+
+        # IG-02: Reject inventoryMapping actor that does not act in the stage
+        bad_actor_stage = make_sample_blueprint()
+        bad_actor_stage["actors"].append({"name": "Auditor", "label": "Auditor", "color": "c4"})
+        bad_actor_stage["stages"][0]["inventoryMapping"][0]["actor"] = "Auditor"
+        errs = rb.validate_data(bad_actor_stage)
+        self.assertTrue(any("IG-02" in e for e in errs), f"Expected IG-02 failure, got {errs}")
+
+        # IG-03: Reject 1-to-1 items vs catalogIds mismatch & orphan catalog items
+        bad_ratio = make_sample_blueprint()
+        bad_ratio["stages"][0]["inventoryMapping"][0]["catalogIds"] = ["inv-1"]
+        errs = rb.validate_data(bad_ratio)
+        self.assertTrue(any("IG-03" in e and "1-to-1 mismatch" in e for e in errs))
+        self.assertTrue(any("IG-03" in e and "orphan" in e for e in errs))
+
+        # IG-04: Reject cross-locale stage inventoryMapping items/catalogIds drift
+        bad_locale_map = {
+            "defaultLang": "vi",
+            "locales": {
+                "vi": make_sample_blueprint(lang="vi"),
+                "en": make_sample_blueprint(lang="en"),
+            },
+        }
+        bad_locale_map["locales"]["en"]["stages"][0]["inventoryMapping"][0]["catalogIds"] = ["inv-2", "inv-1"]
+        errs = rb.validate_data(bad_locale_map)
+        self.assertTrue(any("IG-04" in e for e in errs), f"Expected IG-04 failure, got {errs}")
+
+        # IG-05: Reject internal inventory IDs rendered in UI chrome or leaked into display names
+        bad_name = make_sample_blueprint()
+        bad_name["inventoryCatalog"][0]["item"] = "inv-01 Transactional email relay"
+        self.assertTrue(any("IG-05" in e for e in rb.validate_data(bad_name)))
+
+        bad_ui_html = "<div>${m.catalogIds.join(', ')}</div>"
+        self.assertIsNotNone(rb.check_no_inventory_ids_in_ui(bad_ui_html))
+        bad_ui_raw = "<span>inv-01</span>"
+        self.assertIsNotNone(rb.check_no_inventory_ids_in_ui(bad_ui_raw))
+        self.assertIsNone(rb.check_no_inventory_ids_in_ui(self.template_html))
 
     def test_committed_cafe_example_in_sync_with_json(self) -> None:
         json_path = REPO_ROOT / "examples" / "cafe-vn-en.json"
