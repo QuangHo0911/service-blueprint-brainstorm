@@ -1,6 +1,6 @@
 # Service Blueprint Brainstorm Skill
 
-[![Version](https://img.shields.io/badge/version-v1.2.0)](https://github.com/QuangHo0911/service-blueprint-brainstorm/releases/tag/v1.1.0) <!-- x-release-please-version -->
+[![Version](https://img.shields.io/badge/version-v1.2.0-2563eb)](https://github.com/QuangHo0911/service-blueprint-brainstorm/releases/tag/v1.2.0) <!-- x-release-please-version -->
 [![License: MIT](https://img.shields.io/badge/license-MIT-16a34a)](./LICENSE)
 [![Platforms](https://img.shields.io/badge/t%C6%B0%C6%A1ng%20th%C3%ADch-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20CLI%20%7C%20Antigravity-0f172a)](#cài-đặt)
 

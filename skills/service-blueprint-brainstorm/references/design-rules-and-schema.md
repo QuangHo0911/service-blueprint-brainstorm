@@ -162,8 +162,8 @@ Reference guide for `service-blueprint-brainstorm` covering core conceptual boun
         {
           "actor": "Cashier",
           "action": "Specific action",
-          "items": ["Item 1", "Item 2"],
-          "catalogIds": ["inv-01"]
+          "items": ["Atomic Item 1", "Atomic Item 2"],
+          "catalogIds": ["inv-01", "inv-02"]
         }
       ]
     }
@@ -253,8 +253,11 @@ Every `stage` in `stages[]` may optionally include:
 - **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
 - **Allowed `cxRole` values (when provided):** `hygiene`, `signature-peak`, `positive-ending`.
 - **Allowed `emotion` values (when provided):** integer `1` through `5`.
-- **Referential integrity enforced by `render_blueprint.py`:**
+- **Referential integrity & Inventory Allocation Gates (`IG-01` → `IG-05`) enforced by `render_blueprint.py`:**
   - `stage.id` and `stage.code` must be unique within a blueprint (`stage.id` accepts integer or non-empty string).
   - Every `actor` in `frontstageSteps`, `backstageSteps`, `support`, `inventoryMapping`, `inventoryCatalog`, and `recoveryPlaybook.owner` must match an entry in `actors[]`.
-  - If `inventoryCatalog` items define `id` and `inventoryMapping` defines `catalogIds`, every `catalogId` must exist in `inventoryCatalog`.
-  - Cross-locale parity applies to `cxScorecard` and `validationPlan` counts when present across multiple locales.
+  - **IG-01 (Atomic Inventory Item):** Every `inventoryCatalog[].item` and `stages[].inventoryMapping[].items[]` string must represent **1 independent physical/digital item**—bundling multiple items via `,`, `;`, ` & `, ` + `, ` và `, ` and `, or ` kèm ` (including comma lists inside parentheses) fails validation. Slash `/` alternatives for the same single role (e.g., `Laptop / iPad`, `Chổi quét sân/vỉa hè`) and no-space abbreviations (`F&B`, `Wi-Fi`) are permitted.
+  - **IG-02 (Stage Actor Alignment):** Every `inventoryMapping[].actor` in a stage must match an actor that executes at least one step in that stage's `frontstageSteps`, `backstageSteps`, or `support`.
+  - **IG-03 (1-to-1 Catalog Traceability):** Every `inventoryCatalog` record requires a unique `id`, every `inventoryMapping` entry requires `catalogIds` matching `items` 1-to-1 (`len(items) == len(catalogIds)`), and every catalog ID must be referenced by at least one stage (zero orphans).
+  - **IG-04 (Cross-Locale Parity):** Multi-locale bundles enforce exact parity for `stages`, `actors`, `inventoryCatalog`, `failPoints`, `cxScorecard`, `validationPlan`, and per-stage `inventoryMapping` item counts & `catalogIds`.
+  - **IG-05 (No Inventory IDs in HTML UI):** Internal inventory IDs (`inv-01`, `catalogIds`) are strictly machine metadata—never rendered in HTML UI chrome or embedded in human-facing item text.

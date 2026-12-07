@@ -3458,12 +3458,13 @@
             <h3 class="drawer-section-title">${esc(t("inventoryAllocatedTitle"))}</h3>
             ${(s.inventoryMapping || []).length ? `<div>
               ${s.inventoryMapping.map(m => {
-                const cids = (m.catalogIds || []).join(", ");
+                const itemCount = (m.items || []).length;
+                const countLabel = `${itemCount} ${itemCount === 1 ? t("invCountSingular") : t("invCountPlural")}`;
                 return `<div class="drawer-inv-row">
                   <div class="drawer-inv-head">
                     <span class="actor-badge ${actorToneClass(m.actor)}"><span class="actor-dot"></span>${esc(m.actor)}</span>
                     <span>${esc(m.action)}</span>
-                    ${cids ? `<span class="pill num-cell">${esc(cids)}</span>` : ""}
+                    ${itemCount ? `<span class="pill num-cell">${esc(countLabel)}</span>` : ""}
                   </div>
                   <div class="chip-wrap">
                     ${(m.items || []).map(it => `<span class="chip-neutral">${esc(it)}</span>`).join("")}
@@ -3474,18 +3475,39 @@
           </section>
 
           <section id="drawer-recovery-section" class="drawer-section">
-            <h3 class="drawer-section-title ${s.failPoint ? "is-danger" : ""}">${svgIcon("alert")}<span>${esc(t("failRecoveryTitle"))}</span></h3>
-            <p class="drawer-prose is-strong">${esc(s.failPoint || "—")}</p>
-            ${s.mitigation ? `<p class="drawer-prose"><strong class="text-success">${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</p>` : ""}
-            ${s.recoveryPlaybook ? `<div class="stack-8">
-              <div class="inline-row">
-                <span class="actor-badge ${actorToneClass(s.recoveryPlaybook.owner)}"><span class="actor-dot"></span>${esc(s.recoveryPlaybook.owner)}</span>
-                <span class="pill is-danger">${esc(t("recSla"))} ${esc(s.recoveryPlaybook.sla)}</span>
-              </div>
-              <p class="drawer-prose"><strong>${esc(t("recTrigger"))}</strong> ${esc(s.recoveryPlaybook.trigger)}</p>
-              <p class="drawer-prose"><strong>${esc(t("recAction"))}</strong> ${esc(s.recoveryPlaybook.action)}</p>
-              ${s.recoveryPlaybook.compensation ? `<p class="drawer-prose"><strong>${esc(t("recComp"))}</strong> ${esc(s.recoveryPlaybook.compensation)}</p>` : ""}
-            </div>` : ""}
+            <h3 class="drawer-section-title ${(s.failPoint || (s.failPointsList && s.failPointsList.length)) ? "is-danger" : ""}">${svgIcon("alert")}<span>${esc(t("failRecoveryTitle"))}</span></h3>
+            ${Array.isArray(s.failPointsList) && s.failPointsList.length ? `<div>
+              ${s.failPointsList.map((fp, idx) => `
+                <div class="drawer-inv-row">
+                  <div class="drawer-inv-head">
+                    <span class="pill is-danger num-cell">#${idx + 1}</span>
+                    <span>${esc(fp.title)}</span>
+                  </div>
+                  <p class="drawer-prose is-strong">${esc(fp.failPoint)}</p>
+                  ${fp.mitigation ? `<p class="drawer-prose"><strong class="text-success">${esc(t("mitigationLabel"))}</strong> ${esc(fp.mitigation)}</p>` : ""}
+                  ${fp.recovery ? `<div class="stack-8">
+                    <div class="inline-row">
+                      <span class="actor-badge ${actorToneClass(fp.recovery.owner)}"><span class="actor-dot"></span>${esc(fp.recovery.owner)}</span>
+                      <span class="pill is-danger">${esc(t("recSla"))} ${esc(fp.recovery.sla)}</span>
+                    </div>
+                    <p class="drawer-prose"><strong>${esc(t("recAction"))}</strong> ${esc(fp.recovery.action)}</p>
+                    ${fp.recovery.compensation ? `<p class="drawer-prose"><strong>${esc(t("recComp"))}</strong> ${esc(fp.recovery.compensation)}</p>` : ""}
+                  </div>` : ""}
+                </div>
+              `).join("")}
+            </div>` : `
+              <p class="drawer-prose is-strong">${esc(s.failPoint || "—")}</p>
+              ${s.mitigation ? `<p class="drawer-prose"><strong class="text-success">${esc(t("mitigationLabel"))}</strong> ${esc(s.mitigation)}</p>` : ""}
+              ${s.recoveryPlaybook ? `<div class="stack-8">
+                <div class="inline-row">
+                  <span class="actor-badge ${actorToneClass(s.recoveryPlaybook.owner)}"><span class="actor-dot"></span>${esc(s.recoveryPlaybook.owner)}</span>
+                  <span class="pill is-danger">${esc(t("recSla"))} ${esc(s.recoveryPlaybook.sla)}</span>
+                </div>
+                <p class="drawer-prose"><strong>${esc(t("recTrigger"))}</strong> ${esc(s.recoveryPlaybook.trigger)}</p>
+                <p class="drawer-prose"><strong>${esc(t("recAction"))}</strong> ${esc(s.recoveryPlaybook.action)}</p>
+                ${s.recoveryPlaybook.compensation ? `<p class="drawer-prose"><strong>${esc(t("recComp"))}</strong> ${esc(s.recoveryPlaybook.compensation)}</p>` : ""}
+              </div>` : ""}
+            `}
           </section>
         </div>
       `;

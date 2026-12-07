@@ -138,6 +138,23 @@ class UiDesignStandardTests(unittest.TestCase):
                 f"Decorative unicode '{glyph}' found in UI chrome; use svgIcon(...) instead",
             )
 
+    def test_ui_never_displays_inventory_ids(self) -> None:
+        targets = (TEMPLATE_PATH, *DEMO_HTML_PATHS)
+        for path in targets:
+            with self.subTest(file=path.name):
+                text = path.read_text(encoding="utf-8")
+                before_payload = text.split("/* === BLUEPRINT_PAYLOAD_START === */")[0]
+                after_payload = text.split("/* === BLUEPRINT_PAYLOAD_END === */")[1]
+                chrome = before_payload + after_payload
+                self.assertIsNone(
+                    re.search(r"\bcatalogIds\b", chrome),
+                    f"UI chrome in {path.name} must not render catalogIds",
+                )
+                self.assertIsNone(
+                    re.search(r"\binv-\d+\b", chrome, re.IGNORECASE),
+                    f"Raw inventory ID found in UI chrome of {path.name}",
+                )
+
     def test_demo_jsons_have_kpi_truth_and_no_framework_leakage(self) -> None:
         for json_path in DEMO_JSON_PATHS:
             with self.subTest(file=json_path.name):

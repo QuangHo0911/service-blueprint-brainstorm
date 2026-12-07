@@ -53,6 +53,12 @@ Build each stage from the customer downward:
 ## Hard Quality Rules
 
 - **No Dark-Mode Contamination:** `blueprint-template.html` is strictly `color-scheme: light`. Never add dark-mode overrides or external CDN dependencies.
+- **Strict Inventory Allocation Gate (`IG-01` → `IG-05`):**
+  - **IG-01 (Atomic Item):** Every entry in `inventoryMapping[].items[]` and `inventoryCatalog[].item` must be **1 independent item/tool/account**—never bundle multiple items with `,`, `;`, ` & `, ` + `, ` và `, ` and `, or ` kèm ` (even inside parentheses). Slash alternatives for the same single role (e.g., `Laptop / iPad`, `Chổi quét sân/vỉa hè`) are allowed.
+  - **IG-02 (Stage Actor Alignment):** Every `inventoryMapping[].actor` must actually execute an action in that stage's `frontstageSteps`, `backstageSteps`, or `support`.
+  - **IG-03 (1-to-1 Traceability):** Every `inventoryMapping` entry must declare `catalogIds` matching `items` 1-to-1, with zero orphan IDs in `inventoryCatalog`.
+  - **IG-04 (Cross-Locale Parity):** Multi-locale bundles must match item counts and `catalogIds` per stage mapping.
+  - **IG-05 (No Inventory IDs in HTML UI):** Internal IDs (`inv-01`, `catalogIds`) stay strictly in JSON data for validation—never display them in rendered HTML UI chrome or inside human-facing item names.
 - **No Unwired Fail-Point Fixes:** Never describe a mitigation or recovery idea in `failPoints[]` without wiring its operational steps, actor owner, and inventory items into the To-Be stages.
 - **Ask Rather Than Invent Capex:** Do not fabricate expensive CapEx hardware (e.g., extra espresso groups, custom kiosks) without user confirmation. Offer operational/queueing options cleanly.
 - **Mandatory Verification:** Always finish by running `render_blueprint.py <input.json> <output.html> --verify` and confirming exit code `0`.
