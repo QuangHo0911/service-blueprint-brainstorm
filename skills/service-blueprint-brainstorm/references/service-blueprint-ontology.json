@@ -1,0 +1,1127 @@
+{
+  "@context": {
+    "sbo": "https://design-os.org/ontologies/service-blueprint#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "prov": "http://www.w3.org/ns/prov#",
+    "time": "http://www.w3.org/2006/time#",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "schema": "https://schema.org/",
+    "id": "@id",
+    "type": "@type",
+    "label": "rdfs:label",
+    "definition": "skos:definition",
+    "subClassOf": { "@id": "rdfs:subClassOf", "@type": "@id" },
+    "disjointWith": { "@id": "owl:disjointWith", "@type": "@id" },
+    "domain": { "@id": "rdfs:domain", "@type": "@id" },
+    "range": { "@id": "rdfs:range", "@type": "@id" }
+  },
+  "@id": "https://design-os.org/ontologies/service-blueprint",
+  "@type": "owl:Ontology",
+  "ontologyMeta": {
+    "id": "service-blueprint-ontology",
+    "iri": "https://design-os.org/ontologies/service-blueprint",
+    "versionIRI": "https://design-os.org/ontologies/service-blueprint/2.0.0",
+    "name": "Service Blueprint & Customer Experience Domain Ontology",
+    "version": "2.0.0",
+    "updatedAt": "2026-12-09",
+    "owlProfile": "OWL 2 DL",
+    "purpose": "Implementation-independent, semantic-level domain ontology modeling Service Blueprints, customer journeys, emotional peaks, service visibility boundaries, operational resource allocations, failure resilience, and outcome measurement.",
+    "alignedStandards": [
+      "W3C PROV-O (http://www.w3.org/ns/prov#)",
+      "W3C OWL-Time (http://www.w3.org/2006/time#)",
+      "QUDT Quantity Kinds & Units (http://qudt.org/schema/qudt/)",
+      "Schema.org (https://schema.org/)",
+      "SKOS (http://www.w3.org/2004/02/skos/core#)"
+    ]
+  },
+  "layers": [
+    {
+      "id": "sbo:L1_Strategy",
+      "order": 1,
+      "label": "Strategy, Promise & Participants",
+      "definition": "North-star experience intent, target customer archetypes, operating demand regimes, and overall service blueprint scope."
+    },
+    {
+      "id": "sbo:L2_Experience",
+      "order": 2,
+      "label": "Customer Journey, Emotion & Evidence",
+      "definition": "Chronological service stages, demand-indexed duration profiles, Peak-End emotional valence, customer goals, branching scenarios, customer actions, and customer-perceived evidence."
+    },
+    {
+      "id": "sbo:L3_Delivery",
+      "order": 3,
+      "label": "Service Delivery, Seams & Operational Resources",
+      "definition": "Internal service provider actors executing Frontstage and Backstage actions, underlying support mechanisms, wait psychology controls, and atomic operational resource allocations."
+    },
+    {
+      "id": "sbo:L4_ResilienceAndMeasurement",
+      "order": 4,
+      "label": "Resilience, Recovery & Outcome Measurement",
+      "definition": "Operational fail points, mandatory frontline recovery playbooks for critical breakdowns, balanced CX scorecard metrics, and drop-off-driven qualitative validation loops."
+    }
+  ],
+  "boundaryLines": [
+    {
+      "id": "sbo:LineOfInteraction",
+      "label": "Line of Interaction",
+      "separates": {
+        "above": ["sbo:CustomerAction", "sbo:PhysicalEvidence", "sbo:DigitalEvidence"],
+        "below": ["sbo:FrontstageAction"]
+      },
+      "definition": "Separates what the customer performs and directly perceives from visible actions performed by service provider actors."
+    },
+    {
+      "id": "sbo:LineOfVisibility",
+      "label": "Line of Visibility",
+      "separates": {
+        "above": ["sbo:FrontstageAction"],
+        "below": ["sbo:BackstageAction"]
+      },
+      "definition": "Separates customer-visible service actions from hidden behind-the-scenes operational work."
+    },
+    {
+      "id": "sbo:LineOfInternalInteraction",
+      "label": "Line of Internal Interaction",
+      "separates": {
+        "above": ["sbo:BackstageAction"],
+        "below": ["sbo:SupportProcessOrPlatform", "sbo:AtomicInventoryItem"]
+      },
+      "definition": "Separates stage-executing staff actions from underlying technical platforms, policies, SOPs, and operational inventory."
+    }
+  ],
+  "semanticValueSpaces": [
+    {
+      "id": "sbo:BranchRelationType",
+      "type": "owl:Class",
+      "owlEquivalent": "{ sbo:PrimaryFlow , sbo:ExclusiveAlternative , sbo:MidStageFork }",
+      "definition": "Language-independent semantic classification of how a CustomerJourneyScenario branches relative to another scenario within a ServiceStage.",
+      "individuals": [
+        { "id": "sbo:PrimaryFlow", "definition": "Main or shared baseline flow within a stage." },
+        { "id": "sbo:ExclusiveAlternative", "definition": "Mutually exclusive alternative path (logical XOR with preceding scenario)." },
+        { "id": "sbo:MidStageFork", "definition": "Conditional branch diverging mid-way through a preceding scenario." }
+      ]
+    },
+    {
+      "id": "sbo:PeakEndRole",
+      "type": "owl:Class",
+      "owlEquivalent": "{ sbo:HygieneStage , sbo:SignaturePeak , sbo:PositiveEnding }",
+      "definition": "Strategic Kahneman Peak-End allocation of a ServiceStage.",
+      "individuals": [
+        { "id": "sbo:HygieneStage", "definition": "Frictionless baseline stage where defects must be eliminated without unnecessary theatrical spend." },
+        { "id": "sbo:SignaturePeak", "definition": "Intentional high-delight memorable moment designed into the journey." },
+        { "id": "sbo:PositiveEnding", "definition": "Deliberately crafted closing impression shaping retrospective memory." }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "id": "sbo:ServiceBlueprint",
+      "type": "owl:Class",
+      "label": "Service Blueprint",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["schema:CreativeWork"],
+      "disjointWith": ["sbo:ServiceParticipant", "sbo:ProcessSegment", "sbo:Action", "sbo:OperationalResource", "sbo:ResilienceArtifact"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "An end-to-end conceptual design model specifying the customer experience, delivery actors, operational seams, resource allocations, resilience controls, and outcome metrics of a service.",
+      "formalAxiom": "ServiceBlueprint EquivalentTo (schema:CreativeWork and (composedOfStage some ServiceStage) and (declaresActor some ServiceProviderActor))",
+      "datatypeProperties": [
+        { "id": "sbo:blueprintTitle", "range": "xsd:string", "required": true, "definition": "Human-readable name of the modeled service." },
+        { "id": "sbo:blueprintSummary", "range": "xsd:string", "required": false, "definition": "Concise scope summary of the service model and target audience." },
+        { "id": "sbo:operatingModel", "range": "xsd:string", "required": true, "definition": "Business or service delivery archetype (e.g., Counter-Service, B2B PLG SaaS)." },
+        { "id": "sbo:operatingContext", "range": "xsd:string", "required": true, "definition": "Geographic, physical, or channel operating environment." }
+      ]
+    },
+    {
+      "id": "sbo:StrategicIntent",
+      "type": "owl:Class",
+      "label": "Strategic Intent",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:ServiceParticipant", "sbo:Action", "sbo:OperationalResource"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Abstract normative statement guiding experience and operational design decisions across a ServiceBlueprint.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ExperiencePromise",
+      "type": "owl:Class",
+      "label": "Experience Promise",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["sbo:StrategicIntent"],
+      "disjointWith": [],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Normative To-Be customer experience north star specifying core experience pillars and explicitly forbidden failure anti-patterns.",
+      "formalAxiom": "ExperiencePromise SubClassOf (StrategicIntent and (promiseHeadline exactly 1 xsd:string))",
+      "datatypeProperties": [
+        { "id": "sbo:promiseHeadline", "range": "xsd:string", "required": true, "definition": "Single-sentence To-Be promise experienced end-to-end by customers." },
+        { "id": "sbo:experiencePillar", "range": "xsd:string", "required": false, "definition": "Core design principle upholding the promise." },
+        { "id": "sbo:forbiddenAntiPattern", "range": "xsd:string", "required": false, "definition": "Explicitly prohibited experience breakdown (e.g., repeating information across channels)." }
+      ]
+    },
+    {
+      "id": "sbo:ServiceParticipant",
+      "type": "owl:Class",
+      "label": "Service Participant",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["prov:Agent"],
+      "disjointWith": ["sbo:ServiceBlueprint", "sbo:ProcessSegment", "sbo:Action", "sbo:OperationalResource", "sbo:ResilienceArtifact"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "An agent (customer archetype, organizational human role, or software system) participating in a service ecosystem.",
+      "datatypeProperties": [
+        { "id": "sbo:participantName", "range": "xsd:string", "required": true, "definition": "Canonical name of the participant role or archetype." }
+      ]
+    },
+    {
+      "id": "sbo:CustomerPersona",
+      "type": "owl:Class",
+      "label": "Customer Persona",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["sbo:ServiceParticipant"],
+      "disjointWith": ["sbo:ServiceProviderActor"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Target or edge-case customer archetype characterized by a Job-to-be-Done and expected fallback experience under edge conditions.",
+      "formalAxiom": "CustomerPersona EquivalentTo (ServiceParticipant and (jobToBeDone min 1 xsd:string))",
+      "datatypeProperties": [
+        { "id": "sbo:jobToBeDone", "range": "xsd:string", "required": true, "definition": "Functional and emotional progress the customer seeks to achieve." },
+        { "id": "sbo:edgeFallbackExpectation", "range": "xsd:string", "required": false, "definition": "Respectful fallback outcome expected when ineligible, out-of-stock, or constrained." }
+      ]
+    },
+    {
+      "id": "sbo:ServiceProviderActor",
+      "type": "owl:Class",
+      "label": "Service Provider Actor",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:ServiceParticipant"],
+      "disjointWith": ["sbo:CustomerPersona"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Internal organizational role or software system responsible for executing service delivery actions, operating support mechanisms, holding operational resources, or owning frontline recovery.",
+      "formalAxiom": "ServiceProviderActor EquivalentTo (HumanServiceRole or SoftwareSystem)",
+      "datatypeProperties": [
+        { "id": "sbo:roleDescription", "range": "xsd:string", "required": false, "definition": "Scope of operational responsibility assigned to this actor." }
+      ]
+    },
+    {
+      "id": "sbo:HumanServiceRole",
+      "type": "owl:Class",
+      "label": "Human Service Role",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:ServiceProviderActor"],
+      "disjointWith": ["sbo:SoftwareSystem"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An institutional human role (e.g., Cashier, Barista, Onboarding Specialist) staffed by people who perform Frontstage, Backstage, or recovery work.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:SoftwareSystem",
+      "type": "owl:Class",
+      "label": "Software System Actor",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:ServiceProviderActor"],
+      "disjointWith": ["sbo:HumanServiceRole"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "An automated digital system, API, or software agent that executes automated delivery actions or operates underlying support infrastructure.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ProcessSegment",
+      "type": "owl:Class",
+      "label": "Process Segment",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["prov:Activity"],
+      "disjointWith": ["sbo:ServiceBlueprint", "sbo:ServiceParticipant", "sbo:OperationalResource", "sbo:ResilienceArtifact"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A bounded temporal segment of a service process encompassing ordered actions and experience states.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ServiceStage",
+      "type": "owl:Class",
+      "label": "Service Stage",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:ProcessSegment"],
+      "disjointWith": ["sbo:CustomerJourneyScenario"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A distinct chronological phase of the end-to-end customer journey anchored by a CustomerGoal, one or more branching scenarios, delivery actions, and operational controls.",
+      "formalAxiom": "ServiceStage EquivalentTo (ProcessSegment and (motivatedByGoal exactly 1 CustomerGoal) and (containsScenario min 1 CustomerJourneyScenario) and (hasDurationProfile min 1 DurationProfile))",
+      "datatypeProperties": [
+        { "id": "sbo:stageCode", "range": "xsd:string", "required": true, "definition": "Unique canonical short code within the blueprint (e.g., S1, S2)." },
+        { "id": "sbo:stageName", "range": "xsd:string", "required": true, "definition": "Human-readable name of the journey phase." },
+        { "id": "sbo:isBottleneck", "range": "xsd:boolean", "required": false, "definition": "Indicates whether this stage is a diagnosed operational throughput bottleneck." },
+        { "id": "sbo:isDwellPhase", "range": "xsd:boolean", "required": false, "definition": "Indicates whether elapsed time is optional customer-controlled dwell rather than mandatory service processing." }
+      ]
+    },
+    {
+      "id": "sbo:CustomerJourneyScenario",
+      "type": "owl:Class",
+      "label": "Customer Journey Scenario",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:ProcessSegment"],
+      "disjointWith": ["sbo:ServiceStage"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A distinct path or mutually exclusive alternative taken by a customer inside a ServiceStage (e.g., Walk-in vs. Mobile Pre-Order).",
+      "distinction": "Mutually exclusive customer alternatives MUST be modeled as separate CustomerJourneyScenario instances linked via branchesFrom with BranchRelationType, never chained sequentially inside one step list.",
+      "formalAxiom": "CustomerJourneyScenario EquivalentTo (ProcessSegment and (consistsOfStep min 1 CustomerAction))",
+      "datatypeProperties": [
+        { "id": "sbo:scenarioLabel", "range": "xsd:string", "required": false, "definition": "Concise semantic label naming the scenario path." }
+      ]
+    },
+    {
+      "id": "sbo:Action",
+      "type": "owl:Class",
+      "label": "Service Ecosystem Action",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["prov:Activity"],
+      "disjointWith": ["sbo:ServiceBlueprint", "sbo:ServiceParticipant", "sbo:OperationalResource", "sbo:ResilienceArtifact"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An atomic, observable step performed by either a customer or a service provider actor during a ServiceStage.",
+      "datatypeProperties": [
+        { "id": "sbo:sequenceOrder", "range": "xsd:positiveInteger", "required": false, "definition": "1-based ordinal position within its containing flow or lane." },
+        { "id": "sbo:actionDescription", "range": "xsd:string", "required": true, "definition": "Concrete description of the performed action." }
+      ]
+    },
+    {
+      "id": "sbo:CustomerAction",
+      "type": "owl:Class",
+      "label": "Customer Action",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:Action"],
+      "disjointWith": ["sbo:ServiceDeliveryAction"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An ordered, observable step performed by the customer above the Line of Interaction within a CustomerJourneyScenario.",
+      "formalAxiom": "CustomerAction SubClassOf (Action and (sequenceOrder exactly 1 xsd:positiveInteger))",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ServiceDeliveryAction",
+      "type": "owl:Class",
+      "label": "Service Delivery Action",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:Action"],
+      "disjointWith": ["sbo:CustomerAction"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An operational step executed by a declared ServiceProviderActor during a ServiceStage.",
+      "formalAxiom": "ServiceDeliveryAction EquivalentTo ((FrontstageAction or BackstageAction) and (executedBy exactly 1 ServiceProviderActor))",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:FrontstageAction",
+      "type": "owl:Class",
+      "label": "Frontstage Action",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:ServiceDeliveryAction"],
+      "disjointWith": ["sbo:BackstageAction"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A ServiceDeliveryAction directly visible to the customer, located between the Line of Interaction and the Line of Visibility.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:BackstageAction",
+      "type": "owl:Class",
+      "label": "Backstage Action",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:ServiceDeliveryAction"],
+      "disjointWith": ["sbo:FrontstageAction"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A ServiceDeliveryAction hidden from the customer below the Line of Visibility that enables Frontstage delivery and absorbs internal organizational or technical seams.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:CustomerGoal",
+      "type": "owl:Class",
+      "label": "Customer Goal",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:StrategicIntent"],
+      "disjointWith": ["sbo:ExperiencePromise"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "The specific outcome a customer seeks to achieve at a ServiceStage, justifying customer steps and internal operational work.",
+      "datatypeProperties": [
+        { "id": "sbo:goalStatement", "range": "xsd:string", "required": true, "definition": "Customer-perspective statement of the desired stage outcome." }
+      ]
+    },
+    {
+      "id": "sbo:ServiceEvidence",
+      "type": "owl:Class",
+      "label": "Service Evidence",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["prov:Entity"],
+      "disjointWith": ["sbo:ServiceParticipant", "sbo:Action", "sbo:ResilienceArtifact"],
+      "ontoClean": { "rigidity": "~R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A tangible, sensory, environmental, or digital artifact perceived directly by the customer to evaluate service quality (customer-perspective role).",
+      "distinction": "Customer perspective ONLY. Distinct in perspective from AtomicInventoryItem (operations perspective): ambient scent is ServiceEvidence-only; thermal receipt paper roll is AtomicInventoryItem-only; a take-away cup may simultaneously participate in both perspectives without logical contradiction.",
+      "formalAxiom": "ServiceEvidence EquivalentTo (PhysicalEvidence or DigitalEvidence)",
+      "datatypeProperties": [
+        { "id": "sbo:evidenceDescription", "range": "xsd:string", "required": true, "definition": "Description of the cue, artifact, or interface perceived by the customer." }
+      ]
+    },
+    {
+      "id": "sbo:PhysicalEvidence",
+      "type": "owl:Class",
+      "label": "Physical Evidence",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:ServiceEvidence"],
+      "disjointWith": ["sbo:DigitalEvidence"],
+      "ontoClean": { "rigidity": "~R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Tangible, spatial, or sensory artifact (sight, touch, sound, aroma) directly perceived by the customer in a physical environment.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:DigitalEvidence",
+      "type": "owl:Class",
+      "label": "Digital Evidence",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["sbo:ServiceEvidence"],
+      "disjointWith": ["sbo:PhysicalEvidence"],
+      "ontoClean": { "rigidity": "~R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Customer-facing digital interface, screen, notification, listing, or electronic receipt directly perceived by the customer.",
+      "distinction": "Customer-facing digital cues ONLY. Hidden backend databases, webhooks, or internal POS admin tools belong in SupportProcessOrPlatform.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:SupportProcessOrPlatform",
+      "type": "owl:Class",
+      "label": "Support Process or Platform",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["prov:Entity"],
+      "disjointWith": ["sbo:ServiceEvidence", "sbo:Action"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Underlying IT platform, API, database, third-party integration, policy, or SOP operating below the Line of Internal Interaction to enable delivery actions.",
+      "formalAxiom": "SupportProcessOrPlatform SubClassOf (prov:Entity and (operatedBy exactly 1 ServiceProviderActor))",
+      "datatypeProperties": [
+        { "id": "sbo:supportDescription", "range": "xsd:string", "required": true, "definition": "Operational description of the enabling software, integration, or policy." }
+      ]
+    },
+    {
+      "id": "sbo:OperationalResource",
+      "type": "owl:Class",
+      "label": "Operational Resource",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["prov:Entity"],
+      "disjointWith": ["sbo:ServiceBlueprint", "sbo:ServiceParticipant", "sbo:ProcessSegment", "sbo:Action"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "An operational asset, consumable, equipment item, space asset, or IT tool required to run service operations.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:AtomicInventoryItem",
+      "type": "owl:Class",
+      "label": "Atomic Inventory Item",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["sbo:OperationalResource"],
+      "disjointWith": [],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "A single, indivisible operational asset, consumable, equipment item, or tool tracked independently in the service catalog without bundling multiple items.",
+      "distinction": "Operations perspective ONLY. Must represent exactly 1 independent asset; stage usage context belongs on StageResourceAllocation so one item can be reused across multiple stages without denormalized conflicts.",
+      "formalAxiom": "AtomicInventoryItem SubClassOf (OperationalResource and (resourceName exactly 1 xsd:string))",
+      "datatypeProperties": [
+        { "id": "sbo:resourceName", "range": "xsd:string", "required": true, "definition": "Atomic name denoting exactly one independent operational item." },
+        { "id": "sbo:resourceCategory", "range": "xsd:string", "required": false, "definition": "Operational classification (e.g., Consumables, Equipment, POS & IT, Space)." },
+        { "id": "sbo:replenishmentCycle", "range": "xsd:string", "required": false, "definition": "Replenishment, maintenance, or inspection cadence." }
+      ]
+    },
+    {
+      "id": "sbo:StageResourceAllocation",
+      "type": "owl:Class",
+      "label": "Stage Resource Allocation",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["prov:Entity"],
+      "disjointWith": ["sbo:AtomicInventoryItem", "sbo:Action"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Reified operational allocation binding an active ServiceProviderActor and their enabled work within a specific ServiceStage to the AtomicInventoryItems required to perform it.",
+      "formalAxiom": "StageResourceAllocation EquivalentTo ((allocatedToActor exactly 1 ServiceProviderActor) and (usesResource min 1 AtomicInventoryItem))",
+      "datatypeProperties": [
+        { "id": "sbo:enabledOperationalActivity", "range": "xsd:string", "required": true, "definition": "Specific stage operational work enabled by the allocated resources." }
+      ]
+    },
+    {
+      "id": "sbo:DemandMode",
+      "type": "owl:Class",
+      "label": "Operating Demand Mode",
+      "layer": "sbo:L1_Strategy",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:ServiceParticipant", "sbo:Action", "sbo:OperationalResource"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "-D" },
+      "definition": "An extensible demand or load regime under which service durations and metrics are evaluated (e.g., Off-Peak, Peak Hours, Holiday Surge, Emergency Mode).",
+      "datatypeProperties": [
+        { "id": "sbo:modeName", "range": "xsd:string", "required": true, "definition": "Canonical name of the operating demand regime." },
+        { "id": "sbo:loadCondition", "range": "xsd:string", "required": false, "definition": "Time windows, arrival rate, or load thresholds defining this regime." }
+      ]
+    },
+    {
+      "id": "sbo:DurationProfile",
+      "type": "owl:Class",
+      "label": "Stage Duration Profile",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["time:ProperInterval"],
+      "disjointWith": ["sbo:EmotionProfile", "sbo:WaitExperienceControl"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A unit-explicit physical duration interval characterizing a ServiceStage under a specific DemandMode, independent of surface display formatting.",
+      "distinction": "Follows Gruber (1995) measurement semantics: physical duration is expressed via numeric bounds paired with an explicit QUDT/ISO-8601 time unit rather than pre-formatted locale strings.",
+      "formalAxiom": "DurationProfile EquivalentTo (time:ProperInterval and (forDemandMode exactly 1 DemandMode) and (qudt:unit exactly 1 qudt:Unit))",
+      "datatypeProperties": [
+        { "id": "sbo:minDurationValue", "range": "xsd:decimal", "required": false, "definition": "Numeric lower bound of stage execution duration (>= 0)." },
+        { "id": "sbo:maxDurationValue", "range": "xsd:decimal", "required": true, "definition": "Numeric upper bound of stage execution duration (>= minDurationValue)." },
+        { "id": "sbo:durationUnit", "range": "xsd:anyURI", "required": true, "definition": "Standard unit IRI (e.g., qudt:SEC, qudt:MIN, qudt:HR) independent of locale." }
+      ]
+    },
+    {
+      "id": "sbo:EmotionProfile",
+      "type": "owl:Class",
+      "label": "Emotion & Peak-End Profile",
+      "layer": "sbo:L2_Experience",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:DurationProfile", "sbo:WaitExperienceControl"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Customer emotional valence state and strategic Kahneman Peak-End role associated with a ServiceStage.",
+      "datatypeProperties": [
+        { "id": "sbo:emotionalValence", "range": "xsd:integer", "required": true, "definition": "Customer emotional score on a 1 (high friction/anxiety) to 5 (delight/peak) ordinal scale." },
+        { "id": "sbo:emotionRationale", "range": "xsd:string", "required": false, "definition": "Causal explanation of why the customer experiences this emotional state." }
+      ]
+    },
+    {
+      "id": "sbo:WaitExperienceControl",
+      "type": "owl:Class",
+      "label": "Wait Experience Control",
+      "layer": "sbo:L3_Delivery",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:DurationProfile", "sbo:EmotionProfile"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Structured waiting psychology controls (Maister & NN/g response thresholds: 0.1s, 1.0s, >10s) engineered into a ServiceStage.",
+      "datatypeProperties": [
+        { "id": "sbo:preProcessAck", "range": "xsd:string", "required": false, "definition": "Immediate arrival or ticket acknowledgment (<= 10s) preventing fear of being forgotten." },
+        { "id": "sbo:occupiedStrategy", "range": "xsd:string", "required": false, "definition": "Effortless occupation strategy making perceived wait feel shorter." },
+        { "id": "sbo:delayExplanation", "range": "xsd:string", "required": false, "definition": "Honest delay explanation and ETA communication when waits exceed 10s." },
+        { "id": "sbo:completionSignal", "range": "xsd:string", "required": false, "definition": "Clear completion feedback signaling that the wait has ended." }
+      ]
+    },
+    {
+      "id": "sbo:ResilienceArtifact",
+      "type": "owl:Class",
+      "label": "Resilience Artifact",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:ServiceBlueprint", "sbo:ServiceParticipant", "sbo:ProcessSegment", "sbo:Action"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A risk analysis or operational recovery specification protecting service continuity when failures occur.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:FailPoint",
+      "type": "owl:Class",
+      "label": "Operational Fail Point",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:ResilienceArtifact"],
+      "disjointWith": ["sbo:FrontlineRecoveryPlaybook"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An operational breakdown risk or throughput bottleneck occurring in a ServiceStage paired with its preventive To-Be mitigation.",
+      "formalAxiom": "FailPoint SubClassOf (ResilienceArtifact and (threatensStage exactly 1 ServiceStage) and (mitigatedInStage exactly 1 ServiceStage))",
+      "datatypeProperties": [
+        { "id": "sbo:failureTitle", "range": "xsd:string", "required": true, "definition": "Concise name of the failure mode or bottleneck." },
+        { "id": "sbo:failureDescription", "range": "xsd:string", "required": false, "definition": "Detailed operational cause and manifestation of the failure." },
+        { "id": "sbo:failureImpact", "range": "xsd:string", "required": false, "definition": "Customer or business consequence if unmitigated." },
+        { "id": "sbo:preventiveMitigation", "range": "xsd:string", "required": true, "definition": "Preventive process, system, or resource upgrade wired into the To-Be stage." }
+      ]
+    },
+    {
+      "id": "sbo:CriticalFailPoint",
+      "type": "owl:Class",
+      "label": "Critical Fail Point",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:FailPoint"],
+      "disjointWith": [],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A high-impact or customer-facing bottleneck FailPoint that strictly mandates a pre-authorized FrontlineRecoveryPlaybook to guarantee closed-loop resilience.",
+      "formalAxiom": "CriticalFailPoint EquivalentTo (FailPoint and (recoveredBy exactly 1 FrontlineRecoveryPlaybook))",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:FrontlineRecoveryPlaybook",
+      "type": "owl:Class",
+      "label": "Frontline Recovery Playbook",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:ResilienceArtifact"],
+      "disjointWith": ["sbo:FailPoint"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A pre-authorized, low-effort frontline recovery protocol executed immediately when a FailPoint triggers, preventing double-negative dissatisfaction and transfers.",
+      "formalAxiom": "FrontlineRecoveryPlaybook EquivalentTo (ResilienceArtifact and (ownedByActor exactly 1 ServiceProviderActor) and (triggerCondition exactly 1 xsd:string) and (recoveryAction exactly 1 xsd:string))",
+      "datatypeProperties": [
+        { "id": "sbo:triggerCondition", "range": "xsd:string", "required": true, "definition": "Observable failure trigger activating the recovery protocol." },
+        { "id": "sbo:resolutionSla", "range": "xsd:string", "required": true, "definition": "Maximum response or resolution time commitment (e.g., PT60S / <= 60s)." },
+        { "id": "sbo:recoveryAction", "range": "xsd:string", "required": true, "definition": "Concrete first-contact fix eliminating channel switching or handoffs." },
+        { "id": "sbo:compensationPolicy", "range": "xsd:string", "required": false, "definition": "Pre-approved goodwill, remake, or refund authority boundary." }
+      ]
+    },
+    {
+      "id": "sbo:MeasurementArtifact",
+      "type": "owl:Class",
+      "label": "Measurement & Validation Artifact",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["owl:Thing"],
+      "disjointWith": ["sbo:ServiceParticipant", "sbo:Action", "sbo:OperationalResource"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "An empirical performance indicator or post-launch research loop used to verify whether the service delivers its ExperiencePromise.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ServiceMetric",
+      "type": "owl:Class",
+      "label": "Service Performance Metric",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:MeasurementArtifact"],
+      "disjointWith": ["sbo:ValidationResearchLoop"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A measurable service outcome, effort, or efficiency KPI optionally evaluated across DemandModes.",
+      "datatypeProperties": [
+        { "id": "sbo:metricName", "range": "xsd:string", "required": true, "definition": "Canonical KPI name (e.g., Completion Rate, CSAT, CES, Express Cycle Time)." },
+        { "id": "sbo:metricCategory", "range": "xsd:string", "required": false, "definition": "Balanced scorecard dimension (e.g., Outcome, Effort, Efficiency, Loyalty)." },
+        { "id": "sbo:baselineValue", "range": "xsd:string", "required": false, "definition": "Observed As-Is benchmark value." },
+        { "id": "sbo:targetThreshold", "range": "xsd:string", "required": true, "definition": "Measurable To-Be success threshold." },
+        { "id": "sbo:reviewCadence", "range": "xsd:string", "required": false, "definition": "Measurement and governance review frequency." }
+      ]
+    },
+    {
+      "id": "sbo:CXScorecardMetric",
+      "type": "owl:Class",
+      "label": "CX Scorecard Metric",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:ServiceMetric"],
+      "disjointWith": [],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "A governance-tracked ServiceMetric in the blueprint CX Scorecard with explicit accountability and cadence.",
+      "datatypeProperties": []
+    },
+    {
+      "id": "sbo:ValidationResearchLoop",
+      "type": "owl:Class",
+      "label": "Drop-off Validation Research Loop",
+      "layer": "sbo:L4_ResilienceAndMeasurement",
+      "subClassOf": ["sbo:MeasurementArtifact"],
+      "disjointWith": ["sbo:ServiceMetric"],
+      "ontoClean": { "rigidity": "+R", "identity": "+I", "unity": "+U", "dependence": "+D" },
+      "definition": "Post-launch empirical loop pairing a quantitative stage drop-off signal with a targeted qualitative research question and method.",
+      "datatypeProperties": [
+        { "id": "sbo:dropOffSignal", "range": "xsd:string", "required": true, "definition": "Quantitative funnel or operational trigger signaling friction." },
+        { "id": "sbo:researchQuestion", "range": "xsd:string", "required": true, "definition": "Qualitative 'why' question investigated when the signal fires." },
+        { "id": "sbo:researchMethod", "range": "xsd:string", "required": false, "definition": "Qualitative validation method (e.g., intercept interviews, time-motion audit)." },
+        { "id": "sbo:validationCadence", "range": "xsd:string", "required": false, "definition": "Execution cadence of the validation loop." }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "sbo:guidedBy",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:ExperiencePromise",
+      "cardinality": { "source": "1", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Anchors a ServiceBlueprint to its optional To-Be ExperiencePromise.",
+      "enforcedBy": ["AX-01"]
+    },
+    {
+      "id": "sbo:designedFor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:CustomerPersona",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Associates a ServiceBlueprint with the target and edge-case CustomerPersonas it serves.",
+      "enforcedBy": ["AX-01"]
+    },
+    {
+      "id": "sbo:definesDemandMode",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:DemandMode",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Declares the operating DemandModes (e.g., Off-Peak, Peak, Surge) supported by the blueprint.",
+      "enforcedBy": ["AX-04"]
+    },
+    {
+      "id": "sbo:composedOfStage",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:ServiceStage",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Decomposes a ServiceBlueprint into its chronological sequence of unique ServiceStages.",
+      "enforcedBy": ["AX-02"]
+    },
+    {
+      "id": "sbo:declaresActor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Declares the closed roster of internal ServiceProviderActors operating across the service.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:catalogsResource",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:AtomicInventoryItem",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Maintains the master catalog of indivisible AtomicInventoryItems utilized by the service.",
+      "enforcedBy": ["AX-08"]
+    },
+    {
+      "id": "sbo:measuredByMetric",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceBlueprint",
+      "range": "sbo:ServiceMetric",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Evaluates a ServiceBlueprint through outcome, effort, and efficiency ServiceMetrics (including CXScorecardMetrics).",
+      "enforcedBy": ["AX-12"]
+    },
+    {
+      "id": "sbo:precedesStage",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:ServiceStage",
+      "cardinality": { "source": "0..1", "target": "0..1" },
+      "owlCharacteristics": ["owl:IrreflexiveProperty", "owl:AsymmetricProperty"],
+      "definition": "Establishes strict chronological ordering between consecutive ServiceStages.",
+      "enforcedBy": ["AX-02"]
+    },
+    {
+      "id": "sbo:motivatedByGoal",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:CustomerGoal",
+      "cardinality": { "source": "1", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Binds every ServiceStage to the explicit CustomerGoal motivating customer and internal actions.",
+      "enforcedBy": ["AX-03"]
+    },
+    {
+      "id": "sbo:hasDurationProfile",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:DurationProfile",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Associates a ServiceStage with one or more demand-mode DurationProfiles.",
+      "enforcedBy": ["AX-04"]
+    },
+    {
+      "id": "sbo:forDemandMode",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:DurationProfile",
+      "range": "sbo:DemandMode",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Specifies the operating DemandMode under which a DurationProfile applies.",
+      "enforcedBy": ["AX-04"]
+    },
+    {
+      "id": "sbo:evokesEmotion",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:EmotionProfile",
+      "cardinality": { "source": "1", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Associates a ServiceStage with its optional emotional valence and Peak-End role.",
+      "enforcedBy": ["AX-03"]
+    },
+    {
+      "id": "sbo:hasPeakEndRole",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:EmotionProfile",
+      "range": "sbo:PeakEndRole",
+      "cardinality": { "source": "0..*", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Assigns a strategic Kahneman Peak-End classification to an EmotionProfile.",
+      "enforcedBy": ["AX-03"]
+    },
+    {
+      "id": "sbo:manifestsEvidence",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:ServiceEvidence",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Exposes PhysicalEvidence or DigitalEvidence cues perceived by the customer during a ServiceStage.",
+      "enforcedBy": ["AX-05"]
+    },
+    {
+      "id": "sbo:containsScenario",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:CustomerJourneyScenario",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Decomposes a ServiceStage into one or more distinct CustomerJourneyScenarios.",
+      "enforcedBy": ["AX-05"]
+    },
+    {
+      "id": "sbo:branchesFrom",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:CustomerJourneyScenario",
+      "range": "sbo:CustomerJourneyScenario",
+      "cardinality": { "source": "0..*", "target": "0..1" },
+      "owlCharacteristics": ["owl:IrreflexiveProperty"],
+      "definition": "Relates an alternative or forked scenario to a preceding scenario within the same ServiceStage.",
+      "enforcedBy": ["AX-05"]
+    },
+    {
+      "id": "sbo:hasBranchType",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:CustomerJourneyScenario",
+      "range": "sbo:BranchRelationType",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Specifies the language-independent semantic branching type of a CustomerJourneyScenario.",
+      "enforcedBy": ["AX-05"]
+    },
+    {
+      "id": "sbo:consistsOfStep",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:CustomerJourneyScenario",
+      "range": "sbo:CustomerAction",
+      "cardinality": { "source": "1", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "Decomposes a CustomerJourneyScenario into its ordered sequence of CustomerActions.",
+      "enforcedBy": ["AX-05"]
+    },
+    {
+      "id": "sbo:includesFrontstageAction",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:FrontstageAction",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Connects a ServiceStage to its customer-visible FrontstageActions above the Line of Visibility.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:includesBackstageAction",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:BackstageAction",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Connects a ServiceStage to its hidden BackstageActions below the Line of Visibility.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:supportedByMechanism",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:SupportProcessOrPlatform",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Links a ServiceStage to underlying IT platforms, APIs, databases, or SOPs below the Line of Internal Interaction.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:executedBy",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceDeliveryAction",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Identifies the declared ServiceProviderActor responsible for performing a FrontstageAction or BackstageAction.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:operatedBy",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:SupportProcessOrPlatform",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Identifies the declared ServiceProviderActor (typically a SoftwareSystem) operating a SupportProcessOrPlatform.",
+      "enforcedBy": ["AX-06"]
+    },
+    {
+      "id": "sbo:absorbsSeamFor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:BackstageAction",
+      "range": "sbo:FrontstageAction",
+      "cardinality": { "source": "0..*", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Indicates that a BackstageAction absorbs internal organizational or technical splits to keep one or more FrontstageActions seamless.",
+      "enforcedBy": ["AX-07"]
+    },
+    {
+      "id": "sbo:engineersWaitControl",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:WaitExperienceControl",
+      "cardinality": { "source": "1", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Associates a ServiceStage with explicit Maister & NN/g waiting psychology controls.",
+      "enforcedBy": ["AX-07"]
+    },
+    {
+      "id": "sbo:allocatesResource",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:StageResourceAllocation",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Binds operational resource allocations to the specific ServiceStage where they are consumed or used.",
+      "enforcedBy": ["AX-08", "AX-09"]
+    },
+    {
+      "id": "sbo:allocatedToActor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:StageResourceAllocation",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Assigns a StageResourceAllocation to a ServiceProviderActor who actively executes work in that same ServiceStage.",
+      "enforcedBy": ["AX-09"]
+    },
+    {
+      "id": "sbo:usesResource",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:StageResourceAllocation",
+      "range": "sbo:AtomicInventoryItem",
+      "cardinality": { "source": "1..*", "target": "1..*" },
+      "owlCharacteristics": [],
+      "definition": "References one or more indivisible AtomicInventoryItems from the blueprint catalog with zero unreferenced orphans.",
+      "enforcedBy": ["AX-08"]
+    },
+    {
+      "id": "sbo:exposesFailPoint",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:FailPoint",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "inverseOf": "sbo:threatensStage",
+      "definition": "Links a ServiceStage to operational FailPoints or CriticalFailPoints diagnosed within it.",
+      "enforcedBy": ["AX-10"]
+    },
+    {
+      "id": "sbo:threatensStage",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:FailPoint",
+      "range": "sbo:ServiceStage",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "inverseOf": "sbo:exposesFailPoint",
+      "definition": "Identifies the ServiceStage where an operational FailPoint or bottleneck threatens the CustomerGoal.",
+      "enforcedBy": ["AX-10"]
+    },
+    {
+      "id": "sbo:mitigatedInStage",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:FailPoint",
+      "range": "sbo:ServiceStage",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Links a FailPoint to the To-Be ServiceStage whose delivery steps, support mechanisms, and resources absorb its preventive mitigation.",
+      "enforcedBy": ["AX-10"]
+    },
+    {
+      "id": "sbo:recoveredBy",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:FailPoint",
+      "range": "sbo:FrontlineRecoveryPlaybook",
+      "cardinality": { "source": "1", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Associates a FailPoint with its frontline recovery protocol (mandatory 1..1 for CriticalFailPoint instances per AX-11).",
+      "enforcedBy": ["AX-11"]
+    },
+    {
+      "id": "sbo:ownedByActor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:FrontlineRecoveryPlaybook",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "0..*", "target": "1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Assigns first-contact recovery ownership to a declared ServiceProviderActor.",
+      "enforcedBy": ["AX-06", "AX-11"]
+    },
+    {
+      "id": "sbo:accountableActor",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceMetric",
+      "range": "sbo:ServiceProviderActor",
+      "cardinality": { "source": "0..*", "target": "0..1" },
+      "owlCharacteristics": ["owl:FunctionalProperty"],
+      "definition": "Identifies the actor or role accountable for tracking and improving a ServiceMetric.",
+      "enforcedBy": ["AX-12"]
+    },
+    {
+      "id": "sbo:validatedByLoop",
+      "type": "owl:ObjectProperty",
+      "domain": "sbo:ServiceStage",
+      "range": "sbo:ValidationResearchLoop",
+      "cardinality": { "source": "1", "target": "0..*" },
+      "owlCharacteristics": [],
+      "definition": "Connects a ServiceStage to post-launch qualitative research loops triggered by quantitative drop-off signals.",
+      "enforcedBy": ["AX-12"]
+    }
+  ],
+  "axioms": [
+    {
+      "id": "AX-01",
+      "name": "Blueprint Strategic Grounding",
+      "formalExpression": "ServiceBlueprint SubClassOf (composedOfStage min 1 ServiceStage and declaresActor min 1 ServiceProviderActor)",
+      "appliesTo": ["sbo:ServiceBlueprint", "sbo:ExperiencePromise", "sbo:CustomerPersona"],
+      "statement": "Every valid ServiceBlueprint must contain at least one ServiceStage and declare at least one ServiceProviderActor; ExperiencePromise and CustomerPersonas are optional monotonic strategic extensions."
+    },
+    {
+      "id": "AX-02",
+      "name": "Unique Acyclic Stage Sequence",
+      "formalExpression": "Irreflexive(precedesStage) and Asymmetric(precedesStage) and HasKey(ServiceStage, stageCode)",
+      "appliesTo": ["sbo:ServiceBlueprint", "sbo:ServiceStage"],
+      "statement": "Every ServiceStage has a unique stageCode within its blueprint and precedesStage defines a strict irreflexive, asymmetric chronological order."
+    },
+    {
+      "id": "AX-03",
+      "name": "Stage Goal & Emotion Coherence",
+      "formalExpression": "ServiceStage SubClassOf (motivatedByGoal exactly 1 CustomerGoal); EmotionProfile SubClassOf (emotionalValence some xsd:integer[>= 1, <= 5])",
+      "appliesTo": ["sbo:ServiceStage", "sbo:CustomerGoal", "sbo:EmotionProfile", "sbo:PeakEndRole"],
+      "statement": "Every ServiceStage is motivated by exactly one CustomerGoal; any EmotionProfile carries a valence score in [1..5] and an optional Kahneman PeakEndRole."
+    },
+    {
+      "id": "AX-04",
+      "name": "Unit-Explicit Demand-Mode Duration Semantics",
+      "formalExpression": "DurationProfile SubClassOf (forDemandMode exactly 1 DemandMode and durationUnit exactly 1 xsd:anyURI and maxDurationValue >= 0)",
+      "appliesTo": ["sbo:ServiceStage", "sbo:DurationProfile", "sbo:DemandMode"],
+      "statement": "Physical stage durations are modeled as numeric intervals paired with an explicit DemandMode and standard time unit IRI (QUDT/ISO-8601), enabling unit conversion and unlimited demand regimes."
+    },
+    {
+      "id": "AX-05",
+      "name": "Perspective Separation & Scenario Branching",
+      "formalExpression": "DisjointClasses(PhysicalEvidence, DigitalEvidence); CustomerJourneyScenario SubClassOf (hasBranchType exactly 1 BranchRelationType and consistsOfStep min 1 CustomerAction)",
+      "appliesTo": ["sbo:ServiceStage", "sbo:PhysicalEvidence", "sbo:DigitalEvidence", "sbo:CustomerJourneyScenario", "sbo:CustomerAction"],
+      "statement": "PhysicalEvidence and DigitalEvidence are disjoint customer-perspective cues; mutually exclusive customer paths must be modeled as separate CustomerJourneyScenarios with semantic BranchRelationType values."
+    },
+    {
+      "id": "AX-06",
+      "name": "Closed Internal Actor Integrity & Lane Disjointness",
+      "formalExpression": "DisjointClasses(CustomerAction, FrontstageAction, BackstageAction); DisjointClasses(HumanServiceRole, SoftwareSystem); forall a in (executedBy union operatedBy union ownedByActor): range(a) in declaredActors(blueprint)",
+      "appliesTo": ["sbo:ServiceProviderActor", "sbo:HumanServiceRole", "sbo:SoftwareSystem", "sbo:FrontstageAction", "sbo:BackstageAction", "sbo:SupportProcessOrPlatform", "sbo:FrontlineRecoveryPlaybook"],
+      "statement": "Customer, Frontstage, and Backstage actions are pairwise disjoint; HumanServiceRole and SoftwareSystem are disjoint; every action executor, support operator, and recovery owner must belong to the blueprint's declared ServiceProviderActors."
+    },
+    {
+      "id": "AX-07",
+      "name": "Seam Absorption & Wait Psychology Discipline",
+      "formalExpression": "absorbsSeamFor Domain BackstageAction Range FrontstageAction; WaitExperienceControl controls waits exceeding 10s (PT10S)",
+      "appliesTo": ["sbo:BackstageAction", "sbo:FrontstageAction", "sbo:WaitExperienceControl"],
+      "statement": "Internal multi-system or multi-team complexity is absorbed below the Line of Visibility, and stages with non-trivial wait durations engineer acknowledgment, occupation, delay explanation, and completion signals."
+    },
+    {
+      "id": "AX-08",
+      "name": "Atomic Resource Integrity & Zero Catalog Orphans",
+      "formalExpression": "forall r in catalogedResources(bp): exists alloc in stageAllocations(bp) such that usesResource(alloc, r)",
+      "appliesTo": ["sbo:ServiceBlueprint", "sbo:AtomicInventoryItem", "sbo:StageResourceAllocation"],
+      "statement": "Every AtomicInventoryItem denotes exactly one indivisible operational asset and must be referenced by at least one StageResourceAllocation (zero orphan catalog items)."
+    },
+    {
+      "id": "AX-09",
+      "name": "Stage-Local Active Actor Resource Alignment",
+      "formalExpression": "forall s, alloc, actor: (allocatesResource(s, alloc) and allocatedToActor(alloc, actor)) => exists work in (FrontstageAction(s) union BackstageAction(s) union SupportProcessOrPlatform(s)) performed/operated by actor",
+      "appliesTo": ["sbo:ServiceStage", "sbo:StageResourceAllocation", "sbo:ServiceProviderActor"],
+      "statement": "An actor allocated operational resources in a ServiceStage must execute at least one FrontstageAction, BackstageAction, or SupportProcessOrPlatform within that exact stage."
+    },
+    {
+      "id": "AX-10",
+      "name": "Closed-Loop Fail Point Mitigation",
+      "formalExpression": "FailPoint SubClassOf (threatensStage exactly 1 ServiceStage and mitigatedInStage exactly 1 ServiceStage and preventiveMitigation min 1 xsd:string)",
+      "appliesTo": ["sbo:FailPoint", "sbo:ServiceStage"],
+      "statement": "Every diagnosed FailPoint must identify the threatened ServiceStage and wire a concrete preventive mitigation into its To-Be stage flow."
+    },
+    {
+      "id": "AX-11",
+      "name": "Mandatory Recovery for Critical Fail Points",
+      "formalExpression": "CriticalFailPoint EquivalentTo (FailPoint and (recoveredBy exactly 1 FrontlineRecoveryPlaybook))",
+      "appliesTo": ["sbo:CriticalFailPoint", "sbo:FailPoint", "sbo:FrontlineRecoveryPlaybook", "sbo:ServiceProviderActor"],
+      "statement": "While minor FailPoints may optionally link a recovery playbook, every CriticalFailPoint strictly requires exactly one empowered FrontlineRecoveryPlaybook owned by a declared ServiceProviderActor."
+    },
+    {
+      "id": "AX-12",
+      "name": "Outcome Measurement & Qualitative Validation Traceability",
+      "formalExpression": "ServiceMetric SubClassOf (targetThreshold min 1 xsd:string); ValidationResearchLoop SubClassOf (dropOffSignal min 1 xsd:string and researchQuestion min 1 xsd:string)",
+      "appliesTo": ["sbo:ServiceBlueprint", "sbo:ServiceMetric", "sbo:CXScorecardMetric", "sbo:ValidationResearchLoop", "sbo:ServiceStage"],
+      "statement": "Performance metrics declare measurable targets and stage drop-off loops pair quantitative triggers with qualitative inquiry."
+    }
+  ],
+  "competencyQuestions": [
+    {
+      "id": "CQ-01",
+      "question": "Which ServiceStages are flagged as bottlenecks with emotional valence <= 2 and lack an associated FrontlineRecoveryPlaybook?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:EmotionProfile", "sbo:FailPoint", "sbo:FrontlineRecoveryPlaybook"],
+      "targetProperties": ["sbo:isBottleneck", "sbo:evokesEmotion", "sbo:emotionalValence", "sbo:threatensStage", "sbo:recoveredBy"]
+    },
+    {
+      "id": "CQ-02",
+      "question": "For a given ServiceStage and DemandMode (e.g., Peak or Holiday Surge), what is the total express-flow upper-bound duration in seconds excluding dwell phases?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:DurationProfile", "sbo:DemandMode"],
+      "targetProperties": ["sbo:isDwellPhase", "sbo:hasDurationProfile", "sbo:forDemandMode", "sbo:maxDurationValue", "sbo:durationUnit"]
+    },
+    {
+      "id": "CQ-03",
+      "question": "Which StageResourceAllocations assign an AtomicInventoryItem to an actor who performs zero Frontstage, Backstage, or Support work in that same stage?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:StageResourceAllocation", "sbo:ServiceProviderActor"],
+      "targetProperties": ["sbo:allocatesResource", "sbo:allocatedToActor", "sbo:includesFrontstageAction", "sbo:includesBackstageAction", "sbo:supportedByMechanism", "sbo:executedBy", "sbo:operatedBy"]
+    },
+    {
+      "id": "CQ-04",
+      "question": "Which AtomicInventoryItems are shared across multiple ServiceStages and which actors depend on each item?",
+      "targetClasses": ["sbo:AtomicInventoryItem", "sbo:StageResourceAllocation", "sbo:ServiceStage", "sbo:ServiceProviderActor"],
+      "targetProperties": ["sbo:allocatesResource", "sbo:usesResource", "sbo:allocatedToActor"]
+    },
+    {
+      "id": "CQ-05",
+      "question": "Are there any cataloged AtomicInventoryItems in a ServiceBlueprint that are never allocated in any ServiceStage (orphans)?",
+      "targetClasses": ["sbo:ServiceBlueprint", "sbo:AtomicInventoryItem", "sbo:StageResourceAllocation"],
+      "targetProperties": ["sbo:catalogsResource", "sbo:usesResource"]
+    },
+    {
+      "id": "CQ-06",
+      "question": "Which FrontstageActions are protected from internal system splits by BackstageActions, and which SoftwareSystems operate the supporting platforms?",
+      "targetClasses": ["sbo:FrontstageAction", "sbo:BackstageAction", "sbo:SupportProcessOrPlatform", "sbo:SoftwareSystem"],
+      "targetProperties": ["sbo:absorbsSeamFor", "sbo:supportedByMechanism", "sbo:operatedBy"]
+    },
+    {
+      "id": "CQ-07",
+      "question": "Which ServiceStages contain mutually exclusive CustomerJourneyScenarios versus mid-stage forks?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:CustomerJourneyScenario", "sbo:BranchRelationType"],
+      "targetProperties": ["sbo:containsScenario", "sbo:branchesFrom", "sbo:hasBranchType"]
+    },
+    {
+      "id": "CQ-08",
+      "question": "Do all CriticalFailPoints have a designated FrontlineRecoveryPlaybook owned by a declared HumanServiceRole or SoftwareSystem?",
+      "targetClasses": ["sbo:CriticalFailPoint", "sbo:FrontlineRecoveryPlaybook", "sbo:ServiceProviderActor"],
+      "targetProperties": ["sbo:recoveredBy", "sbo:ownedByActor", "sbo:declaresActor"]
+    },
+    {
+      "id": "CQ-09",
+      "question": "Which ServiceStages serve as SignaturePeaks or PositiveEndings, and what PhysicalEvidence or DigitalEvidence manifests at those stages?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:EmotionProfile", "sbo:PeakEndRole", "sbo:PhysicalEvidence", "sbo:DigitalEvidence"],
+      "targetProperties": ["sbo:evokesEmotion", "sbo:hasPeakEndRole", "sbo:manifestsEvidence"]
+    },
+    {
+      "id": "CQ-10",
+      "question": "Which ServiceStages have peak duration exceeding 10 seconds without an engineered WaitExperienceControl?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:DurationProfile", "sbo:WaitExperienceControl"],
+      "targetProperties": ["sbo:hasDurationProfile", "sbo:maxDurationValue", "sbo:durationUnit", "sbo:engineersWaitControl"]
+    },
+    {
+      "id": "CQ-11",
+      "question": "Which quantitative drop-off ValidationResearchLoops monitor the highest-risk bottleneck stages?",
+      "targetClasses": ["sbo:ServiceStage", "sbo:ValidationResearchLoop"],
+      "targetProperties": ["sbo:isBottleneck", "sbo:validatedByLoop", "sbo:dropOffSignal", "sbo:researchQuestion"]
+    },
+    {
+      "id": "CQ-12",
+      "question": "Which ServiceProviderActors hold accountability for CXScorecardMetrics versus frontline recovery execution?",
+      "targetClasses": ["sbo:ServiceProviderActor", "sbo:CXScorecardMetric", "sbo:FrontlineRecoveryPlaybook"],
+      "targetProperties": ["sbo:accountableActor", "sbo:ownedByActor"]
+    }
+  ]
+}

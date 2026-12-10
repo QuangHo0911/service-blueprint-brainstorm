@@ -50,6 +50,11 @@
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
 
+      /* Structural Blueprint Boundary Lines */
+      --line-interaction: #b83f0a;
+      --line-visibility: #09090b;
+      --line-internal: #52525b;
+
       /* Physical vs Digital Evidence Indicator Dots */
       --dot-physical: #15803d;
       --dot-digital: #b83f0a;
@@ -885,6 +890,66 @@
     .bp-row-border-strong { border-bottom: 1px solid var(--border-strong); }
     .bp-row-header { background: var(--raised); }
     .bp-row-subtle { background: var(--subtle); }
+
+    /* Three Structural Service Blueprint Boundary Lines */
+    .bp-divider-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: var(--raised);
+      border-bottom: 1px solid var(--border);
+    }
+    .bp-divider-row.line-interaction {
+      border-top: 2px dashed var(--line-interaction);
+      color: var(--line-interaction);
+    }
+    .bp-divider-row.line-visibility {
+      border-top: 2px dashed var(--line-visibility);
+      color: var(--line-visibility);
+    }
+    .bp-divider-row.line-internal {
+      border-top: 2px dashed var(--line-internal);
+      color: var(--line-internal);
+    }
+    .bp-divider-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-1) var(--sp-2);
+      max-width: 100%;
+      padding: var(--sp-2) var(--sp-4);
+      background: var(--raised);
+      font-size: var(--fs-xs);
+      line-height: 1.35;
+    }
+    .bp-divider-title {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .bp-divider-sep {
+      color: var(--fg-tertiary);
+    }
+    .bp-divider-desc {
+      font-weight: 500;
+      color: var(--fg-secondary);
+    }
+    .dash-sample {
+      width: 20px;
+      height: 0;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dash-sample.line-interaction { border-top: 2px dashed var(--line-interaction); }
+    .dash-sample.line-visibility { border-top: 2px dashed var(--line-visibility); }
+    .dash-sample.line-internal { border-top: 2px dashed var(--line-internal); }
+    @media (max-width: 767px) {
+      .bp-divider-sticky {
+        padding: var(--sp-2) var(--sp-3);
+      }
+    }
 
     .lane-label {
       position: sticky;
@@ -1959,7 +2024,8 @@
       .card { border-radius: 0; border-color: var(--border-ink); }
       .blueprint-scroll { overflow: visible; }
       .bp-grid-wrap { width: 100%; min-width: 0; --bp-stage-w: 300px; }
-      .lane-label { position: static; }
+      .lane-label,
+      .bp-divider-sticky { position: static; }
     }
 
     .ml-2 { margin-left: var(--sp-2); }
@@ -2221,10 +2287,16 @@
         laneTouchpointsSub: "Evidence & SLA",
         laneJourneyTitle: "Customer Journey",
         laneJourneySub: "Key steps",
+        divInteractionTitle: "Line of Interaction",
+        divInteractionDesc: "Direct Customer & Frontstage",
         laneFrontTitle: "Frontstage",
         laneFrontSub: "Visible staff & UI",
+        divVisibilityTitle: "Line of Visibility",
+        divVisibilityDesc: "Backstage Hidden from Customer",
         laneBackTitle: "Backstage & Recovery",
         laneBackSub: "Hidden support",
+        divInternalTitle: "Line of Internal Interaction",
+        divInternalDesc: "Support Systems & Operational Inventory",
         laneSupportInvTitle: "Support & Inventory",
         laneSupportInvSub: "Systems & assets",
         morePrefix: "+",
@@ -2356,10 +2428,16 @@
         laneTouchpointsSub: "Bằng chứng & SLA",
         laneJourneyTitle: "Hành trình Khách",
         laneJourneySub: "Các bước chính",
+        divInteractionTitle: "Line of Interaction",
+        divInteractionDesc: "Tương tác trực tiếp Khách hàng & Frontstage",
         laneFrontTitle: "Frontstage",
         laneFrontSub: "Nhân sự & Giao diện",
+        divVisibilityTitle: "Line of Visibility",
+        divVisibilityDesc: "Hậu trường bên dưới tầm nhìn khách hàng",
         laneBackTitle: "Hậu trường & Recovery",
         laneBackSub: "Xử lý ẩn & SLA",
+        divInternalTitle: "Line of Internal Interaction",
+        divInternalDesc: "Hệ thống hỗ trợ & Vật tư vận hành",
         laneSupportInvTitle: "Hệ thống & Vật tư",
         laneSupportInvSub: "Hạ tầng & Inventory",
         morePrefix: "+",
@@ -3176,7 +3254,7 @@
       html += `</div>`;
 
       // Lane 3: Customer Journey
-      html += `<div class="bp-row bp-row-border bp-row-subtle">
+      html += `<div class="bp-row bp-row-subtle">
         <div class="lane-label bg-subtle">
           <span>${esc(t("laneJourneyTitle"))}</span>
           <span class="lane-sub">${esc(t("laneJourneySub"))}</span>
@@ -3211,8 +3289,18 @@
       });
       html += `</div>`;
 
+      // Boundary 1: Line of Interaction (Customer Journey <-> Frontstage)
+      html += `<div class="bp-divider-row line-interaction" data-boundary="line-of-interaction" role="separator" aria-label="${esc(t("divInteractionTitle"))} — ${esc(t("divInteractionDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divInteractionTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divInteractionDesc"))}</span>
+        </div>
+      </div>`;
+
       // Lane 4: Frontstage (Actor-Colored)
-      html += `<div class="bp-row bp-row-border">
+      html += `<div class="bp-row">
         <div class="lane-label">
           <span>${esc(t("laneFrontTitle"))}</span>
           <span class="lane-sub">${esc(t("laneFrontSub"))}</span>
@@ -3237,8 +3325,18 @@
       });
       html += `</div>`;
 
+      // Boundary 2: Line of Visibility (Frontstage <-> Backstage)
+      html += `<div class="bp-divider-row line-visibility" data-boundary="line-of-visibility" role="separator" aria-label="${esc(t("divVisibilityTitle"))} — ${esc(t("divVisibilityDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divVisibilityTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divVisibilityDesc"))}</span>
+        </div>
+      </div>`;
+
       // Lane 5: Backstage & Recovery
-      html += `<div class="bp-row bp-row-border bp-row-subtle">
+      html += `<div class="bp-row bp-row-subtle">
         <div class="lane-label bg-subtle">
           <span>${esc(t("laneBackTitle"))}</span>
           <span class="lane-sub">${esc(t("laneBackSub"))}</span>
@@ -3267,6 +3365,16 @@
         </div>`;
       });
       html += `</div>`;
+
+      // Boundary 3: Line of Internal Interaction (Backstage <-> Support & Inventory)
+      html += `<div class="bp-divider-row line-internal" data-boundary="line-of-internal-interaction" role="separator" aria-label="${esc(t("divInternalTitle"))} — ${esc(t("divInternalDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divInternalTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divInternalDesc"))}</span>
+        </div>
+      </div>`;
 
       // Lane 6: Support & Inventory (Rollup)
       html += `<div class="bp-row">
@@ -3583,6 +3691,9 @@
           <section class="drawer-section">
             <h3 class="drawer-section-title">${esc(t("legendKeyTitle"))}</h3>
             <div class="stack-8">
+              <div class="inline-row"><span class="dash-sample line-interaction" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divInteractionTitle"))}:</strong> ${esc(t("divInteractionDesc"))}</span></div>
+              <div class="inline-row"><span class="dash-sample line-visibility" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divVisibilityTitle"))}:</strong> ${esc(t("divVisibilityDesc"))}</span></div>
+              <div class="inline-row"><span class="dash-sample line-internal" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divInternalTitle"))}:</strong> ${esc(t("divInternalDesc"))}</span></div>
               <div class="inline-row"><span class="pill is-peak">${svgIcon("star")}<span>${esc(t("rolePeak"))}</span></span><span class="drawer-prose">${esc(t("legendPeakText"))}</span></div>
               <div class="inline-row"><span class="pill is-ink">${svgIcon("check")}<span>${esc(t("roleEnding"))}</span></span><span class="drawer-prose">${esc(t("legendEndingText"))}</span></div>
               <div class="inline-row"><span class="pill is-danger">${svgIcon("shield")}<span>${esc(t("recoverySlaPrefix"))}</span></span><span class="drawer-prose">${esc(t("legendSeverityText"))}</span></div>

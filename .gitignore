@@ -1,3 +1,8 @@
 __pycache__/
 *.py[cod]
 .DS_Store
+
+# Personal per-task AI scratch files (keep .ai/task-template.md tracked)
+.ai/current-task.md
+.ai/handoff.md
+
