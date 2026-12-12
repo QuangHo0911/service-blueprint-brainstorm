@@ -2,7 +2,7 @@
 name: service-blueprint-brainstorm
 description: CX-first interactive Service Blueprinting skill that transforms customer discovery and an Experience Promise into a structured end-to-end blueprint, closed-loop failure mitigations, operational inventory, and a portable Light-Theme-only CX Handbook HTML via render_blueprint.py. Use when mapping customer flows, Physical/Digital Evidence, Frontstage/Backstage/Support lanes, Off-peak vs. Peak durations, and inventory. Do not use for skipping discovery when customer goals are unknown, or for visual UI styling outside service journeys.
 compatibility: Portable across Claude Code, Codex, and Antigravity on macOS, Linux, and Windows. Pairs with cx-studio, cx-discover-envision, and cx-recover-measure. Requires Python 3.9+ for scripts/render_blueprint.py.
-version: "1.2.0" # x-release-please-version
+version: "1.3.0" # x-release-please-version
 license: MIT
 ---
 
