@@ -1,0 +1,2241 @@
+{
+  "defaultLang": "vi",
+  "locales": {
+    "vi": {
+      "lang": "vi",
+      "title": "Service Blueprint (As-Is) — Onstar Coffee Quận 7",
+      "subtitle": "Ghi nhận hiện trạng thực địa (14:21 – 17:36, độ phủ ~90% bàn) cho luồng Uống tại chỗ (Dine-in). Quán nằm chung mặt bằng khách sạn, chỉ phục vụ đồ uống, định biên 1 nhân viên/ca kiêm thu ngân – pha chế – phục vụ. Có thêm kênh Mang đi & Grab (chưa thực địa).",
+      "businessModel": "Order trước → Thanh toán → Chọn chỗ → Bê nước tận bàn (1 NV/ca)",
+      "location": "Quận 7, TP.HCM, Việt Nam (Chung mặt bằng khách sạn • 07:00 – 23:00)",
+      "offPeakLabel": "Thực địa (14:21–17:36)",
+      "peakLabel": "Khung giờ khác",
+      "peakDescription": "Chưa xác định Peak Hours — cần thực địa thêm buổi sáng & buổi tối sau 18:00",
+      "timeUnit": "phút",
+      "stayPhaseNote": "Phiên thực địa ghi nhận thời gian ngồi thực tế của khách quan sát là 3 giờ 15 phút (14:21 – 17:36); các khách ngồi sẵn trước đó ước lượng ngồi khoảng 3 – 4 giờ. Kênh Mang đi (Take-away) và Grab hiện có hoạt động nhưng chưa thực địa chi tiết.",
+      "kpis": [
+        {
+          "label": "Cấu trúc As-Is",
+          "valueOffPeak": "8 Stages • 6 Lanes",
+          "valuePeak": "8 Stages • 6 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "Chờ pha chế (S4)",
+          "valueOffPeak": "16 phút (1 đơn)",
+          "valuePeak": "Chưa đo",
+          "accent": "warning"
+        },
+        {
+          "label": "Thời gian ngồi (S6)",
+          "valueOffPeak": "3g15p (90% phủ bàn)",
+          "valuePeak": "Chưa đo",
+          "accent": "default"
+        },
+        {
+          "label": "Actors / Vật tư",
+          "valueOffPeak": "5 Vai trò • 33 Mục",
+          "valuePeak": "5 Vai trò • 33 Mục",
+          "accent": "default"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Bảo vệ",
+          "label": "Bảo vệ bãi xe",
+          "color": "c5"
+        },
+        {
+          "name": "Nhân viên quán",
+          "label": "Nhân viên quán (1 người/ca)",
+          "color": "c1"
+        },
+        {
+          "name": "NV buồng phòng",
+          "label": "NV buồng phòng (Khách sạn)",
+          "color": "c4"
+        },
+        {
+          "name": "Đối tác giao nước",
+          "label": "Đối tác giao nước lọc",
+          "color": "c3"
+        },
+        {
+          "name": "Hệ thống",
+          "label": "POS / Wi-Fi / Hạ tầng",
+          "color": "c6"
+        }
+      ],
+      "targetPersonas": [
+        {
+          "name": "Khách làm việc / học tập (1–4 người, đa số — gồm sinh viên)",
+          "jtbd": "Tìm không gian mát mẻ, đủ ánh sáng, có Wi-Fi ổn định và ổ cắm điện để ngồi làm việc/học bài lâu (3 – 4 giờ).",
+          "edgeOutcome": "Bàn xa tường không có sẵn ổ điện phải tự hỏi xin ổ rời; nếu ngồi bàn 6 người khi chỉ đi 2 người thì chiếm bàn nhóm nhưng nhân viên không điều phối."
+        },
+        {
+          "name": "Nhóm bàn công việc (2–4 người)",
+          "jtbd": "Có bàn nhóm đủ chỗ ngồi và không gian yên tĩnh để trao đổi công việc.",
+          "edgeOutcome": "Nhóm 4 người hỏi chỗ bị báo hết chỗ ngay lập tức (không xin lỗi, không đề xuất chờ dù 5 phút sau bàn 6 trống) → bỏ đi, mất khách."
+        },
+        {
+          "name": "Nhóm chơi game (2–4 người)",
+          "jtbd": "Ngồi theo nhóm với Wi-Fi ổn định và chỗ ngồi thoải mái.",
+          "edgeOutcome": "Dễ rơi vào tình trạng bị báo hết chỗ nhóm khi bàn lớn bị chiếm hoặc chưa được dọn kịp."
+        },
+        {
+          "name": "Khách lưu trú khách sạn",
+          "jtbd": "Sử dụng không gian quán cafe hoặc nhờ hỗ trợ liên quan trong tòa nhà chung (lễ tân khách sạn là 1 bạn riêng không tham gia quy trình quán cafe).",
+          "edgeOutcome": "Đứng trao đổi nhờ nhân viên cafe hỗ trợ ngay lúc pha chế làm kéo dài thời gian ra món của khách khác lên 16 phút."
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Khám phá, Đến & Gửi xe",
+          "en": "Discovery, Arrival & Parking",
+          "goal": "Nhận diện quán, di chuyển tới mặt tiền và gửi xe an toàn, nhanh chóng trước khi vào quán.",
+          "timeOffPeak": "~5 – 15 giây",
+          "timePeak": "Chưa đo",
+          "maxOff": 0.25,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Bãi xe an toàn, miễn phí, gửi nhanh; nhưng áo mưa bị gấp khi còn ướt gây lo ngại mùi ẩm về sau.",
+          "physicalEvidence": [
+            "Biển hiệu quán Onstar Coffee",
+            "Không gian nhìn từ ngoài vào thấy nhiều khách ngồi máy tính",
+            "Mái che bãi xe chống nắng mưa",
+            "Nền bãi xe là lề cao ~45cm thẳng đứng so với mặt đường, có 1 đoạn dốc lên và chỉ 1 lối vào/ra duy nhất",
+            "Áo mưa của khách bị gấp lại khi còn ướt"
+          ],
+          "digitalEvidence": [
+            "Trang địa điểm Google Maps (khách khác có thể kiểm tra review/fanpage trước khi đến; khách thực địa đi ngang vào trực tiếp)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Khách vãng lai (Walk-in — thực địa trực tiếp)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Đi ngang thấy biển hiệu quán và nhìn vào thấy nhiều người ngồi máy tính nên tò mò quyết định ghé uống."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Tìm hiểu Online (khách khác có thể thực hiện)",
+              "connectorBefore": "hoặc",
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Xem địa điểm trên Google Maps, review hoặc fanpage trước khi di chuyển tới quán (chưa thực địa chi tiết hành vi này)."
+                }
+              ]
+            },
+            {
+              "label": "Hành động chung: Gửi xe tại bãi",
+              "connectorBefore": "↓ rẽ nhánh",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chạy xe lên đoạn dốc vào bãi xe có mái che trên lề cao ~45cm (miễn phí, không vé xe) trong khoảng 5 giây."
+                },
+                {
+                  "num": 2,
+                  "text": "Treo nón bảo hiểm, cất đồ vào cốp xe, tắt máy rút chìa (tổng khoảng 15 giây)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Bảo vệ",
+              "text": "Ngồi chốt ngay đầu lối vào/ra duy nhất của bãi xe (đảm bảo an toàn, người lạ không thể dắt xe đi hướng khác)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Bảo vệ",
+              "text": "Chủ động để ý và gấp áo mưa cho khách nhưng gấp ngay khi áo mưa còn ướt."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Biển hiệu mặt tiền và ghim địa điểm Google Maps hiển thị vị trí quán tại Quận 7."
+            }
+          ],
+          "failPoint": "Bảo vệ gấp áo mưa cho khách khi áo mưa còn ướt — nếu về nhà khách không mở ra ngay sẽ bị lên mùi ẩm.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "inventoryMapping": [
+            {
+              "actor": "Bảo vệ",
+              "action": "Trông giữ xe tại bãi có mái che trên lề cao 45cm",
+              "items": [
+                "Mái che bãi xe",
+                "Đoạn dốc dắt xe lên lề 45cm"
+              ],
+              "catalogIds": [
+                "inv-01",
+                "inv-02"
+              ]
+            },
+            {
+              "actor": "Hệ thống",
+              "action": "Hiển thị nhận diện mặt tiền cho khách đi ngang",
+              "items": [
+                "Biển hiệu quán"
+              ],
+              "catalogIds": [
+                "inv-03"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Bước vào quán & Đón tiếp",
+          "en": "Entry & Greeting",
+          "goal": "Mở cửa bước vào quán thuận lợi và nhận được sự chào đón ban đầu.",
+          "timeOffPeak": "Chưa đo",
+          "timePeak": "Chưa đo",
+          "maxOff": 0,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Mở cửa nhầm 2 lần do không rõ đẩy/kéo và không được nhân viên đón tiếp khi bước vào.",
+          "physicalEvidence": [
+            "Cửa ra vào không có tín hiệu rõ ràng là đẩy vào hay kéo ra"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Bước vào cửa chính",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Tiếp cận cửa chính, đẩy vào 2 lần nhưng không mở được mới nhận ra phải kéo ra để bước vào quán."
+                },
+                {
+                  "num": 2,
+                  "text": "Đi thẳng tới quầy gọi món mà không nhận được lời chào đón."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Không đón tiếp hay chào khách khi khách mở cửa bước vào."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Cửa ra vào cố định tại mặt tiền (không có chỉ dẫn đẩy/kéo rõ ràng)."
+            }
+          ],
+          "failPoint": "Cửa ra vào không rõ đẩy hay kéo (khách đẩy nhầm 2 lần); nhân viên không đón tiếp khách khi tới.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "Cửa ra vào không rõ thao tác đẩy/kéo",
+              "failPoint": "Khách không phân biệt được cửa đẩy vào hay kéo ra, phải đẩy nhầm 2 lần trước khi kéo ra.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Không đón tiếp khách khi vào quán",
+              "failPoint": "Nhân viên không chào hỏi hay xác nhận sự có mặt của khách khi bước vào (unacknowledged arrival).",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Hệ thống",
+              "action": "Lối cửa ra vào chính của quán",
+              "items": [
+                "Cửa ra vào"
+              ],
+              "catalogIds": [
+                "inv-04"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Order & Thanh toán",
+          "en": "Ordering & Payment",
+          "goal": "Xem menu, chọn đồ uống và hoàn tất thanh toán nhanh chóng tại quầy.",
+          "timeOffPeak": "2 – 4 phút (14:22)",
+          "timePeak": "Chưa đo",
+          "maxOff": 4,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 1,
+          "emotionNote": "Không có số thứ tự/thẻ bàn; chuyển khoản phải đưa màn hình ĐT cho NV chụp; có lúc quầy bar trống khi NV vào kho.",
+          "physicalEvidence": [
+            "Menu giấy tại quầy (không có bảng menu treo tường)",
+            "Máy POS tại quầy thu ngân",
+            "Hóa đơn giấy có in mật khẩu Wi-Fi (không có số thứ tự hay thẻ bàn)",
+            "Quầy bar bỏ trống khi nhân viên duy nhất vào kho cùng NV buồng phòng"
+          ],
+          "digitalEvidence": [
+            "Mã chuyển khoản / VietQR thanh toán (không có menu online; chưa kiểm tra thanh toán thẻ)",
+            "Màn hình xác nhận chuyển khoản thành công trên điện thoại khách bị xin chụp lại"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Có nhân viên trực tại quầy",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Xem menu giấy tại quầy lúc 14:22 và gọi 2 món (socola macchiato, cafe kem muối)."
+                },
+                {
+                  "num": 2,
+                  "text": "Thanh toán bằng tiền mặt hoặc chuyển khoản/VietQR; nếu chuyển khoản thì đưa màn hình điện thoại thành công cho nhân viên chụp lại."
+                },
+                {
+                  "num": 3,
+                  "text": "Nhận hóa đơn giấy (có in mật khẩu Wi-Fi), không được phát số thứ tự hay thẻ bàn."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Quầy bar trống (khi NV vào kho)",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Khách cần order hoặc gặp nhân viên tại quầy nhưng không có ai trực do nhân viên duy nhất đã đi vào kho cùng NV buồng phòng."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Đưa menu giấy, nhận order 2 món lúc 14:22 và nhập vào máy POS."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Nhân viên quán",
+              "text": "Thu tiền mặt hoặc đưa mã VietQR; xin chụp màn hình điện thoại xác nhận chuyển khoản thành công của khách và đưa hóa đơn giấy."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Có thời điểm đi cùng NV buồng phòng vào kho lấy đồ, bỏ trống hoàn toàn quầy bar."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "NV buồng phòng",
+              "text": "Đi cùng nhân viên quán vào kho chung lấy đồ trong ca."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Máy POS ghi nhận đơn hàng và in hóa đơn giấy kèm mật khẩu Wi-Fi."
+            }
+          ],
+          "failPoint": "Không có số thứ tự/thẻ bàn dẫn đến nhân viên không tìm thấy khách ở S5; thao tác xin chụp màn hình ĐT khách khi chuyển khoản; quầy bar bị bỏ trống khi 1 NV/ca vào kho cùng NV buồng phòng.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "Không có thẻ bàn / số thứ tự",
+              "failPoint": "Chỉ in hóa đơn, không phát số thứ tự hay thẻ bàn nên ở S5 nhân viên không biết khách ngồi đâu.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Quầy bar trống khi nhân viên vào kho",
+              "failPoint": "Chỉ có 1 nhân viên đứng ca; khi đi cùng NV buồng phòng vào kho lấy đồ thì không có ai trực quầy cho khách order/trả đồ.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Xác minh chuyển khoản thủ công",
+              "failPoint": "Nhân viên xin chụp lại màn hình điện thoại chuyển khoản thành công của khách (chưa kiểm tra có hỗ trợ thẻ không).",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Nhân viên quán",
+              "action": "Nhận order và đối chiếu thanh toán tại quầy",
+              "items": [
+                "Menu giấy",
+                "Mã chuyển khoản VietQR"
+              ],
+              "catalogIds": [
+                "inv-05",
+                "inv-08"
+              ]
+            },
+            {
+              "actor": "Hệ thống",
+              "action": "Ghi nhận đơn hàng và xuất hóa đơn có mật khẩu Wi-Fi",
+              "items": [
+                "Máy POS",
+                "Hóa đơn giấy in mật khẩu Wi-Fi"
+              ],
+              "catalogIds": [
+                "inv-06",
+                "inv-07"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Chọn chỗ ngồi & Chờ pha chế",
+          "en": "Seating & Drink Preparation",
+          "goal": "Tìm được chỗ ngồi phù hợp (có ổ điện nếu dùng laptop) và chờ đồ uống ra trong thời gian hợp lý.",
+          "timeOffPeak": "16 phút (14:22 – 14:38)",
+          "timePeak": "Chưa đo",
+          "maxOff": 16,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "Chờ 16 phút cho 1 đơn duy nhất không báo trước (do NV nói chuyện hỗ trợ khách khách sạn); mất nhóm 4 khách vì báo hết chỗ không có recovery.",
+          "physicalEvidence": [
+            "Khoảng 11 bàn và 43 ghế (phủ ~90% lúc 14:21, gồm bàn 6 người đang bị 2 khách laptop chiếm hết bàn)",
+            "Ổ điện lắp sát tường (bàn xa tường không có sẵn ổ cắm)",
+            "Ổ điện rời nối dài (chỉ có khi khách tự hỏi nhân viên)",
+            "Quầy bar có kích thước to"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Khách tìm được bàn & chờ đồ uống",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chọn chỗ ngồi trong không gian đã phủ ~90% bàn."
+                },
+                {
+                  "num": 2,
+                  "text": "Nếu ngồi bàn không sát tường thì phải tự hỏi nhân viên xin ổ điện rời nối ra."
+                },
+                {
+                  "num": 3,
+                  "text": "Chờ pha chế 16 phút (14:22 → 14:38) mà không được thông báo trước thời gian chờ dù chỉ có 1 đơn của khách."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Nhóm 4 người hỏi chỗ ngồi",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Khách đi nhóm 4 người hỏi chỗ ngồi → bị nhân viên nhìn sơ rồi báo hết chỗ (không xin lỗi, không đề xuất phương án) → rời đi (mất 4 khách)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Khi nhóm 4 khách hỏi chỗ, chỉ nhìn sơ qua rồi báo hết chỗ (không xin lỗi, không kiểm tra bàn 6 người sắp trống sau 5 phút, không recovery)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Nhân viên quán",
+              "text": "Đưa ổ điện rời nối dài khi khách ngồi bàn xa tường chủ động hỏi."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Nhân viên quán",
+              "text": "Đứng nói chuyện hỗ trợ khách lưu trú khách sạn cần giúp đỡ trong lúc đang có đơn chờ pha chế; không thông báo thời gian chờ cho khách."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Pha chế 2 ly đồ uống (14:22 → 14:38, mất 16 phút cho 1 đơn duy nhất) trong khu vực quầy bar kích thước lớn."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Hệ thống ổ điện âm/sát tường tại các vị trí bàn ven tường (chưa có sơ đồ chi tiết quầy bar — chờ bản vẽ)."
+            }
+          ],
+          "failPoint": "Thời gian chờ pha chế 16 phút cho 1 đơn duy nhất không báo ETA (gián đoạn do nói chuyện với khách khách sạn và quầy bar to); mất nhóm 4 khách do từ chối không recovery; bàn xa tường thiếu ổ điện sẵn.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "Chờ pha chế 16 phút cho 1 đơn, không báo ETA",
+              "failPoint": "Order lúc 14:22 tới 14:38 mới xong dù chỉ có 1 đơn do NV bận hỗ trợ khách lưu trú khách sạn; không có thông báo chờ; quầy bar to có thể ảnh hưởng tốc độ ra món.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Từ chối nhóm 4 khách không có recovery",
+              "failPoint": "NV nhìn sơ rồi báo hết chỗ, không xin lỗi/không đề xuất chờ trong khi bàn 6 người (2 khách laptop ngồi) trống chỉ 5 phút sau đó → mất 4 khách.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Bàn xa tường không có sẵn ổ điện",
+              "failPoint": "Ổ điện chỉ bố trí sát tường nên khách ngồi giữa phải tự hỏi mượn ổ điện rời nối ra.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Nhân viên quán",
+              "action": "Pha chế tại quầy bar, quản lý bàn ghế và cấp ổ điện rời khi khách hỏi",
+              "items": [
+                "Quầy bar",
+                "Bàn ngồi (khoảng 11 bàn)",
+                "Ghế ngồi (khoảng 43 ghế)",
+                "Ổ điện rời nối dài"
+              ],
+              "catalogIds": [
+                "inv-09",
+                "inv-10",
+                "inv-11",
+                "inv-13"
+              ]
+            },
+            {
+              "actor": "Hệ thống",
+              "action": "Cấp nguồn điện tại các bàn sát tường",
+              "items": [
+                "Ổ điện sát tường"
+              ],
+              "catalogIds": [
+                "inv-12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Phục vụ món tại bàn",
+          "en": "Table Drink Delivery",
+          "goal": "Nhận đúng đồ uống kèm trà đá tận bàn một cách an toàn, gọn gàng không gây rủi ro cho laptop.",
+          "timeOffPeak": "1 phút (14:38 – 14:39)",
+          "timePeak": "Chưa đo",
+          "maxOff": 1,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "CRITICAL: 2 ly đặt chung 1 khay gỗ quá chật dễ đổ vào laptop; NV không nhớ mặt/chỗ khách và quên trà đá đi kèm.",
+          "physicalEvidence": [
+            "2 ly đồ uống (socola macchiato, cafe kem muối) đặt chung trên 1 khay gỗ lót ly",
+            "Ly trà đá đi kèm bị thiếu lúc mang ra"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Nhận đồ uống tại bàn",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Thấy nhân viên bưng nước đi tìm lúc 14:39 nhưng không biết khách ngồi đâu → bạn đi cùng phải giơ tay gọi."
+                },
+                {
+                  "num": 2,
+                  "text": "Nhận 2 ly nước đặt chung trên 1 khay gỗ hẹp khoảng cầm nắm (khó lấy ly mà không đụng ly còn lại khi đang dùng laptop)."
+                },
+                {
+                  "num": 3,
+                  "text": "Phát hiện thiếu trà đá đi kèm nên phải tự đi ra quầy xin."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Bưng 2 ly nước trên 1 khay gỗ ra khu vực ngồi lúc 14:39 nhưng không nhớ mặt khách và không biết bàn khách ngồi."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Nhân viên quán",
+              "text": "Đặt khay gỗ chung 2 ly xuống bàn sau khi bạn khách giơ tay gọi; quên mang theo trà đá đi kèm."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Nhân viên quán",
+              "text": "Đưa trà đá sau khi khách tự ra quầy xin."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [],
+          "failPoint": "CRITICAL: 2 ly đặt chung trên 1 khay gỗ không đủ khoảng cách an toàn cầm nắm (rủi ro đổ nước hư laptop); NV không định vị được khách; quên trà đá đi kèm.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "CRITICAL — 2 ly nước dùng chung 1 khay gỗ lót ly",
+              "failPoint": "Để chung 2 ly trên 1 khay thu hẹp vùng cầm nắm an toàn, dễ va đụng đổ bể — đặc biệt nguy hiểm thiệt hại tài sản khi khách đặt laptop trên bàn.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Nhân viên không nhớ mặt & vị trí khách",
+              "failPoint": "Không có thẻ bàn nên lúc mang nước ra NV không biết khách ngồi đâu, bạn của khách phải giơ tay gọi.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Quên trà đá đi kèm",
+              "failPoint": "Món có trà đá kèm theo nhưng nhân viên quên mang ra, buộc khách phải tự ra quầy xin.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Nhân viên quán",
+              "action": "Bê đồ uống và trà đá phục vụ khách",
+              "items": [
+                "Khay gỗ lót ly",
+                "Ly nước pha chế",
+                "Ly trà đá đi kèm"
+              ],
+              "catalogIds": [
+                "inv-14",
+                "inv-15",
+                "inv-16"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Thưởng thức, Làm việc & Không gian",
+          "en": "Dwell, Work & Ambient Experience",
+          "goal": "Thưởng thức đồ uống dễ chịu và tập trung làm việc/học tập liên tục trong không gian ổn định.",
+          "timeOffPeak": "3g15p (14:21–17:36; khách khác 3–4g)",
+          "timePeak": "Chưa đo",
+          "maxOff": 195,
+          "maxPeak": 0,
+          "isStayPhase": true,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "CRITICAL: Kem muối trào xuống quần; lọt tiếng TikTok + văng tục; rác, tiếng thang máy & đối tác giao nước ồn ào. Điểm tốt: mát, sáng, Wi-Fi ổn định, 16:00 bật thêm đèn.",
+          "physicalEvidence": [
+            "Ly cafe kem muối có lớp kem quá đặc làm tràn nước 2 bên đổ xuống quần khách",
+            "Nhiệt độ mát mẻ dễ chịu; ánh sáng đủ làm việc; 16:00 bật thêm đèn sáng hơn (điểm tốt)",
+            "15 phút đầu không có nhạc; nhạc lúc bật lúc tắt",
+            "Âm thanh video TikTok phát trực tiếp ra loa quán kèm lời nói tục của nhân viên",
+            "Bịch rác từ thang máy được NV buồng phòng mang xuyên qua quán cafe ra ngoài",
+            "Rổ đồ dơ chặn cửa thang máy khiến thang máy kêu tít tít liên tục",
+            "Đối tác giao nước lọc giao ngay cửa chính, làm đổ mấy thùng nước gây ồn và to tiếng gọi nhân viên nội bộ",
+            "Chỉ có đồ uống, không có đồ ăn/bánh"
+          ],
+          "digitalEvidence": [
+            "Wi-Fi quán tốc độ ổn định (mật khẩu in trên hóa đơn)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản chính: Uống nước & ngồi làm việc lâu (3 – 4 giờ)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Kết nối Wi-Fi (mật khẩu trên bill, tốc độ ổn định) và ngồi làm việc trong không gian mát mẻ, đủ sáng (thực địa ngồi 14:21 – 17:36)."
+                },
+                {
+                  "num": 2,
+                  "text": "Uống cafe kem muối → lớp kem quá đặc chặn dòng chảy phía trước làm nước tràn sang 2 bên đổ xuống quần."
+                },
+                {
+                  "num": 3,
+                  "text": "Bị gián đoạn tập trung nhiều lần bởi nhạc lúc tắt lúc bật, tiếng TikTok từ loa quán, lời nói tục của nhân viên, bịch rác đi ngang, tiếng thang máy kêu tít tít và đối tác làm đổ thùng nước lọc trước cửa."
+                }
+              ]
+            },
+            {
+              "label": "Nhánh phát sinh: Khách ra xin nước lọc (quan sát 2 khách)",
+              "connectorBefore": "↓ rẽ nhánh",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Khách ra quầy xin nước lọc → nhân viên không có sẵn nên mời đổi sang trà đá → khách không chịu, yêu cầu nước lọc → chờ 30 giây nhận ly nước."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Vô ngồi 15 phút mới mở nhạc; để nhạc lúc bật lúc tắt; 16:00 chủ động bật thêm đèn cho không gian sáng hơn (điểm tốt)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Nhân viên quán",
+              "text": "Không đi châm thêm trà đá; ngồi bấm điện thoại trong thời gian chết."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Nhân viên quán",
+              "text": "Mở TikTok trên thiết bị đang kết nối loa quán khiến âm thanh TikTok phát ra loa rồi nói tục (“ôi đ* m* lên tiktok luôn, vãi nồi”)."
+            },
+            {
+              "step": "Bước 4",
+              "actor": "Nhân viên quán",
+              "text": "Khi khách xin nước lọc (2 người), ban đầu đề nghị đổi qua trà đá; khách từ chối mới đi lấy nước lọc rót cho khách (mất 30 giây/khách)."
+            },
+            {
+              "step": "Bước 5",
+              "actor": "NV buồng phòng",
+              "text": "Do không có lối đi nội bộ nên mang bịch rác từ thang máy đi xuyên qua không gian quán cafe ra ngoài; chặn cửa thang máy bằng rổ đồ dơ không để làm gì khiến thang máy kêu tít tít."
+            },
+            {
+              "step": "Bước 6",
+              "actor": "Đối tác giao nước",
+              "text": "Giao thùng nước lọc ngay cửa chính, làm đổ mấy thùng nước tạo tiếng ồn lớn rồi to tiếng gọi nhân viên nội bộ."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Điều khiển công tắc điện và máy lạnh gom tại cùng 1 vị trí trong quầy bar (điểm tốt vận hành)."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Hạ tầng Wi-Fi ổn định, hệ thống loa phát nhạc quán, đèn và máy lạnh; chưa có lối đi nội bộ tách biệt giữa khách sạn và quán cafe."
+            }
+          ],
+          "failPoint": "CRITICAL: Kem muối quá đặc tràn đổ xuống quần khách; NV mở TikTok ra loa quán và văng tục; không gian làm việc bị phá vỡ liên tục bởi rác khách sạn, thang máy kêu tít tít và đối tác giao nước ồn ào; không châm trà đá, không có sẵn nước lọc.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "CRITICAL — Kem muối quá đặc tràn đổ xuống quần khách",
+              "failPoint": "Kết cấu kem muối quá đặc chặn dòng nước phía trước khi uống khiến nước tràn ra 2 bên đổ xuống quần khách.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Lọt âm thanh TikTok ra loa quán & nhân viên văng tục",
+              "failPoint": "Dùng chung thiết bị phát nhạc của quán để mở TikTok phát ra loa và nói câu phản cảm trước mặt khách; nhạc 15p đầu tắt và lúc bật lúc tắt.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Hậu trường khách sạn & giao hàng xâm phạm không gian quán",
+              "failPoint": "NV buồng phòng xách bịch rác từ thang máy xuyên quán cafe, chặn cửa thang máy bằng rổ đồ dơ gây tiếng tít tít; đối tác giao nước làm đổ thùng ngay cửa chính và gọi to.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Không châm trà đá & không chuẩn bị sẵn nước lọc",
+              "failPoint": "NV bấm điện thoại lúc rảnh, không châm trà đá; khách xin nước lọc không có sẵn (offer trà đá khách từ chối, mất 30s/khách đi rót — quan sát 2 khách).",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Nhân viên quán",
+              "action": "Phục vụ nước lọc, phát nhạc và điều khiển đèn máy lạnh",
+              "items": [
+                "Nước lọc rót theo yêu cầu",
+                "Thiết bị phát nhạc của quán",
+                "Hệ thống đèn chiếu sáng",
+                "Máy lạnh",
+                "Bảng công tắc điện gom chung"
+              ],
+              "catalogIds": [
+                "inv-17",
+                "inv-18",
+                "inv-20",
+                "inv-21",
+                "inv-22"
+              ]
+            },
+            {
+              "actor": "Hệ thống",
+              "action": "Vận hành loa nhạc và mạng Wi-Fi cho khách làm việc",
+              "items": [
+                "Loa phát nhạc quán",
+                "Mạng Wi-Fi quán"
+              ],
+              "catalogIds": [
+                "inv-19",
+                "inv-23"
+              ]
+            },
+            {
+              "actor": "NV buồng phòng",
+              "action": "Đi ngang quán đổ rác và chặn cửa thang máy dùng chung",
+              "items": [
+                "Bịch rác khách sạn",
+                "Rổ đồ dơ",
+                "Thang máy dùng chung"
+              ],
+              "catalogIds": [
+                "inv-24",
+                "inv-25",
+                "inv-26"
+              ]
+            },
+            {
+              "actor": "Đối tác giao nước",
+              "action": "Giao hàng trực tiếp qua cửa chính của quán",
+              "items": [
+                "Thùng nước lọc giao hàng"
+              ],
+              "catalogIds": [
+                "inv-27"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Sử dụng Nhà vệ sinh (WC)",
+          "en": "Restroom Experience (Optional)",
+          "goal": "Sử dụng nhà vệ sinh sạch sẽ, riêng tư, đủ vật tư tiêu hao và thuận tiện khi rửa tay.",
+          "timeOffPeak": "Chưa đo (tùy chọn)",
+          "timePeak": "Chưa đo",
+          "maxOff": 0,
+          "maxPeak": 0,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Sạch sẽ, khô ráo, bồn cầu mặt to thoải mái; nhưng hết giấy, không khử mùi, cửa không báo có người, thùng rác xa + nắp tay và khăn giấy chỉ để bên WC nữ.",
+          "physicalEvidence": [
+            "Nhà vệ sinh sạch sẽ, khô ráo; mặt bồn cầu to ngồi thoải mái (điểm tốt)",
+            "Hết giấy vệ sinh; không có tinh dầu khử mùi",
+            "Cửa đóng kín nhưng bên ngoài không biết bên trong có người hay trống",
+            "Thùng rác có nắp đậy mở bằng tay và đặt xa bồn cầu",
+            "WC nam và nữ tách 2 phòng qua khu rửa tay 2 bồn riêng nhưng chỉ đặt khăn giấy ở phía WC nữ"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Sử dụng WC & rửa tay",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Đến trước cửa WC đang đóng nhưng không biết bên trong có người hay không (người ngoài ngại, người trong thiếu cảm giác riêng tư)."
+                },
+                {
+                  "num": 2,
+                  "text": "Sử dụng bồn cầu (mặt to thoải mái) nhưng phát hiện hết giấy vệ sinh và không có mùi thơm khử mùi."
+                },
+                {
+                  "num": 3,
+                  "text": "Khó với tới thùng rác đặt xa bồn cầu và phải dùng tay mở nắp đậy (cảm giác mất vệ sinh)."
+                },
+                {
+                  "num": 4,
+                  "text": "Ra khu vực rửa tay 2 bồn riêng; nếu là khách nam muốn lấy khăn giấy thì phải bước sang đứng trước cửa WC nữ (dễ chạm mặt khó xử khi khách nữ mở cửa bước ra)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "Hệ thống",
+              "text": "Hạ tầng nhà vệ sinh hiện hữu tại mặt bằng (chưa quan sát lịch kiểm tra và bổ sung giấy định kỳ của nhân viên)."
+            }
+          ],
+          "failPoint": "Hết giấy vệ sinh, thiếu khử mùi, cửa không có chỉ báo có người/trống, thùng rác xa & mở nắp bằng tay, và khăn giấy chỉ đặt bên WC nữ tạo tình huống nhạy cảm.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "Hết giấy vệ sinh & không có tinh dầu khử mùi",
+              "failPoint": "WC sạch và khô nhưng hết giấy vệ sinh và thiếu tinh dầu khử mùi.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Cửa không báo trạng thái có người / trống",
+              "failPoint": "Cửa đóng nhưng bên ngoài không biết có người bên trong → người ngoài ngại, người trong thấy thiếu riêng tư.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Thùng rác xa bồn cầu & mở nắp bằng tay",
+              "failPoint": "Ngồi dùng giấy xong khó với tới thùng rác; nắp đậy mở bằng tay gây cảm giác mất vệ sinh.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Khăn giấy lau tay chỉ đặt 1 bên WC nữ",
+              "failPoint": "Khu rửa tay có 2 bồn riêng giữa WC nam và nữ nhưng chỉ để khăn giấy bên WC nữ, khiến khách nam phải bước sang trước cửa WC nữ dễ gặp tình huống khó xử.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Hệ thống",
+              "action": "Trang thiết bị và vật tư hiện có trong khu vực WC",
+              "items": [
+                "Bồn cầu mặt to",
+                "Bồn rửa tay (2 bồn riêng)",
+                "Thùng rác có nắp",
+                "Giấy vệ sinh (hiện trạng hết)",
+                "Khăn giấy lau tay (chỉ đặt bên WC nữ)"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30",
+                "inv-31",
+                "inv-32"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "code": "S8",
+          "name": "8. Trả đồ, Rời quán & Lấy xe",
+          "en": "Return Items, Exit & Bike Retrieval",
+          "goal": "Trả lại đồ mượn thuận tiện, rời quán với ấn tượng tốt và lấy xe ra về nhanh chóng.",
+          "timeOffPeak": "~2 phút (lấy xe)",
+          "timePeak": "Chưa đo",
+          "maxOff": 2,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Quầy trống khi khách trả bút mượn; không chào tạm biệt; bàn khách về không dọn liền; tự dắt xe ~2 phút; áo mưa gấp ướt từ S1 gây ẩm mùi về nhà.",
+          "physicalEvidence": [
+            "Cây bút bi khách mượn từ quầy",
+            "Bàn của 2 khách ngồi laptop trước đó vẫn để nguyên chưa dọn sau khi khách về",
+            "Lối ra bãi xe duy nhất trên lề cao 45cm",
+            "Áo mưa đã bị gấp khi còn ướt (hậu trải nghiệm về nhà dễ bị mùi ẩm)"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Trả đồ mượn, rời quán & lấy xe",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Nếu có mượn bút bi ở quầy thì mang ra trả trước khi về nhưng gặp lúc quầy trống không có nhân viên."
+                },
+                {
+                  "num": 2,
+                  "text": "Rời quán mà không có lời chào tạm biệt."
+                },
+                {
+                  "num": 3,
+                  "text": "Tự dắt xe ra khỏi bãi xe mất khoảng 2 phút và ra về (mang theo áo mưa bị gấp lúc còn ướt từ S1)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Nhân viên quán",
+              "text": "Quầy trống (khi vào kho cùng NV buồng phòng) nên không tiếp nhận lúc khách trả bút bi; không chào tạm biệt khi khách rời đi."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Nhân viên quán",
+              "text": "Không dọn bàn liền sau khi 2 khách bàn 6 về — chỉ dọn khi khách khác muốn đổi chỗ lên tiếng nhắc."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Bảo vệ",
+              "text": "Ngồi chốt đầu lối bãi xe; khách tự dắt xe ra về."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [],
+          "failPoint": "Không có người nhận đồ khách trả do quầy trống; không chào tạm biệt; không dọn bàn kịp sau khi khách rời; áo mưa gấp ướt từ S1 gây mùi ẩm khi về nhà.",
+          "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be).",
+          "failPointsList": [
+            {
+              "title": "Quầy trống khi khách trả bút mượn & không chào tạm biệt",
+              "failPoint": "Khách mượn bút bi ở quầy muốn trả lại nhưng không có ai trực; rời quán không nhận được lời chào.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Không dọn bàn ngay sau khi khách rời đi",
+              "failPoint": "2 khách bàn 6 về xong bàn vẫn để nguyên đến khi khách khác đổi chỗ nhắc nhân viên mới ra dọn.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            },
+            {
+              "title": "Tác động hậu sử dụng từ áo mưa gấp ướt",
+              "failPoint": "Áo mưa bị gấp từ lúc ướt ở S1 khiến khách về nhà nếu không mở ra ngay sẽ bị lên mùi ẩm.",
+              "mitigation": "Chưa có trong hiện trạng As-Is (sẽ thiết kế ở giai đoạn To-Be)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Nhân viên quán",
+              "action": "Cho mượn và thu hồi bút bi tại quầy",
+              "items": [
+                "Bút bi cho khách mượn"
+              ],
+              "catalogIds": [
+                "inv-33"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        { "id": "inv-01", "item": "Mái che bãi xe", "cat": "Không gian & Bãi xe", "actor": "Bảo vệ", "action": "Che nắng mưa cho bãi xe", "stage": "S1 • Khám phá, Đến & Gửi xe", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-02", "item": "Đoạn dốc dắt xe lên lề 45cm", "cat": "Không gian & Bãi xe", "actor": "Bảo vệ", "action": "Lối lên/xuống duy nhất của bãi xe", "stage": "S1 • Khám phá, Đến & Gửi xe", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-03", "item": "Biển hiệu quán", "cat": "Không gian & Bãi xe", "actor": "Hệ thống", "action": "Nhận diện mặt tiền cho khách vãng lai", "stage": "S1 • Khám phá, Đến & Gửi xe", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-04", "item": "Cửa ra vào", "cat": "Không gian & Bãi xe", "actor": "Hệ thống", "action": "Lối ra vào chính (chưa rõ đẩy/kéo)", "stage": "S2 • Bước vào quán & Đón tiếp", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-05", "item": "Menu giấy", "cat": "Quầy & Thanh toán", "actor": "Nhân viên quán", "action": "Cho khách xem món tại quầy", "stage": "S3 • Order & Thanh toán", "cycle": "Dùng trực tiếp tại quầy" },
+        { "id": "inv-06", "item": "Máy POS", "cat": "Quầy & Thanh toán", "actor": "Hệ thống", "action": "Nhập order và xuất hóa đơn", "stage": "S3 • Order & Thanh toán", "cycle": "Vận hành liên tục" },
+        { "id": "inv-07", "item": "Hóa đơn giấy in mật khẩu Wi-Fi", "cat": "Vật tư tiêu hao", "actor": "Hệ thống", "action": "Xác nhận thanh toán và cung cấp mật khẩu Wi-Fi", "stage": "S3 • Order & Thanh toán", "cycle": "Theo từng đơn hàng" },
+        { "id": "inv-08", "item": "Mã chuyển khoản VietQR", "cat": "Quầy & Thanh toán", "actor": "Nhân viên quán", "action": "Nhận thanh toán chuyển khoản", "stage": "S3 • Order & Thanh toán", "cycle": "Đặt cố định tại quầy" },
+        { "id": "inv-09", "item": "Quầy bar", "cat": "Thiết bị & Nội thất", "actor": "Nhân viên quán", "action": "Khu vực thu ngân và pha chế (kích thước lớn)", "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-10", "item": "Bàn ngồi (khoảng 11 bàn)", "cat": "Thiết bị & Nội thất", "actor": "Nhân viên quán", "action": "Khu vực ngồi làm việc/gặp mặt (gồm bàn 6 người)", "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế", "cycle": "Dọn sau mỗi lượt khách" },
+        { "id": "inv-11", "item": "Ghế ngồi (khoảng 43 ghế)", "cat": "Thiết bị & Nội thất", "actor": "Nhân viên quán", "action": "Chỗ ngồi cho khách trong quán", "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế", "cycle": "Sắp xếp trong ca" },
+        { "id": "inv-12", "item": "Ổ điện sát tường", "cat": "Hạ tầng điện & Mạng", "actor": "Hệ thống", "action": "Cấp nguồn cho khách dùng laptop bàn ven tường", "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-13", "item": "Ổ điện rời nối dài", "cat": "Hạ tầng điện & Mạng", "actor": "Nhân viên quán", "action": "Đưa cho khách bàn xa tường khi có yêu cầu", "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế", "cycle": "Cho mượn theo yêu cầu" },
+        { "id": "inv-14", "item": "Khay gỗ lót ly", "cat": "Dụng cụ phục vụ", "actor": "Nhân viên quán", "action": "Đặt chung 2 ly nước khi bê ra bàn", "stage": "S5 • Phục vụ món tại bàn", "cycle": "Thu dọn sau mỗi lượt khách" },
+        { "id": "inv-15", "item": "Ly nước pha chế", "cat": "Dụng cụ phục vụ", "actor": "Nhân viên quán", "action": "Đựng đồ uống (socola macchiato / cafe kem muối)", "stage": "S5 • Phục vụ món tại bàn", "cycle": "Theo từng đơn hàng" },
+        { "id": "inv-16", "item": "Ly trà đá đi kèm", "cat": "Dụng cụ phục vụ", "actor": "Nhân viên quán", "action": "Phục vụ kèm món chính (bị quên khi bê ra)", "stage": "S5 • Phục vụ món tại bàn", "cycle": "Theo từng đơn hàng" },
+        { "id": "inv-17", "item": "Nước lọc rót theo yêu cầu", "cat": "Vật tư tiêu hao", "actor": "Nhân viên quán", "action": "Đi rót khi khách từ chối trà đá (30 giây/khách)", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Theo yêu cầu khách" },
+        { "id": "inv-18", "item": "Thiết bị phát nhạc của quán", "cat": "Âm thanh & Ánh sáng", "actor": "Nhân viên quán", "action": "Phát nhạc nền (bị dùng chung mở TikTok)", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Vận hành trong ca" },
+        { "id": "inv-19", "item": "Loa phát nhạc quán", "cat": "Âm thanh & Ánh sáng", "actor": "Hệ thống", "action": "Phát âm thanh trong khu vực ngồi", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-20", "item": "Hệ thống đèn chiếu sáng", "cat": "Âm thanh & Ánh sáng", "actor": "Nhân viên quán", "action": "Chiếu sáng đủ làm việc (16:00 bật thêm đèn)", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Bật/tắt theo khung giờ" },
+        { "id": "inv-21", "item": "Máy lạnh", "cat": "Âm thanh & Ánh sáng", "actor": "Nhân viên quán", "action": "Duy trì nhiệt độ mát mẻ dễ chịu", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Vận hành liên tục" },
+        { "id": "inv-22", "item": "Bảng công tắc điện gom chung", "cat": "Hạ tầng điện & Mạng", "actor": "Nhân viên quán", "action": "Điều khiển tập trung đèn/máy lạnh trong quầy bar", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-23", "item": "Mạng Wi-Fi quán", "cat": "Hạ tầng điện & Mạng", "actor": "Hệ thống", "action": "Cung cấp kết nối ổn định cho khách làm việc", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Vận hành liên tục" },
+        { "id": "inv-24", "item": "Bịch rác khách sạn", "cat": "Hậu trường dùng chung", "actor": "NV buồng phòng", "action": "Mang từ thang máy xuyên qua quán ra ngoài đổ", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Phát sinh trong ca" },
+        { "id": "inv-25", "item": "Rổ đồ dơ", "cat": "Hậu trường dùng chung", "actor": "NV buồng phòng", "action": "Đặt chặn cửa thang máy gây tiếng kêu tít tít", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Phát sinh trong ca" },
+        { "id": "inv-26", "item": "Thang máy dùng chung", "cat": "Hậu trường dùng chung", "actor": "NV buồng phòng", "action": "Kết nối tầng khách sạn đi thẳng ra khu quán", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Hạ tầng chung tòa nhà" },
+        { "id": "inv-27", "item": "Thùng nước lọc giao hàng", "cat": "Hậu trường dùng chung", "actor": "Đối tác giao nước", "action": "Giao ngay cửa chính làm đổ gây tiếng ồn", "stage": "S6 • Thưởng thức, Làm việc & Không gian", "cycle": "Theo đợt giao hàng" },
+        { "id": "inv-28", "item": "Bồn cầu mặt to", "cat": "Nhà vệ sinh (WC)", "actor": "Hệ thống", "action": "Ngồi thoải mái trong phòng WC", "stage": "S7 • Sử dụng Nhà vệ sinh (WC)", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-29", "item": "Bồn rửa tay (2 bồn riêng)", "cat": "Nhà vệ sinh (WC)", "actor": "Hệ thống", "action": "Khu rửa tay nằm giữa WC nam và nữ", "stage": "S7 • Sử dụng Nhà vệ sinh (WC)", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-30", "item": "Thùng rác có nắp", "cat": "Nhà vệ sinh (WC)", "actor": "Hệ thống", "action": "Đặt xa bồn cầu và phải mở nắp bằng tay", "stage": "S7 • Sử dụng Nhà vệ sinh (WC)", "cycle": "Hạ tầng cố định" },
+        { "id": "inv-31", "item": "Giấy vệ sinh (hiện trạng hết)", "cat": "Nhà vệ sinh (WC)", "actor": "Hệ thống", "action": "Vật tư tiêu hao trong phòng WC (đã hết khi thực địa)", "stage": "S7 • Sử dụng Nhà vệ sinh (WC)", "cycle": "Chưa quan sát lịch châm" },
+        { "id": "inv-32", "item": "Khăn giấy lau tay (chỉ đặt bên WC nữ)", "cat": "Nhà vệ sinh (WC)", "actor": "Hệ thống", "action": "Lau tay sau khi rửa (thiếu phía WC nam)", "stage": "S7 • Sử dụng Nhà vệ sinh (WC)", "cycle": "Chưa quan sát lịch châm" },
+        { "id": "inv-33", "item": "Bút bi cho khách mượn", "cat": "Quầy & Thanh toán", "actor": "Nhân viên quán", "action": "Cho khách mượn tại quầy (quầy trống lúc khách trả)", "stage": "S8 • Trả đồ, Rời quán & Lấy xe", "cycle": "Thu hồi sau khi dùng" }
+      ],
+      "failPoints": [
+        {
+          "stage": "S1 • Khám phá, Đến & Gửi xe",
+          "title": "Gấp áo mưa khi còn ướt",
+          "impact": "Bảo vệ gấp áo mưa lúc còn ướt khiến khách về nhà nếu không mở ra ngay sẽ bị mùi ẩm.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S2 • Bước vào quán & Đón tiếp",
+          "title": "Cửa không rõ đẩy/kéo & không đón tiếp",
+          "impact": "Khách đẩy nhầm cửa 2 lần mới biết kéo ra; vào quán không nhận được lời chào đón từ nhân viên.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S3 • Order & Thanh toán",
+          "title": "Không có thẻ bàn & quầy trống khi NV vào kho",
+          "impact": "Không định vị được bàn ở S5; chuyển khoản phải xin chụp màn hình ĐT khách; quầy bar bỏ trống khi 1 NV/ca vào kho cùng NV buồng phòng.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S4 • Chọn chỗ ngồi & Chờ pha chế",
+          "title": "Chờ pha chế 16 phút (1 đơn) & mất nhóm 4 khách",
+          "impact": "1 đơn mất 16 phút không báo trước do NV nói chuyện hỗ trợ khách khách sạn (và quầy bar lớn); từ chối nhóm 4 người không recovery dù bàn 6 trống sau 5 phút; bàn xa tường thiếu ổ điện sẵn.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S5 • Phục vụ món tại bàn",
+          "title": "CRITICAL: 2 ly chung 1 khay gỗ, không nhớ khách & quên trà đá",
+          "impact": "Khoảng cầm nắm trên khay gỗ quá hẹp dễ va đổ nước hư laptop khách; NV không biết khách ngồi đâu (bạn khách phải giơ tay gọi); quên trà đá khiến khách tự ra xin.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S6 • Thưởng thức, Làm việc & Không gian",
+          "title": "CRITICAL: Kem muối trào quần, lọt tiếng TikTok/văng tục & gián đoạn từ khách sạn/giao hàng",
+          "impact": "Kem muối quá đặc trào đổ xuống quần; loa quán phát tiếng TikTok kèm lời văng tục của NV; bịch rác đi xuyên quán, rổ đồ dơ chặn cửa thang máy kêu tít tít, đối tác đổ thùng nước lọc ngay cửa chính; không châm trà đá & không có sẵn nước lọc.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S7 • Sử dụng Nhà vệ sinh (WC)",
+          "title": "Hết giấy, cửa thiếu báo trạng thái, thùng rác xa & khăn giấy chỉ đặt bên WC nữ",
+          "impact": "Thiếu riêng tư khi đóng cửa; hết giấy & không khử mùi; thùng rác xa mở nắp bằng tay mất vệ sinh; khách nam sang phía WC nữ lấy khăn giấy dễ gặp tình huống khó xử.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        },
+        {
+          "stage": "S8 • Trả đồ, Rời quán & Lấy xe",
+          "title": "Quầy trống lúc trả bút, không chào tạm biệt & chậm dọn bàn",
+          "impact": "Khách mượn bút bi không gặp được nhân viên để trả; không có chào tạm biệt; 2 khách bàn 6 về xong không dọn bàn liền đến khi khách khác nhắc.",
+          "fix": "Chưa áp dụng (Hiện trạng As-Is — chờ giai đoạn thiết kế To-Be)."
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "Toàn hành trình (Peak Hours)",
+          "dropOffSignal": "Chưa rõ khung giờ cao điểm ngoài phiên 14:21–17:36 (đã phủ 90% bàn)",
+          "researchQuestion": "Buổi sáng (sau 07:00) và buổi tối (sau 18:00) lượng khách và tốc độ ra món thay đổi như thế nào?",
+          "method": "Thực địa bổ sung vào ca sáng và ca tối sau 18:00",
+          "cadence": "Trước khi chốt bản To-Be"
+        },
+        {
+          "stage": "S3 • Order & Thanh toán",
+          "dropOffSignal": "Chưa xác nhận hỗ trợ thanh toán thẻ và kênh Mang đi / Grab",
+          "researchQuestion": "Quán có hỗ trợ quẹt thẻ không và quy trình xử lý đơn Mang đi / Grab diễn ra như thế nào?",
+          "method": "Kiểm tra trực tiếp tại quầy thu ngân ở lần thực địa kế tiếp",
+          "cadence": "Lần thực địa tiếp theo"
+        },
+        {
+          "stage": "S4 & S6 • Mặt bằng & Quầy bar",
+          "dropOffSignal": "Chờ bản vẽ mặt bằng chi tiết để kiểm chứng tác động kích thước quầy bar và bố cục ổ điện/WC",
+          "researchQuestion": "Kích thước quầy bar, vị trí thiết bị pha chế, ổ điện và nguồn thiết bị phát nhạc (cá nhân hay của quán) ảnh hưởng cụ thể thế nào đến vận hành?",
+          "method": "Đối chiếu bản vẽ mặt bằng do người thực địa vẽ bổ sung",
+          "cadence": "Bước kế tiếp ngay sau bản As-Is này"
+        }
+      ]
+    },
+    "en": {
+      "lang": "en",
+      "title": "Service Blueprint (As-Is) — Onstar Coffee District 7",
+      "subtitle": "Field-study As-Is capture (14:21 – 17:36, ~90% table occupancy) for the Dine-in flow. Co-located with a hotel, beverages only, staffed by 1 cafe employee per shift (cashier, barista, server). Take-away and Grab exist but have not yet been field-audited.",
+      "businessModel": "Order First → Pay → Choose Seat → Table Service (1 Staff/Shift)",
+      "location": "District 7, Ho Chi Minh City, Vietnam (Shared Hotel Premises • 07:00 – 23:00)",
+      "offPeakLabel": "Field Visit (14:21–17:36)",
+      "peakLabel": "Other Hours",
+      "peakDescription": "Peak hours unverified — needs additional morning & post-18:00 field observation",
+      "timeUnit": "min",
+      "stayPhaseNote": "Observed customer dwell time during the field visit was 3h 15m (14:21 – 17:36); pre-existing seated guests were estimated to stay 3 – 4 hours. Take-away and Grab delivery operate at the cafe but are outside this initial As-Is field capture.",
+      "kpis": [
+        {
+          "label": "As-Is Structure",
+          "valueOffPeak": "8 Stages • 6 Lanes",
+          "valuePeak": "8 Stages • 6 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "Prep Wait (S4)",
+          "valueOffPeak": "16 min (1 order)",
+          "valuePeak": "Unmeasured",
+          "accent": "warning"
+        },
+        {
+          "label": "Dwell Time (S6)",
+          "valueOffPeak": "3h 15m (90% full)",
+          "valuePeak": "Unmeasured",
+          "accent": "default"
+        },
+        {
+          "label": "Actors / Inventory",
+          "valueOffPeak": "5 Roles • 33 Items",
+          "valuePeak": "5 Roles • 33 Items",
+          "accent": "default"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Security Guard",
+          "label": "Parking Security Guard",
+          "color": "c5"
+        },
+        {
+          "name": "Cafe Staff",
+          "label": "Cafe Staff (1 per shift)",
+          "color": "c1"
+        },
+        {
+          "name": "Housekeeping Staff",
+          "label": "Hotel Housekeeping Staff",
+          "color": "c4"
+        },
+        {
+          "name": "Water Delivery Partner",
+          "label": "Water Delivery Partner",
+          "color": "c3"
+        },
+        {
+          "name": "System",
+          "label": "POS / Wi-Fi / Facility",
+          "color": "c6"
+        }
+      ],
+      "targetPersonas": [
+        {
+          "name": "Work / Study Guests (1–4 people, majority — including students)",
+          "jtbd": "Use a cool, well-lit cafe with stable Wi-Fi and power access for extended 3 – 4 hour work or study sessions.",
+          "edgeOutcome": "Center tables lack built-in outlets so guests must ask staff for extension strips; two laptop users occupying a 6-seat table go unmanaged."
+        },
+        {
+          "name": "Work Meeting Groups (2–4 people)",
+          "jtbd": "Find an appropriately sized table and distraction-free environment for group discussion.",
+          "edgeOutcome": "A 4-person group asking for a table is immediately told there are no seats without apology or recovery (despite a 6-seat table freeing up 5 minutes later) → lost 4 customers."
+        },
+        {
+          "name": "Gaming Groups (2–4 people)",
+          "jtbd": "Sit together as a group with stable Wi-Fi and comfortable seating.",
+          "edgeOutcome": "At risk of being turned away when larger tables are occupied by smaller parties or left uncleared after departures."
+        },
+        {
+          "name": "Hotel Guests",
+          "jtbd": "Visit the cafe space or seek assistance inside the shared building (the hotel receptionist is separate and does not participate in cafe workflows).",
+          "edgeOutcome": "Stopping the sole cafe staff member for assistance mid-order stretches another guest's single-order prep time to 16 minutes."
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Discovery, Arrival & Parking",
+          "en": "Discovery, Arrival & Parking",
+          "goal": "Spot the cafe, arrive at the storefront, and park securely and quickly before entering.",
+          "timeOffPeak": "~5 – 15 sec",
+          "timePeak": "Unmeasured",
+          "maxOff": 0.25,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Safe, free, quick parking with roof cover; however, folding a wet raincoat creates a musty-odor risk later.",
+          "physicalEvidence": [
+            "Onstar Coffee storefront signage",
+            "Visible indoor seating with many laptop users seen from outside",
+            "Weather-protective parking canopy",
+            "Vertical ~45cm elevated curb parking with one ramp and a single entry/exit path",
+            "Customer raincoat folded while still wet"
+          ],
+          "digitalEvidence": [
+            "Google Maps listing (other customers may check reviews/fanpage before arriving; field observer walked in directly)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Walk-in (Direct field observation)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Passes by, notices the storefront signage and many people working on laptops inside, and decides to stop in out of curiosity."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Online Discovery (Potential other customers)",
+              "connectorBefore": "or",
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Checks Google Maps reviews or fanpage before heading to the cafe (not directly field-observed yet)."
+                }
+              ]
+            },
+            {
+              "label": "Shared Step: Motorbike Parking",
+              "connectorBefore": "↓ branch",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Rides up the ramp onto the covered 45cm elevated parking curb (free, no parking ticket) in ~5 seconds."
+                },
+                {
+                  "num": 2,
+                  "text": "Hangs helmet, stores belongings under seat, turns off ignition and removes key (~15 seconds total)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Security Guard",
+              "text": "Sits at the head of the single entry/exit path (high security since no alternate exit exists for bikes)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Security Guard",
+              "text": "Attentively folds the customer's raincoat, but does so while it is still wet."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "System",
+              "text": "Storefront signage and Google Maps location pin in District 7."
+            }
+          ],
+          "failPoint": "Security guard folds the customer's raincoat while still wet — if left folded at home, it develops a musty odor.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "inventoryMapping": [
+            {
+              "actor": "Security Guard",
+              "action": "Monitors the covered single-access 45cm curb parking area",
+              "items": [
+                "Parking canopy",
+                "45cm curb ramp"
+              ],
+              "catalogIds": [
+                "inv-01",
+                "inv-02"
+              ]
+            },
+            {
+              "actor": "System",
+              "action": "Provides storefront visibility to passersby",
+              "items": [
+                "Storefront signage"
+              ],
+              "catalogIds": [
+                "inv-03"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Entry & Greeting",
+          "en": "Entry & Greeting",
+          "goal": "Open the entrance door effortlessly and receive an immediate welcome upon entering.",
+          "timeOffPeak": "Unmeasured",
+          "timePeak": "Unmeasured",
+          "maxOff": 0,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Pushed the door twice before realizing it is pull-to-open; no greeting from staff upon arrival.",
+          "physicalEvidence": [
+            "Entrance door lacking clear push/pull affordance"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Entering through main door",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Approaches the entrance door and pushes twice before realizing it must be pulled open."
+                },
+                {
+                  "num": 2,
+                  "text": "Walks in toward the counter without any greeting from staff."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Does not greet or acknowledge the customer upon entry."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "System",
+              "text": "Fixed storefront entrance door without clear push/pull signage."
+            }
+          ],
+          "failPoint": "Unclear push vs. pull door affordance (customer pushed twice by mistake); staff did not greet arriving guests.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "Ambiguous push/pull entrance door",
+              "failPoint": "Customers cannot tell whether to push or pull; observer pushed twice before pulling the door open.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Unacknowledged arrival",
+              "failPoint": "Cafe staff provides no greeting or acknowledgment when customers enter.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "System",
+              "action": "Main storefront entrance access",
+              "items": [
+                "Entrance door"
+              ],
+              "catalogIds": [
+                "inv-04"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Ordering & Payment",
+          "en": "Ordering & Payment",
+          "goal": "Browse the menu, place drink orders, and complete payment smoothly at the counter.",
+          "timeOffPeak": "2 – 4 min (14:22)",
+          "timePeak": "Unmeasured",
+          "maxOff": 4,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 1,
+          "emotionNote": "No queue/table number issued; bank transfer requires staff photographing customer's phone; counter left unattended when staff enters storage.",
+          "physicalEvidence": [
+            "Printed paper menu at counter (no wall menu board)",
+            "POS terminal at cashier counter",
+            "Printed paper receipt showing Wi-Fi password (no order number or table tent)",
+            "Unattended bar counter when sole staff member goes to storage with hotel housekeeping"
+          ],
+          "digitalEvidence": [
+            "Bank transfer / VietQR code (no online menu; card acceptance unverified)",
+            "Transfer confirmation screen on customer's phone photographed by staff"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Staff present at counter",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Reads the printed paper menu at 14:22 and orders 2 drinks (chocolate macchiato and salted-cream coffee)."
+                },
+                {
+                  "num": 2,
+                  "text": "Pays by cash or VietQR bank transfer; after transferring, shows phone screen so staff can photograph the confirmation."
+                },
+                {
+                  "num": 3,
+                  "text": "Receives printed receipt (with Wi-Fi password) but no order number or table marker."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Unattended counter (staff in storage)",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Needs to order or reach staff at the counter, but nobody is present because the sole staff member went to storage with hotel housekeeping."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Provides printed menu, takes 2-drink order at 14:22, and enters it on the POS terminal."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cafe Staff",
+              "text": "Accepts cash or VietQR transfer, asks to take a photo of the customer's transfer screen, and hands over the printed receipt."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Periodically leaves the bar completely unattended to go into storage with hotel housekeeping staff."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Housekeeping Staff",
+              "text": "Accompanies cafe staff into shared storage during the shift."
+            }
+          ],
+          "support": [
+            {
+              "actor": "System",
+              "text": "POS terminal records orders and prints receipts containing the Wi-Fi password."
+            }
+          ],
+          "failPoint": "No table tent/order number (causing delivery breakdown at S5); manual phone-screen photo check for VietQR; counter left empty when sole staff enters storage with housekeeping.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "No order number or table marker",
+              "failPoint": "Only a receipt is printed with no table identifier, preventing staff from locating the seated guest at S5.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Unattended counter during storage trips",
+              "failPoint": "With 1 staff per shift, leaving for storage with housekeeping leaves nobody at the bar to take orders or receive returned items.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Manual bank-transfer verification",
+              "failPoint": "Staff asks to photograph the customer's phone screen after VietQR payment (card support still needs verification).",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Cafe Staff",
+              "action": "Takes orders and verifies payment at counter",
+              "items": [
+                "Printed paper menu",
+                "VietQR transfer code"
+              ],
+              "catalogIds": [
+                "inv-05",
+                "inv-08"
+              ]
+            },
+            {
+              "actor": "System",
+              "action": "Logs order and prints receipt with Wi-Fi password",
+              "items": [
+                "POS terminal",
+                "Printed receipt with Wi-Fi password"
+              ],
+              "catalogIds": [
+                "inv-06",
+                "inv-07"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Seating & Drink Preparation",
+          "en": "Seating & Drink Preparation",
+          "goal": "Find suitable seating (with power access for laptops) and wait a reasonable time for drinks.",
+          "timeOffPeak": "16 min (14:22 – 14:38)",
+          "timePeak": "Unmeasured",
+          "maxOff": 16,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "16-minute wait with zero ETA for a single order (delayed by staff chatting with a hotel guest); turned away a 4-person group with no recovery.",
+          "physicalEvidence": [
+            "Approx. 11 tables and 43 seats (~90% occupied at 14:21, including a 6-seat table occupied by 2 laptop users)",
+            "Wall-mounted power outlets only (center tables have no built-in outlets)",
+            "Extension power strip available only upon asking staff",
+            "Large-footprint bar counter"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Finds seat & waits for drinks",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Finds an open seat in the ~90% full seating area."
+                },
+                {
+                  "num": 2,
+                  "text": "If seated away from the wall, asks staff for an extension power strip."
+                },
+                {
+                  "num": 3,
+                  "text": "Waits 16 minutes (14:22 → 14:38) with no wait-time communication despite having the only active drink order."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Group of 4 asks for seating",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Group of 4 asks for a table → staff glances around and says no seats available (no apology, no recovery) → group leaves (4 customers lost)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Glances quickly and tells a 4-person group there are no seats without apology or recovery (despite a 6-seat table opening 5 minutes later)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cafe Staff",
+              "text": "Provides an extension power strip only when guests at non-wall tables ask."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Cafe Staff",
+              "text": "Stands talking to assist a hotel guest while the drink order is pending; gives no ETA to the waiting cafe customer."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Prepares 2 drinks (14:22 → 14:38, 16 minutes for 1 order) inside the large bar counter."
+            }
+          ],
+          "support": [
+            {
+              "actor": "System",
+              "text": "Wall-mounted electrical outlets along perimeter tables (detailed bar layout pending floorplan sketch)."
+            }
+          ],
+          "failPoint": "16-minute prep wait for a single order with no ETA (interrupted by helping a hotel guest plus large bar layout); lost 4-person group with zero recovery; center tables lack built-in power outlets.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "16-minute prep wait for 1 order with no ETA",
+              "failPoint": "Ordered at 14:22 and finished at 14:38 despite only 1 order in queue, delayed by assisting a hotel guest; no ETA communicated; large bar size may slow output.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "4-person group turned away without recovery",
+              "failPoint": "Staff glanced and refused seating with no apology or wait option, even though 2 laptop guests at a 6-seat table left 5 minutes later → lost 4 customers.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "No built-in power outlets at center tables",
+              "failPoint": "Outlets are only along walls, forcing guests at inner tables to request extension strips from staff.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Cafe Staff",
+              "action": "Prepares drinks at bar, manages seating, and lends extension strips on request",
+              "items": [
+                "Bar counter",
+                "Seating tables (approx. 11 tables)",
+                "Chairs (approx. 43 seats)",
+                "Extension power strip"
+              ],
+              "catalogIds": [
+                "inv-09",
+                "inv-10",
+                "inv-11",
+                "inv-13"
+              ]
+            },
+            {
+              "actor": "System",
+              "action": "Supplies power along wall-side tables",
+              "items": [
+                "Wall-mounted power outlets"
+              ],
+              "catalogIds": [
+                "inv-12"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Table Drink Delivery",
+          "en": "Table Drink Delivery",
+          "goal": "Receive the right drinks with complimentary iced tea safely at the table without risking laptop spills.",
+          "timeOffPeak": "1 min (14:38 – 14:39)",
+          "timePeak": "Unmeasured",
+          "maxOff": 1,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "CRITICAL: 2 drinks shared on 1 wooden tray create spill risk near laptops; staff forgot guest face/seat and forgot complimentary iced tea.",
+          "physicalEvidence": [
+            "2 drinks (chocolate macchiato, salted-cream coffee) placed together on 1 wooden tray",
+            "Complimentary iced tea missing on initial delivery"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Receiving drinks at table",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Notices staff walking out with drinks at 14:39 unable to locate the customer → companion raises hand to signal the table."
+                },
+                {
+                  "num": 2,
+                  "text": "Receives 2 drinks sharing 1 wooden tray with cramped grip clearance, creating spill hazard next to laptops."
+                },
+                {
+                  "num": 3,
+                  "text": "Realizes complimentary iced tea was forgotten and walks back to the counter to ask for it."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Carries both drinks on a single wooden tray at 14:39 without remembering the customer's face or seat."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cafe Staff",
+              "text": "Delivers the shared wooden tray after the customer's companion raises a hand; forgets the complimentary iced tea."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Cafe Staff",
+              "text": "Provides iced tea only after the customer walks to the counter to request it."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [],
+          "failPoint": "CRITICAL: 2 drinks sharing 1 wooden tray lack safe grip clearance (spill hazard to laptops); staff cannot locate seated guests; complimentary iced tea forgotten.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "CRITICAL — 2 drinks sharing 1 wooden tray",
+              "failPoint": "Placing 2 glasses on 1 shared tray shrinks safe touch/grip clearance, risking collisions and liquid spills onto customer laptops.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Staff unable to locate customer",
+              "failPoint": "Without a table marker, staff did not recognize the customer's face or seat until the customer's companion raised a hand.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Forgotten complimentary iced tea",
+              "failPoint": "Included iced tea was omitted at delivery, forcing the customer to walk to the counter to request it.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Cafe Staff",
+              "action": "Delivers prepared drinks and complimentary iced tea",
+              "items": [
+                "Wooden drink tray",
+                "Beverage glass",
+                "Complimentary iced tea glass"
+              ],
+              "catalogIds": [
+                "inv-14",
+                "inv-15",
+                "inv-16"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Dwell, Work & Ambient Experience",
+          "en": "Dwell, Work & Ambient Experience",
+          "goal": "Enjoy the drink comfortably and work or study uninterrupted in a stable environment.",
+          "timeOffPeak": "3h 15m (14:21–17:36; others est. 3–4h)",
+          "timePeak": "Unmeasured",
+          "maxOff": 195,
+          "maxPeak": 0,
+          "isStayPhase": true,
+          "isBottleneck": true,
+          "emotion": 1,
+          "emotionNote": "CRITICAL: Salted cream spilled onto pants; TikTok audio + profanity over cafe speakers; hotel trash, elevator beeping & noisy water delivery. Good points: cool AC, good lighting, stable Wi-Fi, extra lights at 16:00.",
+          "physicalEvidence": [
+            "Salted-cream coffee with overly thick foam that blocks forward sip flow and overflows down both sides onto customer's pants",
+            "Cool comfortable temperature; adequate work lighting; additional lights turned on at 16:00 (good point)",
+            "First 15 minutes with no music; intermittent music turning on and off",
+            "TikTok video audio blasting through cafe speakers followed by staff profanity",
+            "Hotel trash bags carried from the elevator straight through the cafe",
+            "Dirty linen basket propping open the elevator door causing continuous beeping",
+            "Water delivery partner dropping bottled-water cases at the main entrance and shouting for internal staff",
+            "Drinks only (no food or pastries)"
+          ],
+          "digitalEvidence": [
+            "Stable cafe Wi-Fi connection (password printed on receipt)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Primary Flow: Drink & extended work session (3 – 4 hours)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Connects to stable Wi-Fi (password on receipt) and works in cool, well-lit seating (observed stay: 14:21 – 17:36)."
+                },
+                {
+                  "num": 2,
+                  "text": "Drinks salted-cream coffee → overly thick foam blocks front flow, causing liquid to spill sideways onto customer's pants."
+                },
+                {
+                  "num": 3,
+                  "text": "Focus repeatedly broken by intermittent music, TikTok audio over speakers, staff profanity, trash bags carried past tables, elevator beeping, and loud water-case drops at the entrance."
+                }
+              ]
+            },
+            {
+              "label": "Branch: Guest requests plain water (2 guests observed)",
+              "connectorBefore": "↓ branch",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Walks to counter asking for plain water → offered iced tea instead → declines and insists on plain water → waits 30 seconds for staff to pour it."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Turns music on only after 15 minutes and lets it cut in and out; proactively turns on additional lights at 16:00 for brighter ambiance (good point)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cafe Staff",
+              "text": "Does not refill iced tea proactively; scrolls on phone during idle time."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Cafe Staff",
+              "text": "Opens TikTok on the device playing cafe music, broadcasting TikTok audio over the speakers and cursing aloud."
+            },
+            {
+              "step": "Step 4",
+              "actor": "Cafe Staff",
+              "text": "When 2 guests request plain water, offers iced tea first; only pours plain water after guests refuse (30 seconds per guest)."
+            },
+            {
+              "step": "Step 5",
+              "actor": "Housekeeping Staff",
+              "text": "With no back-of-house corridor, carries trash bags from the elevator through the cafe seating area; blocks the elevator door with a dirty linen basket for no clear reason, triggering continuous beeping."
+            },
+            {
+              "step": "Step 6",
+              "actor": "Water Delivery Partner",
+              "text": "Delivers bottled water through the main cafe entrance, drops cases loudly, and shouts for internal staff."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Operates lighting and AC switches consolidated in one spot behind the bar counter (good operational point)."
+            }
+          ],
+          "support": [
+            {
+              "actor": "System",
+              "text": "Stable Wi-Fi network, cafe audio speaker, lighting and AC infrastructure; shared building layout lacks a private hotel service corridor."
+            }
+          ],
+          "failPoint": "CRITICAL: Overly thick salted cream spills onto pants; TikTok audio + profanity over cafe speakers; repeated disruptions from hotel trash, elevator beeping, and loud entrance water delivery; no iced tea refills or ready plain water.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "CRITICAL — Salted cream overflows onto customer's pants",
+              "failPoint": "Overly thick salted-cream foam blocks forward drink flow while sipping, forcing liquid to spill out both sides onto pants.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "TikTok audio on cafe speakers & staff profanity",
+              "failPoint": "Shared music device played TikTok audio through cafe speakers followed by staff swearing aloud; music started 15 min late and cut out intermittently.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Hotel back-of-house & delivery disruptions in cafe",
+              "failPoint": "Housekeeping carries trash bags from the elevator through the cafe and props the elevator door with a dirty linen basket causing beeping; water delivery partner drops cases loudly at the main door and yells.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "No iced tea refills & no ready plain water",
+              "failPoint": "Staff scrolls on phone during downtime instead of refilling tea; plain water is not prepped (staff pushes iced tea first, then spends 30s/guest pouring water — 2 guests observed).",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Cafe Staff",
+              "action": "Pours plain water on request, runs music device, and operates lights/AC",
+              "items": [
+                "Filtered water on request",
+                "Cafe music playback device",
+                "Indoor lighting system",
+                "Air conditioning unit",
+                "Centralized switch panel"
+              ],
+              "catalogIds": [
+                "inv-17",
+                "inv-18",
+                "inv-20",
+                "inv-21",
+                "inv-22"
+              ]
+            },
+            {
+              "actor": "System",
+              "action": "Delivers ambient audio and stable Wi-Fi for working guests",
+              "items": [
+                "Cafe audio speaker",
+                "Cafe Wi-Fi network"
+              ],
+              "catalogIds": [
+                "inv-19",
+                "inv-23"
+              ]
+            },
+            {
+              "actor": "Housekeeping Staff",
+              "action": "Hauls trash through cafe and props shared elevator door",
+              "items": [
+                "Hotel trash bag",
+                "Dirty linen basket",
+                "Shared building elevator"
+              ],
+              "catalogIds": [
+                "inv-24",
+                "inv-25",
+                "inv-26"
+              ]
+            },
+            {
+              "actor": "Water Delivery Partner",
+              "action": "Delivers bottled water cases through main cafe entrance",
+              "items": [
+                "Bottled water delivery cases"
+              ],
+              "catalogIds": [
+                "inv-27"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Restroom Experience (WC)",
+          "en": "Restroom Experience (Optional)",
+          "goal": "Use a clean, private, well-stocked restroom with convenient, hygienic handwashing.",
+          "timeOffPeak": "Unmeasured (optional)",
+          "timePeak": "Unmeasured",
+          "maxOff": 0,
+          "maxPeak": 0,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Clean, dry, comfortable wide toilet seat; however, out of toilet paper, no air freshener, no occupancy indicator, distant hand-lidded bin, and hand towels only on women's side.",
+          "physicalEvidence": [
+            "Clean, dry restroom with comfortable wide toilet seat (good point)",
+            "Out of toilet paper; no scent diffuser / deodorizer",
+            "Closed door gives no indication of whether the restroom is occupied",
+            "Hand-lidded trash bin placed far from the toilet",
+            "Men's and women's stalls separated by 2 individual sinks, but hand paper towels are only placed on the women's side"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Using restroom & handwashing",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Approaches closed restroom door unsure whether someone is inside (hesitation outside, low sense of privacy inside)."
+                },
+                {
+                  "num": 2,
+                  "text": "Uses the comfortable wide toilet seat but finds toilet paper empty and no deodorizer."
+                },
+                {
+                  "num": 3,
+                  "text": "Struggles to reach the distant trash bin and must touch the lid by hand to open it (unhygienic feel)."
+                },
+                {
+                  "num": 4,
+                  "text": "Washes hands at the 2-basin area; male guests must cross in front of the women's restroom door to grab paper towels, risking awkward encounters if the door opens."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [],
+          "backstageSteps": [],
+          "support": [
+            {
+              "actor": "System",
+              "text": "Existing on-site restroom fixtures (no staff restroom-inspection or restocking routine was observed)."
+            }
+          ],
+          "failPoint": "Empty toilet paper, no deodorizer, no door occupancy indicator, distant hand-lidded trash bin, and hand towels placed only by the women's restroom door.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "Out of toilet paper & no air freshener",
+              "failPoint": "Restroom is clean and dry but ran out of toilet paper and has no deodorizing diffuser.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "No door occupancy indicator",
+              "failPoint": "Closed door hides occupancy status, making waiting guests hesitate and users inside feel a lack of privacy.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Distant hand-lidded trash bin",
+              "failPoint": "Hard to reach from the toilet seat and requires lifting the lid by hand, feeling unhygienic.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Hand paper towels placed only on women's side",
+              "failPoint": "Between the separate men's and women's doors are 2 sinks, yet towels sit only by the women's door, forcing male guests to stand outside the women's door.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "System",
+              "action": "Existing restroom fixtures and consumables",
+              "items": [
+                "Wide-seat toilet",
+                "Handwash sink (2 separate basins)",
+                "Lidded restroom trash bin",
+                "Toilet paper (currently out of stock)",
+                "Hand paper towels (women's side only)"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30",
+                "inv-31",
+                "inv-32"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "code": "S8",
+          "name": "8. Return Items, Exit & Bike Retrieval",
+          "en": "Return Items, Exit & Bike Retrieval",
+          "goal": "Return borrowed items easily, leave with a positive closing impression, and exit parking smoothly.",
+          "timeOffPeak": "~2 min (bike exit)",
+          "timePeak": "Unmeasured",
+          "maxOff": 2,
+          "maxPeak": 0,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "emotion": 2,
+          "emotionNote": "Unattended counter when returning a borrowed pen; no farewell; tables left uncleared after departures; self-retrieval of bike (~2 min); wet-folded raincoat from S1.",
+          "physicalEvidence": [
+            "Ballpoint pen borrowed from counter",
+            "Uncleaned 6-seat table left behind after 2 laptop guests departed",
+            "Single-path exit ramp on 45cm parking curb",
+            "Raincoat folded while wet in S1 (post-visit musty odor risk)"
+          ],
+          "digitalEvidence": [],
+          "customerFlows": [
+            {
+              "label": "Returning borrowed item, exiting & retrieving bike",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Brings back a borrowed ballpoint pen to the counter before leaving, but finds the bar unattended."
+                },
+                {
+                  "num": 2,
+                  "text": "Exits the cafe with no farewell greeting from staff."
+                },
+                {
+                  "num": 3,
+                  "text": "Pulls motorbike out of the parking area unassisted (~2 minutes) and rides home with the wet-folded raincoat from S1."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cafe Staff",
+              "text": "Counter left empty during storage trip so nobody receives returned pen; offers no farewell greeting."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cafe Staff",
+              "text": "Does not clear the 6-seat table immediately after 2 guests leave — only cleans it when another guest switching tables prompts staff."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Security Guard",
+              "text": "Remains seated at the parking entrance while customers retrieve bikes themselves."
+            }
+          ],
+          "backstageSteps": [],
+          "support": [],
+          "failPoint": "No staff to accept returned pen at empty counter; no farewell greeting; slow table bussing after guests leave; lingering post-visit odor risk from wet-folded raincoat.",
+          "mitigation": "None observed in As-Is (deferred to To-Be redesign).",
+          "failPointsList": [
+            {
+              "title": "Unattended counter for returns & no farewell",
+              "failPoint": "Customer trying to return a borrowed pen finds nobody at the bar; departs with no goodbye.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Delayed table clearing after departures",
+              "failPoint": "After 2 laptop users vacated the 6-seat table, it stayed uncleared until another customer switching seats asked staff to clean it.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            },
+            {
+              "title": "Post-visit odor from wet-folded raincoat",
+              "failPoint": "Raincoat folded wet in S1 risks developing a musty smell once the customer gets home.",
+              "mitigation": "None observed in As-Is (deferred to To-Be redesign)."
+            }
+          ],
+          "inventoryMapping": [
+            {
+              "actor": "Cafe Staff",
+              "action": "Lends and receives back counter ballpoint pen",
+              "items": [
+                "Counter ballpoint pen (borrowed)"
+              ],
+              "catalogIds": [
+                "inv-33"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        { "id": "inv-01", "item": "Parking canopy", "cat": "Space & Parking", "actor": "Security Guard", "action": "Shelters parked bikes from sun and rain", "stage": "S1 • Discovery, Arrival & Parking", "cycle": "Fixed infrastructure" },
+        { "id": "inv-02", "item": "45cm curb ramp", "cat": "Space & Parking", "actor": "Security Guard", "action": "Single entry/exit access ramp for bikes", "stage": "S1 • Discovery, Arrival & Parking", "cycle": "Fixed infrastructure" },
+        { "id": "inv-03", "item": "Storefront signage", "cat": "Space & Parking", "actor": "System", "action": "Identifies the cafe to walk-in traffic", "stage": "S1 • Discovery, Arrival & Parking", "cycle": "Fixed infrastructure" },
+        { "id": "inv-04", "item": "Entrance door", "cat": "Space & Parking", "actor": "System", "action": "Main cafe door (unclear push/pull)", "stage": "S2 • Entry & Greeting", "cycle": "Fixed infrastructure" },
+        { "id": "inv-05", "item": "Printed paper menu", "cat": "Counter & Payment", "actor": "Cafe Staff", "action": "Drink selection at cashier counter", "stage": "S3 • Ordering & Payment", "cycle": "Counter use" },
+        { "id": "inv-06", "item": "POS terminal", "cat": "Counter & Payment", "actor": "System", "action": "Order entry and receipt printing", "stage": "S3 • Ordering & Payment", "cycle": "Continuous operation" },
+        { "id": "inv-07", "item": "Printed receipt with Wi-Fi password", "cat": "Consumables", "actor": "System", "action": "Confirms order and provides Wi-Fi login", "stage": "S3 • Ordering & Payment", "cycle": "Per order" },
+        { "id": "inv-08", "item": "VietQR transfer code", "cat": "Counter & Payment", "actor": "Cafe Staff", "action": "Accepts bank-transfer payments", "stage": "S3 • Ordering & Payment", "cycle": "Fixed at counter" },
+        { "id": "inv-09", "item": "Bar counter", "cat": "Furniture & Equipment", "actor": "Cafe Staff", "action": "Cashier and drink preparation counter (large footprint)", "stage": "S4 • Seating & Drink Preparation", "cycle": "Fixed infrastructure" },
+        { "id": "inv-10", "item": "Seating tables (approx. 11 tables)", "cat": "Furniture & Equipment", "actor": "Cafe Staff", "action": "Guest seating including 6-seat table", "stage": "S4 • Seating & Drink Preparation", "cycle": "Cleared after turnover" },
+        { "id": "inv-11", "item": "Chairs (approx. 43 seats)", "cat": "Furniture & Equipment", "actor": "Cafe Staff", "action": "Guest seating throughout cafe", "stage": "S4 • Seating & Drink Preparation", "cycle": "Reset during shift" },
+        { "id": "inv-12", "item": "Wall-mounted power outlets", "cat": "Power & Network", "actor": "System", "action": "Power supply for wall-side laptop tables", "stage": "S4 • Seating & Drink Preparation", "cycle": "Fixed infrastructure" },
+        { "id": "inv-13", "item": "Extension power strip", "cat": "Power & Network", "actor": "Cafe Staff", "action": "Lent on request to center-table guests", "stage": "S4 • Seating & Drink Preparation", "cycle": "On demand" },
+        { "id": "inv-14", "item": "Wooden drink tray", "cat": "Serviceware", "actor": "Cafe Staff", "action": "Shared coaster tray holding 2 drinks", "stage": "S5 • Table Drink Delivery", "cycle": "Cleared per visit" },
+        { "id": "inv-15", "item": "Beverage glass", "cat": "Serviceware", "actor": "Cafe Staff", "action": "Serves ordered drinks (chocolate macchiato / salted-cream coffee)", "stage": "S5 • Table Drink Delivery", "cycle": "Per order" },
+        { "id": "inv-16", "item": "Complimentary iced tea glass", "cat": "Serviceware", "actor": "Cafe Staff", "action": "Included side tea (omitted on initial handoff)", "stage": "S5 • Table Drink Delivery", "cycle": "Per order" },
+        { "id": "inv-17", "item": "Filtered water on request", "cat": "Consumables", "actor": "Cafe Staff", "action": "Poured manually when guests decline iced tea (30s/guest)", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "On demand" },
+        { "id": "inv-18", "item": "Cafe music playback device", "cat": "Audio & Lighting", "actor": "Cafe Staff", "action": "Plays cafe music (also used for TikTok)", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Shift operation" },
+        { "id": "inv-19", "item": "Cafe audio speaker", "cat": "Audio & Lighting", "actor": "System", "action": "Broadcasts audio across seating area", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Fixed infrastructure" },
+        { "id": "inv-20", "item": "Indoor lighting system", "cat": "Audio & Lighting", "actor": "Cafe Staff", "action": "Work-ready lighting (extra lights turned on at 16:00)", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Adjusted by time of day" },
+        { "id": "inv-21", "item": "Air conditioning unit", "cat": "Audio & Lighting", "actor": "Cafe Staff", "action": "Maintains cool comfortable room temperature", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Continuous operation" },
+        { "id": "inv-22", "item": "Centralized switch panel", "cat": "Power & Network", "actor": "Cafe Staff", "action": "Single behind-bar control for lights/AC", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Fixed infrastructure" },
+        { "id": "inv-23", "item": "Cafe Wi-Fi network", "cat": "Power & Network", "actor": "System", "action": "Provides stable internet for working guests", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Continuous operation" },
+        { "id": "inv-24", "item": "Hotel trash bag", "cat": "Shared Building Backstage", "actor": "Housekeeping Staff", "action": "Carried from elevator through cafe to dispose outside", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Ad hoc during shift" },
+        { "id": "inv-25", "item": "Dirty linen basket", "cat": "Shared Building Backstage", "actor": "Housekeeping Staff", "action": "Used to prop elevator door causing continuous beeping", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Ad hoc during shift" },
+        { "id": "inv-26", "item": "Shared building elevator", "cat": "Shared Building Backstage", "actor": "Housekeeping Staff", "action": "Connects hotel floors directly into cafe zone", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Shared building asset" },
+        { "id": "inv-27", "item": "Bottled water delivery cases", "cat": "Shared Building Backstage", "actor": "Water Delivery Partner", "action": "Delivered via main door causing loud drops", "stage": "S6 • Dwell, Work & Ambient Experience", "cycle": "Per delivery drop" },
+        { "id": "inv-28", "item": "Wide-seat toilet", "cat": "Restroom (WC)", "actor": "System", "action": "Comfortable seating inside restroom stall", "stage": "S7 • Restroom Experience (WC)", "cycle": "Fixed infrastructure" },
+        { "id": "inv-29", "item": "Handwash sink (2 separate basins)", "cat": "Restroom (WC)", "actor": "System", "action": "Shared handwash area between men's/women's stalls", "stage": "S7 • Restroom Experience (WC)", "cycle": "Fixed infrastructure" },
+        { "id": "inv-30", "item": "Lidded restroom trash bin", "cat": "Restroom (WC)", "actor": "System", "action": "Placed far from toilet requiring manual lid lift", "stage": "S7 • Restroom Experience (WC)", "cycle": "Fixed infrastructure" },
+        { "id": "inv-31", "item": "Toilet paper (currently out of stock)", "cat": "Restroom (WC)", "actor": "System", "action": "Restroom consumable (empty during visit)", "stage": "S7 • Restroom Experience (WC)", "cycle": "Restock cycle unobserved" },
+        { "id": "inv-32", "item": "Hand paper towels (women's side only)", "cat": "Restroom (WC)", "actor": "System", "action": "Hand drying paper missing on men's side", "stage": "S7 • Restroom Experience (WC)", "cycle": "Restock cycle unobserved" },
+        { "id": "inv-33", "item": "Counter ballpoint pen (borrowed)", "cat": "Counter & Payment", "actor": "Cafe Staff", "action": "Lent at counter (unattended upon return)", "stage": "S8 • Return Items, Exit & Bike Retrieval", "cycle": "Returned after use" }
+      ],
+      "failPoints": [
+        {
+          "stage": "S1 • Discovery, Arrival & Parking",
+          "title": "Raincoat folded while wet",
+          "impact": "Security guard folds wet raincoat, creating a musty-odor problem once the customer gets home.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S2 • Entry & Greeting",
+          "title": "Unclear push/pull door & no greeting",
+          "impact": "Customer pushed twice before pulling the door open and received no greeting upon entering.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S3 • Ordering & Payment",
+          "title": "No table marker & unattended counter",
+          "impact": "Causes delivery search at S5; manual phone-screen photo for VietQR; counter left empty when sole staff enters storage with housekeeping.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S4 • Seating & Drink Preparation",
+          "title": "16-min prep wait (1 order) & lost 4-person group",
+          "impact": "Single order took 16 minutes with no ETA due to assisting a hotel guest (plus large bar footprint); 4 guests turned away without recovery even though a 6-seat table opened 5 minutes later; inner tables lack power outlets.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S5 • Table Drink Delivery",
+          "title": "CRITICAL: 2 drinks on 1 wooden tray, lost guest & missing iced tea",
+          "impact": "Tight grip clearance risks spilling drinks onto customer laptops; staff could not find guest until companion waved; forgotten iced tea forced self-service trip.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S6 • Dwell, Work & Ambient Experience",
+          "title": "CRITICAL: Salted cream spill, TikTok/profanity & hotel/delivery disruptions",
+          "impact": "Overly thick salted cream overflowed onto pants; TikTok audio and staff swearing played through cafe; trash bags, elevator beeping from dirty linen basket, and loud water delivery broke focus; no iced tea refills or ready plain water.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S7 • Restroom Experience (WC)",
+          "title": "Empty paper, no occupancy indicator, distant bin & single-side towels",
+          "impact": "No privacy signal on closed door; out of toilet paper and no deodorizer; distant hand-lidded bin feels unhygienic; male guests crossing to women's door for towels creates awkwardness.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        },
+        {
+          "stage": "S8 • Return Items, Exit & Bike Retrieval",
+          "title": "Unattended counter for returns, no farewell & delayed bussing",
+          "impact": "Nobody available to receive returned pen; no goodbye; vacated 6-seat table remained uncleared until another customer asked.",
+          "fix": "Not yet designed (As-Is capture — pending To-Be redesign)."
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "End-to-End (Peak Hours)",
+          "dropOffSignal": "Peak hours unknown outside the 14:21–17:36 visit (~90% table occupancy)",
+          "researchQuestion": "How do occupancy, crowd mix, and prep speed change in the morning (post-07:00) and evening (post-18:00)?",
+          "method": "Follow-up field visits during morning and post-18:00 shifts",
+          "cadence": "Before finalizing To-Be"
+        },
+        {
+          "stage": "S3 • Ordering & Payment",
+          "dropOffSignal": "Card payment acceptance and Take-away / Grab workflows not yet observed",
+          "researchQuestion": "Does the counter accept card payments, and how are Take-away and Grab orders handled alongside Dine-in?",
+          "method": "Direct counter check on next field visit",
+          "cadence": "Next field visit"
+        },
+        {
+          "stage": "S4 & S6 • Floorplan & Bar Layout",
+          "dropOffSignal": "Pending floorplan sketch to verify bar size impact, outlet map, and WC geometry",
+          "researchQuestion": "How do bar layout, power outlet placement, and music device ownership (personal vs. cafe device) drive observed bottlenecks?",
+          "method": "Cross-check against upcoming hand-drawn floorplan",
+          "cadence": "Immediately following As-Is render"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,2603 @@
+{
+  "defaultLang": "vi",
+  "locales": {
+    "vi": {
+      "lang": "vi",
+      "title": "Service Blueprint (As-Is) — Nhà Rang Not So Decent",
+      "subtitle": "Bản đồ vận hành hiện trạng (As-Is) nhà rang cà phê B2B tại Quận 2 gồm 2 mô hình: Rang gia công (White-label) & Bán thành phẩm. Dây chuyền hiện cũng đang phục vụ các quán cafe nội bộ (The Workshop, The Weekend, No Honey No Monkey ở tầng dưới).",
+      "businessModel": "Nhà rang cà phê B2B (Rang gia công White-label & Bán thành phẩm)",
+      "location": "Quận 2, TP. Hồ Chí Minh",
+      "offPeakLabel": "Đơn chuẩn (Sẵn kho)",
+      "peakLabel": "Đơn ngoại lệ / Phát sinh",
+      "peakDescription": "Tìm nguồn mới, lỗi QC rang lại (trong buffer ~30% của SLA 3 ngày), hoặc giao sau giờ hành chính",
+      "timeUnit": "giờ",
+      "stayPhaseNote": "Chỉ mới ghi nhận 2 mốc thời gian cứng từ phỏng vấn QC: (1) Thời gian nghỉ bắt buộc 24 giờ sau rang trước khi đo màu Agtron & cupping (S5), và (2) Cam kết tổng thời gian giao hàng ≤ 3 ngày (72 giờ, đã gồm ~30% buffer dự phòng) từ lúc nhận đơn đến khi giao (S2–S6). Thời lượng từng giai đoạn còn lại chưa đo thực tế (cần thu thập bổ sung). Quy trình thanh toán, báo giá và kênh gửi đơn cụ thể của khách cũng chưa được ghi nhận.",
+      "targetPersonas": [
+        {
+          "name": "Khách B2B — Rang gia công (White-label)",
+          "jtbd": "Chốt trước nguồn cà phê nhân xanh số lượng lớn (VD: 1 tấn/năm) để ổn định giá & tránh hết hàng, sau đó gọi rang từng đợt theo số kg nhân xanh với bao bì riêng/bịch trắng và kiểm soát hao hụt tối đa 20%.",
+          "edgeOutcome": "Nếu không gửi lưu kho có phí tại nhà rang thì tự lưu kho; nếu hao hụt sau rang vượt quá 20% thì liên hệ nhà rang để xử lý."
+        },
+        {
+          "name": "Khách B2B — Mua thành phẩm",
+          "jtbd": "Mua cà phê rang hoàn thiện đóng hộp/bao bì mang thương hiệu nhà rang (có thể ký hợp đồng dài hạn), chỉ cần đặt đúng số kg thành phẩm cần nhận mà không phải quản lý nguồn nhân xanh.",
+          "edgeOutcome": "Nhà rang chịu trách nhiệm tính hệ số hao hụt để xuất đủ nhân xanh và giao đúng số kg thành phẩm đã đặt trong SLA 3 ngày."
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Cấu trúc Blueprint",
+          "valueOffPeak": "7 Stages • 5 Lanes",
+          "valuePeak": "7 Stages • 5 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "SLA Giao hàng (S2–S6)",
+          "valueOffPeak": "≤ 3 ngày (gồm ~30% buffer)",
+          "valuePeak": "≤ 3 ngày (gồm ~30% buffer)",
+          "accent": "dynamic"
+        },
+        {
+          "label": "Ngưỡng hao hụt rang",
+          "valueOffPeak": "Tối đa 20% (lý tưởng < 15%)",
+          "valuePeak": "Tối đa 20% (rang bù nếu vượt)",
+          "accent": "default"
+        },
+        {
+          "label": "Actors / Inventory",
+          "valueOffPeak": "6 Vai trò • 32 Mục",
+          "valuePeak": "6 Vai trò • 32 Mục",
+          "accent": "default"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Sale",
+          "label": "Sale (kiêm CSKH)",
+          "color": "c1"
+        },
+        {
+          "name": "Admin",
+          "label": "Admin / Back Office",
+          "color": "c4"
+        },
+        {
+          "name": "Roaster",
+          "label": "Roaster / Thợ rang",
+          "color": "c5"
+        },
+        {
+          "name": "QC",
+          "label": "QC / Kiểm soát chất lượng",
+          "color": "c2"
+        },
+        {
+          "name": "Tài xế nội bộ",
+          "label": "Tài xế xe máy nội bộ",
+          "color": "c3"
+        },
+        {
+          "name": "Hệ thống & Đối tác",
+          "label": "Hệ thống File / Kho / Đối tác giao hàng",
+          "color": "c6"
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "en": "Sourcing, Green Intake & Contract",
+          "goal": "Chốt được nguồn cà phê phù hợp (chất lượng, ổn định giá cả năm, tránh hết hàng), mô hình hợp tác (Rang gia công hoặc Mua thành phẩm) và các cam kết SLA ban đầu.",
+          "timeOffPeak": "Chưa đo (sẵn nguồn trong kho)",
+          "timePeak": "Chưa đo (phải tìm nguồn farm mới)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Hợp đồng khung B2B ký kết với nhà rang",
+            "Hộp thành phẩm hoàn thiện của nhà rang (nếu chọn mô hình Mua thành phẩm)"
+          ],
+          "digitalEvidence": [
+            "Thông tin trao đổi trực tiếp với Sale (Kênh tiếp cận, gửi báo giá & gửi mẫu thử cho khách: Chưa ghi nhận — cần thu thập thêm)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Nhánh A: Khách Rang gia công (White-label)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Trao đổi với Sale về loại cà phê mong muốn (VD: Arabica vùng Đà Lạt) và đặt khối lượng lớn nhân xanh cho dài hạn (VD: 1 tấn/năm) để tránh biến động giá và hết hàng."
+                },
+                {
+                  "num": 2,
+                  "text": "Thống nhất phương án lưu kho nhân xanh (gửi tính phí tại nhà rang hoặc tự lưu kho), phí rang, bao bì riêng/bịch trắng và cam kết SLA (hao hụt tối đa 20%, giao trong 3 ngày)."
+                },
+                {
+                  "num": 3,
+                  "text": "Ký hợp đồng khung với nhà rang. (Quy trình đặt cọc & thanh toán: Chưa ghi nhận — cần thu thập thêm)."
+                }
+              ]
+            },
+            {
+              "label": "Nhánh B: Khách Mua thành phẩm",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Trao đổi với Sale để chọn sản phẩm cà phê hoàn thiện đóng bao bì thương hiệu nhà rang (giá cao hơn do gộp tất cả chi phí kể cả bao bì); có thể đặt theo hợp đồng dài hạn (VD: 1 tấn thành phẩm)."
+                },
+                {
+                  "num": 2,
+                  "text": "Thống nhất cam kết SLA (giao hàng trong 3 ngày, tiêu chuẩn chất lượng) và ký hợp đồng khung. (Quy trình đặt cọc & thanh toán: Chưa ghi nhận — cần thu thập thêm)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Chủ động tìm kiếm khách hàng B2B, trao đổi nhu cầu nguồn cà phê và tư vấn 2 mô hình (Rang gia công vs. Bán thành phẩm)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Sale",
+              "text": "Chốt các cam kết SLA ban đầu (hao hụt tối đa 20%, lý tưởng < 15%; giao hàng trong 3 ngày; tỷ lệ sai sót đơn hàng), chi phí lưu kho/rang/vận chuyển theo từng đợt và ký hợp đồng khung."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "QC",
+              "text": "Tìm mối farm khi chưa có sẵn nguồn theo yêu cầu khách (hoặc nhà rang tự mua dự trữ trước các nguồn dễ bán cho tương lai); lấy mẫu về rang thử và cupping chấm điểm chi tiết theo thang SCA (Specialty ≥ 85 điểm, kết hợp gu nhà rang) để duyệt mua."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "QC",
+              "text": "Khi farm giao lô nhân xanh (đã phơi < 12% ẩm, đóng bao kín khí không van 1 chiều, nghỉ ~6 tháng từ mùa thu hoạch T12–T1 tới khoảng T6): mở bao đo độ ẩm hạt (đạt < 12%; ≥ 15% dễ mốc sẽ không mua) và lấy 100g nhặt defect nhân xanh (kiểm tra phân loại grade G1, G2, AA...)."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Admin",
+              "text": "Xếp lô nhân xanh lên pallet cách mặt đất trong phòng lạnh (< 20°C, độ ẩm 50–65%), khởi tạo mã lô nhân xanh cố định (lô chết) và cập nhật danh mục lên Master Data."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Kho lạnh lưu trữ nhân xanh vận hành 2 máy lạnh 24/24 (< 20°C, kiểm soát độ ẩm không gian 50–65%)."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Master Data quản lý mã & thông tin từng đối tượng độc lập (khách hàng, sản phẩm, nhân xanh, bao bì, tài sản)."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Thang điểm cảm quan SCA (≥ 85 điểm cho specialty) và chuẩn phân loại grade nhân xanh theo defect xanh."
+            }
+          ],
+          "failPoint": "Nhân xanh từ farm vượt 12% độ ẩm (≥ 15% dễ mốc) hoặc defect xanh cao; kho lưu trữ bị ẩm sẽ làm kéo dài thời gian rang và sai lệch điểm first crack; các bước tiếp cận, báo giá, thử mẫu khách và thanh toán ban đầu chưa có dữ liệu ghi nhận.",
+          "mitigation": "QC mở bao đo ẩm hạt (< 12%) và nhặt 100g defect nhân xanh ngay khi nhận từ farm; lưu bao kín khí không van 1 chiều trên pallet trong phòng lạnh < 20°C (2 máy lạnh 24/24, độ ẩm 50–65%).",
+          "inventoryMapping": [
+            {
+              "actor": "Sale",
+              "action": "Ký kết hợp đồng khung & chốt điều khoản SLA",
+              "items": [
+                "Hợp đồng khung B2B"
+              ],
+              "catalogIds": [
+                "inv-01"
+              ]
+            },
+            {
+              "actor": "QC",
+              "action": "Cupping duyệt mẫu farm & kiểm tra độ ẩm, defect nhân xanh đầu vào",
+              "items": [
+                "Máy đo độ ẩm hạt nhân xanh",
+                "Bộ dụng cụ cupping đánh giá mẫu",
+                "Cân định lượng mẫu"
+              ],
+              "catalogIds": [
+                "inv-02",
+                "inv-03",
+                "inv-04"
+              ]
+            },
+            {
+              "actor": "Admin",
+              "action": "Cập nhật thông tin khách hàng, sản phẩm & lô nhân xanh vào Master Data",
+              "items": [
+                "File Master Data"
+              ],
+              "catalogIds": [
+                "inv-05"
+              ]
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "action": "Vận hành kho lạnh kiểm soát nhiệt độ (< 20°C) và độ ẩm (50–65%)",
+              "items": [
+                "Máy lạnh kho nhân xanh",
+                "Máy đo độ ẩm không gian kho",
+                "Pallet kê bao nhân xanh",
+                "Bao kín khí chuyên dụng đựng nhân xanh"
+              ],
+              "catalogIds": [
+                "inv-06",
+                "inv-07",
+                "inv-08",
+                "inv-09"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Tiếp nhận đơn đặt hàng từng đợt",
+          "en": "Periodic Order Intake",
+          "goal": "Đặt hàng theo từng đợt (hàng tuần hoặc hàng tháng) đúng loại sản phẩm, đúng khối lượng và nắm mốc giao hàng dự kiến trong 3 ngày.",
+          "timeOffPeak": "Chưa đo (tiếp nhận ngay sau khi khách đặt)",
+          "timePeak": "Chưa đo (ghi nhận delay nếu phát sinh)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Không có bằng chứng vật lý trực tiếp tại bước đặt đơn từng đợt"
+          ],
+          "digitalEvidence": [
+            "Xác nhận tiếp nhận đơn & thông báo tiến độ/delay từ Sale (Kênh khách gửi đơn cụ thể: Chưa ghi nhận — cần thu thập thêm)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Nhánh A: Khách Rang gia công (Đặt theo kg nhân xanh)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Gửi đơn đặt rang từng đợt (theo tuần hoặc tháng) ghi rõ số kg nhân xanh cần rang (VD: 5 kg nhân xanh từ lô đã đặt trước)."
+                },
+                {
+                  "num": 2,
+                  "text": "Nhận xác nhận mốc giao hàng dự kiến trong vòng 3 ngày; nhận báo trước từ Sale nếu có delay."
+                }
+              ]
+            },
+            {
+              "label": "Nhánh B: Khách Mua thành phẩm (Đặt theo kg thành phẩm)",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Gửi đơn đặt hàng từng đợt ghi rõ số kg cà phê rang thành phẩm cần nhận (VD: 5 kg thành phẩm)."
+                },
+                {
+                  "num": 2,
+                  "text": "Nhận xác nhận mốc giao hàng dự kiến trong vòng 3 ngày; nhận báo trước từ Sale nếu có delay."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Tiếp nhận yêu cầu đặt hàng từng đợt từ khách B2B (Sale hiện kiêm luôn vai trò chăm sóc khách hàng)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Sale",
+              "text": "Xác nhận thời gian giao hàng dự kiến (SLA 3 ngày) và chủ động thông báo, xử lý với khách nếu có ghi nhận delay."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Đối chiếu bảng Product by Buyer (quản lý mối liên kết nhiều khách – nhiều sản phẩm, lấy dữ liệu từ Master Data qua hàm import để tránh nhập sai)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Sale",
+              "text": "Nhập đơn vào file Sales–Production Pipeline theo tháng (ngày nhận đơn, thời gian tiếp nhận, ngày hoàn thành dự kiến 3 ngày) để bàn giao thông tin chính thức cho bộ phận Production."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Sales–Production Pipeline làm kênh giao tiếp chung giữa Sale và Production (thay thế việc nhắn Zalo cá nhân rời rạc không có giấy tờ lưu vết)."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Master Data cung cấp danh sách tham chiếu cố định cho bảng Product by Buyer qua hàm import."
+            }
+          ],
+          "failPoint": "Trước đây trao đổi đơn hàng qua Zalo cá nhân dễ thất lạc thông tin và nhập sai mã khách/sản phẩm; hiện Sale đang kiêm cả bán hàng lẫn chăm sóc khách hàng và theo dõi giao hàng.",
+          "mitigation": "Chuẩn hóa nhập đơn lên Sales–Production Pipeline theo tháng (có cột dự kiến 3 ngày và cột delay) và tham chiếu dữ liệu cố định từ Master Data qua bảng Product by Buyer.",
+          "inventoryMapping": [
+            {
+              "actor": "Sale",
+              "action": "Nhập đơn đặt hàng và đối chiếu danh mục sản phẩm theo khách",
+              "items": [
+                "File Sales–Production Pipeline",
+                "Bảng Product by Buyer"
+              ],
+              "catalogIds": [
+                "inv-10",
+                "inv-11"
+              ]
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "action": "Đồng bộ danh mục cố định khách hàng và sản phẩm qua hàm import",
+              "items": [
+                "File Master Data"
+              ],
+              "catalogIds": [
+                "inv-05"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Lập kế hoạch rang & Xuất kho nhân xanh",
+          "en": "Roast Planning & Green Dispatch",
+          "goal": "Đảm bảo đúng lô nhân xanh và đủ khối lượng được đưa vào lịch sản xuất kịp thời để giữ cam kết giao hàng 3 ngày.",
+          "timeOffPeak": "Chưa đo (trong tổng SLA ≤ 3 ngày)",
+          "timePeak": "Chưa đo (trong tổng SLA ≤ 3 ngày)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — khách hàng không trực tiếp quan sát khâu xuất kho"
+          ],
+          "digitalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — chỉ nhận thông báo từ Sale nếu phát sinh delay"
+          ],
+          "customerFlows": [
+            {
+              "label": "Trạng thái chờ sản xuất",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chờ nhà rang lên kế hoạch rang và xuất nhân xanh theo đơn đã đặt trong khung SLA 3 ngày."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Theo dõi cột tiến độ tiếp nhận đơn trên Sales–Production Pipeline hằng ngày để nắm tình trạng sản xuất và phản hồi khách nếu cần."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Roaster",
+              "text": "Nhập đơn hàng từ Pipeline vào file Kế hoạch rang để tính khối lượng nhân xanh cần xuất (đơn Thành phẩm: áp dụng hệ số hao hụt 20%, VD cần 5 kg rang → xuất 6 kg nhân xanh; đơn Rang gia công: xuất đúng số kg nhân xanh khách order)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Roaster",
+              "text": "Gom nhu cầu sản xuất theo loại hạt & profile rang (có thể gộp nhiều khách chung kế hoạch sản xuất) và cân xuất nhân xanh từ lô kho cố định."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Roaster",
+              "text": "Lập Phiếu xuất kho gửi cho bộ phận Admin / Back Office."
+            },
+            {
+              "step": "Bước 4",
+              "actor": "Admin",
+              "text": "Thu thập tất cả Phiếu xuất kho và ghi chép trừ tồn kho dần vào đúng mã lô nhân xanh cố định trong file Inventory."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Kế hoạch rang tích hợp sẵn hệ số hao hụt nguyên vật liệu 20% (nước + defect)."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Hệ thống file Inventory quản lý tồn kho theo từng mã lô nhân xanh cố định."
+            }
+          ],
+          "failPoint": "Tính nhầm khối lượng nhân xanh cần xuất hoặc thất lạc phiếu xuất kho gây lệch tồn kho thực tế và đứt chuỗi truy xuất lô nhân xanh.",
+          "mitigation": "Tính lượng xuất cố định theo công thức trong Kế hoạch rang và lập Phiếu xuất kho bàn giao Admin nhập trừ tồn kho theo đúng mã lô nhân xanh.",
+          "inventoryMapping": [
+            {
+              "actor": "Sale",
+              "action": "Theo dõi trạng thái tiếp nhận đơn trên Pipeline",
+              "items": [
+                "File Sales–Production Pipeline"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Lập kế hoạch rang, cân xuất nhân xanh và lập phiếu xuất kho",
+              "items": [
+                "File Kế hoạch rang",
+                "Phiếu xuất kho",
+                "Cân khối lượng nhân xanh xuất kho"
+              ],
+              "catalogIds": [
+                "inv-12",
+                "inv-13",
+                "inv-14"
+              ]
+            },
+            {
+              "actor": "Admin",
+              "action": "Thu thập chứng từ và ghi trừ tồn kho lô nhân xanh",
+              "items": [
+                "File quản lý tồn kho Inventory"
+              ],
+              "catalogIds": [
+                "inv-15"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Rang cà phê & Tạo mã lô truy xuất",
+          "en": "Roasting & Lot Traceability",
+          "goal": "Có mẻ cà phê rang đúng profile hương vị, đồng nhất giữa các đợt đặt và không vượt quá tỷ lệ hao hụt tối đa 20%.",
+          "timeOffPeak": "Chưa đo (trong tổng SLA ≤ 3 ngày)",
+          "timePeak": "Chưa đo (rang lại nếu lỗi — dùng buffer ~30%)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — khách hàng không trực tiếp quan sát quá trình rang"
+          ],
+          "digitalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — chỉ nhận thông báo từ Sale nếu phát sinh delay sản xuất"
+          ],
+          "customerFlows": [
+            {
+              "label": "Trạng thái chờ sản xuất",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chờ nhà rang hoàn thành mẻ rang theo đúng profile đã thỏa thuận."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Kiểm tra cập nhật ngày rang hoàn thành thực tế hoặc cột Delay trên Sales–Production Pipeline để báo trước cho khách nếu có sự cố."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Roaster",
+              "text": "Thực hiện blend xanh (trộn nhân xanh trước khi rang) nếu sản phẩm là hàng blend xanh, sau đó đưa vào máy rang phù hợp (máy lớn vài ký hoặc máy nhỏ 700g sử dụng 2 nguồn nhiệt: hot air + đèn halogen)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Roaster",
+              "text": "Rang theo đúng profile (khối lượng đầu vào, nhiệt độ đầu vào, điểm nhiệt quay đầu, thời điểm first crack, thời gian development); thực hiện blend rang (trộn sau khi rang) nếu công thức yêu cầu."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Roaster",
+              "text": "Ghi chép đầy đủ vào file Roasting Log (ngày, máy rang, người rang, số thứ tự mẻ trong ngày, thời gian, hao hụt thực tế) để sinh Mã mẻ rang; báo ngay cho QC nếu thấy lệch profile trên log."
+            },
+            {
+              "step": "Bước 4",
+              "actor": "Roaster",
+              "text": "Gom các mẻ rang cùng loại hàng & cùng profile (hoặc hàng blend) trong ngày thành Mã lô sản xuất (lô bán thành phẩm/thành phẩm), liên kết ngược với mã lô nhân xanh nguồn trong file Truy xuất nguồn gốc và cập nhật Pipeline."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Roasting Log ghi nhận dữ liệu từng mẻ rang và sinh mã mẻ rang."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Truy xuất nguồn gốc liên kết Lô nhân xanh → Mẻ rang → Lô sản xuất."
+            }
+          ],
+          "failPoint": "Sự cố thiết bị (VD: bóng đèn halogen bị tắt hoặc đổi đèn làm thiếu nhiệt đi sâu vào hạt) khiến mẻ rang bị lệch profile; hoặc nhân xanh lưu kho bị ẩm kéo dài thời gian first crack.",
+          "mitigation": "Roaster theo dõi sát Roasting Log để phát hiện sớm lệch profile và báo QC ngay; SLA 3 ngày có sẵn ~30% thời gian đệm để kịp xử lý hoặc rang lại mà không trễ hẹn khách.",
+          "inventoryMapping": [
+            {
+              "actor": "Sale",
+              "action": "Theo dõi trạng thái rang hoàn thành và cảnh báo delay trên Pipeline",
+              "items": [
+                "File Sales–Production Pipeline"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Vận hành máy rang, ghi Roasting Log và liên kết mã lô truy xuất",
+              "items": [
+                "Máy rang lớn công suất vài ký",
+                "Máy rang nhỏ 700g",
+                "Bóng đèn halogen nguồn nhiệt máy rang",
+                "File Roasting Log",
+                "File truy xuất nguồn gốc liên kết lô"
+              ],
+              "catalogIds": [
+                "inv-16",
+                "inv-17",
+                "inv-18",
+                "inv-19",
+                "inv-20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "en": "Quality Control & HACCP Retention",
+          "goal": "Đảm bảo lô cà phê trước khi xuất giao đạt độ rang đồng nhất, không lẫn hạt lỗi nặng và không biến đổi mùi vị bất thường.",
+          "timeOffPeak": "24 giờ nghỉ sau rang + kiểm định QC",
+          "timePeak": "24 giờ nghỉ + cupping kiểm lỗi / rang lại (trong buffer ~30%)",
+          "maxOff": 24,
+          "maxPeak": 24,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "physicalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — khách hàng chỉ cảm nhận gián tiếp qua độ đồng đều hạt và hương vị khi nhận hàng"
+          ],
+          "digitalEvidence": [
+            "Ẩn dưới Đường Tầm Nhìn — quyết định Approve / Không Approve cập nhật nội bộ cho team Sale"
+          ],
+          "customerFlows": [
+            {
+              "label": "Trạng thái chờ kiểm định",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chờ nhà rang hoàn tất kiểm định chất lượng (bao gồm 24 giờ nghỉ bắt buộc sau rang trước khi đo màu Agtron và cupping)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Kiểm tra quyết định Approve / Không Approve từ QC để chốt lịch giao hàng hoặc thông báo phương án xử lý cho khách nếu lô phải rang lại."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "QC",
+              "text": "Lấy mẫu 100g – 150g từ mẻ/lô vừa rang để phục vụ toàn bộ quá trình kiểm tra và lưu mẫu."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "QC",
+              "text": "[Ngay sau rang] Lấy ngẫu nhiên 100g để nhặt và tính tỷ lệ defect rang; nếu không đạt hoặc hao hụt vượt ngưỡng 20% thì yêu cầu Roaster rang lại hoặc rang bù đủ số lượng."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "QC",
+              "text": "[Sau rang 24 giờ] Dùng máy đo màu quang phổ RoastRite đo chỉ số Agtron cho cả nguyên hạt (70g) và bột xay (12g, gạt ngang bằng cây gạt) rồi đối chiếu tương quan với baseline các mẻ trước."
+            },
+            {
+              "step": "Bước 4",
+              "actor": "QC",
+              "text": "Đánh giá độ đồng nhất: lệch 2–3 điểm là ổn; nếu lệch 5–10 điểm hoặc bột sáng hơn hạt (bên trong rang sống hơn bên ngoài) thì cupping/test vị kiểm tra lỗi (không cần chấm thang SCA đầy đủ như lúc sourcing) và báo Roaster kiểm tra profile/máy."
+            },
+            {
+              "step": "Bước 5",
+              "actor": "QC",
+              "text": "Ghi kết quả vào File QC Result, ra quyết định Approve / Không Approve cho Sale; lưu mẫu thành phẩm theo chuẩn HACCP (12 tháng với hàng thương mại bán đại chúng; thực tế 1,5–2 tháng với đơn B2B xoay vòng nhanh)."
+            },
+            {
+              "step": "Bước 6",
+              "actor": "Roaster",
+              "text": "Kiểm tra lại profile/thiết bị trên Roasting Log và thực hiện rang lại hoặc rang bù khi QC báo không đạt."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File QC Result lưu lịch sử chỉ số Agtron hạt/bột theo baseline, ghi chú lệch profile và quyết định duyệt xuất hàng."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Tiêu chuẩn an toàn vệ sinh thực phẩm HACCP quy định việc lưu mẫu thành phẩm đối chiếu."
+            }
+          ],
+          "failPoint": "Bắt buộc chờ 24 giờ sau rang mới đo màu/cupping được; file QC Result hiện trình bày ngang khó nhìn; hiện đội ngũ mới quen test vị trực tiếp hằng ngày trên cà nội bộ (No Honey No Monkey ngay tầng dưới), sẽ đối mặt áp lực consistency cao hơn khi mở rộng khách B2B ngoài.",
+          "mitigation": "Nhặt defect ngay sau rang để loại sớm mẻ lỗi; dùng chỉ số Agtron hạt & bột làm tín hiệu cảnh báo định lượng trước khi cupping; tận dụng buffer ~30% trong SLA 3 ngày để rang bù; lưu mẫu HACCP đầy đủ.",
+          "inventoryMapping": [
+            {
+              "actor": "QC",
+              "action": "Nhặt defect, đo màu Agtron hạt/bột sau 24h, cupping kiểm lỗi, ghi QC Result và lưu mẫu HACCP",
+              "items": [
+                "Máy đo màu quang phổ RoastRite",
+                "Khay đo nguyên hạt 70g",
+                "Khay đo bột xay 12g",
+                "Cây gạt phẳng mẫu đo màu",
+                "Máy xay mẫu bột QC",
+                "File QC Result",
+                "Túi lưu mẫu thành phẩm HACCP",
+                "Cân định lượng mẫu",
+                "Bộ dụng cụ cupping đánh giá mẫu"
+              ],
+              "catalogIds": [
+                "inv-21",
+                "inv-22",
+                "inv-23",
+                "inv-24",
+                "inv-25",
+                "inv-26",
+                "inv-27",
+                "inv-04",
+                "inv-03"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Rà soát thông số mẻ rang khi QC báo lệch chỉ số Agtron",
+              "items": [
+                "File Roasting Log"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Sale",
+              "action": "Cập nhật kết quả duyệt QC và lịch giao trên Pipeline",
+              "items": [
+                "File Sales–Production Pipeline"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Phân tách đơn, Đóng gói & Giao hàng",
+          "en": "Allocation, Packaging & Delivery",
+          "goal": "Nhận đúng số lượng, đúng loại bao bì đã thỏa thuận (bịch trắng/bao riêng cho gia công hoặc hộp thương hiệu cho thành phẩm) và đúng hạn SLA 3 ngày.",
+          "timeOffPeak": "Trong giờ hành chính (Tài xế nội bộ — SLA ≤ 3 ngày)",
+          "timePeak": "Sau giờ hành chính (Book Grab/Be/XanhSM — SLA ≤ 3 ngày)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "physicalEvidence": [
+            "Bao bì cà phê (hộp thương hiệu nhà rang với đơn Thành phẩm; bịch trắng hoặc bao bì riêng với đơn Rang gia công)",
+            "Tem nhãn ghi Mã lô sản xuất trên bao bì để truy xuất nguồn gốc",
+            "Lô cà phê thành phẩm được giao trực tiếp tới địa điểm khách hàng"
+          ],
+          "digitalEvidence": [
+            "Thông báo lịch giao hàng từ Sale (Biên bản giao nhận & quy trình thanh toán/công nợ: Chưa ghi nhận — cần thu thập thêm)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Nhánh A: Nhận hàng Rang gia công (White-label)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Nhận lô cà phê đóng trong bịch trắng hoặc bao bì riêng có ghi mã lô sản xuất (từ tài xế xe máy nội bộ trong giờ hành chính, hoặc Grab/Be/XanhSM ngoài giờ)."
+                },
+                {
+                  "num": 2,
+                  "text": "Kiểm tra khối lượng thực nhận theo số nhân xanh đã đặt (chấp nhận hao hụt tối đa 20%; nếu vượt 20% sẽ liên hệ lại nhà rang). (Quy trình thanh toán & nghiệm thu: Chưa ghi nhận — cần thu thập thêm)."
+                }
+              ]
+            },
+            {
+              "label": "Nhánh B: Nhận hàng Thành phẩm",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Nhận hộp/gói cà phê thành phẩm mang thương hiệu nhà rang có ghi mã lô sản xuất, đúng đủ số kg thành phẩm đã đặt."
+                },
+                {
+                  "num": 2,
+                  "text": "Kiểm tra hàng nhận. (Quy trình ký biên bản giao nhận & thanh toán: Chưa ghi nhận — cần thu thập thêm)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Phối hợp thời điểm giao hàng với khách, cập nhật cột Đóng gói & Giao hàng trên Pipeline; đặt xe máy Grab / Be / XanhSM nếu phát sinh giao sau giờ hành chính."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Tài xế nội bộ",
+              "text": "Vận chuyển bằng xe máy nội bộ và giao hàng trực tiếp tới khách hàng toàn hệ thống trong giờ hành chính."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Roaster",
+              "text": "Đối chiếu Lô sản xuất đã được QC duyệt với danh sách đơn hàng để phân tách khối lượng cho một hoặc nhiều khách (VD: 50% cho quán A, 50% cho quán B) nhưng giữ nguyên cùng Mã lô sản xuất."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Roaster",
+              "text": "Thay phiên cùng QC trực tiếp đóng gói theo đúng loại bao bì của từng đơn (bao bì thương hiệu nhà rang hoặc bịch trắng/bao riêng) và dán mã lô sản xuất (hiện chưa có nhân sự đóng gói chuyên trách vận hành riêng)."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "QC",
+              "text": "Thay phiên cùng Roaster hỗ trợ đóng gói và ghi nhận dữ liệu xuất hàng (ngày xuất, xuất cho khách nào) vào file Truy xuất nguồn gốc."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Chế độ vận hành Tài xế xe máy nội bộ (làm giờ hành chính, hưởng lương cứng + phí theo từng đơn hàng) giao toàn hệ thống."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Dịch vụ giao hàng xe máy Grab / Be / XanhSM dùng thay thế khi giao ngoài giờ hành chính."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Truy xuất nguồn gốc ghi nhận lịch sử xuất hàng theo mã lô sản xuất và tên khách hàng."
+            }
+          ],
+          "failPoint": "Chưa có nhân viên đóng gói chuyên trách (Roaster và QC phải thay nhau đóng gói dễ cắt xén thời gian sản xuất/kiểm định); đơn giao sau giờ hành chính phải book dịch vụ ngoài (Grab/Be/XanhSM); quy trình thanh toán, xuất hóa đơn và biên bản giao nhận chưa được ghi nhận.",
+          "mitigation": "Chia khối lượng từ lô sản xuất vẫn giữ chung một mã lô và ghi đầy đủ ngày xuất/tên khách vào file Truy xuất; bố trí tài xế nội bộ cho khung giờ hành chính và dự phòng Grab/Be/XanhSM sau giờ hành chính.",
+          "inventoryMapping": [
+            {
+              "actor": "Roaster",
+              "action": "Phân tách đơn, đóng gói theo loại bao bì và dán mã lô sản xuất",
+              "items": [
+                "Bao bì thành phẩm thương hiệu nhà rang",
+                "Bao bì bịch trắng rang gia công",
+                "Tem nhãn mã lô sản xuất"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30"
+              ]
+            },
+            {
+              "actor": "QC",
+              "action": "Hỗ trợ đóng gói và ghi nhận lịch sử xuất hàng vào hệ thống truy xuất",
+              "items": [
+                "File truy xuất nguồn gốc liên kết lô"
+              ],
+              "catalogIds": [
+                "inv-20"
+              ]
+            },
+            {
+              "actor": "Sale",
+              "action": "Cập nhật trạng thái đóng gói & giao hàng trên Pipeline",
+              "items": [
+                "File Sales–Production Pipeline"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Tài xế nội bộ",
+              "action": "Vận chuyển giao hàng toàn hệ thống trong giờ hành chính",
+              "items": [
+                "Xe máy giao hàng nội bộ"
+              ],
+              "catalogIds": [
+                "inv-31"
+              ]
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "action": "Đặt giao hàng xe máy ngoài giờ hành chính",
+              "items": [
+                "Ứng dụng giao hàng Grab / Be / XanhSM"
+              ],
+              "catalogIds": [
+                "inv-32"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Sử dụng, Hỗ trợ kỹ thuật & Truy xuất thu hồi",
+          "en": "Post-Delivery Support & Recall",
+          "goal": "Pha chế ổn định đạt hương vị mong muốn tại quán; được hỗ trợ kịp thời khi cà phê biến đổi vị hoặc hao hụt vượt 20%, và đảm bảo an toàn khi cần thu hồi lô lỗi.",
+          "timeOffPeak": "1,5 – 2 tháng (vòng đời sử dụng B2B)",
+          "timePeak": "Chưa đo (khi phát sinh phản hồi / thu hồi lô)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Chất lượng ly cà phê pha thực tế tại quán khách hàng",
+            "Mẫu lưu thành phẩm HACCP giữ tại nhà rang để đối chiếu"
+          ],
+          "digitalEvidence": [
+            "Trao đổi phản hồi hương vị / hỗ trợ kỹ thuật giữa khách hàng với Sale và QC",
+            "Kết quả truy ngược mã lô trên file Truy xuất nguồn gốc (nội bộ)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Nhánh A: Sử dụng bình thường / Hỗ trợ chủ động (nội bộ)",
+              "connectorBefore": null,
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Sử dụng lô cà phê pha chế phục vụ khách (thường xoay vòng trong 1,5–2 tháng với đơn B2B)."
+                },
+                {
+                  "num": 2,
+                  "text": "Tại hệ thống quán nội bộ (The Workshop, The Weekend, No Honey No Monkey — đặc biệt quán ngay tầng dưới): nhận hỗ trợ test vị & chỉnh công thức pha chủ động từ QC nếu nhà rang đã phát hiện lệch profile trên Roasting Log."
+                }
+              ]
+            },
+            {
+              "label": "Nhánh B: Phát sinh lỗi vị hoặc hao hụt > 20%",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Liên hệ phản hồi nhà rang khi pha thấy hương vị bất thường hoặc tỷ lệ hao hụt rang gia công vượt quá 20%."
+                },
+                {
+                  "num": 2,
+                  "text": "Phối hợp cùng QC test lại công thức pha (cách pha, tỉ lệ, độ xay) hoặc chờ nhà rang đối chiếu mẫu lưu, xử lý đền bù/thu hồi nếu lỗi nghiêm trọng từ lô sản xuất."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Sale",
+              "text": "Tiếp nhận phản hồi/khiếu nại từ khách hàng B2B (về hương vị, hao hụt > 20% hoặc yêu cầu xử lý đền bù) và chuyển thông tin phối hợp cùng QC."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "QC",
+              "text": "Trực tiếp tới hỗ trợ điều chỉnh profile pha chế (cách pha, tỉ lệ, độ xay) để ly cà phê vẫn đạt hương vị chấp nhận được — hoặc chủ động ra test hỗ trợ trước (đang làm với quán nội bộ) nếu Roaster đã báo lệch profile."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "QC",
+              "text": "Kiểm tra lại mẫu lưu thành phẩm HACCP của đúng mã lô và đối chiếu chỉ số trên File QC Result để xác định nguyên nhân biến đổi."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "QC",
+              "text": "Nếu phát hiện lô có vấn đề nghiêm trọng cần thu hồi: nhập Mã lô thành phẩm vào file Truy xuất nguồn gốc để truy ngược lô nhân xanh đầu vào, nhà cung cấp, ngày rang và danh sách tất cả khách hàng đã nhận lô đó để khoanh vùng thu hồi."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Roaster",
+              "text": "Nhận phản hồi từ QC sau test vị thực tế để tinh chỉnh hoặc chốt giữ profile rang mới (VD: sau khi thay đèn halogen) cho các mẻ tiếp theo."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "File Truy xuất nguồn gốc hỗ trợ truy ngược từ mã lô thành phẩm ra lô nhân xanh nguồn, ngày rang và danh sách xuất hàng để phục vụ thu hồi."
+            },
+            {
+              "actor": "Hệ thống & Đối tác",
+              "text": "Quy chuẩn lưu mẫu HACCP (lưu 1,5–2 tháng thực tế với đơn B2B; 12 tháng với hàng thương mại bán đại chúng)."
+            }
+          ],
+          "failPoint": "Cách QC trực tiếp ra quán test và chỉnh công thức pha đang thuận tiện với quán nội bộ (No Honey No Monkey ở tầng dưới, The Workshop, The Weekend), nhưng khó duy trì nếu mở rộng sang nhiều khách B2B bên ngoài; chính sách đền bù/đổi trả cụ thể chưa được văn bản hóa rõ.",
+          "mitigation": "Duy trì lưu mẫu HACCP theo mã lô và chuỗi truy xuất ngược đầy đủ để vừa bảo vệ nhà rang vừa khoanh vùng thu hồi nhanh bảo vệ sức khỏe khách hàng khi có sự cố.",
+          "inventoryMapping": [
+            {
+              "actor": "QC",
+              "action": "Đối chiếu mẫu lưu HACCP, tra cứu kết quả QC, test vị và truy ngược mã lô thu hồi",
+              "items": [
+                "Túi lưu mẫu thành phẩm HACCP",
+                "File truy xuất nguồn gốc liên kết lô",
+                "File QC Result",
+                "Bộ dụng cụ cupping đánh giá mẫu"
+              ],
+              "catalogIds": [
+                "inv-27",
+                "inv-20",
+                "inv-26",
+                "inv-03"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Cập nhật profile rang cho các mẻ kế tiếp theo phản hồi QC",
+              "items": [
+                "File Roasting Log"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Sale",
+              "action": "Ghi nhận phản hồi & phối hợp xử lý đơn hàng khách B2B",
+              "items": [
+                "File Sales–Production Pipeline"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        {
+          "id": "inv-01",
+          "item": "Hợp đồng khung B2B",
+          "cat": "Chứng từ & Pháp lý",
+          "actor": "Sale",
+          "action": "Chốt thỏa thuận nguồn hàng dài hạn và SLA ban đầu",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Theo từng hợp đồng khung (VD: 1 năm)"
+        },
+        {
+          "id": "inv-02",
+          "item": "Máy đo độ ẩm hạt nhân xanh",
+          "cat": "Thiết bị QC",
+          "actor": "QC",
+          "action": "Đo độ ẩm nhân xanh đầu vào (< 12%)",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Mỗi lần nhận lô nhân xanh từ farm"
+        },
+        {
+          "id": "inv-03",
+          "item": "Bộ dụng cụ cupping đánh giá mẫu",
+          "cat": "Thiết bị QC",
+          "actor": "QC",
+          "action": "Cupping chấm điểm SCA khi tìm nguồn & test lỗi mẻ rang",
+          "stage": "S1 • S5 • S7",
+          "cycle": "Khi duyệt mẫu farm hoặc kiểm tra mẻ lệch màu/phản hồi"
+        },
+        {
+          "id": "inv-04",
+          "item": "Cân định lượng mẫu",
+          "cat": "Thiết bị QC",
+          "actor": "QC",
+          "action": "Cân mẫu 100g nhặt defect, 70g hạt & 12g bột đo Agtron",
+          "stage": "S1 • S5",
+          "cycle": "Hằng ngày theo từng lô nhập và mẻ rang"
+        },
+        {
+          "id": "inv-05",
+          "item": "File Master Data",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Admin",
+          "action": "Lưu mã chuẩn khách hàng, sản phẩm, nhân xanh, bao bì, tài sản",
+          "stage": "S1 • S2",
+          "cycle": "Cập nhật khi có đối tượng mới"
+        },
+        {
+          "id": "inv-06",
+          "item": "Máy lạnh kho nhân xanh",
+          "cat": "Hạ tầng kho",
+          "actor": "Hệ thống & Đối tác",
+          "action": "Duy trì nhiệt độ phòng kho < 20°C (2 máy chạy 24/24)",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Vận hành liên tục 24/24"
+        },
+        {
+          "id": "inv-07",
+          "item": "Máy đo độ ẩm không gian kho",
+          "cat": "Hạ tầng kho",
+          "actor": "Hệ thống & Đối tác",
+          "action": "Theo dõi độ ẩm không gian kho trong ngưỡng 50–65%",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Theo dõi liên tục tại kho nhân xanh"
+        },
+        {
+          "id": "inv-08",
+          "item": "Pallet kê bao nhân xanh",
+          "cat": "Hạ tầng kho",
+          "actor": "Hệ thống & Đối tác",
+          "action": "Kê bao nhân xanh cách mặt đất tránh ẩm mốc",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Cố định tại kho lạnh"
+        },
+        {
+          "id": "inv-09",
+          "item": "Bao kín khí chuyên dụng đựng nhân xanh",
+          "cat": "Vật tư lưu kho",
+          "actor": "Hệ thống & Đối tác",
+          "action": "Bảo quản kín hoàn toàn nhân xanh (không van 1 chiều)",
+          "stage": "S1 • Tìm nguồn, Nhập kho & Ký hợp đồng khung",
+          "cycle": "Theo từng lô nhân xanh nhập từ farm"
+        },
+        {
+          "id": "inv-10",
+          "item": "File Sales–Production Pipeline",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Sale",
+          "action": "Kênh giao tiếp chính thức giữa Sale & Production theo tháng",
+          "stage": "S2 • S3 • S4 • S5 • S6 • S7",
+          "cycle": "Cập nhật hằng ngày theo từng đơn hàng"
+        },
+        {
+          "id": "inv-11",
+          "item": "Bảng Product by Buyer",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Sale",
+          "action": "Quản lý danh mục sản phẩm theo từng khách hàng (link Master Data)",
+          "stage": "S2 • Tiếp nhận đơn đặt hàng từng đợt",
+          "cycle": "Cập nhật khi thêm khách hoặc sản phẩm"
+        },
+        {
+          "id": "inv-12",
+          "item": "File Kế hoạch rang",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Roaster",
+          "action": "Quy đổi đơn hàng sang lượng nhân xanh xuất kho (hệ số hao hụt 20%)",
+          "stage": "S3 • Lập kế hoạch rang & Xuất kho nhân xanh",
+          "cycle": "Theo từng đợt sản xuất / hằng ngày"
+        },
+        {
+          "id": "inv-13",
+          "item": "Phiếu xuất kho",
+          "cat": "Chứng từ nội bộ",
+          "actor": "Roaster",
+          "action": "Ghi nhận lượng nhân xanh xuất kho bàn giao Admin nhập Inventory",
+          "stage": "S3 • Lập kế hoạch rang & Xuất kho nhân xanh",
+          "cycle": "Mỗi lần xuất kho nhân xanh"
+        },
+        {
+          "id": "inv-14",
+          "item": "Cân khối lượng nhân xanh xuất kho",
+          "cat": "Thiết bị sản xuất",
+          "actor": "Roaster",
+          "action": "Cân đúng khối lượng nhân xanh xuất theo kế hoạch rang",
+          "stage": "S3 • Lập kế hoạch rang & Xuất kho nhân xanh",
+          "cycle": "Mỗi lần xuất kho & chia mẻ rang"
+        },
+        {
+          "id": "inv-15",
+          "item": "File quản lý tồn kho Inventory",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Admin",
+          "action": "Trừ dần tồn kho vào từng mã lô nhân xanh cố định",
+          "stage": "S3 • Lập kế hoạch rang & Xuất kho nhân xanh",
+          "cycle": "Cập nhật theo mỗi Phiếu xuất kho"
+        },
+        {
+          "id": "inv-16",
+          "item": "Máy rang lớn công suất vài ký",
+          "cat": "Thiết bị sản xuất",
+          "actor": "Roaster",
+          "action": "Rang các mẻ sản xuất khối lượng lớn (2 nguồn nhiệt hot air + halogen)",
+          "stage": "S4 • Rang cà phê & Tạo mã lô truy xuất",
+          "cycle": "Theo kế hoạch rang sản xuất"
+        },
+        {
+          "id": "inv-17",
+          "item": "Máy rang nhỏ 700g",
+          "cat": "Thiết bị sản xuất",
+          "actor": "Roaster",
+          "action": "Rang mẻ nhỏ theo đơn hoặc mẻ thử",
+          "stage": "S4 • Rang cà phê & Tạo mã lô truy xuất",
+          "cycle": "Theo kế hoạch rang đơn nhỏ"
+        },
+        {
+          "id": "inv-18",
+          "item": "Bóng đèn halogen nguồn nhiệt máy rang",
+          "cat": "Linh kiện thiết bị",
+          "actor": "Roaster",
+          "action": "Cung cấp nguồn nhiệt kết hợp hot air giúp nhiệt đi sâu vào hạt",
+          "stage": "S4 • Rang cà phê & Tạo mã lô truy xuất",
+          "cycle": "Kiểm tra/thay thế khi suy giảm nhiệt hoặc tắt đèn"
+        },
+        {
+          "id": "inv-19",
+          "item": "File Roasting Log",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Roaster",
+          "action": "Ghi thông số từng mẻ rang, hao hụt thực tế và sinh mã mẻ rang",
+          "stage": "S4 • S5 • S7",
+          "cycle": "Ghi nhận trực tiếp cho từng mẻ rang"
+        },
+        {
+          "id": "inv-20",
+          "item": "File truy xuất nguồn gốc liên kết lô",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "Roaster",
+          "action": "Liên kết Lô nhân xanh → Mẻ rang → Lô sản xuất → Xuất hàng để truy ngược thu hồi",
+          "stage": "S4 • S6 • S7",
+          "cycle": "Cập nhật theo từng lô sản xuất và đợt xuất hàng"
+        },
+        {
+          "id": "inv-21",
+          "item": "Máy đo màu quang phổ RoastRite",
+          "cat": "Thiết bị QC",
+          "actor": "QC",
+          "action": "Đo chỉ số màu rang Agtron nguyên hạt và bột xay (dùng pin sạc)",
+          "stage": "S5 • Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "cycle": "Đo sau rang 24 giờ cho các mẻ/lô sản xuất"
+        },
+        {
+          "id": "inv-22",
+          "item": "Khay đo nguyên hạt 70g",
+          "cat": "Phụ kiện QC",
+          "actor": "QC",
+          "action": "Chứa 70g cà phê nguyên hạt để đo chỉ số Agtron",
+          "stage": "S5 • Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "cycle": "Dùng kèm RoastRite sau rang 24 giờ"
+        },
+        {
+          "id": "inv-23",
+          "item": "Khay đo bột xay 12g",
+          "cat": "Phụ kiện QC",
+          "actor": "QC",
+          "action": "Chứa 12g bột cà phê xay để đo chỉ số Agtron bên trong hạt",
+          "stage": "S5 • Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "cycle": "Dùng kèm RoastRite sau rang 24 giờ"
+        },
+        {
+          "id": "inv-24",
+          "item": "Cây gạt phẳng mẫu đo màu",
+          "cat": "Phụ kiện QC",
+          "actor": "QC",
+          "action": "Gạt ngang mặt hạt/bột trên khay đo để đọc quang phổ chính xác",
+          "stage": "S5 • Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "cycle": "Mỗi lần đo chỉ số Agtron"
+        },
+        {
+          "id": "inv-25",
+          "item": "Máy xay mẫu bột QC",
+          "cat": "Thiết bị QC",
+          "actor": "QC",
+          "action": "Xay 12g mẫu từ 70g hạt sau khi đo hạt để đo màu bột Agtron",
+          "stage": "S5 • Kiểm soát chất lượng (QC) & Lưu mẫu HACCP",
+          "cycle": "Mỗi lần đo Agtron bột & cupping"
+        },
+        {
+          "id": "inv-26",
+          "item": "File QC Result",
+          "cat": "Hệ thống File / Dữ liệu",
+          "actor": "QC",
+          "action": "Lưu điểm Agtron so baseline, ghi chú lệch profile & trạng thái Approve",
+          "stage": "S5 • S7",
+          "cycle": "Cập nhật sau mỗi lần kiểm định QC"
+        },
+        {
+          "id": "inv-27",
+          "item": "Túi lưu mẫu thành phẩm HACCP",
+          "cat": "Vật tư QC",
+          "actor": "QC",
+          "action": "Lưu mẫu đối chiếu 1,5–2 tháng (B2B) hoặc 12 tháng (hàng thương mại)",
+          "stage": "S5 • S7",
+          "cycle": "Mỗi lô sản xuất"
+        },
+        {
+          "id": "inv-28",
+          "item": "Bao bì thành phẩm thương hiệu nhà rang",
+          "cat": "Vật tư đóng gói",
+          "actor": "Roaster",
+          "action": "Đóng hộp/bao bì hoàn thiện cho đơn Bán thành phẩm",
+          "stage": "S6 • Phân tách đơn, Đóng gói & Giao hàng",
+          "cycle": "Theo từng đơn hàng Thành phẩm"
+        },
+        {
+          "id": "inv-29",
+          "item": "Bao bì bịch trắng rang gia công",
+          "cat": "Vật tư đóng gói",
+          "actor": "Roaster",
+          "action": "Đóng gói white-label (hoặc dùng bao bì riêng khách yêu cầu) cho đơn Rang gia công",
+          "stage": "S6 • Phân tách đơn, Đóng gói & Giao hàng",
+          "cycle": "Theo từng đơn hàng Rang gia công"
+        },
+        {
+          "id": "inv-30",
+          "item": "Tem nhãn mã lô sản xuất",
+          "cat": "Vật tư đóng gói",
+          "actor": "Roaster",
+          "action": "Ghi/dán mã lô sản xuất lên bao bì đảm bảo truy xuất nguồn gốc",
+          "stage": "S6 • Phân tách đơn, Đóng gói & Giao hàng",
+          "cycle": "Mỗi kiện/gói xuất hàng"
+        },
+        {
+          "id": "inv-31",
+          "item": "Xe máy giao hàng nội bộ",
+          "cat": "Phương tiện vận chuyển",
+          "actor": "Tài xế nội bộ",
+          "action": "Giao cà phê toàn hệ thống trong khung giờ hành chính",
+          "stage": "S6 • Phân tách đơn, Đóng gói & Giao hàng",
+          "cycle": "Hằng ngày trong giờ hành chính"
+        },
+        {
+          "id": "inv-32",
+          "item": "Ứng dụng giao hàng Grab / Be / XanhSM",
+          "cat": "Dịch vụ vận chuyển ngoài",
+          "actor": "Hệ thống & Đối tác",
+          "action": "Đặt xe máy giao hàng thay thế khi đơn phát sinh sau giờ hành chính",
+          "stage": "S6 • Phân tách đơn, Đóng gói & Giao hàng",
+          "cycle": "Theo phát sinh ngoài giờ hành chính"
+        }
+      ],
+      "failPoints": [
+        {
+          "stage": "S1 • Tìm nguồn & Lưu kho",
+          "title": "Độ ẩm nhân xanh đầu vào hoặc độ ẩm kho vượt chuẩn",
+          "impact": "Nhân xanh ẩm ≥ 15% dễ bị mốc; kho ẩm làm kéo dài thời gian rang, thay đổi điểm first crack và làm lệch hương vị.",
+          "fix": "[Hiện trạng As-Is] QC mở bao kiểm tra độ ẩm hạt (< 12%) và nhặt 100g defect khi nhận từ farm; lưu bao kín khí trên pallet trong phòng lạnh < 20°C (2 máy lạnh 24/24, độ ẩm 50–65%)."
+        },
+        {
+          "stage": "S2 • Tiếp nhận đơn hàng",
+          "title": "Hệ thống nhiều file rời rạc đang hoàn thiện & Sale kiêm nhiệm",
+          "impact": "Nhiều file riêng lẻ (Master Data, Pipeline, Roast Plan, Roasting Log, QC Result, Traceability) đang tinh chỉnh; Sale vừa tìm khách, chăm sóc khách vừa theo dõi giao hàng nên dễ quá tải khi mở rộng B2B ngoài.",
+          "fix": "[Hiện trạng As-Is] Đã tách khỏi Zalo cá nhân sang Sales–Production Pipeline làm kênh giao tiếp chung và link dữ liệu từ Master Data qua hàm import."
+        },
+        {
+          "stage": "S4 • Rang cà phê",
+          "title": "Sự cố bóng đèn halogen hoặc đổi đèn gây lệch profile rang",
+          "impact": "Máy rang 2 nguồn nhiệt thiếu nhiệt đi sâu khiến bên trong hạt sáng hơn bên ngoài (chỉ số Agtron bột nhảy cao hơn hạt) và làm biến đổi vị.",
+          "fix": "[Hiện trạng As-Is] Roaster kiểm soát Roasting Log báo sớm cho QC; dùng ~30% thời gian đệm trong SLA 3 ngày để điều chỉnh profile hoặc rang lại."
+        },
+        {
+          "stage": "S5 • QC & Lưu mẫu",
+          "title": "Độ trễ bắt buộc 24 giờ sau rang & áp lực consistency với khách ngoài",
+          "impact": "Phải chờ 24h mới đo màu Agtron/cupping được; file QC Result hiện khó nhìn; hiện mới quen test vị trực tiếp trên cà nội bộ (No Honey No Monkey ở tầng dưới), sẽ khó xử lý theo cách test quán khi bán rộng cho khách B2B ngoài.",
+          "fix": "[Hiện trạng As-Is] Nhặt defect ngay sau rang để loại sớm mẻ lỗi; dùng Agtron hạt/bột (70g/12g) làm tín hiệu cảnh báo định lượng trước khi cupping; lưu mẫu HACCP để đối chiếu."
+        },
+        {
+          "stage": "S6 • Đóng gói & Giao hàng",
+          "title": "Chưa có nhân sự đóng gói riêng & phụ thuộc giao ngoài sau giờ hành chính",
+          "impact": "Roaster và QC phải thay nhau đóng gói làm phân tán công việc chuyên môn; giao sau giờ hành chính phải book Grab/Be/XanhSM; quy trình thanh toán và biên bản giao nhận chưa được ghi nhận rõ.",
+          "fix": "[Hiện trạng As-Is] Chia đơn giữ chung mã lô sản xuất và ghi xuất hàng vào file Truy xuất; dùng tài xế nội bộ (lương cứng + phí/đơn) trong giờ hành chính và Grab/Be/XanhSM ngoài giờ. [Cần thu thập thêm quy trình thanh toán]."
+        }
+      ]
+    },
+    "en": {
+      "lang": "en",
+      "title": "Service Blueprint (As-Is) — Not So Decent Roastery",
+      "subtitle": "Current-state (As-Is) B2B coffee roastery operations map in District 2 covering 2 models: White-Label Contract Roasting & Finished Goods. The line also supplies internal cafes (The Workshop, The Weekend, and No Honey No Monkey downstairs).",
+      "businessModel": "B2B Coffee Roastery (White-Label Contract Roasting & Finished Goods)",
+      "location": "District 2, Ho Chi Minh City",
+      "offPeakLabel": "Standard Order (In-Stock)",
+      "peakLabel": "Exception / Re-Roast / After-Hours",
+      "peakDescription": "New farm sourcing, QC re-roast (within ~30% buffer of 3-day SLA), or after-hours delivery",
+      "timeUnit": "hr",
+      "stayPhaseNote": "Only 2 hard time benchmarks were captured in the QC interview: (1) mandatory 24-hour post-roast resting before Agtron & cupping QC (S5), and (2) committed end-to-end delivery SLA ≤ 3 days (72 hours, including ~30% buffer) from order intake to delivery (S2–S6). Other stage durations are not yet measured (to be gathered). Payment, quotation, and exact client order channels are also not yet captured.",
+      "targetPersonas": [
+        {
+          "name": "B2B Client — White-Label Contract Roasting",
+          "jtbd": "Lock in bulk green coffee volume upfront (e.g., 1 ton/year) for price and stock stability, then call off periodic roast batches by green-bean weight in white-label/custom bags with a 20% maximum weight-loss cap.",
+          "edgeOutcome": "Clients may self-store green beans instead of paying roastery storage; if post-roast weight loss exceeds 20%, the client contacts the roastery to resolve."
+        },
+        {
+          "name": "B2B Client — Finished Goods Buyer",
+          "jtbd": "Purchase ready-to-sell coffee in roastery-branded packaging (optionally under a long-term contract), ordering exact roasted weight without managing green-bean sourcing or storage.",
+          "edgeOutcome": "The roastery absorbs the weight-loss conversion factor when dispatching green beans and delivers the exact ordered roasted weight within the 3-day SLA."
+        }
+      ],
+      "kpis": [
+        {
+          "label": "Blueprint Structure",
+          "valueOffPeak": "7 Stages • 5 Lanes",
+          "valuePeak": "7 Stages • 5 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "Delivery SLA (S2–S6)",
+          "valueOffPeak": "≤ 3 days (incl. ~30% buffer)",
+          "valuePeak": "≤ 3 days (incl. ~30% buffer)",
+          "accent": "dynamic"
+        },
+        {
+          "label": "Roast Loss Cap",
+          "valueOffPeak": "Max 20% (ideal < 15%)",
+          "valuePeak": "Max 20% (top-up if exceeded)",
+          "accent": "default"
+        },
+        {
+          "label": "Actors / Inventory",
+          "valueOffPeak": "6 Actors • 32 Items",
+          "valuePeak": "6 Actors • 32 Items",
+          "accent": "default"
+        }
+      ],
+      "actors": [
+        {
+          "name": "Sales",
+          "label": "Sales (incl. Account Care)",
+          "color": "c1"
+        },
+        {
+          "name": "Admin",
+          "label": "Admin / Back Office",
+          "color": "c4"
+        },
+        {
+          "name": "Roaster",
+          "label": "Roaster / Production",
+          "color": "c5"
+        },
+        {
+          "name": "QC",
+          "label": "QC / Quality Control",
+          "color": "c2"
+        },
+        {
+          "name": "Internal Driver",
+          "label": "Internal Motorcycle Driver",
+          "color": "c3"
+        },
+        {
+          "name": "Systems & External",
+          "label": "Spreadsheets / Storage / Delivery Apps",
+          "color": "c6"
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Sourcing, Green Bean Intake & Framework Contract",
+          "en": "Sourcing, Green Intake & Contract",
+          "goal": "Secure a reliable coffee origin (consistent quality, year-round price & supply stability), agree on the commercial model (Contract Roasting or Finished Goods), and lock initial SLAs.",
+          "timeOffPeak": "Not measured (in-stock origin)",
+          "timePeak": "Not measured (new farm sourcing)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Signed B2B framework contract",
+            "Roastery-branded finished product box (if selecting Finished Goods)"
+          ],
+          "digitalEvidence": [
+            "Direct communication with Sales (Specific outreach, quotation & client sample-tasting channels: Not yet captured — to be gathered)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Branch A: White-Label Contract Roasting",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Discuss desired coffee origin with Sales (e.g., Da Lat Arabica) and commit to bulk green coffee volume (e.g., 1 ton/year) to prevent price volatility and stockouts."
+                },
+                {
+                  "num": 2,
+                  "text": "Agree on green-bean storage (paid roastery storage or self-storage), roasting fee, white-label/custom packaging, and baseline SLAs (max 20% roast loss, 3-day delivery)."
+                },
+                {
+                  "num": 3,
+                  "text": "Sign framework contract with the roastery. (Deposit & payment workflow: Not yet captured — to be gathered)."
+                }
+              ]
+            },
+            {
+              "label": "Branch B: Finished Goods Purchase",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Select ready-to-sell roasted products in roastery-branded packaging (higher price bundling all material, roasting, and branding/packaging costs); long-term volume contracts (e.g., 1 ton finished goods) are supported."
+                },
+                {
+                  "num": 2,
+                  "text": "Confirm SLAs (3-day delivery, quality standards) and sign framework contract. (Deposit & payment workflow: Not yet captured — to be gathered)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Actively prospect B2B clients, scope coffee requirements, and explain the 2 service models (Contract Roasting vs. Finished Goods)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Sales",
+              "text": "Lock upfront SLAs (max 20% weight loss, ideal < 15%; 3-day delivery; order error rate), storage/roasting/per-delivery shipping fees, and execute the framework contract."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "QC",
+              "text": "Source from farm contacts if requested origin is not in stock (or proactively buy fast-moving origins for future stock); sample-roast and run full SCA sensory cupping (≥ 85 points for specialty, plus roastery taste preference) to approve sourcing."
+            },
+            {
+              "step": "Step 2",
+              "actor": "QC",
+              "text": "Upon farm delivery (dried to < 12% moisture, sealed in airtight green-bean bags without one-way valves, rested ~6 months from Dec–Jan harvest to ~June): open bags to measure bean moisture (< 12% pass; ≥ 15% mold risk rejected) and pick 100g for green defects (G1, G2, AA grading)."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Admin",
+              "text": "Store green-bean bags on off-floor pallets inside cold storage (< 20°C, 50–65% humidity), create a fixed green-bean lot ID, and update Master Data."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Green-bean cold storage running 2 AC units 24/24 (< 20°C, 50–65% ambient humidity)."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "Central Master Data spreadsheet managing canonical IDs for clients, products, green beans, packaging, and assets."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "SCA sensory scoring standard (≥ 85 pts specialty) and green coffee grade classification (G1, G2, AA)."
+            }
+          ],
+          "failPoint": "Incoming green beans exceeding 12% moisture (≥ 15% mold risk) or high green defects; humid warehouse conditions lengthen roast time and shift first crack; client outreach, quotation, pre-contract sampling, and payment workflows are not yet documented.",
+          "mitigation": "QC opens incoming bags to verify < 12% moisture and 100g green defect rate upon farm delivery; airtight bags are stored on pallets in < 20°C cold storage (2 AC units 24/24, 50–65% humidity).",
+          "inventoryMapping": [
+            {
+              "actor": "Sales",
+              "action": "Execute B2B framework contract and lock SLA terms",
+              "items": [
+                "B2B framework contract"
+              ],
+              "catalogIds": [
+                "inv-01"
+              ]
+            },
+            {
+              "actor": "QC",
+              "action": "Cup farm samples and inspect incoming green-bean moisture and defects",
+              "items": [
+                "Green bean moisture meter",
+                "Sample cupping kit",
+                "Sample weighing scale"
+              ],
+              "catalogIds": [
+                "inv-02",
+                "inv-03",
+                "inv-04"
+              ]
+            },
+            {
+              "actor": "Admin",
+              "action": "Register client, product, and green-bean lot records in Master Data",
+              "items": [
+                "Master Data spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-05"
+              ]
+            },
+            {
+              "actor": "Systems & External",
+              "action": "Maintain cold storage below 20°C and 50–65% humidity",
+              "items": [
+                "Green bean cold-storage AC unit",
+                "Warehouse ambient hygrometer",
+                "Green bean storage pallet",
+                "Airtight green bean storage bag"
+              ],
+              "catalogIds": [
+                "inv-06",
+                "inv-07",
+                "inv-08",
+                "inv-09"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Periodic Order Intake & Pipeline Logging",
+          "en": "Periodic Order Intake",
+          "goal": "Place recurring batch orders (weekly or monthly) for the exact product and weight, and confirm expected delivery within the 3-day SLA.",
+          "timeOffPeak": "Not measured (logged upon receipt)",
+          "timePeak": "Not measured (delay logged if triggered)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "No direct physical evidence during periodic order placement"
+          ],
+          "digitalEvidence": [
+            "Order confirmation & progress/delay updates from Sales (Exact client ordering channel: Not yet captured — to be gathered)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Branch A: Contract Roasting (Order by Green-Bean Weight)",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Submit periodic roast call-off (weekly or monthly) specifying green-bean weight to roast (e.g., 5 kg green beans from contracted lot)."
+                },
+                {
+                  "num": 2,
+                  "text": "Receive expected delivery confirmation within 3 days and proactive notice from Sales if delayed."
+                }
+              ]
+            },
+            {
+              "label": "Branch B: Finished Goods (Order by Roasted Weight)",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Submit periodic order specifying exact roasted finished weight required (e.g., 5 kg finished coffee)."
+                },
+                {
+                  "num": 2,
+                  "text": "Receive expected delivery confirmation within 3 days and proactive notice from Sales if delayed."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Receive periodic batch orders from B2B clients (Sales currently combines selling and account care)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Sales",
+              "text": "Confirm the 3-day delivery SLA and proactively contact clients to handle any delay logged by Production."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Verify buyer-specific SKUs in the Product by Buyer sheet (imported from Master Data to prevent manual naming errors across many-to-many client/product links)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Sales",
+              "text": "Log the order into the monthly Sales–Production Pipeline (order date, intake timestamp, 3-day target completion) as the official handoff to Production."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Sales–Production Pipeline spreadsheet serving as the official Sales–Production channel (replacing untracked personal Zalo chats)."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "Master Data spreadsheet providing locked reference lists via import formulas into Product by Buyer."
+            }
+          ],
+          "failPoint": "Prior reliance on personal Zalo chats risked lost orders and manual SKU/client typos; Sales currently wears multiple hats (selling, account care, and delivery tracking).",
+          "mitigation": "Standardized monthly Sales–Production Pipeline with 3-day target dates and delay flags, backed by Master Data import formulas in Product by Buyer.",
+          "inventoryMapping": [
+            {
+              "actor": "Sales",
+              "action": "Log periodic orders and verify buyer-specific product SKUs",
+              "items": [
+                "Sales–Production Pipeline spreadsheet",
+                "Product by Buyer sheet"
+              ],
+              "catalogIds": [
+                "inv-10",
+                "inv-11"
+              ]
+            },
+            {
+              "actor": "Systems & External",
+              "action": "Sync canonical client and product lists via import formulas",
+              "items": [
+                "Master Data spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-05"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Roast Planning & Green Bean Dispatch",
+          "en": "Roast Planning & Green Dispatch",
+          "goal": "Ensure the correct green coffee lot and sufficient weight enter the roast schedule in time to meet the 3-day delivery SLA.",
+          "timeOffPeak": "Not measured (within ≤ 3-day SLA)",
+          "timePeak": "Not measured (within ≤ 3-day SLA)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Below Line of Visibility — hidden from customer"
+          ],
+          "digitalEvidence": [
+            "Below Line of Visibility — customer only notified by Sales if a delay occurs"
+          ],
+          "customerFlows": [
+            {
+              "label": "Awaiting Production",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Await roast scheduling and green-bean dispatch within the committed 3-day delivery window."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Check daily order-acceptance status on the Sales–Production Pipeline to keep clients informed if issues arise."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Roaster",
+              "text": "Enter orders from the Pipeline into the Roast Plan to calculate required green-bean weight (Finished Goods: apply 20% loss factor, e.g., 5 kg roasted requires 6 kg green beans; Contract Roasting: dispatch exact green-bean kg ordered)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Roaster",
+              "text": "Consolidate production volume by coffee type and roast profile (multiple client orders can share one production plan) and weigh out green beans from the fixed green lot."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Roaster",
+              "text": "Issue a Warehouse Dispatch Slip and submit it to Admin / Back Office."
+            },
+            {
+              "step": "Step 4",
+              "actor": "Admin",
+              "text": "Collect all dispatch slips and deduct dispatched weight from the corresponding fixed green-bean lot in the Inventory ledger."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Roast Plan spreadsheet embedding the 20% material weight-loss factor (moisture + defects)."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "Inventory ledger spreadsheet tracking remaining stock per fixed green-bean lot ID."
+            }
+          ],
+          "failPoint": "Miscalculated green-bean dispatch weight or uncollected dispatch slips cause inventory drift and break lot traceability.",
+          "mitigation": "Dispatch weight is calculated directly in the Roast Plan using the 20% factor, and every withdrawal requires a dispatch slip handed to Admin for fixed-lot deduction.",
+          "inventoryMapping": [
+            {
+              "actor": "Sales",
+              "action": "Monitor order-acceptance progress in the Pipeline",
+              "items": [
+                "Sales–Production Pipeline spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Build Roast Plan, weigh green beans, and issue dispatch slip",
+              "items": [
+                "Roast Plan spreadsheet",
+                "Warehouse dispatch slip",
+                "Green bean dispatch scale"
+              ],
+              "catalogIds": [
+                "inv-12",
+                "inv-13",
+                "inv-14"
+              ]
+            },
+            {
+              "actor": "Admin",
+              "action": "Collect slips and deduct stock from fixed green-bean lots",
+              "items": [
+                "Inventory ledger spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-15"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Roasting & Production Lot Traceability",
+          "en": "Roasting & Lot Traceability",
+          "goal": "Produce coffee roasted to the agreed flavor profile with batch-to-batch consistency and weight loss within the 20% maximum cap.",
+          "timeOffPeak": "Not measured (within ≤ 3-day SLA)",
+          "timePeak": "Not measured (re-roast covered by ~30% buffer)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Below Line of Visibility — hidden from customer"
+          ],
+          "digitalEvidence": [
+            "Below Line of Visibility — visible only if Sales reports a production delay"
+          ],
+          "customerFlows": [
+            {
+              "label": "Awaiting Production",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Await completion of roasting according to the agreed profile."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Check actual roast completion dates and any Delay entries on the Sales–Production Pipeline to notify clients early."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Roaster",
+              "text": "Perform pre-roast green blending if required, then load the appropriate roaster (large multi-kg roaster or small 700g roaster; dual heat sources: hot air + halogen lamp)."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Roaster",
+              "text": "Roast to profile (charge weight, charge temperature, turning point, first crack timing, development time); perform post-roast blending if specified."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Roaster",
+              "text": "Record full parameters in the Roasting Log (date, machine, roaster, daily batch sequence, duration, actual weight loss) to generate a Batch ID; alert QC immediately if profile drift appears on the log."
+            },
+            {
+              "step": "Step 4",
+              "actor": "Roaster",
+              "text": "Group same-day batches sharing identical coffee & profile (or blend) into one Production Lot ID (semi-finished/finished lot), link it to its source green-bean lot in the Traceability sheet, and update the Pipeline."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Roasting Log spreadsheet tracking batch metrics and generating unique Batch IDs."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "Traceability spreadsheet linking Green Bean Lot → Roast Batches → Production Lot."
+            }
+          ],
+          "failPoint": "Equipment faults (e.g., halogen lamp outage or lamp replacement reducing core heat penetration) cause profile drift; humid stored green beans shift first crack timing.",
+          "mitigation": "Roaster monitors the Roasting Log to flag drift early to QC; the 3-day SLA includes ~30% buffer time to absorb troubleshooting or re-roasting without missing client deadlines.",
+          "inventoryMapping": [
+            {
+              "actor": "Sales",
+              "action": "Track actual roast completion and delay flags in the Pipeline",
+              "items": [
+                "Sales–Production Pipeline spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Operate roasters, maintain Roasting Log, and link lot traceability",
+              "items": [
+                "Large multi-kg coffee roaster",
+                "Small 700g coffee roaster",
+                "Roaster halogen heating lamp",
+                "Roasting Log spreadsheet",
+                "Lot-linking traceability spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-16",
+                "inv-17",
+                "inv-18",
+                "inv-19",
+                "inv-20"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Quality Control (QC) & HACCP Sample Retention",
+          "en": "Quality Control & HACCP Retention",
+          "goal": "Ensure every dispatched lot meets roast-degree consistency, stays free of severe roast defects, and preserves expected cup flavor.",
+          "timeOffPeak": "24 hr post-roast rest + QC checks",
+          "timePeak": "24 hr rest + defect cupping / re-roast (within ~30% buffer)",
+          "maxOff": 24,
+          "maxPeak": 24,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "physicalEvidence": [
+            "Below Line of Visibility — indirectly judged via bean color uniformity and brewed cup taste upon delivery"
+          ],
+          "digitalEvidence": [
+            "Below Line of Visibility — internal Approve / Reject status posted for Sales"
+          ],
+          "customerFlows": [
+            {
+              "label": "Awaiting QC Approval",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Await quality approval prior to dispatch (including the mandatory 24-hour post-roast resting period before Agtron color reading and cupping)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Check QC Approve / Reject status to confirm dispatch readiness or coordinate alternatives if a batch must be re-roasted."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "QC",
+              "text": "Pull a 100g – 150g sample from the roasted batch/lot for defect picking, color testing, and retention."
+            },
+            {
+              "step": "Step 2",
+              "actor": "QC",
+              "text": "[Immediately post-roast] Hand-pick a random 100g sample to measure roast defect percentage; if out of spec or pushing loss above 20%, instruct Roaster to re-roast or top up volume."
+            },
+            {
+              "step": "Step 3",
+              "actor": "QC",
+              "text": "[24 hours post-roast] Measure Agtron roast color on the RoastRite spectrophotometer for both whole beans (70g) and ground coffee (12g, leveled with scraper), comparing correlation against prior-batch baselines."
+            },
+            {
+              "step": "Step 4",
+              "actor": "QC",
+              "text": "Evaluate consistency: 2–3 point variance passes; if shifted by 5–10 points or ground reads lighter than whole bean (underdeveloped core), run defect-focused cupping/tasting (not full SCA scoring) and alert Roaster to inspect profile/equipment."
+            },
+            {
+              "step": "Step 5",
+              "actor": "QC",
+              "text": "Log readings in the QC Result sheet, issue Approve / Reject status for Sales, and retain finished samples under HACCP rules (12 months for mass-market commercial products; 1.5–2 months in practice for fast-turn B2B orders)."
+            },
+            {
+              "step": "Step 6",
+              "actor": "Roaster",
+              "text": "Review Roasting Log parameters/equipment and re-roast or top up volume when QC rejects a batch."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "QC Result spreadsheet tracking whole/ground Agtron baselines, profile-drift notes, and approval decisions."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "HACCP food-safety standard governing finished-product sample retention."
+            }
+          ],
+          "failPoint": "Mandatory 24-hour wait before color/cupping tests; horizontal QC Result spreadsheet is hard to read; team is currently accustomed to daily taste-checking on internal coffee (No Honey No Monkey downstairs) and faces stricter consistency demands when scaling external B2B accounts.",
+          "mitigation": "Immediate post-roast defect picking catches failures early; whole & ground Agtron readings act as quantitative early warnings before cupping; ~30% SLA buffer absorbs re-roasts; HACCP samples preserve evidence.",
+          "inventoryMapping": [
+            {
+              "actor": "QC",
+              "action": "Pick defects, read 24h whole/ground Agtron, cup anomalies, log QC Result, and retain HACCP samples",
+              "items": [
+                "RoastRite spectrophotometer",
+                "70g whole-bean measurement tray",
+                "12g ground-coffee measurement tray",
+                "Color-sample leveling scraper",
+                "QC sample grinder",
+                "QC Result spreadsheet",
+                "HACCP retention sample pouch",
+                "Sample weighing scale",
+                "Sample cupping kit"
+              ],
+              "catalogIds": [
+                "inv-21",
+                "inv-22",
+                "inv-23",
+                "inv-24",
+                "inv-25",
+                "inv-26",
+                "inv-27",
+                "inv-04",
+                "inv-03"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Audit batch parameters when QC flags Agtron drift",
+              "items": [
+                "Roasting Log spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Sales",
+              "action": "Update approval status and delivery schedule in the Pipeline",
+              "items": [
+                "Sales–Production Pipeline spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Order Allocation, Packaging & Delivery",
+          "en": "Allocation, Packaging & Delivery",
+          "goal": "Receive exact ordered quantities in the agreed packaging (white-label/custom bags for contract roasting or branded boxes for finished goods) within the 3-day SLA.",
+          "timeOffPeak": "Business hours (Internal driver — ≤ 3-day SLA)",
+          "timePeak": "After-hours (Grab/Be/XanhSM — ≤ 3-day SLA)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "physicalEvidence": [
+            "Coffee packaging (roastery-branded boxes for Finished Goods; white-label or custom bags for Contract Roasting)",
+            "Production Lot ID label printed/applied on packaging for traceability",
+            "Delivered coffee batch at client premises"
+          ],
+          "digitalEvidence": [
+            "Delivery update from Sales (Delivery receipt & payment/invoicing workflow: Not yet captured — to be gathered)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Branch A: Receive White-Label Contract Roast",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Receive coffee packed in white-label or custom bags carrying the Production Lot ID (delivered by internal motorcycle driver during business hours, or Grab/Be/XanhSM after hours)."
+                },
+                {
+                  "num": 2,
+                  "text": "Verify delivered weight against green-bean order weight (accepting up to 20% loss; contact roastery if exceeded). (Payment & sign-off flow: Not yet captured — to be gathered)."
+                }
+              ]
+            },
+            {
+              "label": "Branch B: Receive Finished Goods",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Receive roastery-branded boxes/packs carrying the Production Lot ID matching the exact ordered roasted weight."
+                },
+                {
+                  "num": 2,
+                  "text": "Inspect delivered goods. (Delivery sign-off & payment flow: Not yet captured — to be gathered)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Coordinate delivery timing with the client, update Packaging & Delivery columns in the Pipeline, and book Grab / Be / XanhSM motorcycle delivery for after-hours shipments."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Internal Driver",
+              "text": "Transport and hand over coffee orders across the network via internal motorcycle during business hours."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Roaster",
+              "text": "Match the QC-approved Production Lot against open orders to split volume across one or multiple clients (e.g., 50% Client A, 50% Client B) while retaining the shared Production Lot ID."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Roaster",
+              "text": "Rotate with QC to pack orders into the specified packaging (roastery-branded or white-label/custom) and label the Production Lot ID (no dedicated packaging staff currently operating)."
+            },
+            {
+              "step": "Step 3",
+              "actor": "QC",
+              "text": "Rotate with Roaster on packing duties and record outbound shipment details (dispatch date, recipient client) into the Traceability sheet."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Internal motorcycle driver arrangement (business hours, fixed base salary + per-order fee) serving the entire network."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "On-demand Grab / Be / XanhSM motorcycle delivery used for after-hours dispatch."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "Traceability spreadsheet recording dispatch dates and buyer allocation per Production Lot ID."
+            }
+          ],
+          "failPoint": "No dedicated packaging operator in practice (Roaster and QC rotate packing duties, diverting technical capacity); after-hours orders require ad-hoc Grab/Be/XanhSM booking; payment, invoicing, and delivery sign-off processes are not yet documented.",
+          "mitigation": "Split orders preserve one shared Production Lot ID with recipient/date logged in Traceability; business-hours deliveries run via internal driver with Grab/Be/XanhSM fallback after hours.",
+          "inventoryMapping": [
+            {
+              "actor": "Roaster",
+              "action": "Allocate volume, pack into required packaging, and apply Production Lot ID labels",
+              "items": [
+                "Roastery-branded finished packaging",
+                "White-label contract-roast bag",
+                "Production lot code label"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30"
+              ]
+            },
+            {
+              "actor": "QC",
+              "action": "Assist packing and log outbound client allocation in Traceability",
+              "items": [
+                "Lot-linking traceability spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-20"
+              ]
+            },
+            {
+              "actor": "Sales",
+              "action": "Update packing and delivery status in the Pipeline",
+              "items": [
+                "Sales–Production Pipeline spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "Internal Driver",
+              "action": "Deliver orders across the network during business hours",
+              "items": [
+                "Internal delivery motorcycle"
+              ],
+              "catalogIds": [
+                "inv-31"
+              ]
+            },
+            {
+              "actor": "Systems & External",
+              "action": "Fulfill after-hours motorcycle deliveries",
+              "items": [
+                "Grab / Be / XanhSM delivery app"
+              ],
+              "catalogIds": [
+                "inv-32"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Post-Delivery Support, Dial-In & Lot Recall",
+          "en": "Post-Delivery Support & Recall",
+          "goal": "Brew consistently to target flavor at the cafe; receive timely support if taste shifts or loss exceeds 20%; and rely on rapid lot recall if a batch defect emerges.",
+          "timeOffPeak": "1.5 – 2 months (typical B2B usage cycle)",
+          "timePeak": "Not measured (upon issue report / recall)",
+          "maxOff": null,
+          "maxPeak": null,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "physicalEvidence": [
+            "Brewed cup quality at the client cafe",
+            "Retained HACCP finished sample held at the roastery for verification"
+          ],
+          "digitalEvidence": [
+            "Flavor feedback & technical support exchanges with Sales and QC",
+            "Reverse lot-traceability lookup report (internal)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Branch A: Normal Usage / Proactive Internal Support",
+              "connectorBefore": null,
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Brew and serve the delivered coffee lot (typically consumed within 1.5–2 months for fast-turn B2B orders)."
+                },
+                {
+                  "num": 2,
+                  "text": "At internal cafes (The Workshop, The Weekend, and No Honey No Monkey downstairs): receive proactive tasting and brew-recipe dial-in support from QC whenever Roaster flags profile drift on the log."
+                }
+              ]
+            },
+            {
+              "label": "Branch B: Taste Anomaly or > 20% Weight Loss Reported",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Contact the roastery if brewed coffee tastes off or contract-roast weight loss exceeds 20%."
+                },
+                {
+                  "num": 2,
+                  "text": "Work with QC to adjust brew recipe (method, ratio, grind size), or await retention-sample verification and compensation/recall if a batch-level fault is confirmed."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Sales",
+              "text": "Receive B2B client feedback/complaints (off-flavor, > 20% loss, or compensation requests) and coordinate resolution with QC."
+            },
+            {
+              "step": "Step 2",
+              "actor": "QC",
+              "text": "Visit/support clients to dial in brew parameters (brew method, ratio, grind size) so cup quality remains acceptable—or proactively test and adjust ahead of complaints (currently practiced with internal cafes) when Roaster flags profile drift."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "QC",
+              "text": "Inspect the retained HACCP sample for that exact Production Lot ID and cross-check QC Result baselines to diagnose root cause."
+            },
+            {
+              "step": "Step 2",
+              "actor": "QC",
+              "text": "If a severe batch fault requires recall: enter the Finished Lot ID into the Traceability sheet to reverse-trace source green lot, farm supplier, roast date, and every recipient client to isolate and recall affected stock."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Roaster",
+              "text": "Incorporate QC tasting feedback to refine or lock updated roast profiles (e.g., after halogen lamp replacement) for subsequent batches."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Systems & External",
+              "text": "Traceability spreadsheet supporting reverse lookup from Finished Lot ID back to source green lot, roast date, and outbound buyer list for market recall."
+            },
+            {
+              "actor": "Systems & External",
+              "text": "HACCP sample retention standard (1.5–2 months in practice for B2B; 12 months for mass-market commercial products)."
+            }
+          ],
+          "failPoint": "Hands-on QC bar dial-in works smoothly for internal cafes (No Honey No Monkey downstairs, The Workshop, The Weekend) but does not scale easily to external B2B accounts without tighter upfront roast consistency; formal compensation/return policies are not yet documented.",
+          "mitigation": "HACCP sample retention combined with full reverse lot traceability protects both the roastery and customer safety when isolating and recalling faulty batches.",
+          "inventoryMapping": [
+            {
+              "actor": "QC",
+              "action": "Verify HACCP sample, inspect QC records, cup feedback, and run reverse recall lookup",
+              "items": [
+                "HACCP retention sample pouch",
+                "Lot-linking traceability spreadsheet",
+                "QC Result spreadsheet",
+                "Sample cupping kit"
+              ],
+              "catalogIds": [
+                "inv-27",
+                "inv-20",
+                "inv-26",
+                "inv-03"
+              ]
+            },
+            {
+              "actor": "Roaster",
+              "action": "Update roast profile records for future batches based on QC feedback",
+              "items": [
+                "Roasting Log spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Sales",
+              "action": "Track client feedback and resolution actions in the Pipeline",
+              "items": [
+                "Sales–Production Pipeline spreadsheet"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        {
+          "id": "inv-01",
+          "item": "B2B framework contract",
+          "cat": "Commercial & Legal",
+          "actor": "Sales",
+          "action": "Lock long-term coffee supply terms and baseline SLAs",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Per framework contract (e.g., 1 year)"
+        },
+        {
+          "id": "inv-02",
+          "item": "Green bean moisture meter",
+          "cat": "QC Equipment",
+          "actor": "QC",
+          "action": "Verify incoming green-bean moisture (< 12%)",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Every farm delivery intake"
+        },
+        {
+          "id": "inv-03",
+          "item": "Sample cupping kit",
+          "cat": "QC Equipment",
+          "actor": "QC",
+          "action": "SCA cupping for sourcing approval & anomaly tasting",
+          "stage": "S1 • S5 • S7",
+          "cycle": "Per farm sample or color-drift / complaint review"
+        },
+        {
+          "id": "inv-04",
+          "item": "Sample weighing scale",
+          "cat": "QC Equipment",
+          "actor": "QC",
+          "action": "Weigh 100g defect samples, 70g whole beans & 12g ground samples",
+          "stage": "S1 • S5",
+          "cycle": "Daily per intake lot and roast batch"
+        },
+        {
+          "id": "inv-05",
+          "item": "Master Data spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Admin",
+          "action": "Maintain canonical IDs for buyers, products, green beans, packaging, assets",
+          "stage": "S1 • S2",
+          "cycle": "Updated whenever new entities are added"
+        },
+        {
+          "id": "inv-06",
+          "item": "Green bean cold-storage AC unit",
+          "cat": "Warehouse Infrastructure",
+          "actor": "Systems & External",
+          "action": "Maintain cold-room temperature below 20°C (2 units 24/24)",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Continuous 24/24 operation"
+        },
+        {
+          "id": "inv-07",
+          "item": "Warehouse ambient hygrometer",
+          "cat": "Warehouse Infrastructure",
+          "actor": "Systems & External",
+          "action": "Monitor storage room humidity within 50–65%",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Continuous monitoring in green storage"
+        },
+        {
+          "id": "inv-08",
+          "item": "Green bean storage pallet",
+          "cat": "Warehouse Infrastructure",
+          "actor": "Systems & External",
+          "action": "Elevate green coffee bags off the floor to prevent dampness",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Fixed cold-storage asset"
+        },
+        {
+          "id": "inv-09",
+          "item": "Airtight green bean storage bag",
+          "cat": "Storage Consumables",
+          "actor": "Systems & External",
+          "action": "Fully sealed storage for green coffee beans (no one-way valve)",
+          "stage": "S1 • Sourcing, Green Bean Intake & Framework Contract",
+          "cycle": "Per incoming green-bean lot"
+        },
+        {
+          "id": "inv-10",
+          "item": "Sales–Production Pipeline spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Sales",
+          "action": "Official monthly communication channel between Sales & Production",
+          "stage": "S2 • S3 • S4 • S5 • S6 • S7",
+          "cycle": "Updated daily per active order"
+        },
+        {
+          "id": "inv-11",
+          "item": "Product by Buyer sheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Sales",
+          "action": "Manage buyer-specific product lists linked from Master Data",
+          "stage": "S2 • Periodic Order Intake & Pipeline Logging",
+          "cycle": "Updated when adding buyers or SKUs"
+        },
+        {
+          "id": "inv-12",
+          "item": "Roast Plan spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Roaster",
+          "action": "Convert orders into green-bean dispatch weight (20% loss factor)",
+          "stage": "S3 • Roast Planning & Green Bean Dispatch",
+          "cycle": "Per production cycle / daily"
+        },
+        {
+          "id": "inv-13",
+          "item": "Warehouse dispatch slip",
+          "cat": "Internal Documentation",
+          "actor": "Roaster",
+          "action": "Record withdrawn green-bean weight for Admin inventory deduction",
+          "stage": "S3 • Roast Planning & Green Bean Dispatch",
+          "cycle": "Every green-bean withdrawal"
+        },
+        {
+          "id": "inv-14",
+          "item": "Green bean dispatch scale",
+          "cat": "Production Equipment",
+          "actor": "Roaster",
+          "action": "Weigh exact green-bean batch volume per Roast Plan",
+          "stage": "S3 • Roast Planning & Green Bean Dispatch",
+          "cycle": "Every warehouse dispatch & roast charge"
+        },
+        {
+          "id": "inv-15",
+          "item": "Inventory ledger spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Admin",
+          "action": "Deduct dispatched quantities against fixed green-bean lot balances",
+          "stage": "S3 • Roast Planning & Green Bean Dispatch",
+          "cycle": "Updated per Warehouse Dispatch Slip"
+        },
+        {
+          "id": "inv-16",
+          "item": "Large multi-kg coffee roaster",
+          "cat": "Production Equipment",
+          "actor": "Roaster",
+          "action": "Roast larger production batches (dual hot-air + halogen heat)",
+          "stage": "S4 • Roasting & Production Lot Traceability",
+          "cycle": "Per production roast schedule"
+        },
+        {
+          "id": "inv-17",
+          "item": "Small 700g coffee roaster",
+          "cat": "Production Equipment",
+          "actor": "Roaster",
+          "action": "Roast small-volume orders or trial batches",
+          "stage": "S4 • Roasting & Production Lot Traceability",
+          "cycle": "Per small-order roast schedule"
+        },
+        {
+          "id": "inv-18",
+          "item": "Roaster halogen heating lamp",
+          "cat": "Equipment Component",
+          "actor": "Roaster",
+          "action": "Provide radiant heat paired with hot air for core bean penetration",
+          "stage": "S4 • Roasting & Production Lot Traceability",
+          "cycle": "Inspected/replaced upon heat drop or outage"
+        },
+        {
+          "id": "inv-19",
+          "item": "Roasting Log spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Roaster",
+          "action": "Log per-batch roast curves, actual weight loss, and Batch IDs",
+          "stage": "S4 • S5 • S7",
+          "cycle": "Recorded live for every roast batch"
+        },
+        {
+          "id": "inv-20",
+          "item": "Lot-linking traceability spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "Roaster",
+          "action": "Link Green Lot → Roast Batch → Production Lot → Dispatch for recall",
+          "stage": "S4 • S6 • S7",
+          "cycle": "Updated per production lot and outbound shipment"
+        },
+        {
+          "id": "inv-21",
+          "item": "RoastRite spectrophotometer",
+          "cat": "QC Equipment",
+          "actor": "QC",
+          "action": "Read whole-bean and ground Agtron roast color (rechargeable)",
+          "stage": "S5 • Quality Control (QC) & HACCP Sample Retention",
+          "cycle": "Measured 24 hours post-roast"
+        },
+        {
+          "id": "inv-22",
+          "item": "70g whole-bean measurement tray",
+          "cat": "QC Accessory",
+          "actor": "QC",
+          "action": "Hold 70g whole roasted beans for Agtron reading",
+          "stage": "S5 • Quality Control (QC) & HACCP Sample Retention",
+          "cycle": "Used with RoastRite 24h post-roast"
+        },
+        {
+          "id": "inv-23",
+          "item": "12g ground-coffee measurement tray",
+          "cat": "QC Accessory",
+          "actor": "QC",
+          "action": "Hold 12g ground coffee for internal Agtron reading",
+          "stage": "S5 • Quality Control (QC) & HACCP Sample Retention",
+          "cycle": "Used with RoastRite 24h post-roast"
+        },
+        {
+          "id": "inv-24",
+          "item": "Color-sample leveling scraper",
+          "cat": "QC Accessory",
+          "actor": "QC",
+          "action": "Level bean/ground tray surface for accurate spectrophotometer scans",
+          "stage": "S5 • Quality Control (QC) & HACCP Sample Retention",
+          "cycle": "Every Agtron measurement"
+        },
+        {
+          "id": "inv-25",
+          "item": "QC sample grinder",
+          "cat": "QC Equipment",
+          "actor": "QC",
+          "action": "Grind 12g sample from the 70g whole-bean reading for ground Agtron",
+          "stage": "S5 • Quality Control (QC) & HACCP Sample Retention",
+          "cycle": "Every ground Agtron test & cupping"
+        },
+        {
+          "id": "inv-26",
+          "item": "QC Result spreadsheet",
+          "cat": "Data & Spreadsheets",
+          "actor": "QC",
+          "action": "Record Agtron baseline comparison, drift notes, and Approve status",
+          "stage": "S5 • S7",
+          "cycle": "Updated after every QC inspection"
+        },
+        {
+          "id": "inv-27",
+          "item": "HACCP retention sample pouch",
+          "cat": "QC Consumables",
+          "actor": "QC",
+          "action": "Retain finished samples 1.5–2 months (B2B) or 12 months (commercial)",
+          "stage": "S5 • S7",
+          "cycle": "Every production lot"
+        },
+        {
+          "id": "inv-28",
+          "item": "Roastery-branded finished packaging",
+          "cat": "Packaging Consumables",
+          "actor": "Roaster",
+          "action": "Pack Finished Goods orders in roastery-branded boxes/bags",
+          "stage": "S6 • Order Allocation, Packaging & Delivery",
+          "cycle": "Per Finished Goods order"
+        },
+        {
+          "id": "inv-29",
+          "item": "White-label contract-roast bag",
+          "cat": "Packaging Consumables",
+          "actor": "Roaster",
+          "action": "Pack Contract Roasting orders in plain white or client-specified bags",
+          "stage": "S6 • Order Allocation, Packaging & Delivery",
+          "cycle": "Per Contract Roasting order"
+        },
+        {
+          "id": "inv-30",
+          "item": "Production lot code label",
+          "cat": "Packaging Consumables",
+          "actor": "Roaster",
+          "action": "Apply Production Lot ID onto outbound packs for traceability",
+          "stage": "S6 • Order Allocation, Packaging & Delivery",
+          "cycle": "Every outbound package"
+        },
+        {
+          "id": "inv-31",
+          "item": "Internal delivery motorcycle",
+          "cat": "Delivery Fleet",
+          "actor": "Internal Driver",
+          "action": "Deliver coffee orders across the network during business hours",
+          "stage": "S6 • Order Allocation, Packaging & Delivery",
+          "cycle": "Daily during business hours"
+        },
+        {
+          "id": "inv-32",
+          "item": "Grab / Be / XanhSM delivery app",
+          "cat": "External Delivery Service",
+          "actor": "Systems & External",
+          "action": "Book on-demand motorcycle delivery for after-hours shipments",
+          "stage": "S6 • Order Allocation, Packaging & Delivery",
+          "cycle": "As needed after business hours"
+        }
+      ],
+      "failPoints": [
+        {
+          "stage": "S1 • Sourcing & Storage",
+          "title": "Incoming green-bean or warehouse humidity exceeding threshold",
+          "impact": "Green beans at ≥ 15% moisture risk mold; humid storage lengthens roast time, shifts first crack, and alters flavor.",
+          "fix": "[As-Is Control] QC checks bean moisture (< 12%) and picks 100g green defects at intake; airtight bags sit on pallets in < 20°C cold storage (2 AC units 24/24, 50–65% humidity)."
+        },
+        {
+          "stage": "S2 • Order Intake",
+          "title": "Fragmented spreadsheets still evolving & multi-hat Sales role",
+          "impact": "Multiple standalone spreadsheets (Master Data, Pipeline, Roast Plan, Roasting Log, QC Result, Traceability) are still being refined; Sales combines prospecting, account care, and delivery follow-up.",
+          "fix": "[As-Is Control] Migrated off personal Zalo chats to the monthly Sales–Production Pipeline backed by Master Data import formulas."
+        },
+        {
+          "stage": "S4 • Roasting",
+          "title": "Halogen lamp fault or replacement causing roast profile drift",
+          "impact": "Reduced radiant heat penetration leaves bean cores lighter than exteriors (ground Agtron spikes above whole-bean reading) and shifts cup flavor.",
+          "fix": "[As-Is Control] Roaster flags drift early via Roasting Log to QC; ~30% buffer built into the 3-day SLA covers profile adjustment or re-roasting."
+        },
+        {
+          "stage": "S5 • QC & Retention",
+          "title": "Mandatory 24-hour QC wait & tighter consistency needed for external B2B",
+          "impact": "Agtron and cupping cannot run until 24h post-roast; horizontal QC Result sheet is hard to scan; daily hands-on taste checking works for internal coffee (No Honey No Monkey downstairs) but will not scale easily to external B2B accounts.",
+          "fix": "[As-Is Control] Immediate post-roast defect picking removes bad batches early; whole/ground Agtron (70g/12g) acts as a quantitative alert before cupping; HACCP samples preserve evidence."
+        },
+        {
+          "stage": "S6 • Packaging & Delivery",
+          "title": "No dedicated packer in practice & after-hours external delivery reliance",
+          "impact": "Roaster and QC rotate packaging duties, pulling focus from roasting/QC; after-hours deliveries require ad-hoc Grab/Be/XanhSM booking; payment and delivery sign-off workflows remain undocumented.",
+          "fix": "[As-Is Control] Split orders preserve one Production Lot ID with client/date logged in Traceability; internal driver covers business hours (fixed salary + per-order fee) with Grab/Be/XanhSM after hours. [Payment workflow to be gathered]."
+        }
+      ]
+    }
+  }
+}
