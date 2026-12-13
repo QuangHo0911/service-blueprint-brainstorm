@@ -11,6 +11,7 @@ license: MIT
 Turn an Experience Promise and customer journey into an operationally grounded, seam-free **Service Blueprint & CX Handbook** exported as a zero-dependency Light-Theme HTML artifact.
 
 Consult:
+- [references/service-blueprint-ontology.json](references/service-blueprint-ontology.json) — canonical OWL 2 DL / JSON-LD domain ontology of Service Blueprint classes, properties, named relationships, boundary lines, formal axioms, and competency questions. Read before authoring or auditing blueprint JSON.
 - [references/cx-blueprinting-and-seams.md](references/cx-blueprinting-and-seams.md) — outside-in seam hiding, wait engineering, and closed-loop To-Be redesign rules.
 - [references/design-rules-and-schema.md](references/design-rules-and-schema.md) — strict `Evidence` vs. `Inventory` separation, `customerFlows` branching rules, v1.1 core + optional v1.2 CX Handbook JSON schema, and color/parity contracts.
 

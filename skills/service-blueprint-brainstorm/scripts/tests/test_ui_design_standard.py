@@ -183,6 +183,44 @@ class UiDesignStandardTests(unittest.TestCase):
                             self.assertNotIn("GOV.UK", row.get("category", ""))
                             self.assertNotIn("GOV.UK", row.get("metric", ""))
 
+    def test_structural_blueprint_boundary_lines_present_and_ordered(self) -> None:
+        targets = (TEMPLATE_PATH, *DEMO_HTML_PATHS)
+        required_tokens = (
+            "--line-interaction",
+            "--line-visibility",
+            "--line-internal",
+        )
+        ordered_boundaries = (
+            'data-boundary="line-of-interaction"',
+            'data-boundary="line-of-visibility"',
+            'data-boundary="line-of-internal-interaction"',
+        )
+        required_labels = (
+            "Line of Interaction",
+            "Line of Visibility",
+            "Line of Internal Interaction",
+        )
+        for path in targets:
+            with self.subTest(file=path.name):
+                text = path.read_text(encoding="utf-8")
+                before_payload = text.split("/* === BLUEPRINT_PAYLOAD_START === */")[0]
+                after_payload = text.split("/* === BLUEPRINT_PAYLOAD_END === */")[1]
+                chrome = before_payload + after_payload
+
+                for token in required_tokens:
+                    self.assertIn(token, chrome, f"Missing CSS token '{token}' in {path.name}")
+                for label in required_labels:
+                    self.assertIn(label, chrome, f"Missing boundary label '{label}' in {path.name}")
+
+                positions = [chrome.find(marker) for marker in ordered_boundaries]
+                for marker, pos in zip(ordered_boundaries, positions):
+                    self.assertNotEqual(pos, -1, f"Missing boundary divider {marker} in {path.name}")
+                self.assertEqual(
+                    positions,
+                    sorted(positions),
+                    f"Boundary dividers out of ontology order in {path.name}",
+                )
+
 
 if __name__ == "__main__":
     unittest.main()

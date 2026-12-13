@@ -32,7 +32,7 @@ Follow this ordered pipeline and pass every gate in [references/cx-workflow-gate
 1. **Outside-In Before Inside-Out:** Never jump directly to internal staff lanes or inventory before locking the customer's To-Be **Experience Promise** and **Signature Peaks**.
 2. **Evidence vs. Inventory Boundary:** What the customer perceives belongs in Physical/Digital Evidence; operational tools and consumables belong in Inventory Catalog (`inventoryCatalog`). Never invent unrequested hardware or pricing—surface trade-offs instead.
 3. **Pre-Process Wait Protection:** Customers feel significantly higher anxiety waiting *before* service starts than during service, especially when unexplained. Every entry queue or loading step > 10s must include explicit acknowledgment, occupied wait value, or completion-time feedback because user attention drops after 10 seconds without feedback.
-4. **Handoff Format Between Stages:** Pass structured JSON matching the CX Handbook Schema (`experiencePromise`, `stages[].cxRole`, `stages[].emotion`, `stages[].waitDesign`, `stages[].recoveryPlaybook`, `cxScorecard`, `validationPlan`) so `render_blueprint.py` renders all 4 interactive handbook tabs cleanly.
+4. **Handoff Format Between Stages:** Pass structured JSON matching the canonical ontology in [../service-blueprint-brainstorm/references/service-blueprint-ontology.json](../service-blueprint-brainstorm/references/service-blueprint-ontology.json) and CX Handbook Schema (`experiencePromise`, `stages[].cxRole`, `stages[].emotion`, `stages[].waitDesign`, `stages[].recoveryPlaybook`, `cxScorecard`, `validationPlan`) so all 4 skills share one vocabulary and `render_blueprint.py` renders all 4 interactive handbook tabs cleanly.
 
 ## Completion Criteria
 

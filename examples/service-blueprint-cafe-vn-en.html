@@ -50,6 +50,11 @@
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
 
+      /* Structural Blueprint Boundary Lines */
+      --line-interaction: #b83f0a;
+      --line-visibility: #09090b;
+      --line-internal: #52525b;
+
       /* Physical vs Digital Evidence Indicator Dots */
       --dot-physical: #15803d;
       --dot-digital: #b83f0a;
@@ -885,6 +890,66 @@
     .bp-row-border-strong { border-bottom: 1px solid var(--border-strong); }
     .bp-row-header { background: var(--raised); }
     .bp-row-subtle { background: var(--subtle); }
+
+    /* Three Structural Service Blueprint Boundary Lines */
+    .bp-divider-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      background: var(--raised);
+      border-bottom: 1px solid var(--border);
+    }
+    .bp-divider-row.line-interaction {
+      border-top: 2px dashed var(--line-interaction);
+      color: var(--line-interaction);
+    }
+    .bp-divider-row.line-visibility {
+      border-top: 2px dashed var(--line-visibility);
+      color: var(--line-visibility);
+    }
+    .bp-divider-row.line-internal {
+      border-top: 2px dashed var(--line-internal);
+      color: var(--line-internal);
+    }
+    .bp-divider-sticky {
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--sp-1) var(--sp-2);
+      max-width: 100%;
+      padding: var(--sp-2) var(--sp-4);
+      background: var(--raised);
+      font-size: var(--fs-xs);
+      line-height: 1.35;
+    }
+    .bp-divider-title {
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    .bp-divider-sep {
+      color: var(--fg-tertiary);
+    }
+    .bp-divider-desc {
+      font-weight: 500;
+      color: var(--fg-secondary);
+    }
+    .dash-sample {
+      width: 20px;
+      height: 0;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dash-sample.line-interaction { border-top: 2px dashed var(--line-interaction); }
+    .dash-sample.line-visibility { border-top: 2px dashed var(--line-visibility); }
+    .dash-sample.line-internal { border-top: 2px dashed var(--line-internal); }
+    @media (max-width: 767px) {
+      .bp-divider-sticky {
+        padding: var(--sp-2) var(--sp-3);
+      }
+    }
 
     .lane-label {
       position: sticky;
@@ -1959,7 +2024,8 @@
       .card { border-radius: 0; border-color: var(--border-ink); }
       .blueprint-scroll { overflow: visible; }
       .bp-grid-wrap { width: 100%; min-width: 0; --bp-stage-w: 300px; }
-      .lane-label { position: static; }
+      .lane-label,
+      .bp-divider-sticky { position: static; }
     }
 
     .ml-2 { margin-left: var(--sp-2); }
@@ -2186,8 +2252,8 @@
             },
             {
               "label": "Actors / Inventory",
-              "valueOffPeak": "6 Vai trò • 161 Mục",
-              "valuePeak": "6 Vai trò • 161 Mục",
+              "valueOffPeak": "6 Vai trò • 163 Mục",
+              "valuePeak": "6 Vai trò • 163 Mục",
               "accent": "default"
             }
           ],
@@ -2229,7 +2295,7 @@
               "code": "S1",
               "name": "1. Tìm hiểu & Quyết định",
               "en": "Pre-visit / Discovery",
-              "goal": "Chọn được quán phù hợp nhu cầu (gần, đồ uống ngon, đúng mục đích làm việc/tụ tập, có chỗ đậu xe).",
+              "goal": "Chọn được quán phù hợp nhu cầu (gần, đồ uống ngon, đúng mục đích làm việc/tụ tập, có chỗ đậu xe thuận tiện).",
               "timeOffPeak": "2 – 5 phút",
               "timePeak": "2 – 5 phút",
               "maxOff": 5,
@@ -2237,35 +2303,36 @@
               "isStayPhase": false,
               "isBottleneck": false,
               "physicalEvidence": [
-                "Mặt tiền & Biển hiệu quán",
+                "Mặt tiền, cửa kính & Biển hiệu LED quán",
+                "Biển treo cửa \"OPEN / Đang mở cửa\" & khu bàn ghế/cây cảnh ngoài trời",
                 "Bảng Standee chữ A khung sắt khuyến mãi ngoài cửa",
-                "Biển báo chỗ đậu xe miễn phí / bãi ô tô đối tác",
-                "Word of mouth (Lời truyền miệng)",
-                "Ly mang đi có logo quán (từ bạn bè / người qua đường)"
+                "Biển báo chỗ đậu xe máy miễn phí / bãi ô tô đối tác 40m",
+                "Word of mouth (Lời truyền miệng trực tiếp từ bạn bè)",
+                "Ly mang đi có logo quán từ bạn bè / người qua đường (hiệu ứng lan tỏa từ S5)"
               ],
               "digitalEvidence": [
-                "Google Maps (giờ mở, đánh giá, ảnh)",
+                "Google Maps (ghim vị trí, giờ mở, ảnh bãi xe/không gian, đánh giá)",
                 "Fanpage Facebook / TikTok / Instagram / Threads",
-                "Menu giá online & Zalo OA",
-                "Link chia sẻ địa điểm từ bạn bè (Zalo/Messenger)"
+                "Menu giá online (đồng bộ 86-list) & Zalo OA",
+                "Link chia sẻ địa điểm từ bạn bè (Zalo / Messenger)"
               ],
               "customerFlows": [
                 {
-                  "label": "Scenario A: Tìm Online",
+                  "label": "Scenario A: Tìm kiếm Online (Khách mới chủ động tìm)",
                   "connectorBefore": null,
                   "color": "c1",
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Tìm quán trên Google Maps / TikTok / Facebook / Instagram / Threads, xem ảnh không gian & menu giá."
+                      "text": "Tìm quán trên Google Maps / TikTok / Facebook / Instagram / Threads; xem ảnh không gian, bãi xe & menu giá online."
                     },
                     {
                       "num": 2,
-                      "text": "Kiểm tra giờ mở cửa, review về Wi-Fi, ổ cắm và chỗ đậu xe."
+                      "text": "Kiểm tra giờ mở cửa (đặc biệt dịp lễ), review về Wi-Fi, ổ cắm, khu hút thuốc/pet/dairy-free; nhắn tin Zalo OA hoặc Inbox hỏi thêm nếu cần."
                     },
                     {
                       "num": 3,
-                      "text": "Chốt chọn quán & mở bản đồ di chuyển tới quán."
+                      "text": "Chốt chọn quán, mở chỉ đường và di chuyển tới cửa quán."
                     }
                   ]
                 },
@@ -2276,34 +2343,45 @@
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Đi ngang qua thấy mặt tiền bắt mắt hoặc bảng Standee món mới."
+                      "text": "Đi ngang qua thấy mặt tiền sạch sáng, biển hiệu LED/biển \"OPEN\", bảng Standee món mới và biển báo bãi xe máy miễn phí / bãi ô tô đối tác 40m."
                     },
                     {
                       "num": 2,
-                      "text": "Quan sát nhanh độ đông & chỗ đậu xe, quyết định ghé vào."
+                      "text": "Liếc nhanh độ đông bên trong qua cửa kính sạch và tình trạng chỗ đậu xe, quyết định ghé quán và rẽ tới cửa."
                     }
                   ]
                 },
                 {
-                  "label": "Scenario C: Truyền miệng (Được giới thiệu / bạn rủ)",
+                  "label": "Scenario C: Truyền miệng / Nhận diện ly logo & Bạn rủ",
                   "connectorBefore": "hoặc",
                   "color": "c2",
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Được bạn bè/đồng nghiệp giới thiệu trực tiếp hoặc gửi link quán (hoặc rủ đi cùng)."
+                      "text": "Thấy ly mang đi có logo quán từ bạn bè/đồng nghiệp, nghe giới thiệu trực tiếp hoặc nhận link địa điểm/lời rủ qua Zalo/Messenger."
                     },
                     {
                       "num": 2,
-                      "text": "Tìm quán trên Google Maps / TikTok / Facebook / Instagram / Threads, xem ảnh không gian & menu giá."
+                      "text": "Mở link kiểm nhanh vị trí, giờ mở cửa và menu giá (bỏ qua nếu được bạn dẫn thẳng tới)."
                     },
                     {
                       "num": 3,
-                      "text": "Kiểm tra giờ mở cửa, review về Wi-Fi, ổ cắm và chỗ đậu xe (bỏ qua nếu được bạn dắt thẳng tới)."
+                      "text": "Chốt điểm hẹn và di chuyển tới cửa quán (đi riêng theo bản đồ hoặc đi cùng bạn)."
+                    }
+                  ]
+                },
+                {
+                  "label": "Scenario D: Khách quen quay lại (Thói quen / Kênh Zalo OA)",
+                  "connectorBefore": "hoặc",
+                  "color": "c5",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Nảy sinh nhu cầu quen thuộc (mua cà phê sáng mang đi / ngồi làm việc) hoặc nhận tin nhắn món mới/ưu đãi từ Zalo OA."
                     },
                     {
-                      "num": 4,
-                      "text": "Chốt chọn quán & mở bản đồ di chuyển tới quán (hoặc di chuyển cùng bạn)."
+                      "num": 2,
+                      "text": "Kiểm nhanh giờ mở cửa dịp lễ hoặc món tạm hết trên menu số (nếu cần), quyết định ghé lại và di chuyển thẳng tới cửa quán."
                     }
                   ]
                 }
@@ -2312,112 +2390,150 @@
                 {
                   "step": "Step 1",
                   "actor": "Phục vụ",
-                  "text": "Kiểm tra & vệ sinh mặt tiền: quét sạch lá rác sân/vỉa hè và bậc thềm; lau sạch cửa kính mặt tiền (không dấu vân tay để khách đi ngang nhìn thấy không gian bên trong); lau bụi bảng Standee chữ A khung sắt & định kỳ lau đèn biển hiệu/mái hiên; kiểm tra cây cảnh & khu bàn ghế ngoài trời."
+                  "text": "Đầu ca sáng, quét và xịt rửa sạch sân/vỉa hè/bậc thềm, thu gom rác ngoài trời; tưới nước, tỉa lá khô cây cảnh và lau sạch, xếp gọn khu bàn ghế ngoài trời."
                 },
                 {
                   "step": "Step 2",
-                  "actor": "Thu ngân",
-                  "text": "Đặt bảng Standee chữ A khung sắt (đúng poster khuyến mãi/món theo mùa hiện hành) xoay theo hướng dòng xe lưu thông; lật/treo biển \"OPEN / Đang mở cửa\"; mở rèm/cửa đón sáng."
+                  "actor": "Phục vụ",
+                  "text": "Lau sạch cửa kính mặt tiền (không dấu vân tay để khách đi ngang nhìn rõ không gian bên trong), lau bụi bảng Standee chữ A khung sắt và định kỳ hàng tuần dùng thang/cây lau kéo dài vệ sinh đèn biển hiệu, mái hiên."
                 },
                 {
                   "step": "Step 3",
                   "actor": "Thu ngân",
-                  "text": "Bật đèn biển hiệu LED, đèn rọi mặt tiền/Standee (đặc biệt sáng sớm & chiều tối 17h30+), kiểm tra bóng đèn không bị cháy/nhấp nháy, bật nhạc nền mức vừa phải và hoàn tất checklist mở ca."
+                  "text": "Đối chiếu poster món theo mùa khớp ưu đãi đang đăng online, lắp cố định bằng khung kẹp mica (hoặc ghi chú nhanh bằng bút phấn) và đặt Standee xoay theo hướng dòng xe; lật biển \"OPEN\", mở rèm/cửa đón sáng, bật nhạc nền mức vừa phải và hoàn tất checklist mở ca."
                 },
                 {
                   "step": "Step 4",
+                  "actor": "Thu ngân",
+                  "text": "Kiểm tra tủ điện hẹn giờ Timer bật đèn biển hiệu LED và đèn rọi mặt tiền/Standee (đặc biệt sáng sớm & từ 17h30 chiều tối); kiểm tra không có bóng cháy/nhấp nháy và thay ngay bằng bóng LED dự phòng nếu phát hiện lỗi."
+                },
+                {
+                  "step": "Step 5",
                   "actor": "Bảo vệ",
-                  "text": "Đứng trực mặt tiền gọn gàng, đặt biển chỉ dẫn chỗ đậu xe máy miễn phí / bãi xe ô tô đối tác cách 40m rõ ràng để khách đi ngang (Scenario B) nhìn thoáng qua thấy ngay quán còn chỗ đậu xe và dễ ghé vào; chỉnh lại Standee ngay nếu bị xô lệch."
+                  "text": "Mặc đồng phục gọn gàng (kèm áo ghi-lê phản quang từ 17h30 buổi tối) đứng trực mặt tiền, đặt biển báo bãi giữ xe máy miễn phí / bãi ô tô đối tác cách 40m đúng tầm nhìn khách đi ngang (Scenario B); chỉnh lại Standee ngay nếu bị xô lệch và báo bộ đàm cho Thu ngân/Quản lý ca nếu đèn hiệu tắt hoặc mặt tiền gặp sự cố."
                 }
               ],
               "backstageSteps": [
                 {
                   "step": "Step 1",
                   "actor": "Quản lý ca",
-                  "text": "Cập nhật giờ mở cửa, các dịch vụ như Wi-Fi, có khu vực máy lạnh, có khu vực hút thuốc, có khu vực dành cho pet, có bãi đậu xe máy/xe ô tô, có đồ uống dairy-free lên Google Maps, TikTok, Facebook, Instagram, Threads và món tạm hết trên menu số."
+                  "text": "Đối chiếu Store Info Sheet, cập nhật đồng nhất giờ mở cửa (bao gồm lịch lễ/Tết hoặc đóng cửa đột xuất), tiện ích quán (Wi-Fi, máy lạnh, khu hút thuốc ngoài trời, khu pet, bãi xe máy/ô tô 40m, đồ uống dairy-free) và rà soát đồng bộ món tạm hết (86-list) từ POS lên Google Maps, TikTok, Facebook, Instagram, Threads và Zalo OA."
                 },
                 {
                   "step": "Step 2",
                   "actor": "Quản lý ca",
-                  "text": "Theo dõi và phản hồi các đánh giá, câu hỏi mới của khách trên Google Maps, TikTok, Facebook, Instagram, Threads."
+                  "text": "Đăng và cập nhật ảnh/video chuẩn (mặt tiền, không gian ngồi làm việc, ảnh bãi xe thực tế, món theo mùa) từ kho media chuẩn khớp với poster Standee tại quán; kiểm thử định kỳ ghim tọa độ (Map pin), đường dẫn menu số và đảm bảo SIM 4G dự phòng sẵn sàng khi đứt cáp quang."
+                },
+                {
+                  "step": "Step 3",
+                  "actor": "Quản lý ca",
+                  "text": "Theo dõi tập trung toàn bộ tin nhắn và đánh giá đa kênh (Google Maps, Meta, TikTok, Zalo OA) trên công cụ hội thoại bật thông báo; dùng bộ FAQ/SOP phản hồi tin nhắn hỏi đường/bãi xe/tiện ích trong <= 15 phút (giờ mở cửa) và phản hồi review trong <= 24 giờ (ưu tiên xử lý review 1–2 sao ngay trong ca)."
                 }
               ],
               "support": [
                 {
                   "actor": "Hệ thống",
-                  "text": "Google Business Profile, TikTok, Facebook, Instagram, Threads, Zalo OA định vị cửa hàng; đồng bộ POS ↔ Menu số & phân quyền bảo mật tài khoản."
+                  "text": "Hạ tầng định vị Google Business Profile, TikTok, Facebook, Instagram, Threads & Zalo OA; đồng bộ POS ↔ Menu số (86-list), CRM gửi ưu đãi/món mới qua Zalo OA cho khách quen và quản lý phân quyền bảo mật tài khoản."
                 }
               ],
-              "failPoint": "Thông tin giờ mở cửa hoặc tình trạng chỗ đậu xe sai lệch trên Google Maps khiến khách đến nơi phải quay về.",
-              "mitigation": "Cập nhật Google Maps real-time dịp lễ; đăng rõ ảnh bãi xe và chính sách gửi xe miễn phí trên bio/Maps.",
+              "failPoint": "3 nhóm rớt khách tại S1: (1) thông tin số sai/thiếu hoặc lệch kênh (giờ mở dịp lễ, ghim bản đồ, ảnh bãi xe, 86-list menu số); (2) mặt tiền/đèn hiệu/Standee/biển bãi xe mờ nhạt, bẩn hoặc quên lật OPEN khiến khách Walk-in chạy qua; (3) phản hồi tin nhắn inbox hoặc đánh giá 1–2 sao chậm khiến khách đang phân vân chọn quán khác.",
+              "mitigation": "Đồng bộ đa kênh (gồm Zalo OA & lịch lễ) theo Store Info Sheet, cập nhật ảnh bãi xe & POS ↔ Menu số; duy trì vệ sinh mặt tiền, kiểm đèn Timer/bóng dự phòng, lật biển OPEN & đặt biển bãi xe 40m rõ ràng; gom inbox đa kênh bật thông báo phản hồi <= 15 phút và xử lý review 1–2 sao theo SOP ngay trong ca.",
               "inventoryMapping": [
                 {
                   "actor": "Phục vụ",
-                  "action": "Kiểm tra & vệ sinh mặt tiền, sân & cây cảnh",
+                  "action": "Vệ sinh sân/vỉa hè, chăm sóc cây cảnh & lau xếp bàn ghế ngoài trời",
                   "items": [
                     "Chổi quét sân/vỉa hè",
                     "Đồ hốt rác",
                     "Túi rác ngoài trời",
-                    "Khăn microfiber lau bảng Standee",
-                    "Nước xịt kính",
-                    "Cây gạt kính mặt tiền",
-                    "Thang gấp chữ A / Cây lau kéo dài (lau biển hiệu)",
                     "Vòi xịt sân",
                     "Bình tưới cây cảnh",
-                    "Kéo tỉa cây cảnh"
+                    "Kéo tỉa cây cảnh",
+                    "Bàn ghế phân khu (làm việc / nhóm / ngoài trời)",
+                    "Bình xịt cồn lau bàn",
+                    "Khăn lau bàn chuyên dụng"
                   ],
                   "catalogIds": [
                     "inv-01",
                     "inv-02",
                     "inv-03",
+                    "inv-08",
+                    "inv-09",
+                    "inv-10",
+                    "inv-61",
+                    "inv-124",
+                    "inv-125"
+                  ]
+                },
+                {
+                  "actor": "Phục vụ",
+                  "action": "Lau cửa kính mặt tiền, bảng Standee & định kỳ vệ sinh biển hiệu/mái hiên",
+                  "items": [
+                    "Khăn microfiber lau bảng Standee",
+                    "Nước xịt kính",
+                    "Cây gạt kính mặt tiền",
+                    "Thang gấp chữ A",
+                    "Cây lau kính/biển hiệu kéo dài"
+                  ],
+                  "catalogIds": [
                     "inv-04",
                     "inv-05",
                     "inv-06",
                     "inv-07",
-                    "inv-08",
-                    "inv-09",
-                    "inv-10"
+                    "inv-163"
                   ]
                 },
                 {
                   "actor": "Thu ngân",
-                  "action": "Bày trí điểm chạm mặt tiền, bật đèn & kiểm tra mở ca",
+                  "action": "Bày trí điểm chạm mặt tiền, bật nhạc/đèn hiệu, thay bóng dự phòng & chốt checklist mở ca",
                   "items": [
                     "Bảng Standee chữ A khung sắt",
                     "Poster món theo mùa",
-                    "Phụ kiện thay poster (khung kẹp mica / băng keo / bút phấn)",
+                    "Khung kẹp mica giữ poster",
+                    "Bút phấn viết bảng Standee",
                     "Biển treo cửa \"OPEN / CLOSED\"",
                     "Đèn biển hiệu LED",
                     "Đèn rọi mặt tiền/Standee",
                     "Bóng đèn LED dự phòng",
                     "Tủ điện điều khiển đèn mặt tiền (hẹn giờ Timer)",
-                    "Checklist kiểm tra mở ca (giấy / app)"
+                    "Checklist kiểm tra mở ca (giấy / app)",
+                    "Hệ thống loa phát nhạc nền",
+                    "Bộ đàm liên lạc nội bộ"
                   ],
                   "catalogIds": [
                     "inv-11",
                     "inv-12",
                     "inv-13",
+                    "inv-164",
                     "inv-14",
                     "inv-15",
                     "inv-16",
                     "inv-17",
                     "inv-18",
-                    "inv-19"
+                    "inv-19",
+                    "inv-140",
+                    "inv-41"
                   ]
                 },
                 {
                   "actor": "Bảo vệ",
-                  "action": "Trực mặt tiền & hiển thị chỉ dẫn bãi xe",
+                  "action": "Trực mặt tiền gọn gàng, đặt biển báo bãi xe & báo sự cố qua bộ đàm",
                   "items": [
-                    "Biển báo bãi giữ xe máy miễn phí / bãi ô tô đối tác 40m"
+                    "Biển báo bãi giữ xe máy miễn phí / bãi ô tô đối tác 40m",
+                    "Áo đồng phục bảo vệ",
+                    "Áo ghi-lê phản quang bảo vệ (buổi tối)",
+                    "Bộ đàm liên lạc nội bộ"
                   ],
                   "catalogIds": [
-                    "inv-20"
+                    "inv-20",
+                    "inv-36",
+                    "inv-162",
+                    "inv-41"
                   ]
                 },
                 {
                   "actor": "Quản lý ca",
-                  "action": "Cập nhật thông tin đa kênh, menu số & phản hồi đánh giá/tin nhắn",
+                  "action": "Đồng bộ thông tin đa kênh (gồm Zalo OA), cập nhật ảnh/menu số & phản hồi tin nhắn/đánh giá",
                   "items": [
                     "Laptop / iPad / Điện thoại công việc (bật thông báo)",
                     "SIM 4G dự phòng",
@@ -2449,25 +2565,70 @@
                 },
                 {
                   "actor": "Hệ thống",
-                  "action": "Duy trì hạ tầng định vị, đồng bộ menu số & bảo mật phân quyền",
+                  "action": "Duy trì hạ tầng định vị, đồng bộ POS ↔ Menu số, Zalo OA CRM & phân quyền bảo mật",
                   "items": [
                     "Hệ thống đồng bộ POS ↔ Menu số (CMS)",
-                    "Công cụ quản lý phân quyền tài khoản (Business Manager / Password Manager)"
+                    "Công cụ quản lý phân quyền tài khoản (Business Manager / Password Manager)",
+                    "Hệ thống CRM gửi điểm/voucher qua Zalo OA"
                   ],
                   "catalogIds": [
                     "inv-31",
-                    "inv-32"
+                    "inv-32",
+                    "inv-148"
                   ]
                 }
               ],
               "cxRole": "hygiene",
               "emotion": 4,
               "peakEndTag": "Mức 4 • Minh bạch từ đầu",
-              "emotionNote": "Thông tin giờ mở cửa, bãi xe, ổ cắm làm việc và khu ngoài trời hút thuốc rõ ngay lần xem đầu, giúp khách an tâm chốt đi.",
+              "emotionNote": "Thông tin giờ mở cửa, bãi xe, ổ cắm làm việc, khu ngoài trời hút thuốc rõ ngay lần xem đầu; mặt tiền sáng sạch và inbox trả lời nhanh giúp khách an tâm chốt đi.",
               "waitDesign": {
-                "preProcessAck": "Trang Google Maps / Menu số tải trong <= 1s, thấy ngay giờ mở và tình trạng chỗ.",
-                "explanationCopy": "Ghi rõ ảnh bãi xe miễn phí, bãi ô tô đối tác 40m, góc laptop và khu vực hút thuốc ngoài trời."
-              }
+                "preProcessAck": "Trang Google Maps / Menu số tải trong <= 1s, thấy ngay giờ mở, món còn/hết và tình trạng tiện ích.",
+                "explanationCopy": "Hiển thị rõ ảnh bãi xe máy miễn phí, bãi ô tô đối tác 40m, góc laptop và khu vực hút thuốc ngoài trời trên mọi kênh.",
+                "completionFeedback": "Tin nhắn hỏi đường/bãi xe/chỗ ngồi trên Zalo OA & Inbox được phản hồi kèm link bản đồ chuẩn trong <= 15 phút (giờ mở cửa)."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Thông tin kênh số/menu sai lệch, mặt tiền/đèn hiệu/Standee/biển bãi xe gặp sự cố hoặc khách nhắn hỏi/đánh giá 1–2 sao chưa được phản hồi kịp.",
+                "owner": "Quản lý ca",
+                "sla": "<= 5 phút tại mặt tiền / <= 15 phút trên kênh số",
+                "action": "Phối hợp Thu ngân & Bảo vệ dựng chỉnh Standee/biển bãi xe, bật đèn hoặc thay bóng LED dự phòng trong <= 5 phút; đính chính ngay giờ mở/ghim bản đồ/86-list trên đa kênh (gồm Zalo OA) và nhắn/gọi phản hồi trực tiếp khách trong <= 15 phút.",
+                "compensation": "Gửi ngay link chỉ đường chính xác hoặc phiếu bãi đối tác miễn phí nếu khách bị dẫn nhầm; tặng mã ưu đãi thiện chí nếu lỗi thông tin từ quán gây bất tiện đi lại."
+              },
+              "failPointsList": [
+                {
+                  "title": "Thông tin số sai/thiếu hoặc lệch kênh (giờ lễ, ghim bản đồ, bãi xe, 86-list)",
+                  "failPoint": "Giờ mở cửa dịp lễ chưa cập nhật, sai ghim Google Maps, thiếu ảnh bãi xe máy/ô tô hoặc menu số chưa ẩn món hết khiến khách đến nơi phải quay về hoặc hủy dự định ghé quán.",
+                  "mitigation": "Cập nhật đồng nhất đa kênh (gồm Zalo OA) theo Store Info Sheet ở Backstage Step 1; đăng ảnh bãi xe chuẩn và kiểm thử ghim bản đồ/đồng bộ POS ↔ Menu số định kỳ ở Backstage Step 2.",
+                  "recovery": {
+                    "owner": "Quản lý ca",
+                    "sla": "<= 15 phút trên kênh số",
+                    "action": "Bật SIM 4G dự phòng nếu rớt mạng, đính chính tức thì giờ mở/ghim bản đồ/86-list trên Google Business Profile, Meta, TikTok & Zalo OA; nhắn xin lỗi và gửi định vị chuẩn/món thay thế cho khách vừa tương tác.",
+                    "compensation": "Tặng mã ưu đãi thiện chí cho lần ghé tiếp theo nếu lỗi thông tin từ quán khiến khách đi lại mất công."
+                  }
+                },
+                {
+                  "title": "Mặt tiền, đèn hiệu, Standee hoặc biển bãi xe mờ nhạt / sự cố",
+                  "failPoint": "Cửa kính/sân bẩn, quên lật biển \"OPEN\", đèn biển hiệu/đèn rọi buổi tối tắt hoặc cháy bóng, Standee đổ/sai poster hoặc thiếu biển chỉ dẫn bãi xe khiến khách Walk-in (Scenario B) tưởng quán đóng cửa hoặc không có chỗ đậu xe nên chạy qua.",
+                  "mitigation": "Phục vụ vệ sinh sân/kính/bàn ngoài trời (Step 1–2); Thu ngân đối chiếu poster, lật OPEN, kiểm tủ hẹn giờ Timer & trữ bóng LED dự phòng (Step 3–4); Bảo vệ mặc đồng phục/áo phản quang tối trực mặt tiền, giữ biển bãi xe rõ ràng & báo bộ đàm khi có sự cố (Step 5).",
+                  "recovery": {
+                    "owner": "Thu ngân",
+                    "sla": "<= 5 phút tại mặt tiền",
+                    "action": "Nhận tin bộ đàm từ Bảo vệ hoặc kiểm tra phát hiện lỗi: dựng chỉnh ngay Standee/biển bãi xe, lật đúng biển \"OPEN\", bật đèn thủ công hoặc thay bóng LED dự phòng từ kho; báo Quản lý ca gọi thợ nếu sự cố nguồn điện.",
+                    "compensation": "Bố trí Bảo vệ chủ động ra hiệu đón khách đi ngang bằng ánh đèn phụ/đồng phục phản quang để không mất luồng Walk-in."
+                  }
+                },
+                {
+                  "title": "Phản hồi tin nhắn inbox (Zalo OA / MXH) hoặc đánh giá 1–2 sao chậm / bỏ sót",
+                  "failPoint": "Tin nhắn hỏi bãi ô tô/ổ cắm/phòng lạnh/pet bị trôi giữa nhiều nền tảng hoặc đánh giá 1–2 sao cũ trên Google Maps không được phản hồi minh bạch khiến khách đang cân nhắc (Scenario A/C/D) mất niềm tin và chọn quán khác.",
+                  "mitigation": "Gom toàn bộ hội thoại Google Maps, Meta, TikTok & Zalo OA về phần mềm quản lý đa kênh bật thông báo đẩy (Backstage Step 3), dùng bộ FAQ/SOP giữ SLA inbox <= 15 phút và review <= 24 giờ.",
+                  "recovery": {
+                    "owner": "Quản lý ca",
+                    "sla": "<= 15 phút (inbox) / <= 2 giờ trong ca (review 1–2 sao)",
+                    "action": "Ưu tiên trả lời thẳng câu hỏi kèm link bản đồ/ảnh bãi xe qua Inbox/Zalo OA; với review 1–2 sao mới, phản hồi công khai cầu thị theo SOP, nêu rõ biện pháp khắc phục và chủ động liên hệ riêng nếu có thông tin khách.",
+                    "compensation": "Gửi lời cảm ơn góp ý và mời khách trải nghiệm lại với voucher thiện chí qua Zalo OA/Inbox khi sự cố xuất phát từ quán."
+                  }
+                }
+              ]
             },
             {
               "id": 2,
@@ -3963,12 +4124,12 @@
             },
             {
               "id": "inv-07",
-              "item": "Thang gấp chữ A / Cây lau kéo dài (lau biển hiệu)",
+              "item": "Thang gấp chữ A",
               "cat": "Bãi xe & Không gian",
               "actor": "Phục vụ",
-              "action": "Lau bụi đèn biển hiệu/mái hiên trên cao",
+              "action": "Hỗ trợ đứng trên cao an toàn khi lau biển hiệu/mái hiên",
               "stage": "S1 • Vệ sinh mặt tiền",
-              "cycle": "Vệ sinh biển hiệu hàng tuần; kiểm tra khóa an toàn"
+              "cycle": "Vệ sinh biển hiệu hàng tuần; kiểm tra khóa an toàn trước khi leo"
             },
             {
               "id": "inv-08",
@@ -4017,12 +4178,12 @@
             },
             {
               "id": "inv-13",
-              "item": "Phụ kiện thay poster (khung kẹp mica / băng keo / bút phấn)",
+              "item": "Khung kẹp mica giữ poster",
               "cat": "Bãi xe & Không gian",
               "actor": "Thu ngân",
-              "action": "Cố định/thay mới poster khuyến mãi lên bảng",
+              "action": "Cố định chắc chắn và bảo vệ poster khuyến mãi trên Standee",
               "stage": "S1 • Bày trí mặt tiền",
-              "cycle": "Kiểm tra bổ sung mỗi đợt thay chiến dịch"
+              "cycle": "Kiểm tra độ chặt/vệ sinh mỗi đợt đổi poster chiến dịch"
             },
             {
               "id": "inv-14",
@@ -4228,7 +4389,7 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Bảo vệ",
               "action": "Giúp khách nhận diện ngay nhân sự hỗ trợ trong 5 giây đầu",
-              "stage": "S2 • Gửi xe",
+              "stage": "S1, S2 • Mặt tiền & Gửi xe",
               "cycle": "Giặt sạch hàng ngày; cấp mới định kỳ 6 tháng"
             },
             {
@@ -4273,7 +4434,7 @@
               "cat": "IT / POS & Vận hành",
               "actor": "Quản lý ca",
               "action": "Kết nối nhanh Bảo vệ – Thu ngân – Quản lý ca khi quá tải bãi xe/lầu trên",
-              "stage": "S2, S7 • Điều phối nội bộ",
+              "stage": "S1, S2, S3, S7 • Điều phối nội bộ",
               "cycle": "Sạc đầy pin mỗi cuối ca; kiểm tra kênh đầu ca"
             },
             {
@@ -4453,7 +4614,7 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Phục vụ",
               "action": "Đáp ứng đa dạng nhu cầu ngồi làm việc laptop/họp nhóm/ngoài trời",
-              "stage": "S4, S6 • Chọn chỗ & Ngồi lại",
+              "stage": "S1, S4, S6 • Mặt tiền, Chọn chỗ & Ngồi lại",
               "cycle": "Kiểm tra độ chắc chắn/vệ sinh hàng ngày"
             },
             {
@@ -5020,7 +5181,7 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Phục vụ",
               "action": "Khử khuẩn mặt bàn dưới 2 phút ngay khi khách rời đi",
-              "stage": "S6, S7 • Dọn bàn",
+              "stage": "S1, S6, S7 • Mặt tiền & Dọn bàn",
               "cycle": "Chiết bổ sung đầu ca; nhập can lớn theo tháng"
             },
             {
@@ -5029,7 +5190,7 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Phục vụ",
               "action": "Lau khô sạch mặt bàn ghế (tách màu khỏi khăn vệ sinh WC)",
-              "stage": "S6, S7 • Dọn bàn",
+              "stage": "S1, S6, S7 • Mặt tiền & Dọn bàn",
               "cycle": "Thay khăn sạch mỗi 2–3 tiếng; giặt khử khuẩn cuối ngày"
             },
             {
@@ -5164,7 +5325,7 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Quản lý ca",
               "action": "Phát playlist âm lượng vừa phải phù hợp làm việc/trò chuyện",
-              "stage": "S6 • Không gian trải nghiệm",
+              "stage": "S1, S6 • Mở ca & Không gian trải nghiệm",
               "cycle": "Kiểm mức âm lượng theo khung giờ sáng/trưa/tối"
             },
             {
@@ -5236,7 +5397,7 @@
               "cat": "IT / POS & Vận hành",
               "actor": "Hệ thống",
               "action": "Tự động gửi tin cảm ơn/điểm tích lũy/mã ưu đãi quay lại",
-              "stage": "S7 • Sau trải nghiệm",
+              "stage": "S1, S7 • Quay lại & Sau trải nghiệm",
               "cycle": "Chạy tự động sau mỗi đơn tích điểm; kiểm log tuần"
             },
             {
@@ -5353,11 +5514,35 @@
               "cat": "Bãi xe & Không gian",
               "actor": "Bảo vệ",
               "action": "Tăng độ nhận diện từ xa khi đứng mép đường báo hiệu giao thông buổi tối",
-              "stage": "S7 • Hỗ trợ giao thông",
+              "stage": "S1, S7 • Mặt tiền tối & Hỗ trợ giao thông",
               "cycle": "Mặc bắt buộc từ 17h30; giặt sạch định kỳ hàng tuần"
+            },
+            {
+              "id": "inv-163",
+              "item": "Cây lau kính/biển hiệu kéo dài",
+              "cat": "Bãi xe & Không gian",
+              "actor": "Phục vụ",
+              "action": "Lau sạch bụi bẩn trên mặt kính cao, đèn biển hiệu/mái hiên",
+              "stage": "S1 • Vệ sinh mặt tiền",
+              "cycle": "Dùng hàng tuần; giặt sạch đầu lau & kiểm tra chốt kéo"
+            },
+            {
+              "id": "inv-164",
+              "item": "Bút phấn viết bảng Standee",
+              "cat": "Bãi xe & Không gian",
+              "actor": "Thu ngân",
+              "action": "Ghi nhanh thông báo món mới/ưu đãi giờ vàng lên bảng Standee khi cần",
+              "stage": "S1 • Bày trí mặt tiền",
+              "cycle": "Đậy kín nắp sau khi dùng; bổ sung khi hết mực"
             }
           ],
           "failPoints": [
+            {
+              "stage": "S1 • Tìm hiểu & Quyết định",
+              "title": "Thông tin số sai lệch, mặt tiền mờ nhạt & phản hồi tin nhắn/review chậm",
+              "impact": "Khách tìm online đến nơi phải quay về vì sai giờ/chỗ đậu xe, khách đi ngang chạy qua vì tưởng quán đóng cửa, hoặc khách đang phân vân chọn quán khác.",
+              "fix": "Đồng bộ đa kênh (gồm Zalo OA & lịch lễ) theo Store Info Sheet, cập nhật ảnh bãi xe & POS ↔ Menu số; duy trì vệ sinh mặt tiền, đèn Timer/bóng dự phòng, biển OPEN & biển bãi xe 40m; gom inbox đa kênh phản hồi <= 15 phút và xử lý review 1–2 sao ngay trong ca."
+            },
             {
               "stage": "S2 • Gửi xe",
               "title": "Quá tải bãi xe giờ cao điểm & trời mưa",
@@ -5529,8 +5714,8 @@
             },
             {
               "label": "Actors / Inventory",
-              "valueOffPeak": "6 Roles • 161 Items",
-              "valuePeak": "6 Roles • 161 Items",
+              "valueOffPeak": "6 Roles • 163 Items",
+              "valuePeak": "6 Roles • 163 Items",
               "accent": "default"
             }
           ],
@@ -5572,7 +5757,7 @@
               "code": "S1",
               "name": "1. Discovery & Decision",
               "en": "Pre-visit",
-              "goal": "Find a coffee shop that fits the need (nearby, good drinks, suitable for working or socializing, with motorbike parking).",
+              "goal": "Find a coffee shop that fits the need (nearby, good drinks, suitable for working or socializing, with convenient parking).",
               "timeOffPeak": "2 – 5 min",
               "timePeak": "2 – 5 min",
               "maxOff": 5,
@@ -5580,73 +5765,85 @@
               "isStayPhase": false,
               "isBottleneck": false,
               "physicalEvidence": [
-                "Storefront & Signage",
+                "Storefront, Glass Facade & LED Signage",
+                "\"OPEN / CLOSED\" Door Sign & Outdoor Patio Seating/Greenery",
                 "Heavy Steel-Frame A-Frame Promo Board",
-                "Free Motorbike / Partner Car Parking Sign",
-                "Word of mouth (Personal recommendation)",
-                "Branded take-away cups seen with friends / passersby"
+                "Free Motorbike / 40m Partner Car Parking Sign",
+                "Word of mouth (Direct personal recommendation)",
+                "Branded take-away cups seen with friends / passersby (organic spillover from S5)"
               ],
               "digitalEvidence": [
-                "Google Maps (hours, reviews, photos)",
+                "Google Maps (map pin, opening hours, parking/space photos, reviews)",
                 "Facebook / TikTok / Instagram / Threads Pages",
-                "Online Menu & Zalo OA",
+                "Online Menu (live 86-list sync) & Zalo OA",
                 "Shared location link from friends (Zalo / Messenger)"
               ],
               "customerFlows": [
                 {
-                  "label": "Scenario A: Online Search",
+                  "label": "Scenario A: Online Search (Active New-Guest Discovery)",
                   "connectorBefore": null,
                   "color": "c1",
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Search on Google Maps / TikTok / Facebook / Instagram / Threads; browse ambiance photos & menu prices."
+                      "text": "Search on Google Maps / TikTok / Facebook / Instagram / Threads; browse space photos, parking visuals & online menu prices."
                     },
                     {
                       "num": 2,
-                      "text": "Check opening hours, Wi-Fi/outlet reviews, and parking availability."
+                      "text": "Check opening hours (especially holidays) and reviews on Wi-Fi, outlets, smoking/pet/dairy-free options; message Zalo OA or social Inbox if quick clarification is needed."
                     },
                     {
                       "num": 3,
-                      "text": "Decide to visit and open turn-by-turn navigation."
+                      "text": "Confirm the choice, open turn-by-turn navigation, and head to the storefront."
                     }
                   ]
                 },
                 {
                   "label": "Scenario B: Walk-in (Passerby)",
-                  "connectorBefore": "OR",
+                  "connectorBefore": "or",
                   "color": "c4",
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Spot inviting storefront or seasonal A-frame promo board while passing by."
+                      "text": "Spot the clean bright storefront, LED signage/\"OPEN\" sign, seasonal A-frame promo board, and \"Free Motorbike / 40m Partner Car Lot\" sign while passing by."
                     },
                     {
                       "num": 2,
-                      "text": "Glance at crowd level & parking space, then decide to stop in."
+                      "text": "Glance through spotless glass at crowd level & parking availability, decide to stop in, and turn toward the entrance."
                     }
                   ]
                 },
                 {
-                  "label": "Scenario C: Word of Mouth (Recommended / Invited by Friends)",
-                  "connectorBefore": "OR",
+                  "label": "Scenario C: Word of Mouth / Branded Cup & Friend Invite",
+                  "connectorBefore": "or",
                   "color": "c2",
                   "steps": [
                     {
                       "num": 1,
-                      "text": "Get recommended in person or via a shared link by friends/colleagues (or invited along)."
+                      "text": "Notice a branded take-away cup with friends/colleagues, hear a direct recommendation, or receive a shared location link/invite via Zalo/Messenger."
                     },
                     {
                       "num": 2,
-                      "text": "Look up the shop on Google Maps / TikTok / Facebook / Instagram / Threads to browse space photos & menu prices."
+                      "text": "Open the link to verify location, opening hours, and menu prices (skipped if heading straight over with friends)."
                     },
                     {
                       "num": 3,
-                      "text": "Check opening hours and reviews on Wi-Fi, outlets, and parking (skipped if brought straight there by friends)."
+                      "text": "Lock in the meetup and travel to the shop entrance (via navigation or together with friends)."
+                    }
+                  ]
+                },
+                {
+                  "label": "Scenario D: Returning Regular (Habit / Zalo OA Broadcast)",
+                  "connectorBefore": "or",
+                  "color": "c5",
+                  "steps": [
+                    {
+                      "num": 1,
+                      "text": "Feel a familiar routine need (morning take-away coffee / work session) or receive a seasonal drink/voucher notice on Zalo OA."
                     },
                     {
-                      "num": 4,
-                      "text": "Confirm the choice & open navigation to head over (or travel together with friends)."
+                      "num": 2,
+                      "text": "Quick-check holiday hours or out-of-stock drinks on the digital menu (if needed), decide to revisit, and head straight to the shop."
                     }
                   ]
                 }
@@ -5655,112 +5852,150 @@
                 {
                   "step": "Step 1",
                   "actor": "Floor Staff",
-                  "text": "Inspect & clean storefront: sweep sidewalk/patio and entrance steps, wipe storefront glass spotless, dust the steel-frame A-frame standee & periodically clean signage lights/awning, tend entrance plants & tidy outdoor seating."
+                  "text": "At opening, sweep and hose down the sidewalk/patio and entrance steps, bag outdoor debris, water/prune entrance plants, and wipe down & align outdoor patio seating."
                 },
                 {
                   "step": "Step 2",
-                  "actor": "Cashier",
-                  "text": "Position the heavy steel-frame A-frame standee (with current seasonal promo poster) facing oncoming traffic; flip/hang the \"OPEN\" door sign; open blinds/doors to welcome daylight."
+                  "actor": "Floor Staff",
+                  "text": "Wipe storefront glass spotless (fingerprint-free so passersby see inside clearly), dust the steel-frame A-frame standee, and weekly use the folding ladder & telescopic pole to clean elevated signage lights and awning."
                 },
                 {
                   "step": "Step 3",
                   "actor": "Cashier",
-                  "text": "Switch on LED storefront signage and facade/standee spotlights (especially early morning & after 5:30 PM), check for burnt/flickering bulbs, start ambient music at a comfortable volume, and complete the opening checklist."
+                  "text": "Verify the seasonal poster matches live online promos, secure it with the acrylic clip frame (or chalk-mark quick callouts) facing oncoming traffic; flip the \"OPEN\" door sign, open blinds/doors for daylight, start background music at a comfortable volume, and complete the opening checklist."
                 },
                 {
                   "step": "Step 4",
+                  "actor": "Cashier",
+                  "text": "Verify the lighting timer panel switches on LED storefront signage and facade/standee spotlights (early morning & from 5:30 PM); inspect for burnt/flickering bulbs and immediately swap in spare LED bulbs if needed."
+                },
+                {
+                  "step": "Step 5",
                   "actor": "Security",
-                  "text": "Stand neatly at the curb with a clear \"Free Motorbike Parking / 40m Partner Car Lot\" sign so passersby (Scenario B) immediately see available parking and feel confident stopping in; straighten the standee if bumped."
+                  "text": "Stand neatly at the curb in uniform (plus reflective vest from 5:30 PM), position the \"Free Motorbike Parking / 40m Partner Car Lot\" sign in clear street sightlines for passersby (Scenario B); straighten the standee if bumped and radio Cashier/Shift Manager if signage lights fail or storefront issues occur."
                 }
               ],
               "backstageSteps": [
                 {
                   "step": "Step 1",
                   "actor": "Shift Manager",
-                  "text": "Update opening hours and amenities (Wi-Fi, air-conditioned area, smoking area, pet-friendly zone, motorbike/car parking, dairy-free drink options) on Google Maps, TikTok, Facebook, Instagram, Threads, plus out-of-stock items on the digital menu."
+                  "text": "Cross-check the Standard Store Info Sheet to keep opening hours (including holidays or unplanned closures), amenities (Wi-Fi, AC zone, outdoor smoking area, pet-friendly area, motorbike/40m car parking, dairy-free options), and POS 86-list out-of-stock items synced across Google Maps, TikTok, Facebook, Instagram, Threads, and Zalo OA."
                 },
                 {
                   "step": "Step 2",
                   "actor": "Shift Manager",
-                  "text": "Monitor and respond to new customer reviews and inquiries on Google Maps, TikTok, Facebook, Instagram, and Threads."
+                  "text": "Upload and refresh approved storefront, workspace, parking, and seasonal promo photos/videos from the brand media library (matching the curb standee); periodically audit the Google Maps pin, digital menu URL, and 4G failover SIM readiness."
+                },
+                {
+                  "step": "Step 3",
+                  "actor": "Shift Manager",
+                  "text": "Monitor all incoming DMs and reviews across Google Maps, Meta, TikTok, and Zalo OA via the unified inbox with push alerts enabled; use FAQ/SOP templates to answer parking/amenity DMs within <= 15 min (during opening hours) and reply to reviews within <= 24h (prioritizing 1–2 star reviews same shift)."
                 }
               ],
               "support": [
                 {
                   "actor": "System",
-                  "text": "Google Business Profile, TikTok, Facebook, Instagram, Threads, Zalo OA store locator; POS ↔ Digital Menu sync & role-based account access control."
+                  "text": "Google Business Profile, TikTok, Facebook, Instagram, Threads & Zalo OA store locator infrastructure; POS ↔ Digital Menu (86-list) sync, Zalo OA CRM promo/loyalty engine for returning guests, and role-based account access control."
                 }
               ],
-              "failPoint": "Outdated opening hours or unclear parking info on Google Maps causes customers to leave upon arrival.",
-              "mitigation": "Keep Google Maps updated in real time on holidays; post clear parking photos and free-parking policy.",
+              "failPoint": "3 discovery drop-off groups at S1: (1) outdated/inconsistent digital info (holiday hours, map pin, parking photos, 86-list sync); (2) dim, cluttered, or unlit storefront/standee/parking signage causing Walk-in passersby to skip past; (3) slow or missed DM/1–2 star review replies causing undecided guests to pick another shop.",
+              "mitigation": "Sync all channels (including Zalo OA & holiday hours) from the Store Info Sheet with real parking photos & POS ↔ Digital Menu sync; enforce storefront cleaning, Timer lighting/spare bulbs, OPEN & 40m parking signage; route all DMs to a unified inbox (<= 15 min SLA) and handle 1–2 star reviews same shift via SOP.",
               "inventoryMapping": [
                 {
                   "actor": "Floor Staff",
-                  "action": "Inspect & clean storefront, patio & entrance greenery",
+                  "action": "Clean patio/sidewalk, tend entrance greenery & wipe outdoor seating",
                   "items": [
                     "Outdoor broom (patio/sidewalk)",
                     "Dustpan",
                     "Outdoor trash bags",
-                    "Microfiber cloth for A-frame standee",
-                    "Glass cleaner spray",
-                    "Storefront glass squeegee",
-                    "Folding A-frame ladder / Telescopic pole (for signage)",
                     "Patio spray hose",
                     "Watering can",
-                    "Pruning shears"
+                    "Pruning shears",
+                    "Zoned seating furniture (work / group / patio)",
+                    "Table sanitizing alcohol spray",
+                    "Dedicated table-wiping cloths"
                   ],
                   "catalogIds": [
                     "inv-01",
                     "inv-02",
                     "inv-03",
+                    "inv-08",
+                    "inv-09",
+                    "inv-10",
+                    "inv-61",
+                    "inv-124",
+                    "inv-125"
+                  ]
+                },
+                {
+                  "actor": "Floor Staff",
+                  "action": "Wipe storefront glass, A-frame standee & clean signage/awning periodically",
+                  "items": [
+                    "Microfiber cloth for A-frame standee",
+                    "Glass cleaner spray",
+                    "Storefront glass squeegee",
+                    "Folding A-frame ladder",
+                    "Telescopic signage/glass cleaning pole"
+                  ],
+                  "catalogIds": [
                     "inv-04",
                     "inv-05",
                     "inv-06",
                     "inv-07",
-                    "inv-08",
-                    "inv-09",
-                    "inv-10"
+                    "inv-163"
                   ]
                 },
                 {
                   "actor": "Cashier",
-                  "action": "Stage storefront touchpoints, lighting & opening readiness",
+                  "action": "Stage storefront touchpoints, run music/signage lighting, swap spare bulbs & complete opening checklist",
                   "items": [
                     "Heavy steel-frame A-frame standee",
                     "Seasonal promo poster",
-                    "Poster mounting accessories (acrylic clips / tape / chalk markers)",
+                    "Acrylic poster-holder clip frame",
+                    "Chalk markers for A-frame board",
                     "\"OPEN / CLOSED\" door sign",
                     "LED storefront signage",
                     "Facade/standee spotlight",
                     "Spare LED bulbs",
                     "Storefront lighting timer switch panel",
-                    "Opening readiness checklist (paper / app)"
+                    "Opening readiness checklist (paper / app)",
+                    "Background music speaker system",
+                    "Internal walkie-talkie"
                   ],
                   "catalogIds": [
                     "inv-11",
                     "inv-12",
                     "inv-13",
+                    "inv-164",
                     "inv-14",
                     "inv-15",
                     "inv-16",
                     "inv-17",
                     "inv-18",
-                    "inv-19"
+                    "inv-19",
+                    "inv-140",
+                    "inv-41"
                   ]
                 },
                 {
                   "actor": "Security",
-                  "action": "Maintain curb presence & parking visibility",
+                  "action": "Maintain neat curb presence, display parking sign & radio storefront issues",
                   "items": [
-                    "\"Free Motorbike Parking / 40m Partner Car Lot\" curb sign"
+                    "\"Free Motorbike Parking / 40m Partner Car Lot\" curb sign",
+                    "Security uniform",
+                    "High-visibility reflective safety vest (evening)",
+                    "Internal walkie-talkie"
                   ],
                   "catalogIds": [
-                    "inv-20"
+                    "inv-20",
+                    "inv-36",
+                    "inv-162",
+                    "inv-41"
                   ]
                 },
                 {
                   "actor": "Shift Manager",
-                  "action": "Update multi-channel store info, digital menu & reply to reviews/DMs",
+                  "action": "Sync multi-channel store info (incl. Zalo OA), update photos/digital menu & reply to DMs/reviews",
                   "items": [
                     "Work laptop / iPad / store phone (push alerts enabled)",
                     "4G failover SIM card",
@@ -5792,25 +6027,70 @@
                 },
                 {
                   "actor": "System",
-                  "action": "Run digital discovery, menu sync & account security",
+                  "action": "Run store locator infrastructure, POS ↔ Digital Menu sync, Zalo OA CRM & account access security",
                   "items": [
                     "POS ↔ Digital Menu sync system (CMS)",
-                    "Role-based account access manager (Business Manager / Password Manager)"
+                    "Role-based account access manager (Business Manager / Password Manager)",
+                    "CRM automated points/voucher engine (Zalo OA)"
                   ],
                   "catalogIds": [
                     "inv-31",
-                    "inv-32"
+                    "inv-32",
+                    "inv-148"
                   ]
                 }
               ],
               "cxRole": "hygiene",
               "emotion": 4,
               "peakEndTag": "Level 4 • Instant Clarity",
-              "emotionNote": "Hours, motorbike parking, laptop power access, and outdoor smoking patio are crystal clear at first glance so guests decide with confidence.",
+              "emotionNote": "Hours, motorbike/car parking, laptop outlets, and outdoor smoking patio are crystal clear at first glance; a bright clean storefront and fast DM replies let guests decide with confidence.",
               "waitDesign": {
-                "preProcessAck": "Google Maps listing and digital menu load in <= 1s with clear live details.",
-                "explanationCopy": "Displays free motorbike parking, 40m partner car lot, laptop workspace, and outdoor smoking zone upfront."
-              }
+                "preProcessAck": "Google Maps listing and digital menu load in <= 1s with clear live hours, item availability, and amenities.",
+                "explanationCopy": "Displays free motorbike parking, 40m partner car lot, laptop workspace, and outdoor smoking zone upfront across channels.",
+                "completionFeedback": "Directions, parking, or seating DMs on Zalo OA & social Inbox receive an accurate map link & answer within <= 15 min (during opening hours)."
+              },
+              "recoveryPlaybook": {
+                "trigger": "Outdated digital listing/menu info, storefront/lighting/standee/parking-sign failure, or unaddressed customer DM/1–2 star review.",
+                "owner": "Shift Manager",
+                "sla": "<= 5 min curbside / <= 15 min online",
+                "action": "Coordinate Cashier & Security to reset standee/parking sign and turn on/swap spare LED bulbs within <= 5 min; immediately correct hours/map pin/86-list across all channels (incl. Zalo OA) and reply directly to affected guests within <= 15 min.",
+                "compensation": "Send exact navigation link or complimentary partner parking pass if misdirected; issue a goodwill voucher if inaccurate store info caused wasted travel."
+              },
+              "failPointsList": [
+                {
+                  "title": "Outdated or inconsistent online info (holiday hours, map pin, parking, 86-list)",
+                  "failPoint": "Unupdated holiday hours, misplaced Google Maps pin, missing motorbike/car parking photos, or stale online menu items cause guests to arrive to a closed shop or abandon their visit plan.",
+                  "mitigation": "Keep all channels (including Zalo OA) synced from the Store Info Sheet in Backstage Step 1; publish real parking photos and audit the map pin & POS ↔ Digital Menu sync regularly in Backstage Step 2.",
+                  "recovery": {
+                    "owner": "Shift Manager",
+                    "sla": "<= 15 min online",
+                    "action": "Switch to the 4G failover SIM if fiber drops, immediately correct hours/map pin/86-list on Google Business Profile, Meta, TikTok & Zalo OA, and message affected guests with the exact pin or available alternatives.",
+                    "compensation": "Send a goodwill voucher for the next visit if inaccurate store info caused wasted travel."
+                  }
+                },
+                {
+                  "title": "Dim, cluttered, or malfunctioning storefront, lighting, standee, or parking sign",
+                  "failPoint": "Smudged glass/dirty patio, forgotten \"OPEN\" door sign, dark/flickering evening signage bulbs, tipped or outdated promo standee, or missing parking sign leads Walk-in passersby (Scenario B) to think the shop is closed or lacks parking.",
+                  "mitigation": "Floor Staff cleans patio/glass/outdoor seating (Steps 1–2); Cashier aligns posters with online promos, flips OPEN, verifies Timer lighting & stocks spare LED bulbs (Steps 3–4); Security maintains uniformed/evening reflective curb presence, displays the parking sign & radios issues immediately (Step 5).",
+                  "recovery": {
+                    "owner": "Cashier",
+                    "sla": "<= 5 min curbside",
+                    "action": "Upon Security radio alert or inspection: reset the standee/parking sign, flip the \"OPEN\" sign, switch on lights manually or swap in spare LED bulbs from stock, and alert Shift Manager for electrical repair if power fails.",
+                    "compensation": "Have Security actively signal passersby with auxiliary lighting and reflective gear so Walk-in flow is uninterrupted."
+                  }
+                },
+                {
+                  "title": "Slow or missed DM replies (Zalo OA / Social) or 1–2 star reviews",
+                  "failPoint": "Parking/outlet/AC/pet inquiries slip through fragmented social inboxes or recent 1–2 star Google Maps reviews sit unanswered, pushing undecided guests (Scenarios A/C/D) to competitors.",
+                  "mitigation": "Route Google Maps, Meta, TikTok & Zalo OA threads into one unified inbox with push alerts enabled (Backstage Step 3), using FAQ/SOP templates to keep DM replies <= 15 min and reviews <= 24h.",
+                  "recovery": {
+                    "owner": "Shift Manager",
+                    "sla": "<= 15 min (DMs) / <= 2h same shift (1–2 star reviews)",
+                    "action": "Reply directly to inquiries with the exact map link and parking/amenity details; for new 1–2 star reviews, post a constructive public response per SOP detailing the fix and reach out privately when contact info is available.",
+                    "compensation": "Thank the guest for feedback and invite them back with a goodwill voucher via Zalo OA/Inbox when the issue originated with the shop."
+                  }
+                }
+              ]
             },
             {
               "id": 2,
@@ -7306,12 +7586,12 @@
             },
             {
               "id": "inv-07",
-              "item": "Folding A-frame ladder / Telescopic pole (for signage)",
+              "item": "Folding A-frame ladder",
               "cat": "Parking & Space",
               "actor": "Floor Staff",
-              "action": "Clean high LED signage/awning dust",
+              "action": "Provide safe elevated reach when cleaning signage/awning",
               "stage": "S1 • Storefront Cleaning",
-              "cycle": "Weekly signage cleaning; inspect safety latches"
+              "cycle": "Weekly signage cleaning; inspect safety locks before climbing"
             },
             {
               "id": "inv-08",
@@ -7360,12 +7640,12 @@
             },
             {
               "id": "inv-13",
-              "item": "Poster mounting accessories (acrylic clips / tape / chalk markers)",
+              "item": "Acrylic poster-holder clip frame",
               "cat": "Parking & Space",
               "actor": "Cashier",
-              "action": "Mount/swap promo posters onto display board",
+              "action": "Secure and protect seasonal promo posters on the A-frame standee",
               "stage": "S1 • Storefront Staging",
-              "cycle": "Restock before each seasonal swap"
+              "cycle": "Inspect fasteners/clean with every campaign poster swap"
             },
             {
               "id": "inv-14",
@@ -7571,7 +7851,7 @@
               "cat": "Parking & Space",
               "actor": "Security",
               "action": "Enable immediate 5-second curbside recognition",
-              "stage": "S2 • Arrival",
+              "stage": "S1, S2 • Curbside & Arrival",
               "cycle": "Wash daily; replace every 6 months"
             },
             {
@@ -7616,7 +7896,7 @@
               "cat": "IT / POS & Ops",
               "actor": "Shift Manager",
               "action": "Coordinate Security – Cashier – Upper Floors instantly",
-              "stage": "S2, S7 • Internal Coordination",
+              "stage": "S1, S2, S3, S7 • Internal Coordination",
               "cycle": "Charge nightly; test channel at open"
             },
             {
@@ -7796,7 +8076,7 @@
               "cat": "Parking & Space",
               "actor": "Floor Staff",
               "action": "Support solo laptop work/group chat/outdoor seating",
-              "stage": "S4, S6 • Seating & Stay",
+              "stage": "S1, S4, S6 • Patio, Seating & Stay",
               "cycle": "Inspect stability/cleanliness daily"
             },
             {
@@ -8363,7 +8643,7 @@
               "cat": "Parking & Space",
               "actor": "Floor Staff",
               "action": "Sanitize tabletops under 2 min after departure",
-              "stage": "S6, S7 • Table Turnover",
+              "stage": "S1, S6, S7 • Patio & Table Turnover",
               "cycle": "Refill spray bottle at open; monthly bulk order"
             },
             {
@@ -8372,7 +8652,7 @@
               "cat": "Parking & Space",
               "actor": "Floor Staff",
               "action": "Wipe tabletops clean (color-separated from WC cloths)",
-              "stage": "S6, S7 • Table Turnover",
+              "stage": "S1, S6, S7 • Patio & Table Turnover",
               "cycle": "Swap every 2–3 hrs; sanitize wash nightly"
             },
             {
@@ -8507,7 +8787,7 @@
               "cat": "Parking & Space",
               "actor": "Shift Manager",
               "action": "Play curated ambient playlists at comfortable volume",
-              "stage": "S6 • Ambient Comfort",
+              "stage": "S1, S6 • Opening & Ambient Comfort",
               "cycle": "Tune volume across morning/lunch/evening windows"
             },
             {
@@ -8579,7 +8859,7 @@
               "cat": "IT / POS & Ops",
               "actor": "System",
               "action": "Auto-send thank-you/loyalty points/return vouchers",
-              "stage": "S7 • Post-visit",
+              "stage": "S1, S7 • Re-engagement & Post-visit",
               "cycle": "Runs automatically post-order; weekly log check"
             },
             {
@@ -8696,11 +8976,35 @@
               "cat": "Parking & Space",
               "actor": "Security",
               "action": "Increase long-range visibility when signaling oncoming street traffic at night",
-              "stage": "S7 • Traffic Support",
+              "stage": "S1, S7 • Evening Curb & Traffic Support",
               "cycle": "Mandatory after 5:30 PM; wash weekly"
+            },
+            {
+              "id": "inv-163",
+              "item": "Telescopic signage/glass cleaning pole",
+              "cat": "Parking & Space",
+              "actor": "Floor Staff",
+              "action": "Dust and clean elevated storefront glass, signage lights & awning",
+              "stage": "S1 • Storefront Cleaning",
+              "cycle": "Weekly use; wash mop head & inspect extension lock"
+            },
+            {
+              "id": "inv-164",
+              "item": "Chalk markers for A-frame board",
+              "cat": "Parking & Space",
+              "actor": "Cashier",
+              "action": "Write quick seasonal callouts or happy-hour promos on the standee board",
+              "stage": "S1 • Storefront Staging",
+              "cycle": "Cap tightly after use; replenish when ink runs low"
             }
           ],
           "failPoints": [
+            {
+              "stage": "S1 • Discovery & Decision",
+              "title": "Outdated online info, dim storefront/parking cues & slow DM/review replies",
+              "impact": "Online searchers turn back due to wrong hours/parking info, passersby skip past assuming the shop is closed, and undecided guests choose a competitor.",
+              "fix": "Sync all channels (including Zalo OA & holiday hours) from the Store Info Sheet with real parking photos & POS ↔ Digital Menu sync; enforce storefront cleaning, Timer lighting/spare bulbs, OPEN & 40m parking signage; route all DMs to a unified inbox (<= 15 min SLA) and address 1–2 star reviews same shift."
+            },
             {
               "stage": "S2 • Parking",
               "title": "Peak-hour parking overflow & heavy rain",
@@ -8896,10 +9200,16 @@
         laneTouchpointsSub: "Evidence & SLA",
         laneJourneyTitle: "Customer Journey",
         laneJourneySub: "Key steps",
+        divInteractionTitle: "Line of Interaction",
+        divInteractionDesc: "Direct Customer & Frontstage",
         laneFrontTitle: "Frontstage",
         laneFrontSub: "Visible staff & UI",
+        divVisibilityTitle: "Line of Visibility",
+        divVisibilityDesc: "Backstage Hidden from Customer",
         laneBackTitle: "Backstage & Recovery",
         laneBackSub: "Hidden support",
+        divInternalTitle: "Line of Internal Interaction",
+        divInternalDesc: "Support Systems & Operational Inventory",
         laneSupportInvTitle: "Support & Inventory",
         laneSupportInvSub: "Systems & assets",
         morePrefix: "+",
@@ -9031,10 +9341,16 @@
         laneTouchpointsSub: "Bằng chứng & SLA",
         laneJourneyTitle: "Hành trình Khách",
         laneJourneySub: "Các bước chính",
+        divInteractionTitle: "Line of Interaction",
+        divInteractionDesc: "Tương tác trực tiếp Khách hàng & Frontstage",
         laneFrontTitle: "Frontstage",
         laneFrontSub: "Nhân sự & Giao diện",
+        divVisibilityTitle: "Line of Visibility",
+        divVisibilityDesc: "Hậu trường bên dưới tầm nhìn khách hàng",
         laneBackTitle: "Hậu trường & Recovery",
         laneBackSub: "Xử lý ẩn & SLA",
+        divInternalTitle: "Line of Internal Interaction",
+        divInternalDesc: "Hệ thống hỗ trợ & Vật tư vận hành",
         laneSupportInvTitle: "Hệ thống & Vật tư",
         laneSupportInvSub: "Hạ tầng & Inventory",
         morePrefix: "+",
@@ -9851,7 +10167,7 @@
       html += `</div>`;
 
       // Lane 3: Customer Journey
-      html += `<div class="bp-row bp-row-border bp-row-subtle">
+      html += `<div class="bp-row bp-row-subtle">
         <div class="lane-label bg-subtle">
           <span>${esc(t("laneJourneyTitle"))}</span>
           <span class="lane-sub">${esc(t("laneJourneySub"))}</span>
@@ -9886,8 +10202,18 @@
       });
       html += `</div>`;
 
+      // Boundary 1: Line of Interaction (Customer Journey <-> Frontstage)
+      html += `<div class="bp-divider-row line-interaction" data-boundary="line-of-interaction" role="separator" aria-label="${esc(t("divInteractionTitle"))} — ${esc(t("divInteractionDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divInteractionTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divInteractionDesc"))}</span>
+        </div>
+      </div>`;
+
       // Lane 4: Frontstage (Actor-Colored)
-      html += `<div class="bp-row bp-row-border">
+      html += `<div class="bp-row">
         <div class="lane-label">
           <span>${esc(t("laneFrontTitle"))}</span>
           <span class="lane-sub">${esc(t("laneFrontSub"))}</span>
@@ -9912,8 +10238,18 @@
       });
       html += `</div>`;
 
+      // Boundary 2: Line of Visibility (Frontstage <-> Backstage)
+      html += `<div class="bp-divider-row line-visibility" data-boundary="line-of-visibility" role="separator" aria-label="${esc(t("divVisibilityTitle"))} — ${esc(t("divVisibilityDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divVisibilityTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divVisibilityDesc"))}</span>
+        </div>
+      </div>`;
+
       // Lane 5: Backstage & Recovery
-      html += `<div class="bp-row bp-row-border bp-row-subtle">
+      html += `<div class="bp-row bp-row-subtle">
         <div class="lane-label bg-subtle">
           <span>${esc(t("laneBackTitle"))}</span>
           <span class="lane-sub">${esc(t("laneBackSub"))}</span>
@@ -9942,6 +10278,16 @@
         </div>`;
       });
       html += `</div>`;
+
+      // Boundary 3: Line of Internal Interaction (Backstage <-> Support & Inventory)
+      html += `<div class="bp-divider-row line-internal" data-boundary="line-of-internal-interaction" role="separator" aria-label="${esc(t("divInternalTitle"))} — ${esc(t("divInternalDesc"))}">
+        <div class="bp-divider-sticky">
+          ${svgIcon("chevron-down")}
+          <span class="bp-divider-title">${esc(t("divInternalTitle"))}</span>
+          <span class="bp-divider-sep" aria-hidden="true">·</span>
+          <span class="bp-divider-desc">${esc(t("divInternalDesc"))}</span>
+        </div>
+      </div>`;
 
       // Lane 6: Support & Inventory (Rollup)
       html += `<div class="bp-row">
@@ -10258,6 +10604,9 @@
           <section class="drawer-section">
             <h3 class="drawer-section-title">${esc(t("legendKeyTitle"))}</h3>
             <div class="stack-8">
+              <div class="inline-row"><span class="dash-sample line-interaction" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divInteractionTitle"))}:</strong> ${esc(t("divInteractionDesc"))}</span></div>
+              <div class="inline-row"><span class="dash-sample line-visibility" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divVisibilityTitle"))}:</strong> ${esc(t("divVisibilityDesc"))}</span></div>
+              <div class="inline-row"><span class="dash-sample line-internal" aria-hidden="true"></span><span class="drawer-prose"><strong>${esc(t("divInternalTitle"))}:</strong> ${esc(t("divInternalDesc"))}</span></div>
               <div class="inline-row"><span class="pill is-peak">${svgIcon("star")}<span>${esc(t("rolePeak"))}</span></span><span class="drawer-prose">${esc(t("legendPeakText"))}</span></div>
               <div class="inline-row"><span class="pill is-ink">${svgIcon("check")}<span>${esc(t("roleEnding"))}</span></span><span class="drawer-prose">${esc(t("legendEndingText"))}</span></div>
               <div class="inline-row"><span class="pill is-danger">${svgIcon("shield")}<span>${esc(t("recoverySlaPrefix"))}</span></span><span class="drawer-prose">${esc(t("legendSeverityText"))}</span></div>
