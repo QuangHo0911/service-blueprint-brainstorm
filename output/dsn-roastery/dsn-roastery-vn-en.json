@@ -3,10 +3,10 @@
   "locales": {
     "vi": {
       "lang": "vi",
-      "title": "Service Blueprint (As-Is) — Nhà Rang Not So Decent",
-      "subtitle": "Bản đồ vận hành hiện trạng (As-Is) nhà rang cà phê B2B tại Quận 2 gồm 2 mô hình: Rang gia công (White-label) & Bán thành phẩm. Dây chuyền hiện cũng đang phục vụ các quán cafe nội bộ (The Workshop, The Weekend, No Honey No Monkey ở tầng dưới).",
+      "title": "Service Blueprint (As-Is) — Nhà Rang DSN",
+      "subtitle": "Bản đồ vận hành hiện trạng (As-Is) nhà rang cà phê B2B tại TP. Hồ Chí Minh gồm 2 mô hình: Rang gia công (White-label) & Bán thành phẩm. Dây chuyền hiện cũng đang phục vụ hệ thống quán cafe nội bộ.",
       "businessModel": "Nhà rang cà phê B2B (Rang gia công White-label & Bán thành phẩm)",
-      "location": "Quận 2, TP. Hồ Chí Minh",
+      "location": "TP. Hồ Chí Minh",
       "offPeakLabel": "Đơn chuẩn (Sẵn kho)",
       "peakLabel": "Đơn ngoại lệ / Phát sinh",
       "peakDescription": "Tìm nguồn mới, lỗi QC rang lại (trong buffer ~30% của SLA 3 ngày), hoặc giao sau giờ hành chính",
@@ -639,7 +639,7 @@
               "text": "Tiêu chuẩn an toàn vệ sinh thực phẩm HACCP quy định việc lưu mẫu thành phẩm đối chiếu."
             }
           ],
-          "failPoint": "Bắt buộc chờ 24 giờ sau rang mới đo màu/cupping được; file QC Result hiện trình bày ngang khó nhìn; hiện đội ngũ mới quen test vị trực tiếp hằng ngày trên cà nội bộ (No Honey No Monkey ngay tầng dưới), sẽ đối mặt áp lực consistency cao hơn khi mở rộng khách B2B ngoài.",
+          "failPoint": "Bắt buộc chờ 24 giờ sau rang mới đo màu/cupping được; file QC Result hiện trình bày ngang khó nhìn; hiện đội ngũ mới quen test vị trực tiếp hằng ngày trên cà nội bộ tại hệ thống quán của nhà rang, sẽ đối mặt áp lực consistency cao hơn khi mở rộng khách B2B ngoài.",
           "mitigation": "Nhặt defect ngay sau rang để loại sớm mẻ lỗi; dùng chỉ số Agtron hạt & bột làm tín hiệu cảnh báo định lượng trước khi cupping; tận dụng buffer ~30% trong SLA 3 ngày để rang bù; lưu mẫu HACCP đầy đủ.",
           "inventoryMapping": [
             {
@@ -876,7 +876,7 @@
                 },
                 {
                   "num": 2,
-                  "text": "Tại hệ thống quán nội bộ (The Workshop, The Weekend, No Honey No Monkey — đặc biệt quán ngay tầng dưới): nhận hỗ trợ test vị & chỉnh công thức pha chủ động từ QC nếu nhà rang đã phát hiện lệch profile trên Roasting Log."
+                  "text": "Tại hệ thống quán nội bộ: nhận hỗ trợ test vị & chỉnh công thức pha chủ động từ QC nếu nhà rang đã phát hiện lệch profile trên Roasting Log."
                 }
               ]
             },
@@ -935,7 +935,7 @@
               "text": "Quy chuẩn lưu mẫu HACCP (lưu 1,5–2 tháng thực tế với đơn B2B; 12 tháng với hàng thương mại bán đại chúng)."
             }
           ],
-          "failPoint": "Cách QC trực tiếp ra quán test và chỉnh công thức pha đang thuận tiện với quán nội bộ (No Honey No Monkey ở tầng dưới, The Workshop, The Weekend), nhưng khó duy trì nếu mở rộng sang nhiều khách B2B bên ngoài; chính sách đền bù/đổi trả cụ thể chưa được văn bản hóa rõ.",
+          "failPoint": "Cách QC trực tiếp ra quán test và chỉnh công thức pha đang thuận tiện với hệ thống quán nội bộ, nhưng khó duy trì nếu mở rộng sang nhiều khách B2B bên ngoài; chính sách đền bù/đổi trả cụ thể chưa được văn bản hóa rõ.",
           "mitigation": "Duy trì lưu mẫu HACCP theo mã lô và chuỗi truy xuất ngược đầy đủ để vừa bảo vệ nhà rang vừa khoanh vùng thu hồi nhanh bảo vệ sức khỏe khách hàng khi có sự cố.",
           "inventoryMapping": [
             {
@@ -1289,7 +1289,7 @@
         {
           "stage": "S5 • QC & Lưu mẫu",
           "title": "Độ trễ bắt buộc 24 giờ sau rang & áp lực consistency với khách ngoài",
-          "impact": "Phải chờ 24h mới đo màu Agtron/cupping được; file QC Result hiện khó nhìn; hiện mới quen test vị trực tiếp trên cà nội bộ (No Honey No Monkey ở tầng dưới), sẽ khó xử lý theo cách test quán khi bán rộng cho khách B2B ngoài.",
+          "impact": "Phải chờ 24h mới đo màu Agtron/cupping được; file QC Result hiện khó nhìn; hiện mới quen test vị trực tiếp trên cà nội bộ tại hệ thống quán của nhà rang, sẽ khó xử lý theo cách test quán khi bán rộng cho khách B2B ngoài.",
           "fix": "[Hiện trạng As-Is] Nhặt defect ngay sau rang để loại sớm mẻ lỗi; dùng Agtron hạt/bột (70g/12g) làm tín hiệu cảnh báo định lượng trước khi cupping; lưu mẫu HACCP để đối chiếu."
         },
         {
@@ -1302,10 +1302,10 @@
     },
     "en": {
       "lang": "en",
-      "title": "Service Blueprint (As-Is) — Not So Decent Roastery",
-      "subtitle": "Current-state (As-Is) B2B coffee roastery operations map in District 2 covering 2 models: White-Label Contract Roasting & Finished Goods. The line also supplies internal cafes (The Workshop, The Weekend, and No Honey No Monkey downstairs).",
+      "title": "Service Blueprint (As-Is) — DSN Roastery",
+      "subtitle": "Current-state (As-Is) B2B coffee roastery operations map in Ho Chi Minh City covering 2 models: White-Label Contract Roasting & Finished Goods. The line also supplies internal cafes.",
       "businessModel": "B2B Coffee Roastery (White-Label Contract Roasting & Finished Goods)",
-      "location": "District 2, Ho Chi Minh City",
+      "location": "Ho Chi Minh City",
       "offPeakLabel": "Standard Order (In-Stock)",
       "peakLabel": "Exception / Re-Roast / After-Hours",
       "peakDescription": "New farm sourcing, QC re-roast (within ~30% buffer of 3-day SLA), or after-hours delivery",
@@ -1938,7 +1938,7 @@
               "text": "HACCP food-safety standard governing finished-product sample retention."
             }
           ],
-          "failPoint": "Mandatory 24-hour wait before color/cupping tests; horizontal QC Result spreadsheet is hard to read; team is currently accustomed to daily taste-checking on internal coffee (No Honey No Monkey downstairs) and faces stricter consistency demands when scaling external B2B accounts.",
+          "failPoint": "Mandatory 24-hour wait before color/cupping tests; horizontal QC Result spreadsheet is hard to read; team is currently accustomed to daily taste-checking on internal coffee at affiliated cafes and faces stricter consistency demands when scaling external B2B accounts.",
           "mitigation": "Immediate post-roast defect picking catches failures early; whole & ground Agtron readings act as quantitative early warnings before cupping; ~30% SLA buffer absorbs re-roasts; HACCP samples preserve evidence.",
           "inventoryMapping": [
             {
@@ -2175,7 +2175,7 @@
                 },
                 {
                   "num": 2,
-                  "text": "At internal cafes (The Workshop, The Weekend, and No Honey No Monkey downstairs): receive proactive tasting and brew-recipe dial-in support from QC whenever Roaster flags profile drift on the log."
+                  "text": "At internal cafes: receive proactive tasting and brew-recipe dial-in support from QC whenever Roaster flags profile drift on the log."
                 }
               ]
             },
@@ -2234,7 +2234,7 @@
               "text": "HACCP sample retention standard (1.5–2 months in practice for B2B; 12 months for mass-market commercial products)."
             }
           ],
-          "failPoint": "Hands-on QC bar dial-in works smoothly for internal cafes (No Honey No Monkey downstairs, The Workshop, The Weekend) but does not scale easily to external B2B accounts without tighter upfront roast consistency; formal compensation/return policies are not yet documented.",
+          "failPoint": "Hands-on QC bar dial-in works smoothly for internal cafes but does not scale easily to external B2B accounts without tighter upfront roast consistency; formal compensation/return policies are not yet documented.",
           "mitigation": "HACCP sample retention combined with full reverse lot traceability protects both the roastery and customer safety when isolating and recalling faulty batches.",
           "inventoryMapping": [
             {
@@ -2588,7 +2588,7 @@
         {
           "stage": "S5 • QC & Retention",
           "title": "Mandatory 24-hour QC wait & tighter consistency needed for external B2B",
-          "impact": "Agtron and cupping cannot run until 24h post-roast; horizontal QC Result sheet is hard to scan; daily hands-on taste checking works for internal coffee (No Honey No Monkey downstairs) but will not scale easily to external B2B accounts.",
+          "impact": "Agtron and cupping cannot run until 24h post-roast; horizontal QC Result sheet is hard to scan; daily hands-on taste checking works for internal coffee at affiliated cafes but will not scale easily to external B2B accounts.",
           "fix": "[As-Is Control] Immediate post-roast defect picking removes bad batches early; whole/ground Agtron (70g/12g) acts as a quantitative alert before cupping; HACCP samples preserve evidence."
         },
         {
