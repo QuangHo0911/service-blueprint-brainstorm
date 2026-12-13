@@ -59,6 +59,217 @@ BUNDLED_ITEM_RX = re.compile(
 RAW_INV_ID_RX = re.compile(r"\binv-\d+\b", re.IGNORECASE)
 UI_CATALOG_ID_REF_RX = re.compile(r"\bcatalogIds\b")
 
+FORBIDDEN_PURPLE_HEX = ("#7c3aed", "#6d28d9", "#f5f3ff", "#ddd6fe", "#8b5cf6", "#a855f7")
+DECORATIVE_UNICODE = ("★", "✓", "▼", "↓", "←", "→")
+ALLOWED_FONT_SIZES_PX = frozenset({12, 16, 20, 24, 32, 40})
+ALLOWED_NONZERO_RADII = frozenset({"4px", "8px", "12px", "9999px"})
+
+
+def _parse_root_css_vars(css: str) -> dict[str, str]:
+    vars_map: dict[str, str] = {}
+    for block in re.findall(r":root(?:\s*,\s*:host)?\s*\{(.*?)\}", css, flags=re.DOTALL):
+        for name, val in re.findall(r"(--[a-zA-Z0-9-]+)\s*:\s*([^;{}]+)(?:;|$)", block):
+            vars_map[name.strip()] = val.strip()
+    return vars_map
+
+
+def _resolve_css_var(value: str, vars_map: dict[str, str], max_depth: int = 8) -> str:
+    cur = value.strip()
+    for _ in range(max_depth):
+        m = re.fullmatch(r"var\(\s*(--[a-zA-Z0-9-]+)\s*\)", cur)
+        if not m:
+            break
+        nxt = vars_map.get(m.group(1))
+        if nxt is None:
+            break
+        cur = nxt.strip()
+    return cur
+
+
+def _css_length_to_px(val: str) -> float | None:
+    v = val.strip().lower()
+    if v.endswith("px"):
+        try:
+            return float(v[:-2])
+        except ValueError:
+            return None
+    if v.endswith("rem"):
+        try:
+            return float(v[:-3]) * 16.0
+        except ValueError:
+            return None
+    return None
+
+
+def _flatten_ontology_tokens(section: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    flat: dict[str, dict[str, Any]] = {}
+    for key, val in section.items():
+        if isinstance(val, dict) and "cssVar" in val:
+            flat[key] = val
+        elif isinstance(val, dict):
+            for sub_key, sub_val in val.items():
+                if isinstance(sub_val, dict) and "cssVar" in sub_val:
+                    flat[sub_key] = sub_val
+    return flat
+
+
+def check_design_system_gates(
+    html_text: str,
+    ontology_path: Path | None = None,
+) -> list[str]:
+    """Enforce Design System Hard Gates (DS-01 -> DS-08) on every rendered blueprint HTML."""
+    errors: list[str] = []
+    style_m = re.search(r"<style>(.*?)</style>", html_text, re.DOTALL)
+    if not style_m:
+        return ["DS-01 Design System gate failed: missing inline <style> block"]
+
+    css = re.sub(r"/\*.*?\*/", "", style_m.group(1), flags=re.DOTALL)
+    root_vars = _parse_root_css_vars(css)
+    chrome = PAYLOAD_MARKER_RX.sub("", html_text)
+    chrome_lower = chrome.lower()
+
+    # DS-01: Light-Theme Only, Primary Blue (#2563eb), zero forbidden visual anti-patterns
+    if not re.search(r"color-scheme\s*:\s*light", css):
+        errors.append("DS-01 failed: missing 'color-scheme: light'")
+    if _resolve_css_var("var(--primary)", root_vars).lower() != "#2563eb":
+        errors.append("DS-01 failed: '--primary' must resolve to Primary Blue '#2563eb'")
+    for purple in FORBIDDEN_PURPLE_HEX:
+        if purple in chrome_lower:
+            errors.append(f"DS-01 failed: forbidden purple hex '{purple}' detected")
+    for banned in ("linear-gradient(", "radial-gradient(", "backdrop-filter", "box-shadow", "100vw"):
+        if banned in css:
+            errors.append(f"DS-01 failed: forbidden CSS rule '{banned}' detected")
+    if re.findall(r'(?:src|href)=["\']https?:', html_text):
+        errors.append("DS-01 failed: external HTTP(S) CDN/asset request detected")
+
+    # DS-02: Strict 3-tier tokens present & zero raw #hex outside :root
+    for req_var in (
+        "--primitive-blue-600",
+        "--primary",
+        "--btn-primary-bg",
+        "--type-body-size",
+        "--btn-default-fs",
+    ):
+        if req_var not in root_vars:
+            errors.append(f"DS-02 failed: missing 3-tier token '{req_var}' in :root")
+    non_root_css = re.sub(
+        r"@media print\s*\{.*?\}\s*\}",
+        "",
+        re.sub(r":root(?:\s*,\s*:host)?\s*\{.*?\}", "", css, flags=re.DOTALL),
+        flags=re.DOTALL,
+    )
+    raw_hexes = re.findall(r"#[0-9a-fA-F]{3,8}\b", non_root_css)
+    if raw_hexes:
+        errors.append(f"DS-02 failed: raw #hex literal(s) outside :root: {raw_hexes[:5]}")
+
+    # DS-03: Golden Ratio 1.618 + 4px-grid Typography Gate (12, 16, 20, 24, 32, 40px)
+    font_val = _resolve_css_var("var(--font-sans)", root_vars).lower()
+    if "be vietnam pro" not in font_val or "inter" in font_val or "roboto" in font_val:
+        errors.append(f"DS-03 failed: '--font-sans' must use 'Be Vietnam Pro' (got '{font_val}')")
+    for mono in ("monospace", "--font-mono", "ui-monospace", "sf mono", "menlo", "consolas"):
+        if mono in chrome_lower:
+            errors.append(f"DS-03 failed: forbidden monospace reference '{mono}' in UI chrome")
+    bad_sizes: set[str] = set()
+    for raw_fs in re.findall(r"font-size\s*:\s*([^;{}]+)", css):
+        resolved = _resolve_css_var(raw_fs, root_vars)
+        px = _css_length_to_px(resolved)
+        if px is None:
+            continue
+        if abs(px - round(px)) > 1e-6 or int(round(px)) not in ALLOWED_FONT_SIZES_PX:
+            bad_sizes.add(f"{raw_fs.strip()}->{resolved} ({px:g}px)")
+    if bad_sizes:
+        errors.append(
+            "DS-03 failed: font-size(s) outside 4px-grid Golden Ratio scale "
+            f"{sorted(ALLOWED_FONT_SIZES_PX)}: {sorted(bad_sizes)}"
+        )
+
+    # DS-04: Strict 4 non-zero border radii (4px, 8px, 12px, 9999px)
+    bad_radii: set[str] = set()
+    for raw_r in re.findall(r"border-radius\s*:\s*([^;{}]+)", css):
+        resolved = _resolve_css_var(raw_r, root_vars)
+        if resolved in ("0", "0px"):
+            continue
+        if resolved not in ALLOWED_NONZERO_RADII:
+            bad_radii.add(f"{raw_r.strip()}->{resolved}")
+    if bad_radii:
+        errors.append(
+            f"DS-04 failed: border-radius value(s) outside {sorted(ALLOWED_NONZERO_RADII)}: {sorted(bad_radii)}"
+        )
+
+    # DS-05: Accessible shadcn/ui controls & SVG icon discipline
+    if "<select" in chrome_lower:
+        errors.append("DS-05 failed: native <select> detected in UI chrome; use shadcn Select")
+    if re.search(r'\bonclick\s*=\s*["\']', html_text, re.IGNORECASE):
+        errors.append("DS-05 failed: inline HTML onclick attribute detected")
+    if 'height="auto"' in html_text:
+        errors.append("DS-05 failed: SVG height=\"auto\" detected (violates RULE-001)")
+    for glyph in DECORATIVE_UNICODE:
+        if glyph in chrome:
+            errors.append(f"DS-05 failed: decorative Unicode '{glyph}' detected in UI chrome")
+    if ":focus-visible" not in css:
+        errors.append("DS-05 failed: missing ':focus-visible' rule")
+    if "prefers-reduced-motion" not in css:
+        errors.append("DS-05 failed: missing 'prefers-reduced-motion' rule")
+    if not re.search(r"@media\s*\(\s*hover\s*:\s*hover\s*\)", css):
+        errors.append("DS-05 failed: missing '@media (hover: hover)' guard")
+    if "scroll-margin-top" not in css:
+        errors.append("DS-05 failed: missing 'scroll-margin-top' on drawer sections")
+
+    # DS-06: Balanced CSS delimiters (RULE-004)
+    for open_ch, close_ch in (("{", "}"), ("(", ")"), ("[", "]")):
+        if css.count(open_ch) != css.count(close_ch):
+            errors.append(
+                f"DS-06 failed: unbalanced CSS delimiter '{open_ch}' ({css.count(open_ch)}) "
+                f"vs '{close_ch}' ({css.count(close_ch)})"
+            )
+
+    # DS-07: Ontology-ordered structural boundary lines
+    for tok in ("--line-interaction", "--line-visibility", "--line-internal"):
+        if tok not in chrome:
+            errors.append(f"DS-07 failed: missing boundary CSS token '{tok}'")
+    for label in ("Line of Interaction", "Line of Visibility", "Line of Internal Interaction"):
+        if label not in chrome:
+            errors.append(f"DS-07 failed: missing boundary label '{label}'")
+    positions: list[int] = []
+    for boundary in ("line-of-interaction", "line-of-visibility", "line-of-internal-interaction"):
+        m = re.search(rf'["\']?data-boundary["\']?\s*[:=]\s*["\']{re.escape(boundary)}["\']', chrome)
+        if not m:
+            errors.append(f"DS-07 failed: missing boundary marker '{boundary}'")
+        else:
+            positions.append(m.start())
+    if len(positions) == 3 and positions != sorted(positions):
+        errors.append("DS-07 failed: boundary dividers out of ontology order")
+
+    # DS-08: IG-05 UI ID gate + design-system-ontology.json token sync
+    ig05_err = check_no_inventory_ids_in_ui(html_text)
+    if ig05_err:
+        errors.append(f"DS-08 failed: {ig05_err}")
+
+    onto_file = ontology_path or (
+        Path(__file__).resolve().parent.parent / "references" / "design-system-ontology.json"
+    )
+    if onto_file.is_file():
+        try:
+            onto = json.loads(onto_file.read_text(encoding="utf-8"))
+            all_onto_tokens = {
+                **_flatten_ontology_tokens(onto["tokens"]["primitive"]),
+                **_flatten_ontology_tokens(onto["tokens"]["semantic"]),
+                **_flatten_ontology_tokens(onto["tokens"]["component"]),
+            }
+            missing_vars = [
+                tok["cssVar"]
+                for tok in all_onto_tokens.values()
+                if tok["cssVar"] not in root_vars
+            ]
+            if missing_vars:
+                errors.append(
+                    f"DS-08 failed: ontology token(s) missing in compiled <style>: {missing_vars[:8]}"
+                )
+        except Exception as exc:
+            errors.append(f"DS-08 failed: unable to read design-system-ontology.json: {exc}")
+
+    return errors
+
 
 def check_atomic_inventory_item(text: str) -> str | None:
     """Return the offending separator if an inventory item bundles multiple items, else None."""
@@ -691,6 +902,13 @@ def main(argv: list[str] | None = None) -> int:
     ui_id_err = check_no_inventory_ids_in_ui(rendered)
     if ui_id_err:
         print(ui_id_err, file=sys.stderr)
+        return 1
+
+    ds_errors = check_design_system_gates(rendered)
+    if ds_errors:
+        print("Design System Hard Gate failed (DS-01..DS-08):", file=sys.stderr)
+        for derr in ds_errors:
+            print(f"  - {derr}", file=sys.stderr)
         return 1
 
     if args.verify:

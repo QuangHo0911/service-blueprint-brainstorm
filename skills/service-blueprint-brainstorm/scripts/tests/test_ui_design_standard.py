@@ -26,6 +26,27 @@ FORBIDDEN_PURPLE_HEX = ("#7c3aed", "#6d28d9", "#f5f3ff", "#ddd6fe", "#8b5cf6", "
 DECORATIVE_UNICODE = ("★", "✓", "▼", "↓", "←", "→")
 
 
+def _parse_root_vars(css: str) -> dict[str, str]:
+    vars_map: dict[str, str] = {}
+    for block in re.findall(r":root(?:\s*,\s*:host)?\s*\{(.*?)\}", css, flags=re.DOTALL):
+        for name, val in re.findall(r"(--[a-zA-Z0-9-]+)\s*:\s*([^;{}]+)(?:;|$)", block):
+            vars_map[name.strip()] = val.strip()
+    return vars_map
+
+
+def _resolve_var(value: str, vars_map: dict[str, str], max_depth: int = 8) -> str:
+    cur = value.strip()
+    for _ in range(max_depth):
+        m = re.fullmatch(r"var\(\s*(--[a-zA-Z0-9-]+)\s*\)", cur)
+        if not m:
+            break
+        nxt = vars_map.get(m.group(1))
+        if nxt is None:
+            break
+        cur = nxt.strip()
+    return cur
+
+
 class UiDesignStandardTests(unittest.TestCase):
     def _extract_style(self, html_text: str) -> str:
         m = re.search(r"<style>(.*?)</style>", html_text, re.DOTALL)
@@ -33,7 +54,7 @@ class UiDesignStandardTests(unittest.TestCase):
         return m.group(1)
 
     def _strip_root_block(self, css: str) -> str:
-        return re.sub(r":root\s*\{.*?\}", "", css, flags=re.DOTALL)
+        return re.sub(r":root(?:\s*,\s*:host)?\s*\{.*?\}", "", css, flags=re.DOTALL)
 
     def _strip_print_block(self, css: str) -> str:
         return re.sub(r"@media print\s*\{.*?\}\s*\}", "", css, flags=re.DOTALL)
@@ -49,8 +70,14 @@ class UiDesignStandardTests(unittest.TestCase):
                 text = path.read_text(encoding="utf-8")
                 css = self._strip_css_comments(self._extract_style(text))
                 lower = text.lower()
+                root_vars = _parse_root_vars(css)
 
-                # 1. Zero purple palette / zero AI-slop tells
+                # 1. Balanced CSS syntax (prevents parser drop of utilities/components)
+                self.assertEqual(css.count("{"), css.count("}"), f"Unbalanced braces in CSS of {path.name}")
+                self.assertEqual(css.count("("), css.count(")"), f"Unbalanced parentheses in CSS of {path.name}")
+                self.assertEqual(css.count("["), css.count("]"), f"Unbalanced brackets in CSS of {path.name}")
+
+                # 2. Zero purple palette / zero AI-slop tells
                 for hex_code in FORBIDDEN_PURPLE_HEX:
                     self.assertNotIn(hex_code, lower, f"Forbidden purple {hex_code} found in {path.name}")
 
@@ -59,13 +86,35 @@ class UiDesignStandardTests(unittest.TestCase):
                 self.assertNotIn("backdrop-filter", css, "Glassmorphism backdrop-filter is banned")
                 self.assertNotIn("box-shadow", css, "CSS box-shadow is banned; use hairlines")
 
-                # 2. Avoid overused fonts, monospace fonts, and CDN requests
-                font_m = re.search(r"--font-sans:\s*([^;]+);", css)
-                self.assertIsNotNone(font_m, "Missing --font-sans token")
-                font_val = font_m.group(1).lower()
+                # 2. Primary Blue (#2563eb) + 3-tier token presence
+                self.assertIn("--primitive-blue-600", root_vars, "Missing Tier 1 --primitive-blue-600")
+                self.assertIn("--primary", root_vars, "Missing Tier 2 --primary")
+                self.assertIn("--btn-primary-bg", root_vars, "Missing Tier 3 --btn-primary-bg")
+                self.assertEqual(
+                    _resolve_var("var(--primary)", root_vars).lower(),
+                    "#2563eb",
+                    "Primary color token must resolve to Blue #2563eb",
+                )
+
+                # 3. Single font family (Be Vietnam Pro), Golden Ratio 4px-grid font sizes, zero monospace, zero CDN
+                self.assertIn("--font-sans", root_vars, "Missing --font-sans token")
+                font_val = _resolve_var("var(--font-sans)", root_vars).lower()
                 self.assertIn("be vietnam pro", font_val)
                 self.assertNotIn("inter", font_val)
                 self.assertNotIn("roboto", font_val)
+
+                allowed_fs_px = {12, 16, 20, 24, 32, 40}
+                for raw_fs in re.findall(r"font-size\s*:\s*([^;{}]+)", css):
+                    resolved_fs = _resolve_var(raw_fs, root_vars).lower()
+                    if resolved_fs.endswith("px"):
+                        px_val = float(resolved_fs[:-2])
+                    elif resolved_fs.endswith("rem"):
+                        px_val = float(resolved_fs[:-3]) * 16.0
+                    else:
+                        continue
+                    self.assertEqual(px_val % 4, 0, f"Off-grid font-size {raw_fs}->{resolved_fs} in {path.name}")
+                    self.assertIn(int(px_val), allowed_fs_px, f"Font-size {resolved_fs} outside Golden Ratio scale")
+
                 chrome_parts = text.split("/* === BLUEPRINT_PAYLOAD_START === */")
                 if len(chrome_parts) == 2 and "/* === BLUEPRINT_PAYLOAD_END === */" in chrome_parts[1]:
                     chrome_text = chrome_parts[0] + chrome_parts[1].split("/* === BLUEPRINT_PAYLOAD_END === */")[1]
@@ -78,17 +127,17 @@ class UiDesignStandardTests(unittest.TestCase):
                         chrome_lower,
                         f"Forbidden monospace reference '{forbidden_mono}' found in {path.name}",
                     )
-                self.assertNotIn("<select", chrome_lower, f"Native <select> found in {path.name}; use .ds-select")
+                self.assertNotIn("<select", chrome_lower, f"Native <select> found in {path.name}; use shadcn Select")
                 self.assertNotIn("100vw", css, f"Forbidden 100vw found in {path.name}")
                 self.assertIn("scroll-margin-top", css)
-                self.assertIn("@media (hover: hover)", css)
+                self.assertIsNotNone(re.search(r"@media\s*\(\s*hover\s*:\s*hover\s*\)", css))
                 self.assertEqual(
                     re.findall(r'(?:src|href)=["\']https?:', text),
                     [],
                     "External HTTP(S) asset requests are forbidden",
                 )
 
-                # 3. Color tokens live only inside :root
+                # 4. Color tokens live only inside :root
                 non_root_css = self._strip_print_block(self._strip_root_block(css))
                 self.assertEqual(
                     re.findall(r"#[0-9a-fA-F]{3,8}\b", non_root_css),
@@ -96,14 +145,10 @@ class UiDesignStandardTests(unittest.TestCase):
                     "Raw #hex literals found outside :root",
                 )
 
-                # 4. Strict <= 4 distinct non-zero border-radius values
-                root_m = re.search(r":root\s*\{(.*?)\}", css, re.DOTALL)
-                self.assertIsNotNone(root_m)
-                radius_tokens = dict(re.findall(r"(--r-[a-z0-9-]+)\s*:\s*([^;]+);", root_m.group(1)))
+                # 5. Strict <= 4 distinct non-zero border-radius values (resolving 3-tier var chains)
                 used_radii: set[str] = set()
-                for val in re.findall(r"border-radius\s*:\s*([^;]+);", css):
-                    raw = val.strip()
-                    resolved = radius_tokens.get(raw, raw)
+                for val in re.findall(r"border-radius\s*:\s*([^;{}]+)", css):
+                    resolved = _resolve_var(val, root_vars)
                     if resolved not in ("0", "0px"):
                         used_radii.add(resolved)
                 self.assertLessEqual(
@@ -112,11 +157,14 @@ class UiDesignStandardTests(unittest.TestCase):
                     f"Too many non-zero border-radius values ({len(used_radii)}): {sorted(used_radii)}",
                 )
 
-                # 5. Required light-theme, focus ring, reduced-motion, and valid JS syntax
-                self.assertIn("color-scheme: light", css)
+                # 6. Required light-theme, focus ring, reduced-motion, no inline onclick, and valid JS syntax
+                self.assertIsNotNone(re.search(r"color-scheme\s*:\s*light", css))
                 self.assertIn(":focus-visible", css)
                 self.assertIn("prefers-reduced-motion", css)
-                self.assertNotIn("onclick=", text)
+                self.assertIsNone(
+                    re.search(r'\bonclick\s*=\s*["\']', text, re.IGNORECASE),
+                    f"Inline HTML onclick attribute found in {path.name}",
+                )
                 self.assertNotIn('height="auto"', text)
 
                 scripts = re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", text, re.DOTALL)
@@ -127,7 +175,6 @@ class UiDesignStandardTests(unittest.TestCase):
 
     def test_ui_chrome_uses_svg_icons_instead_of_decorative_unicode(self) -> None:
         text = TEMPLATE_PATH.read_text(encoding="utf-8")
-        # Exclude the JSON payload section; inspect static HTML + I18N + JS template strings
         before_payload = text.split("/* === BLUEPRINT_PAYLOAD_START === */")[0]
         after_payload = text.split("/* === BLUEPRINT_PAYLOAD_END === */")[1]
         chrome = before_payload + after_payload
@@ -135,7 +182,7 @@ class UiDesignStandardTests(unittest.TestCase):
             self.assertNotIn(
                 glyph,
                 chrome,
-                f"Decorative unicode '{glyph}' found in UI chrome; use svgIcon(...) instead",
+                f"Decorative unicode '{glyph}' found in UI chrome; use SvgIcon instead",
             )
 
     def test_ui_never_displays_inventory_ids(self) -> None:
@@ -191,9 +238,9 @@ class UiDesignStandardTests(unittest.TestCase):
             "--line-internal",
         )
         ordered_boundaries = (
-            'data-boundary="line-of-interaction"',
-            'data-boundary="line-of-visibility"',
-            'data-boundary="line-of-internal-interaction"',
+            "line-of-interaction",
+            "line-of-visibility",
+            "line-of-internal-interaction",
         )
         required_labels = (
             "Line of Interaction",
@@ -212,9 +259,11 @@ class UiDesignStandardTests(unittest.TestCase):
                 for label in required_labels:
                     self.assertIn(label, chrome, f"Missing boundary label '{label}' in {path.name}")
 
-                positions = [chrome.find(marker) for marker in ordered_boundaries]
-                for marker, pos in zip(ordered_boundaries, positions):
-                    self.assertNotEqual(pos, -1, f"Missing boundary divider {marker} in {path.name}")
+                positions: list[int] = []
+                for boundary in ordered_boundaries:
+                    m = re.search(rf'["\']?data-boundary["\']?\s*[:=]\s*["\']{re.escape(boundary)}["\']', chrome)
+                    self.assertIsNotNone(m, f"Missing boundary divider '{boundary}' in {path.name}")
+                    positions.append(m.start())
                 self.assertEqual(
                     positions,
                     sorted(positions),

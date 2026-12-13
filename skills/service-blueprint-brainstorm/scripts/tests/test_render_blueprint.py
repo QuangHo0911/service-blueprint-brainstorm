@@ -369,6 +369,31 @@ class RenderBlueprintTests(unittest.TestCase):
         self.assertTrue(any("cxScorecard" in e for e in errs))
         self.assertTrue(any("experiencePromise" in e for e in errs))
 
+    def test_design_system_hard_gates_ds01_to_ds08(self) -> None:
+        # Clean compiled template must pass all DS-01..DS-08 gates
+        self.assertEqual(rb.check_design_system_gates(self.template_html), [])
+
+        # DS-01: Reject purple hex / box-shadow
+        bad_shadow = self.template_html.replace("</style>", ".bad{box-shadow:0 1px 2px #000}</style>", 1)
+        errs_shadow = rb.check_design_system_gates(bad_shadow)
+        self.assertTrue(any("DS-01" in e for e in errs_shadow), errs_shadow)
+        self.assertTrue(any("DS-02" in e for e in errs_shadow), errs_shadow)
+
+        # DS-03: Reject off-grid font sizes (13px / 14px not divisible by 4)
+        bad_fs = self.template_html.replace("</style>", ".bad{font-size:13px}</style>", 1)
+        errs_fs = rb.check_design_system_gates(bad_fs)
+        self.assertTrue(any("DS-03" in e for e in errs_fs), errs_fs)
+
+        # DS-04: Reject non-standard border-radius (6px)
+        bad_rad = self.template_html.replace("</style>", ".bad{border-radius:6px}</style>", 1)
+        errs_rad = rb.check_design_system_gates(bad_rad)
+        self.assertTrue(any("DS-04" in e for e in errs_rad), errs_rad)
+
+        # DS-06: Reject unbalanced CSS parentheses
+        bad_paren = self.template_html.replace("</style>", ".bad{color:var(--primary}</style>", 1)
+        errs_paren = rb.check_design_system_gates(bad_paren)
+        self.assertTrue(any("DS-06" in e for e in errs_paren), errs_paren)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,476 @@
+@import "./tokens.css";
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--primitive-font-sans);
+  --font-mono: initial;
+
+  /* Strict 6-role Golden Ratio 4px-grid type scale (zero off-grid 14px/18px/etc.) */
+  --text-*: initial;
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-lh);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-lh);
+  --text-h3: var(--type-h3-size);
+  --text-h3--line-height: var(--type-h3-lh);
+  --text-h2: var(--type-h2-size);
+  --text-h2--line-height: var(--type-h2-lh);
+  --text-h1: var(--type-h1-size);
+  --text-h1--line-height: var(--type-h1-lh);
+  --text-display: var(--type-display-size);
+  --text-display--line-height: var(--type-display-lh);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-subtle: var(--subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-border: var(--accent-border);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-border: var(--success-border);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-border: var(--warning-border);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-destructive-border: var(--destructive-border);
+
+  --radius-*: initial;
+  --radius-sm: var(--radius-inner);
+  --radius-md: var(--radius-control);
+  --radius-lg: var(--radius-surface);
+  --radius-full: var(--radius-pill);
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-color: var(--border);
+  }
+
+  ::selection {
+    background: var(--accent-subtle);
+    color: var(--foreground);
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-lh);
+    font-weight: var(--type-body-fw);
+    caret-color: var(--primary);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button, input {
+    font-family: inherit;
+  }
+}
+
+.icon-svg {
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: var(--space-control-gap);
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: var(--space-control-gap) var(--space-stack);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-control);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+.skip-link:focus-visible {
+  left: var(--space-stack);
+}
+
+.num-cell {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Blueprint Layout & Matrix Organisms (Hairline Flat + 3 Boundary Lines)
+   ========================================================================== */
+.bp-wrap {
+  max-width: 1344px;
+  margin-inline: auto;
+  padding-inline: var(--space-container);
+}
+@media (max-width: 768px) {
+  .bp-wrap {
+    padding-inline: var(--space-stack);
+  }
+}
+
+.bp-matrix-card {
+  background: var(--matrix-frame-bg);
+  border: 1px solid var(--matrix-frame-border);
+  border-radius: var(--matrix-frame-radius);
+  padding: var(--space-control-gap);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bp-grid-wrap {
+  --bp-lane-w: 152px;
+  --bp-stage-w: 274px;
+  --bp-stage-count: 7;
+  min-width: calc(var(--bp-lane-w) + var(--bp-stage-w) * var(--bp-stage-count));
+}
+
+.bp-row {
+  display: grid;
+  grid-template-columns: var(--bp-lane-w) repeat(var(--bp-stage-count), minmax(var(--bp-stage-w), 1fr));
+}
+
+.bp-row-border {
+  border-bottom: 1px solid var(--border);
+}
+
+.bp-row-border-strong {
+  border-bottom: 1px solid var(--input);
+}
+
+.bp-row-subtle {
+  background: var(--subtle);
+}
+
+.bp-lane-label {
+  position: sticky;
+  left: 0;
+  z-index: 10;
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: var(--matrix-cell-pad) var(--space-stack);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: var(--space-tight);
+  font-size: var(--matrix-lane-fs);
+  line-height: var(--matrix-lane-lh);
+  font-weight: var(--fw-semibold);
+  color: var(--foreground);
+  letter-spacing: var(--type-caption-ls);
+}
+.bp-lane-label.is-subtle {
+  background: var(--subtle);
+}
+.bp-lane-label.is-header {
+  background: var(--muted);
+  justify-content: center;
+}
+
+/* Three Structural Service Blueprint Boundary Lines */
+.bp-divider-row {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 var(--space-stack);
+  background: var(--card);
+  border-top: 2px dashed var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.bp-divider-row.line-interaction {
+  border-top-color: var(--line-interaction);
+  background: var(--accent);
+  color: var(--accent-foreground);
+}
+.bp-divider-row.line-visibility {
+  border-top-color: var(--line-visibility);
+  background: var(--muted);
+  color: var(--foreground);
+}
+.bp-divider-row.line-internal {
+  border-top-color: var(--line-internal);
+  background: var(--subtle);
+  color: var(--secondary-foreground);
+}
+
+.bp-divider-sticky {
+  position: sticky;
+  left: var(--space-stack);
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-control-gap);
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  white-space: nowrap;
+}
+
+.bp-stage-head-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 0;
+  border-right: 1px solid var(--border);
+  padding: var(--matrix-cell-pad) var(--space-stack);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  cursor: pointer;
+  transition: background-color var(--transition-fast) var(--ease-default);
+}
+.bp-stage-head-btn:last-child,
+.bp-stage-cell:last-child {
+  border-right: 0;
+}
+.bp-stage-head-btn.is-selected,
+.bp-stage-cell.is-selected {
+  background: var(--matrix-selected-bg);
+}
+.bp-stage-head-btn.is-fail-ring {
+  border-top: 2px solid var(--destructive);
+}
+.bp-stage-head-btn.is-actor-dimmed,
+.bp-stage-cell.is-actor-dimmed {
+  opacity: 0.38;
+}
+.bp-stage-head-btn.is-fail-softened,
+.bp-stage-cell.is-fail-softened {
+  opacity: 0.45;
+}
+
+.bp-stage-cell {
+  border-right: 1px solid var(--border);
+  padding: var(--matrix-cell-pad) var(--space-stack);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-gap);
+  font-size: var(--matrix-cell-fs);
+  line-height: var(--matrix-cell-lh);
+  color: var(--foreground);
+}
+
+/* Row 1: Continuous SVG Spline Emotion Curve */
+.cx-curve-canvas {
+  grid-column: 2 / -1;
+  position: relative;
+  height: 80px;
+  background: var(--subtle);
+  border-bottom: 1px solid var(--border);
+}
+.cx-curve-selected-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--matrix-selected-bg);
+  pointer-events: none;
+}
+.cx-curve-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+.cx-curve-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.cx-curve-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--foreground);
+  background: var(--card);
+  color: var(--foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--type-caption-size);
+  line-height: var(--type-caption-lh);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform var(--transition-fast) var(--ease-default), border-color var(--transition-fast) var(--ease-default), background-color var(--transition-fast) var(--ease-default);
+}
+.cx-curve-node.is-peak {
+  border-color: var(--warning);
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.cx-curve-node.is-ending {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.cx-curve-node.is-selected {
+  border-color: var(--primary);
+  outline: 2px solid var(--accent-border);
+  outline-offset: 2px;
+}
+
+/* Editorial Steps & Dots */
+.actor-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  background: var(--dot-c1);
+}
+.dot-c1 { background: var(--dot-c1); }
+.dot-c2 { background: var(--dot-c2); }
+.dot-c3 { background: var(--dot-c3); }
+.dot-c4 { background: var(--dot-c4); }
+.dot-c5 { background: var(--dot-c5); }
+.dot-c6 { background: var(--dot-c6); }
+.dot-physical { background: var(--dot-physical); }
+.dot-digital { background: var(--dot-digital); }
+
+.editorial-step {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: var(--space-control-gap);
+  border-left: 2px solid var(--border);
+  transition: opacity var(--transition-fast) var(--ease-default), border-color var(--transition-fast) var(--ease-default);
+}
+.editorial-step.is-match {
+  border-left-color: var(--primary);
+  background: var(--accent);
+  border-radius: var(--radius-inner);
+  padding: var(--space-tight) var(--space-control-gap);
+}
+.editorial-step.is-dimmed {
+  opacity: 0.35;
+}
+
+.dash-sample {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+  border-top: 2px dashed var(--border);
+  flex-shrink: 0;
+}
+.dash-sample.line-interaction { border-top-color: var(--line-interaction); }
+.dash-sample.line-visibility { border-top-color: var(--line-visibility); }
+.dash-sample.line-internal { border-top-color: var(--line-internal); }
+
+.drawer-section {
+  scroll-margin-top: var(--space-stack);
+}
+
+/* Hover guards (pointer devices only) */
+@media (hover: hover) {
+  .bp-stage-head-btn:hover {
+    background: var(--accent);
+  }
+  .cx-curve-node:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  .hover-surface:hover {
+    background: var(--muted);
+  }
+  .hover-accent:hover {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+  .hover-primary:hover {
+    background: var(--btn-primary-hover-bg);
+  }
+}
+
+/* Responsive touch targets (<= 1024px) & Mobile Matrix/Table Reflow */
+@media (max-width: 1024px) {
+  .bp-grid-wrap {
+    --bp-lane-w: 104px;
+    --bp-stage-w: 235px;
+  }
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .bp-responsive-table thead {
+    display: none;
+  }
+  .bp-responsive-table tr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-tight);
+    padding: var(--space-cell) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .bp-responsive-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 4px 0;
+    border: 0;
+  }
+  .bp-responsive-table td::before {
+    content: attr(data-label);
+    font-size: var(--type-caption-size);
+    line-height: var(--type-caption-lh);
+    font-weight: var(--fw-semibold);
+    color: var(--muted-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .bp-matrix-card {
+    overflow: visible !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .bp-lane-label,
+  .bp-divider-sticky {
+    position: static !important;
+  }
+}

@@ -1,0 +1,1224 @@
+{
+  "@context": {
+    "dso": "https://design-os.org/ontologies/design-system#",
+    "sbo": "https://design-os.org/ontologies/service-blueprint#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "id": "@id",
+    "type": "@type",
+    "label": "rdfs:label",
+    "definition": "skos:definition"
+  },
+  "@id": "https://design-os.org/ontologies/design-system",
+  "@type": "owl:Ontology",
+  "ontologyMeta": {
+    "id": "design-system-ontology",
+    "iri": "https://design-os.org/ontologies/design-system",
+    "versionIRI": "https://design-os.org/ontologies/design-system/1.0.0",
+    "name": "Service Blueprint Design System Ontology (shadcn/ui + Tailwind CSS)",
+    "version": "1.1.0",
+    "updatedAt": "2026-12-13",
+    "owlProfile": "OWL 2 DL",
+    "themeMode": "light-only",
+    "primaryColor": "#2563eb",
+    "typographyScale": {
+      "baselinePx": 16,
+      "ratio": 1.618,
+      "stepExponent": 0.5,
+      "roundingGridPx": 4,
+      "minFontSizePx": 12,
+      "allowedSizesPx": [12, 16, 20, 24, 32, 40]
+    },
+    "baseSystem": "shadcn/ui + Tailwind CSS v4 (Zinc Neutral + Blue Primary, Hairline Flat)",
+    "companionOntology": "service-blueprint-ontology.json",
+    "purpose": "Machine-verifiable Design System Ontology enabling AI agents to reason about component selection, 3-tier token binding (Primitive -> Semantic -> Component), slot placement, pattern membership, behavioral rules, visual hierarchy, journey flows, runtime/permission/state gates, and architectural rulings."
+  },
+  "tokens": {
+    "primitive": {
+      "color": {
+        "primitive.white": { "cssVar": "--primitive-white", "value": "#ffffff", "role": "Pure white surface" },
+        "primitive.zinc.50": { "cssVar": "--primitive-zinc-50", "value": "#fafafa", "role": "Page canvas neutral" },
+        "primitive.zinc.75": { "cssVar": "--primitive-zinc-75", "value": "#f8f8f9", "role": "Subtle alternating lane tint" },
+        "primitive.zinc.100": { "cssVar": "--primitive-zinc-100", "value": "#f4f4f5", "role": "Muted/raised neutral tint" },
+        "primitive.zinc.200": { "cssVar": "--primitive-zinc-200", "value": "#e4e4e7", "role": "Default hairline border" },
+        "primitive.zinc.300": { "cssVar": "--primitive-zinc-300", "value": "#d4d4d8", "role": "Strong border / input border" },
+        "primitive.zinc.500": { "cssVar": "--primitive-zinc-500", "value": "#606069", "role": "Tertiary ink (AA compliant)" },
+        "primitive.zinc.600": { "cssVar": "--primitive-zinc-600", "value": "#52525b", "role": "Secondary ink" },
+        "primitive.zinc.950": { "cssVar": "--primitive-zinc-950", "value": "#09090b", "role": "Primary high-contrast ink" },
+        "primitive.zinc.backdrop": { "cssVar": "--primitive-zinc-backdrop", "value": "rgba(9, 9, 11, 0.32)", "role": "Modal/Sheet scrim" },
+        "primitive.blue.50": { "cssVar": "--primitive-blue-50", "value": "#eff6ff", "role": "Primary soft tint" },
+        "primitive.blue.100": { "cssVar": "--primitive-blue-100", "value": "#dbeafe", "role": "Primary subtle active fill" },
+        "primitive.blue.200": { "cssVar": "--primitive-blue-200", "value": "#bfdbfe", "role": "Primary hairline border" },
+        "primitive.blue.600": { "cssVar": "--primitive-blue-600", "value": "#2563eb", "role": "Brand primary blue (AA >= 4.5:1 on white)" },
+        "primitive.blue.700": { "cssVar": "--primitive-blue-700", "value": "#1d4ed8", "role": "Brand primary hover / deep text on blue-50" },
+        "primitive.emerald.50": { "cssVar": "--primitive-emerald-50", "value": "#f0fdf4", "role": "Success soft tint" },
+        "primitive.emerald.200": { "cssVar": "--primitive-emerald-200", "value": "#bbf7d0", "role": "Success border" },
+        "primitive.emerald.700": { "cssVar": "--primitive-emerald-700", "value": "#15803d", "role": "Success / physical evidence ink" },
+        "primitive.amber.50": { "cssVar": "--primitive-amber-50", "value": "#fffbeb", "role": "Warning / Peak soft tint" },
+        "primitive.amber.200": { "cssVar": "--primitive-amber-200", "value": "#fde68a", "role": "Warning / Peak border" },
+        "primitive.amber.700": { "cssVar": "--primitive-amber-700", "value": "#b45309", "role": "Warning / Peak ink" },
+        "primitive.red.50": { "cssVar": "--primitive-red-50", "value": "#fef2f2", "role": "Destructive soft tint" },
+        "primitive.red.200": { "cssVar": "--primitive-red-200", "value": "#fecaca", "role": "Destructive border" },
+        "primitive.red.700": { "cssVar": "--primitive-red-700", "value": "#b91c1c", "role": "Destructive / bottleneck ink" },
+        "primitive.teal.700": { "cssVar": "--primitive-teal-700", "value": "#0f766e", "role": "Neutral-hosted actor dot tone" }
+      },
+      "typography": {
+        "primitive.font.sans": {
+          "cssVar": "--primitive-font-sans",
+          "value": "\"Be Vietnam Pro\", -apple-system, BlinkMacSystemFont, \"SF Pro Text\", \"Segoe UI\", system-ui, sans-serif",
+          "role": "Single Vietnamese-ready sans-serif font stack"
+        },
+        "primitive.fs.12": { "cssVar": "--primitive-fs-12", "value": "0.75rem", "px": 12, "formula": "max(12, round(16 * 1.618^-0.5 / 4) * 4)", "role": "12px Caption floor" },
+        "primitive.fs.16": { "cssVar": "--primitive-fs-16", "value": "1rem", "px": 16, "formula": "16 * 1.618^0", "role": "16px Body baseline" },
+        "primitive.fs.20": { "cssVar": "--primitive-fs-20", "value": "1.25rem", "px": 20, "formula": "round(16 * 1.618^0.5 / 4) * 4", "role": "20px Heading 3 / KPI value" },
+        "primitive.fs.24": { "cssVar": "--primitive-fs-24", "value": "1.5rem", "px": 24, "formula": "round(16 * 1.618^1 / 4) * 4", "role": "24px Heading 2" },
+        "primitive.fs.32": { "cssVar": "--primitive-fs-32", "value": "2rem", "px": 32, "formula": "round(16 * 1.618^1.5 / 4) * 4", "role": "32px Heading 1" },
+        "primitive.fs.40": { "cssVar": "--primitive-fs-40", "value": "2.5rem", "px": 40, "formula": "round(16 * 1.618^2 / 4) * 4", "role": "40px Display" },
+        "primitive.lh.16": { "cssVar": "--primitive-lh-16", "value": "1rem", "px": 16, "role": "16px line-height (1.33 on 12px)" },
+        "primitive.lh.24": { "cssVar": "--primitive-lh-24", "value": "1.5rem", "px": 24, "role": "24px line-height (1.50 on 16px)" },
+        "primitive.lh.28": { "cssVar": "--primitive-lh-28", "value": "1.75rem", "px": 28, "role": "28px line-height (1.40 on 20px)" },
+        "primitive.lh.32": { "cssVar": "--primitive-lh-32", "value": "2rem", "px": 32, "role": "32px line-height (1.33 on 24px)" },
+        "primitive.lh.40": { "cssVar": "--primitive-lh-40", "value": "2.5rem", "px": 40, "role": "40px line-height (1.25 on 32px)" },
+        "primitive.lh.48": { "cssVar": "--primitive-lh-48", "value": "3rem", "px": 48, "role": "48px line-height (1.20 on 40px)" },
+        "primitive.fw.regular": { "cssVar": "--primitive-fw-regular", "value": "400", "role": "Regular body prose" },
+        "primitive.fw.medium": { "cssVar": "--primitive-fw-medium", "value": "500", "role": "Controls and secondary labels" },
+        "primitive.fw.semibold": { "cssVar": "--primitive-fw-semibold", "value": "600", "role": "Headings, active tabs, badges" },
+        "primitive.fw.bold": { "cssVar": "--primitive-fw-bold", "value": "700", "role": "Display, H1, H2, KPI values" },
+        "primitive.ls.tighter": { "cssVar": "--primitive-ls-tighter", "value": "-0.03em", "role": "Display tracking" },
+        "primitive.ls.tight": { "cssVar": "--primitive-ls-tight", "value": "-0.025em", "role": "H1 tracking" },
+        "primitive.ls.snug": { "cssVar": "--primitive-ls-snug", "value": "-0.02em", "role": "H2 tracking" },
+        "primitive.ls.subtle": { "cssVar": "--primitive-ls-subtle", "value": "-0.015em", "role": "H3 tracking" },
+        "primitive.ls.normal": { "cssVar": "--primitive-ls-normal", "value": "0em", "role": "Body tracking" },
+        "primitive.ls.wide": { "cssVar": "--primitive-ls-wide", "value": "0.01em", "role": "Caption tracking" }
+      },
+      "radius": {
+        "primitive.radius.sm": { "cssVar": "--primitive-radius-sm", "value": "4px", "role": "Inner concentric control radius" },
+        "primitive.radius.md": { "cssVar": "--primitive-radius-md", "value": "8px", "role": "Standard control & outer segmented radius" },
+        "primitive.radius.lg": { "cssVar": "--primitive-radius-lg", "value": "12px", "role": "Card & matrix surface radius" },
+        "primitive.radius.pill": { "cssVar": "--primitive-radius-pill", "value": "9999px", "role": "Pill / dot / curve node radius" }
+      },
+      "spacing": {
+        "primitive.space.1": { "cssVar": "--primitive-space-1", "value": "4px", "role": "Tight inline gap" },
+        "primitive.space.2": { "cssVar": "--primitive-space-2", "value": "8px", "role": "Compact stack / control gap" },
+        "primitive.space.3": { "cssVar": "--primitive-space-3", "value": "12px", "role": "Cell padding & medium gap" },
+        "primitive.space.4": { "cssVar": "--primitive-space-4", "value": "16px", "role": "Default section / card inner gap" },
+        "primitive.space.5": { "cssVar": "--primitive-space-5", "value": "20px", "role": "Panel vertical rhythm" },
+        "primitive.space.6": { "cssVar": "--primitive-space-6", "value": "24px", "role": "Container gutter & card padding" },
+        "primitive.space.7": { "cssVar": "--primitive-space-7", "value": "28px", "role": "Large header breathing room" },
+        "primitive.space.8": { "cssVar": "--primitive-space-8", "value": "32px", "role": "Major layout split gap" }
+      },
+      "motion": {
+        "primitive.ease.out": { "cssVar": "--primitive-ease-out", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "role": "Snappy editorial easing" },
+        "primitive.duration.fast": { "cssVar": "--primitive-duration-fast", "value": "150ms", "role": "Hover / press micro-transition" },
+        "primitive.duration.mid": { "cssVar": "--primitive-duration-mid", "value": "200ms", "role": "Sheet / popover entrance" }
+      }
+    },
+    "semantic": {
+      "color": {
+        "semantic.background": { "cssVar": "--background", "aliasOf": "primitive.zinc.50", "usage": "Page canvas" },
+        "semantic.card": { "cssVar": "--card", "aliasOf": "primitive.white", "usage": "Primary card, header, drawer, table surface" },
+        "semantic.cardForeground": { "cssVar": "--card-foreground", "aliasOf": "primitive.zinc.950", "usage": "Default text on card" },
+        "semantic.muted": { "cssVar": "--muted", "aliasOf": "primitive.zinc.100", "usage": "Segmented track, neutral chip fill" },
+        "semantic.subtle": { "cssVar": "--subtle", "aliasOf": "primitive.zinc.75", "usage": "Alternating matrix lane background" },
+        "semantic.backdrop": { "cssVar": "--backdrop", "aliasOf": "primitive.zinc.backdrop", "usage": "Sheet overlay scrim" },
+        "semantic.foreground": { "cssVar": "--foreground", "aliasOf": "primitive.zinc.950", "usage": "Primary text & active ink" },
+        "semantic.secondaryForeground": { "cssVar": "--secondary-foreground", "aliasOf": "primitive.zinc.600", "usage": "Supporting body text" },
+        "semantic.mutedForeground": { "cssVar": "--muted-foreground", "aliasOf": "primitive.zinc.500", "usage": "Metadata, lane subtitles, helper labels" },
+        "semantic.border": { "cssVar": "--border", "aliasOf": "primitive.zinc.200", "usage": "Default 1px structural hairline" },
+        "semantic.input": { "cssVar": "--input", "aliasOf": "primitive.zinc.300", "usage": "Form control & interactive border" },
+        "semantic.borderInk": { "cssVar": "--border-ink", "aliasOf": "primitive.zinc.950", "usage": "High-emphasis active border" },
+        "semantic.primary": { "cssVar": "--primary", "aliasOf": "primitive.blue.600", "usage": "Primary brand action, active selection, Line of Interaction" },
+        "semantic.primaryHover": { "cssVar": "--primary-hover", "aliasOf": "primitive.blue.700", "usage": "Primary hover/pressed state" },
+        "semantic.primaryForeground": { "cssVar": "--primary-foreground", "aliasOf": "primitive.white", "usage": "Text/icon on primary blue fill" },
+        "semantic.ring": { "cssVar": "--ring", "aliasOf": "primitive.blue.600", "usage": "Keyboard focus-visible ring" },
+        "semantic.accent": { "cssVar": "--accent", "aliasOf": "primitive.blue.50", "usage": "Selected surface / hover tint / highlighted column" },
+        "semantic.accentSubtle": { "cssVar": "--accent-subtle", "aliasOf": "primitive.blue.100", "usage": "Pressed / strong blue tint" },
+        "semantic.accentForeground": { "cssVar": "--accent-foreground", "aliasOf": "primitive.blue.700", "usage": "Text on blue accent surface" },
+        "semantic.accentBorder": { "cssVar": "--accent-border", "aliasOf": "primitive.blue.200", "usage": "Border around blue accent containers" },
+        "semantic.success": { "cssVar": "--success", "aliasOf": "primitive.emerald.700", "usage": "Healthy metric / mitigation / physical evidence dot" },
+        "semantic.successSoft": { "cssVar": "--success-soft", "aliasOf": "primitive.emerald.50", "usage": "Success pill background" },
+        "semantic.successBorder": { "cssVar": "--success-border", "aliasOf": "primitive.emerald.200", "usage": "Success pill border" },
+        "semantic.warning": { "cssVar": "--warning", "aliasOf": "primitive.amber.700", "usage": "Peak load & Signature Peak highlight" },
+        "semantic.warningSoft": { "cssVar": "--warning-soft", "aliasOf": "primitive.amber.50", "usage": "Peak pill background" },
+        "semantic.warningBorder": { "cssVar": "--warning-border", "aliasOf": "primitive.amber.200", "usage": "Peak pill border" },
+        "semantic.destructive": { "cssVar": "--destructive", "aliasOf": "primitive.red.700", "usage": "Critical fail point, bottleneck & recovery SLA" },
+        "semantic.destructiveSoft": { "cssVar": "--destructive-soft", "aliasOf": "primitive.red.50", "usage": "Fail point notice surface" },
+        "semantic.destructiveBorder": { "cssVar": "--destructive-border", "aliasOf": "primitive.red.200", "usage": "Fail point border" },
+        "semantic.lineInteraction": { "cssVar": "--line-interaction", "aliasOf": "primitive.blue.600", "usage": "Service Blueprint Line of Interaction" },
+        "semantic.lineVisibility": { "cssVar": "--line-visibility", "aliasOf": "primitive.zinc.950", "usage": "Service Blueprint Line of Visibility" },
+        "semantic.lineInternal": { "cssVar": "--line-internal", "aliasOf": "primitive.zinc.600", "usage": "Service Blueprint Line of Internal Interaction" },
+        "semantic.dotPhysical": { "cssVar": "--dot-physical", "aliasOf": "primitive.emerald.700", "usage": "Physical evidence indicator dot" },
+        "semantic.dotDigital": { "cssVar": "--dot-digital", "aliasOf": "primitive.blue.600", "usage": "Digital evidence indicator dot" },
+        "semantic.dotC1": { "cssVar": "--dot-c1", "aliasOf": "primitive.zinc.950", "usage": "Actor palette slot c1 (ink)" },
+        "semantic.dotC2": { "cssVar": "--dot-c2", "aliasOf": "primitive.emerald.700", "usage": "Actor palette slot c2 (emerald)" },
+        "semantic.dotC3": { "cssVar": "--dot-c3", "aliasOf": "primitive.teal.700", "usage": "Actor palette slot c3 (teal)" },
+        "semantic.dotC4": { "cssVar": "--dot-c4", "aliasOf": "primitive.zinc.600", "usage": "Actor palette slot c4 (zinc)" },
+        "semantic.dotC5": { "cssVar": "--dot-c5", "aliasOf": "primitive.blue.600", "usage": "Actor palette slot c5 (primary blue)" },
+        "semantic.dotC6": { "cssVar": "--dot-c6", "aliasOf": "primitive.zinc.500", "usage": "Actor palette slot c6 (slate)" }
+      },
+      "typography": {
+        "semantic.fontSans": { "cssVar": "--font-sans", "aliasOf": "primitive.font.sans", "usage": "Global UI font family" },
+        "semantic.typeDisplaySize": { "cssVar": "--type-display-size", "aliasOf": "primitive.fs.40", "usage": "Display role size (40px)" },
+        "semantic.typeDisplayLh": { "cssVar": "--type-display-lh", "aliasOf": "primitive.lh.48", "usage": "Display role line-height (48px)" },
+        "semantic.typeDisplayFw": { "cssVar": "--type-display-fw", "aliasOf": "primitive.fw.bold", "usage": "Display role default weight (700)" },
+        "semantic.typeDisplayLs": { "cssVar": "--type-display-ls", "aliasOf": "primitive.ls.tighter", "usage": "Display role tracking" },
+        "semantic.typeH1Size": { "cssVar": "--type-h1-size", "aliasOf": "primitive.fs.32", "usage": "Heading 1 role size (32px)" },
+        "semantic.typeH1Lh": { "cssVar": "--type-h1-lh", "aliasOf": "primitive.lh.40", "usage": "Heading 1 role line-height (40px)" },
+        "semantic.typeH1Fw": { "cssVar": "--type-h1-fw", "aliasOf": "primitive.fw.bold", "usage": "Heading 1 role default weight (700)" },
+        "semantic.typeH1Ls": { "cssVar": "--type-h1-ls", "aliasOf": "primitive.ls.tight", "usage": "Heading 1 role tracking" },
+        "semantic.typeH2Size": { "cssVar": "--type-h2-size", "aliasOf": "primitive.fs.24", "usage": "Heading 2 role size (24px)" },
+        "semantic.typeH2Lh": { "cssVar": "--type-h2-lh", "aliasOf": "primitive.lh.32", "usage": "Heading 2 role line-height (32px)" },
+        "semantic.typeH2Fw": { "cssVar": "--type-h2-fw", "aliasOf": "primitive.fw.bold", "usage": "Heading 2 role default weight (700)" },
+        "semantic.typeH2Ls": { "cssVar": "--type-h2-ls", "aliasOf": "primitive.ls.snug", "usage": "Heading 2 role tracking" },
+        "semantic.typeH3Size": { "cssVar": "--type-h3-size", "aliasOf": "primitive.fs.20", "usage": "Heading 3 & KPI value role size (20px)" },
+        "semantic.typeH3Lh": { "cssVar": "--type-h3-lh", "aliasOf": "primitive.lh.28", "usage": "Heading 3 role line-height (28px)" },
+        "semantic.typeH3Fw": { "cssVar": "--type-h3-fw", "aliasOf": "primitive.fw.semibold", "usage": "Heading 3 role default weight (600)" },
+        "semantic.typeH3Ls": { "cssVar": "--type-h3-ls", "aliasOf": "primitive.ls.subtle", "usage": "Heading 3 role tracking" },
+        "semantic.typeBodySize": { "cssVar": "--type-body-size", "aliasOf": "primitive.fs.16", "usage": "Body baseline role size (16px)" },
+        "semantic.typeBodyLh": { "cssVar": "--type-body-lh", "aliasOf": "primitive.lh.24", "usage": "Body role line-height (24px)" },
+        "semantic.typeBodyFw": { "cssVar": "--type-body-fw", "aliasOf": "primitive.fw.regular", "usage": "Body role default weight (400)" },
+        "semantic.typeBodyLs": { "cssVar": "--type-body-ls", "aliasOf": "primitive.ls.normal", "usage": "Body role tracking" },
+        "semantic.typeCaptionSize": { "cssVar": "--type-caption-size", "aliasOf": "primitive.fs.12", "usage": "Caption floor role size (12px)" },
+        "semantic.typeCaptionLh": { "cssVar": "--type-caption-lh", "aliasOf": "primitive.lh.16", "usage": "Caption role line-height (16px)" },
+        "semantic.typeCaptionFw": { "cssVar": "--type-caption-fw", "aliasOf": "primitive.fw.semibold", "usage": "Caption role default weight (600)" },
+        "semantic.typeCaptionLs": { "cssVar": "--type-caption-ls", "aliasOf": "primitive.ls.wide", "usage": "Caption role tracking" },
+        "semantic.fwRegular": { "cssVar": "--fw-regular", "aliasOf": "primitive.fw.regular", "usage": "Regular weight semantic alias" },
+        "semantic.fwMedium": { "cssVar": "--fw-medium", "aliasOf": "primitive.fw.medium", "usage": "Medium weight semantic alias" },
+        "semantic.fwSemibold": { "cssVar": "--fw-semibold", "aliasOf": "primitive.fw.semibold", "usage": "Semibold weight semantic alias" },
+        "semantic.fwBold": { "cssVar": "--fw-bold", "aliasOf": "primitive.fw.bold", "usage": "Bold weight semantic alias" }
+      },
+      "radius": {
+        "semantic.radiusInner": { "cssVar": "--radius-inner", "aliasOf": "primitive.radius.sm", "usage": "Nested pill/segment/dropdown item radius (concentric)" },
+        "semantic.radiusControl": { "cssVar": "--radius-control", "aliasOf": "primitive.radius.md", "usage": "Buttons, inputs, selects, toggle groups" },
+        "semantic.radiusSurface": { "cssVar": "--radius-surface", "aliasOf": "primitive.radius.lg", "usage": "Cards, tables, matrix frame" },
+        "semantic.radiusPill": { "cssVar": "--radius-pill", "aliasOf": "primitive.radius.pill", "usage": "Badges, dots, emotion curve nodes" }
+      },
+      "spacing": {
+        "semantic.spaceTight": { "cssVar": "--space-tight", "aliasOf": "primitive.space.1", "usage": "Icon-label and compact badge spacing" },
+        "semantic.spaceControlGap": { "cssVar": "--space-control-gap", "aliasOf": "primitive.space.2", "usage": "Gap between sibling toolbar controls" },
+        "semantic.spaceCell": { "cssVar": "--space-cell", "aliasOf": "primitive.space.3", "usage": "Matrix cell and button horizontal padding" },
+        "semantic.spaceStack": { "cssVar": "--space-stack", "aliasOf": "primitive.space.4", "usage": "Default vertical block stack" },
+        "semantic.spacePanel": { "cssVar": "--space-panel", "aliasOf": "primitive.space.5", "usage": "Sheet header & topbar padding" },
+        "semantic.spaceContainer": { "cssVar": "--space-container", "aliasOf": "primitive.space.6", "usage": "Page wrap & card padding" },
+        "semantic.spaceSplit": { "cssVar": "--space-split", "aliasOf": "primitive.space.8", "usage": "Topbar left/right split" }
+      },
+      "motion": {
+        "semantic.easeDefault": { "cssVar": "--ease-default", "aliasOf": "primitive.ease.out", "usage": "Default UI transition curve" },
+        "semantic.transitionFast": { "cssVar": "--transition-fast", "aliasOf": "primitive.duration.fast", "usage": "Control state transition" },
+        "semantic.transitionSurface": { "cssVar": "--transition-surface", "aliasOf": "primitive.duration.mid", "usage": "Sheet & popover transition" }
+      }
+    },
+    "component": {
+      "cmp.button.primaryBg": { "cssVar": "--btn-primary-bg", "aliasOf": "semantic.primary", "component": "dso:Button" },
+      "cmp.button.primaryHoverBg": { "cssVar": "--btn-primary-hover-bg", "aliasOf": "semantic.primaryHover", "component": "dso:Button" },
+      "cmp.button.primaryFg": { "cssVar": "--btn-primary-fg", "aliasOf": "semantic.primaryForeground", "component": "dso:Button" },
+      "cmp.button.outlineBg": { "cssVar": "--btn-outline-bg", "aliasOf": "semantic.card", "component": "dso:Button" },
+      "cmp.button.outlineBorder": { "cssVar": "--btn-outline-border", "aliasOf": "semantic.input", "component": "dso:Button" },
+      "cmp.button.radius": { "cssVar": "--btn-radius", "aliasOf": "semantic.radiusControl", "component": "dso:Button" },
+      "cmp.button.padX": { "cssVar": "--btn-px", "aliasOf": "semantic.spaceCell", "component": "dso:Button" },
+      "cmp.button.defaultFs": { "cssVar": "--btn-default-fs", "aliasOf": "semantic.typeBodySize", "component": "dso:Button" },
+      "cmp.button.defaultLh": { "cssVar": "--btn-default-lh", "aliasOf": "semantic.typeBodyLh", "component": "dso:Button" },
+      "cmp.button.smFs": { "cssVar": "--btn-sm-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:Button" },
+      "cmp.button.smLh": { "cssVar": "--btn-sm-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:Button" },
+      "cmp.select.bg": { "cssVar": "--select-bg", "aliasOf": "semantic.card", "component": "dso:Select" },
+      "cmp.select.border": { "cssVar": "--select-border", "aliasOf": "semantic.input", "component": "dso:Select" },
+      "cmp.select.radius": { "cssVar": "--select-radius", "aliasOf": "semantic.radiusControl", "component": "dso:Select" },
+      "cmp.select.itemRadius": { "cssVar": "--select-item-radius", "aliasOf": "semantic.radiusInner", "component": "dso:Select" },
+      "cmp.select.itemActiveBg": { "cssVar": "--select-item-active-bg", "aliasOf": "semantic.accent", "component": "dso:Select" },
+      "cmp.select.itemActiveFg": { "cssVar": "--select-item-active-fg", "aliasOf": "semantic.accentForeground", "component": "dso:Select" },
+      "cmp.select.fs": { "cssVar": "--select-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:Select" },
+      "cmp.select.lh": { "cssVar": "--select-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:Select" },
+      "cmp.tabs.activeIndicator": { "cssVar": "--tabs-active-indicator", "aliasOf": "semantic.primary", "component": "dso:Tabs" },
+      "cmp.tabs.activeFg": { "cssVar": "--tabs-active-fg", "aliasOf": "semantic.foreground", "component": "dso:Tabs" },
+      "cmp.tabs.inactiveFg": { "cssVar": "--tabs-inactive-fg", "aliasOf": "semantic.mutedForeground", "component": "dso:Tabs" },
+      "cmp.tabs.fs": { "cssVar": "--tabs-fs", "aliasOf": "semantic.typeBodySize", "component": "dso:Tabs" },
+      "cmp.tabs.lh": { "cssVar": "--tabs-lh", "aliasOf": "semantic.typeBodyLh", "component": "dso:Tabs" },
+      "cmp.toggleGroup.trackBg": { "cssVar": "--toggle-group-bg", "aliasOf": "semantic.muted", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.trackBorder": { "cssVar": "--toggle-group-border", "aliasOf": "semantic.border", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.radius": { "cssVar": "--toggle-group-radius", "aliasOf": "semantic.radiusControl", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.itemRadius": { "cssVar": "--toggle-group-item-radius", "aliasOf": "semantic.radiusInner", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.activeBg": { "cssVar": "--toggle-group-active-bg", "aliasOf": "semantic.card", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.activeFg": { "cssVar": "--toggle-group-active-fg", "aliasOf": "semantic.primary", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.fs": { "cssVar": "--toggle-group-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:ToggleGroup" },
+      "cmp.toggleGroup.lh": { "cssVar": "--toggle-group-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:ToggleGroup" },
+      "cmp.toggle.pressedBg": { "cssVar": "--toggle-pressed-bg", "aliasOf": "semantic.destructiveSoft", "component": "dso:Toggle" },
+      "cmp.toggle.pressedBorder": { "cssVar": "--toggle-pressed-border", "aliasOf": "semantic.destructiveBorder", "component": "dso:Toggle" },
+      "cmp.toggle.pressedFg": { "cssVar": "--toggle-pressed-fg", "aliasOf": "semantic.destructive", "component": "dso:Toggle" },
+      "cmp.input.bg": { "cssVar": "--input-bg", "aliasOf": "semantic.card", "component": "dso:Input" },
+      "cmp.input.border": { "cssVar": "--input-border", "aliasOf": "semantic.input", "component": "dso:Input" },
+      "cmp.input.radius": { "cssVar": "--input-radius", "aliasOf": "semantic.radiusControl", "component": "dso:Input" },
+      "cmp.input.fs": { "cssVar": "--input-fs", "aliasOf": "semantic.typeBodySize", "component": "dso:Input" },
+      "cmp.input.lh": { "cssVar": "--input-lh", "aliasOf": "semantic.typeBodyLh", "component": "dso:Input" },
+      "cmp.badge.radius": { "cssVar": "--badge-radius", "aliasOf": "semantic.radiusPill", "component": "dso:Badge" },
+      "cmp.badge.primaryBg": { "cssVar": "--badge-primary-bg", "aliasOf": "semantic.accent", "component": "dso:Badge" },
+      "cmp.badge.primaryBorder": { "cssVar": "--badge-primary-border", "aliasOf": "semantic.accentBorder", "component": "dso:Badge" },
+      "cmp.badge.primaryFg": { "cssVar": "--badge-primary-fg", "aliasOf": "semantic.accentForeground", "component": "dso:Badge" },
+      "cmp.badge.fs": { "cssVar": "--badge-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:Badge" },
+      "cmp.badge.lh": { "cssVar": "--badge-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:Badge" },
+      "cmp.kpi.valueFs": { "cssVar": "--kpi-value-fs", "aliasOf": "semantic.typeH3Size", "component": "dso:Typography" },
+      "cmp.kpi.valueLh": { "cssVar": "--kpi-value-lh", "aliasOf": "semantic.typeH3Lh", "component": "dso:Typography" },
+      "cmp.kpi.labelFs": { "cssVar": "--kpi-label-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:Typography" },
+      "cmp.kpi.labelLh": { "cssVar": "--kpi-label-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:Typography" },
+      "cmp.card.bg": { "cssVar": "--card-bg", "aliasOf": "semantic.card", "component": "dso:Card" },
+      "cmp.card.border": { "cssVar": "--card-border", "aliasOf": "semantic.border", "component": "dso:Card" },
+      "cmp.card.radius": { "cssVar": "--card-radius", "aliasOf": "semantic.radiusSurface", "component": "dso:Card" },
+      "cmp.card.pad": { "cssVar": "--card-pad", "aliasOf": "semantic.spaceContainer", "component": "dso:Card" },
+      "cmp.sheet.bg": { "cssVar": "--sheet-bg", "aliasOf": "semantic.card", "component": "dso:Sheet" },
+      "cmp.sheet.border": { "cssVar": "--sheet-border", "aliasOf": "semantic.border", "component": "dso:Sheet" },
+      "cmp.sheet.backdrop": { "cssVar": "--sheet-backdrop", "aliasOf": "semantic.backdrop", "component": "dso:Sheet" },
+      "cmp.sheet.pad": { "cssVar": "--sheet-pad", "aliasOf": "semantic.spacePanel", "component": "dso:Sheet" },
+      "cmp.toast.bg": { "cssVar": "--toast-bg", "aliasOf": "semantic.foreground", "component": "dso:Toast" },
+      "cmp.toast.fg": { "cssVar": "--toast-fg", "aliasOf": "semantic.primaryForeground", "component": "dso:Toast" },
+      "cmp.toast.radius": { "cssVar": "--toast-radius", "aliasOf": "semantic.radiusControl", "component": "dso:Toast" },
+      "cmp.toast.fs": { "cssVar": "--toast-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:Toast" },
+      "cmp.toast.lh": { "cssVar": "--toast-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:Toast" },
+      "cmp.matrix.frameBg": { "cssVar": "--matrix-frame-bg", "aliasOf": "semantic.card", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.frameBorder": { "cssVar": "--matrix-frame-border", "aliasOf": "semantic.border", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.frameRadius": { "cssVar": "--matrix-frame-radius", "aliasOf": "semantic.radiusSurface", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.cellPad": { "cssVar": "--matrix-cell-pad", "aliasOf": "semantic.spaceCell", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.selectedBg": { "cssVar": "--matrix-selected-bg", "aliasOf": "semantic.accent", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.cellFs": { "cssVar": "--matrix-cell-fs", "aliasOf": "semantic.typeBodySize", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.cellLh": { "cssVar": "--matrix-cell-lh", "aliasOf": "semantic.typeBodyLh", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.laneFs": { "cssVar": "--matrix-lane-fs", "aliasOf": "semantic.typeCaptionSize", "component": "dso:BlueprintMatrix" },
+      "cmp.matrix.laneLh": { "cssVar": "--matrix-lane-lh", "aliasOf": "semantic.typeCaptionLh", "component": "dso:BlueprintMatrix" }
+    }
+  },
+  "components": [
+    {
+      "id": "dso:Button",
+      "label": "Button",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/button.tsx",
+      "variants": ["default", "outline", "ghost", "link", "destructive"],
+      "sizes": ["sm", "default", "icon"],
+      "states": ["default", "hover", "active", "focus-visible", "disabled", "loading"],
+      "tokens": ["cmp.button.primaryBg", "cmp.button.primaryHoverBg", "cmp.button.primaryFg", "cmp.button.outlineBg", "cmp.button.outlineBorder", "cmp.button.radius", "cmp.button.padX"],
+      "a11y": "Native <button type='button'>, focus-visible ring, >= 44x44px touch target at <= 1024px"
+    },
+    {
+      "id": "dso:DropdownMenu",
+      "label": "DropdownMenu",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-dropdown-menu",
+      "file": "ui/src/components/ui/dropdown-menu.tsx",
+      "variants": ["compact", "default"],
+      "states": ["closed", "open", "item-highlighted", "disabled"],
+      "tokens": ["cmp.select.bg", "cmp.select.border", "cmp.select.radius", "cmp.select.itemRadius", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+      "a11y": "Radix portal menu with roving tabindex, Escape close, arrow navigation"
+    },
+    {
+      "id": "dso:Select",
+      "label": "Select",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-popover",
+      "file": "ui/src/components/ui/select.tsx",
+      "variants": ["default", "compact"],
+      "states": ["closed", "open", "selected", "disabled"],
+      "tokens": ["cmp.select.bg", "cmp.select.border", "cmp.select.radius", "cmp.select.itemRadius", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+      "a11y": "Custom accessible listbox via Radix Popover portal (zero native <select> element)"
+    },
+    {
+      "id": "dso:Tabs",
+      "label": "Tabs",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-tabs",
+      "file": "ui/src/components/ui/tabs.tsx",
+      "variants": ["underline-rail"],
+      "states": ["inactive", "active", "focus-visible", "hidden"],
+      "tokens": ["cmp.tabs.activeIndicator", "cmp.tabs.activeFg", "cmp.tabs.inactiveFg"],
+      "a11y": "WAI-ARIA tablist/tab/tabpanel via Radix Tabs with keyboard Left/Right switching"
+    },
+    {
+      "id": "dso:ToggleGroup",
+      "label": "ToggleGroup",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-toggle-group",
+      "file": "ui/src/components/ui/toggle-group.tsx",
+      "variants": ["segmented"],
+      "states": ["off", "on", "on-peak", "focus-visible"],
+      "tokens": ["cmp.toggleGroup.trackBg", "cmp.toggleGroup.trackBorder", "cmp.toggleGroup.radius", "cmp.toggleGroup.itemRadius", "cmp.toggleGroup.activeBg", "cmp.toggleGroup.activeFg"],
+      "a11y": "Single-select segmented group with concentric radii (8px track / 4px item)"
+    },
+    {
+      "id": "dso:Toggle",
+      "label": "Toggle",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-toggle",
+      "file": "ui/src/components/ui/toggle.tsx",
+      "variants": ["outline-danger"],
+      "states": ["off", "pressed", "focus-visible"],
+      "tokens": ["cmp.toggle.pressedBg", "cmp.toggle.pressedBorder", "cmp.toggle.pressedFg", "cmp.button.outlineBg", "cmp.button.outlineBorder", "cmp.button.radius"],
+      "a11y": "aria-pressed boolean toggle for highlighting Fail Points across matrix columns"
+    },
+    {
+      "id": "dso:Typography",
+      "label": "Typography",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/typography.tsx",
+      "variants": ["display", "h1", "h2", "h3", "body", "caption"],
+      "weights": ["regular", "medium", "semibold", "bold"],
+      "states": ["static"],
+      "tokens": [
+        "semantic.fontSans",
+        "semantic.typeDisplaySize",
+        "semantic.typeH1Size",
+        "semantic.typeH2Size",
+        "semantic.typeH3Size",
+        "semantic.typeBodySize",
+        "semantic.typeCaptionSize",
+        "cmp.kpi.valueFs",
+        "cmp.kpi.labelFs"
+      ],
+      "a11y": "Golden Ratio 1.618 (16px baseline, 4px grid rounded, 12px floor) with Vietnamese stacked-diacritic leading floors"
+    },
+    {
+      "id": "dso:Input",
+      "label": "Input",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/input.tsx",
+      "variants": ["search"],
+      "states": ["default", "focus-visible", "filled", "disabled"],
+      "tokens": ["cmp.input.bg", "cmp.input.border", "cmp.input.radius", "cmp.input.fs", "cmp.input.lh"],
+      "a11y": "16px Body role font-size to prevent iOS Safari zoom, explicit aria-label"
+    },
+    {
+      "id": "dso:Badge",
+      "label": "Badge",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/badge.tsx",
+      "variants": ["neutral", "primary", "ink", "success", "warning", "destructive", "actor-dot"],
+      "states": ["static"],
+      "tokens": ["cmp.badge.radius", "cmp.badge.primaryBg", "cmp.badge.primaryBorder", "cmp.badge.primaryFg"],
+      "a11y": "Neutral-hosted semantic pills with accessible AA ink contrast"
+    },
+    {
+      "id": "dso:Card",
+      "label": "Card",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/card.tsx",
+      "variants": ["hairline"],
+      "states": ["static"],
+      "tokens": ["cmp.card.bg", "cmp.card.border", "cmp.card.radius", "cmp.card.pad"],
+      "a11y": "1px hairline border, zero box-shadow, zero card-in-card nesting"
+    },
+    {
+      "id": "dso:Table",
+      "label": "Table",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/table.tsx",
+      "variants": ["catalog", "scorecard"],
+      "states": ["populated", "filtered", "empty"],
+      "tokens": ["cmp.card.border", "semantic.mutedForeground", "semantic.foreground"],
+      "a11y": "Semantic <thead>/<tbody> with tabular-nums and responsive <= 640px card reflow"
+    },
+    {
+      "id": "dso:Sheet",
+      "label": "Sheet",
+      "source": "shadcn/ui",
+      "radixPrimitive": "@radix-ui/react-dialog",
+      "file": "ui/src/components/ui/sheet.tsx",
+      "variants": ["right-inspector"],
+      "states": ["closed", "open", "stage-mode", "brief-mode"],
+      "tokens": ["cmp.sheet.bg", "cmp.sheet.border", "cmp.sheet.backdrop", "cmp.sheet.pad"],
+      "a11y": "Radix Dialog focus trap, Escape & overlay dismiss, aria-labelledby title, scroll lock"
+    },
+    {
+      "id": "dso:Toast",
+      "label": "Toast",
+      "source": "shadcn/ui",
+      "file": "ui/src/components/ui/toast.tsx",
+      "variants": ["status"],
+      "states": ["hidden", "visible"],
+      "tokens": ["cmp.toast.bg", "cmp.toast.fg", "cmp.toast.radius"],
+      "a11y": "role='status' aria-live='polite' non-blocking export confirmation"
+    },
+    {
+      "id": "dso:BlueprintMatrix",
+      "label": "BlueprintMatrix",
+      "source": "domain",
+      "file": "ui/src/components/blueprint/BlueprintMatrix.tsx",
+      "variants": ["6-lane-v12", "5-lane-v11"],
+      "states": ["overview", "full", "actor-filtered", "failpoints-highlighted", "empty"],
+      "tokens": ["cmp.matrix.frameBg", "cmp.matrix.frameBorder", "cmp.matrix.frameRadius", "cmp.matrix.cellPad", "cmp.matrix.selectedBg"],
+      "a11y": "Keyboard-focusable scroll region with sticky lane headers and 3 ontology boundary separators"
+    },
+    {
+      "id": "dso:BoundaryLineDivider",
+      "label": "BoundaryLineDivider",
+      "source": "domain",
+      "file": "ui/src/components/blueprint/BlueprintMatrix.tsx",
+      "variants": ["line-of-interaction", "line-of-visibility", "line-of-internal-interaction"],
+      "states": ["static"],
+      "tokens": ["semantic.lineInteraction", "semantic.lineVisibility", "semantic.lineInternal"],
+      "a11y": "role='separator' with data-boundary attribute aligned 1-to-1 with sbo:boundaryLines"
+    },
+    {
+      "id": "dso:EmotionSplineChart",
+      "label": "EmotionSplineChart",
+      "source": "domain",
+      "file": "ui/src/components/blueprint/EmotionSplineChart.tsx",
+      "variants": ["cubic-bezier-80px"],
+      "states": ["default", "stage-selected", "hidden-on-v11"],
+      "tokens": ["semantic.foreground", "semantic.primary", "semantic.warning", "cmp.matrix.selectedBg"],
+      "a11y": "Decorative SVG path (aria-hidden) paired with accessible per-stage node buttons"
+    },
+    {
+      "id": "dso:SvgIcon",
+      "label": "SvgIcon",
+      "source": "domain",
+      "file": "ui/src/components/blueprint/SvgIcon.tsx",
+      "variants": ["16x16-stroke-1.5"],
+      "states": ["static"],
+      "tokens": ["semantic.foreground"],
+      "a11y": "Explicit width='16' height='16' viewBox='0 0 16 16' aria-hidden='true' (zero Unicode glyphs)"
+    }
+  ],
+  "screens": [
+    { "id": "scr:blueprint-shell", "label": "Blueprint Application Shell", "route": "#/", "description": "Persistent topbar, optional promise strip, sticky workspace rail, and global toast." },
+    { "id": "scr:tab-matrix", "label": "Matrix Board Tab", "route": "#tab-blueprint", "description": "Primary horizontal 5-lane (v1.1) or 6-lane (v1.2) Service Blueprint matrix." },
+    { "id": "scr:tab-inventory", "label": "Inventory Catalog Tab", "route": "#tab-inventory", "description": "Filterable and searchable operational inventory table (IG-05 compliant)." },
+    { "id": "scr:tab-bottlenecks", "label": "Bottlenecks Tab", "route": "#tab-bottlenecks", "description": "Off-peak vs Peak duration comparison bars and priority fail points list." },
+    { "id": "scr:tab-scorecard", "label": "CX Scorecard Tab", "route": "#tab-scorecard", "description": "v1.2 CX Scorecard table, Validation Plan, and Recovery Playbooks directory." },
+    { "id": "scr:sheet-inspector", "label": "Slide-Over Inspector Sheet", "route": "#detail-drawer", "description": "Right-side Radix Sheet showing full Stage Inspector or Service Brief & Personas." }
+  ],
+  "patterns": [
+    {
+      "id": "pat:app-topbar",
+      "label": "Editorial Application Topbar",
+      "screen": "scr:blueprint-shell",
+      "description": "Pairs H1 title and businessModel/location metadata on the left with 3 typographic KPIs, Export menu, and VI/EN toggle on the right."
+    },
+    {
+      "id": "pat:promise-strip",
+      "label": "Single-Line Experience Promise Strip",
+      "screen": "scr:blueprint-shell",
+      "description": "Optional v1.2 banner displaying the Experience Promise headline and Brief & Personas drawer trigger."
+    },
+    {
+      "id": "pat:workspace-rail",
+      "label": "Sticky Workspace Navigation & Filter Rail",
+      "screen": "scr:blueprint-shell",
+      "description": "Sticky horizontal bar pairing primary view Tabs on the left with Matrix filter controls on the right."
+    },
+    {
+      "id": "pat:matrix-board",
+      "label": "Airy Service Blueprint Matrix",
+      "screen": "scr:tab-matrix",
+      "description": "Scrollable multi-stage matrix with optional Emotion Spline lane, Touchpoints, Customer Journey, Frontstage, Backstage & Recovery, Support & Inventory, and 3 structural boundary lines."
+    },
+    {
+      "id": "pat:inventory-catalog",
+      "label": "Filterable Operational Inventory Catalog",
+      "screen": "scr:tab-inventory",
+      "description": "Card housing search input, category & actor Selects, live filtered count subtitle, and responsive inventory Table."
+    },
+    {
+      "id": "pat:bottleneck-analysis",
+      "label": "Duration & Bottleneck Analysis Grid",
+      "screen": "scr:tab-bottlenecks",
+      "description": "12-column responsive grid pairing Off-peak vs Peak duration bars (col-7) with Priority Fail Points & stage-jump links (col-5)."
+    },
+    {
+      "id": "pat:cx-scorecard",
+      "label": "CX Scorecard, Validation & Recovery Suite",
+      "screen": "scr:tab-scorecard",
+      "description": "v1.2 measurement tab pairing CX Scorecard table, drop-off Validation Plan, and frontline Recovery Playbooks grid."
+    },
+    {
+      "id": "pat:inspector-sheet",
+      "label": "Right Slide-Over Inspector Sheet",
+      "screen": "scr:sheet-inspector",
+      "description": "Deep-dive inspector supporting Stage mode (with Prev/Next stage cycling and section jump) and Brief/Personas mode."
+    }
+  ],
+  "slots": [
+    {
+      "id": "slot:topbar.actions",
+      "label": "Topbar Utility Actions",
+      "pattern": "pat:app-topbar",
+      "screen": "scr:blueprint-shell",
+      "allowedComponents": ["dso:DropdownMenu", "dso:ToggleGroup", "dso:Button"],
+      "maxItems": 2,
+      "requiredTokens": ["cmp.select.bg", "cmp.select.border", "cmp.toggleGroup.trackBg"]
+    },
+    {
+      "id": "slot:promise.action",
+      "label": "Promise Strip Drawer Trigger",
+      "pattern": "pat:promise-strip",
+      "screen": "scr:blueprint-shell",
+      "allowedComponents": ["dso:Button"],
+      "maxItems": 1,
+      "requiredTokens": ["semantic.primary", "cmp.button.radius"]
+    },
+    {
+      "id": "slot:rail.tabs",
+      "label": "Primary View Tabs",
+      "pattern": "pat:workspace-rail",
+      "screen": "scr:blueprint-shell",
+      "allowedComponents": ["dso:Tabs", "dso:Badge"],
+      "maxItems": 4,
+      "requiredTokens": ["cmp.tabs.activeIndicator", "cmp.tabs.activeFg", "cmp.tabs.inactiveFg"]
+    },
+    {
+      "id": "slot:rail.controls",
+      "label": "Matrix Filter & Density Controls",
+      "pattern": "pat:workspace-rail",
+      "screen": "scr:blueprint-shell",
+      "allowedComponents": ["dso:ToggleGroup", "dso:Select", "dso:Button", "dso:Toggle"],
+      "maxItems": 5,
+      "requiredTokens": ["cmp.toggleGroup.trackBg", "cmp.select.border", "cmp.toggle.pressedBg"]
+    },
+    {
+      "id": "slot:matrix.header",
+      "label": "Stage Column Headers",
+      "pattern": "pat:matrix-board",
+      "screen": "scr:tab-matrix",
+      "allowedComponents": ["dso:Button", "dso:Badge", "dso:SvgIcon"],
+      "maxItems": 20,
+      "requiredTokens": ["cmp.matrix.selectedBg", "semantic.primary", "semantic.destructive"]
+    },
+    {
+      "id": "slot:matrix.emotion",
+      "label": "Emotion & Peak-End Curve Track",
+      "pattern": "pat:matrix-board",
+      "screen": "scr:tab-matrix",
+      "allowedComponents": ["dso:EmotionSplineChart"],
+      "maxItems": 1,
+      "requiredTokens": ["semantic.foreground", "semantic.primary", "semantic.warning"]
+    },
+    {
+      "id": "slot:matrix.lanes",
+      "label": "Blueprint Operational Lanes & Boundaries",
+      "pattern": "pat:matrix-board",
+      "screen": "scr:tab-matrix",
+      "allowedComponents": ["dso:BlueprintMatrix", "dso:BoundaryLineDivider", "dso:Badge", "dso:Button"],
+      "maxItems": 9,
+      "requiredTokens": ["semantic.lineInteraction", "semantic.lineVisibility", "semantic.lineInternal", "cmp.matrix.cellPad"]
+    },
+    {
+      "id": "slot:inventory.toolbar",
+      "label": "Inventory Search & Filter Bar",
+      "pattern": "pat:inventory-catalog",
+      "screen": "scr:tab-inventory",
+      "allowedComponents": ["dso:Input", "dso:Select"],
+      "maxItems": 3,
+      "requiredTokens": ["cmp.input.bg", "cmp.input.border", "cmp.select.border"]
+    },
+    {
+      "id": "slot:inventory.table",
+      "label": "Inventory Data Table",
+      "pattern": "pat:inventory-catalog",
+      "screen": "scr:tab-inventory",
+      "allowedComponents": ["dso:Table", "dso:Badge", "dso:Button"],
+      "maxItems": 1,
+      "requiredTokens": ["cmp.card.border", "semantic.foreground"]
+    },
+    {
+      "id": "slot:bottlenecks.failpoints",
+      "label": "Priority Fail Points List",
+      "pattern": "pat:bottleneck-analysis",
+      "screen": "scr:tab-bottlenecks",
+      "allowedComponents": ["dso:Card", "dso:Button", "dso:Badge"],
+      "maxItems": 1,
+      "requiredTokens": ["cmp.card.bg", "cmp.card.border", "semantic.primary"]
+    },
+    {
+      "id": "slot:scorecard.recovery",
+      "label": "Recovery Playbooks Directory",
+      "pattern": "pat:cx-scorecard",
+      "screen": "scr:tab-scorecard",
+      "allowedComponents": ["dso:Card", "dso:Button", "dso:Badge"],
+      "maxItems": 1,
+      "requiredTokens": ["cmp.card.bg", "semantic.destructive", "semantic.primary"]
+    },
+    {
+      "id": "slot:sheet.header",
+      "label": "Inspector Sheet Header & Navigation",
+      "pattern": "pat:inspector-sheet",
+      "screen": "scr:sheet-inspector",
+      "allowedComponents": ["dso:Sheet", "dso:Button", "dso:SvgIcon"],
+      "maxItems": 3,
+      "requiredTokens": ["cmp.sheet.bg", "cmp.sheet.border", "cmp.button.radius"]
+    },
+    {
+      "id": "slot:global.toast",
+      "label": "Global Status Toast Region",
+      "pattern": "pat:app-topbar",
+      "screen": "scr:blueprint-shell",
+      "allowedComponents": ["dso:Toast"],
+      "maxItems": 1,
+      "requiredTokens": ["cmp.toast.bg", "cmp.toast.fg", "cmp.toast.radius"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule:three-tier-token-aliasing",
+      "label": "Strict 3-Tier Token Aliasing",
+      "severity": "error",
+      "description": "Primitive tokens store raw values; Semantic tokens alias only Primitive tokens; Component tokens alias only Semantic tokens. Raw #hex literals are strictly forbidden outside :root."
+    },
+    {
+      "id": "rule:primary-blue-light-only",
+      "label": "Light-Theme Only with Primary Blue (#2563eb)",
+      "severity": "error",
+      "description": "color-scheme: light is mandatory. Neutral Zinc ramp paired with single Primary Blue (#2563eb / #1d4ed8 / #eff6ff / #bfdbfe). Zero dark mode, zero purple hex codes, zero gradients, zero box-shadow, zero backdrop-filter."
+    },
+    {
+      "id": "rule:single-font-four-radii",
+      "label": "Single Font Family & Four Non-Zero Radii",
+      "severity": "error",
+      "description": "Strictly one font stack (--font-sans with 'Be Vietnam Pro', zero monospace in chrome) and at most 4 non-zero border-radius values (4px, 8px, 12px, 9999px) with concentric nesting."
+    },
+    {
+      "id": "rule:max-one-primary-per-slot",
+      "label": "Single Primary Visual Anchor per Slot",
+      "severity": "error",
+      "description": "No two sibling interactive controls in the same slot may both render filled primary blue surfaces simultaneously; secondary utilities must use outline or ghost variants."
+    },
+    {
+      "id": "rule:no-native-select-or-inline-handlers",
+      "label": "Accessible Radix Controls Only",
+      "severity": "error",
+      "description": "Never emit native <select>, native title='...' tooltips, or inline onclick='...' attributes in UI chrome. Use shadcn/ui Radix-backed Select, DropdownMenu, and Sheet."
+    },
+    {
+      "id": "rule:svg-icon-discipline",
+      "label": "16x16 Inline SVG Icon Discipline",
+      "severity": "error",
+      "description": "All UI chrome icons use explicit width='16' height='16' inline SVG (stroke-width='1.5'); zero decorative Unicode glyphs and never height='auto' (RULE-001)."
+    },
+    {
+      "id": "rule:no-inventory-ids-in-ui",
+      "label": "IG-05 No Internal Inventory IDs in UI Chrome",
+      "severity": "error",
+      "description": "Internal inventory metadata (catalogIds, inv-01) must never appear in rendered UI chrome or display names."
+    },
+    {
+      "id": "rule:ordered-boundary-lines",
+      "label": "Ontology-Ordered Service Blueprint Boundary Lines",
+      "severity": "error",
+      "description": "Matrix must render Line of Interaction (Blue primary), Line of Visibility (Zinc ink), and Line of Internal Interaction (Secondary ink) in exact sbo:boundaryLines order."
+    },
+    {
+      "id": "rule:golden-ratio-4px-typography",
+      "label": "Golden Ratio 1.618 + 4px Grid Typography Roles",
+      "severity": "error",
+      "description": "All UI text must bind strictly to the 6 Typography Roles derived from 16px Body * 1.618^(n/2) rounded to multiples of 4px with 12px floor (40, 32, 24, 20, 16, 12px) and 4px-grid line-heights (48, 40, 32, 28, 24, 16px). Sibling KPIs must share one unified role (Heading 3 / 20px). Enforced on every blueprint render via DS-03."
+    },
+    {
+      "id": "rule:offline-single-file-portability",
+      "label": "Zero-CDN Offline Single-File Compilation",
+      "severity": "error",
+      "description": "Compiled blueprint-template.html must contain zero external HTTP(S) asset requests, valid classic IIFE <script> blocks passing node --check, and intact BLUEPRINT_PAYLOAD_START..END markers."
+    }
+  ],
+  "hierarchies": [
+    {
+      "id": "hier:topbar-actions",
+      "slot": "slot:topbar.actions",
+      "rationale": "Export is the primary utility action in the topbar utility cluster; locale switch is secondary workspace configuration.",
+      "order": [
+        { "rank": 1, "usageId": "usage:topbar-export", "emphasis": "secondary-outline" },
+        { "rank": 2, "usageId": "usage:topbar-lang-toggle", "emphasis": "tertiary-segmented" }
+      ]
+    },
+    {
+      "id": "hier:rail-controls",
+      "slot": "slot:rail.controls",
+      "rationale": "Demand regime (Off-peak vs Peak) drives KPI and duration truth first; Actor filter narrows focus; Fail Points highlights risk; Density tunes reading detail.",
+      "order": [
+        { "rank": 1, "usageId": "usage:rail-load-mode", "emphasis": "primary-segmented" },
+        { "rank": 2, "usageId": "usage:rail-actor-select", "emphasis": "secondary-control" },
+        { "rank": 3, "usageId": "usage:rail-actor-clear", "emphasis": "conditional-ghost" },
+        { "rank": 4, "usageId": "usage:rail-failpoints-toggle", "emphasis": "alert-toggle" },
+        { "rank": 5, "usageId": "usage:rail-density-mode", "emphasis": "tertiary-segmented" }
+      ]
+    },
+    {
+      "id": "hier:inventory-toolbar",
+      "slot": "slot:inventory.toolbar",
+      "rationale": "Free-text search is the fastest primary entry point, followed by Category facet and Actor facet.",
+      "order": [
+        { "rank": 1, "usageId": "usage:inv-search-input", "emphasis": "primary-input" },
+        { "rank": 2, "usageId": "usage:inv-category-select", "emphasis": "secondary-select" },
+        { "rank": 3, "usageId": "usage:inv-actor-select", "emphasis": "secondary-select" }
+      ]
+    },
+    {
+      "id": "hier:sheet-header",
+      "slot": "slot:sheet.header",
+      "rationale": "Close action is always anchored on the far right; Prev/Next stage navigation sits adjacent to it when inspecting stages.",
+      "order": [
+        { "rank": 1, "usageId": "usage:sheet-close", "emphasis": "primary-dismiss" },
+        { "rank": 2, "usageId": "usage:sheet-prev-stage", "emphasis": "secondary-nav" },
+        { "rank": 3, "usageId": "usage:sheet-next-stage", "emphasis": "secondary-nav" }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "flow:inspect-stage-details",
+      "label": "Inspect Stage End-to-End Operations",
+      "endGoal": "Examine full evidence, wait design, backstage steps, allocated inventory, and frontline recovery playbook for one stage without leaving the matrix.",
+      "steps": [
+        { "step": 1, "screen": "scr:tab-matrix", "triggerUsageId": "usage:matrix-stage-header", "outcome": "Opens scr:sheet-inspector in stage mode scrolled to top (or specific section when opened from '+N more', 'Recovery', or 'N inventory items')." },
+        { "step": 2, "screen": "scr:sheet-inspector", "triggerUsageId": "usage:sheet-next-stage", "outcome": "Cycles inspector to adjacent stage while keeping matrix selection band synchronized." },
+        { "step": 3, "screen": "scr:sheet-inspector", "triggerUsageId": "usage:sheet-close", "outcome": "Closes Sheet and restores keyboard focus to the originating stage trigger." }
+      ]
+    },
+    {
+      "id": "flow:stress-test-peak-risks",
+      "label": "Evaluate Peak Bottlenecks & Fail Points",
+      "endGoal": "Identify where Peak demand breaks SLAs and verify closed-loop mitigations.",
+      "steps": [
+        { "step": 1, "screen": "scr:tab-matrix", "triggerUsageId": "usage:rail-load-mode", "outcome": "Switches KPI strip, stage headers, and delta badges to Peak durations." },
+        { "step": 2, "screen": "scr:tab-matrix", "triggerUsageId": "usage:rail-failpoints-toggle", "outcome": "Softens non-bottleneck columns and reveals inline fail-point risk notes on bottleneck stages." },
+        { "step": 3, "screen": "scr:tab-bottlenecks", "triggerUsageId": "usage:bottleneck-stage-jump", "outcome": "Jumps back to Matrix and opens Stage Inspector directly on the selected bottleneck stage." }
+      ]
+    },
+    {
+      "id": "flow:filter-actor-ownership",
+      "label": "Trace Single Actor Responsibilities",
+      "endGoal": "Isolate every Frontstage, Backstage, and Support step owned by a specific role.",
+      "steps": [
+        { "step": 1, "screen": "scr:tab-matrix", "triggerUsageId": "usage:rail-actor-select", "outcome": "Highlights matching actor steps with primary blue border/tint and dims unrelated columns." },
+        { "step": 2, "screen": "scr:tab-matrix", "triggerUsageId": "usage:rail-actor-clear", "outcome": "Resets actor filter to 'All Actors' and hides the Clear button." }
+      ]
+    },
+    {
+      "id": "flow:audit-inventory-catalog",
+      "label": "Search & Filter Operational Inventory",
+      "endGoal": "Locate specific tools, consumables, or IT systems by keyword, category, or owner.",
+      "steps": [
+        { "step": 1, "screen": "scr:tab-inventory", "triggerUsageId": "usage:inv-search-input", "outcome": "Live-filters catalog rows and updates showing count subtitle." },
+        { "step": 2, "screen": "scr:tab-inventory", "triggerUsageId": "usage:inv-category-select", "outcome": "Narrows table to selected operational category; displays empty-state Reset button if 0 rows match." }
+      ]
+    },
+    {
+      "id": "flow:review-brief-and-personas",
+      "label": "Review Experience Promise & Target Personas",
+      "endGoal": "Align stakeholders on the To-Be promise, design pillars, edge exits, and board legend.",
+      "steps": [
+        { "step": 1, "screen": "scr:blueprint-shell", "triggerUsageId": "usage:promise-brief-cta", "outcome": "Opens scr:sheet-inspector in brief mode displaying Experience Promise, personas, validation preview, and board key." }
+      ]
+    },
+    {
+      "id": "flow:export-handbook",
+      "label": "Export Portable Handbook Artifacts",
+      "endGoal": "Download CSV, Markdown, JSON, or print-expanded handbook for offline stakeholder sharing.",
+      "steps": [
+        { "step": 1, "screen": "scr:blueprint-shell", "triggerUsageId": "usage:topbar-export", "outcome": "Opens DropdownMenu with Print, CSV, Markdown, and JSON actions; triggers download/print and renders status Toast." }
+      ]
+    }
+  ],
+  "gates": [
+    {
+      "id": "gate:viewer-export",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "blueprintLoaded": true, "minStages": 1 },
+      "componentStates": {
+        "default": "Enabled compact outline DropdownMenu trigger",
+        "loading": "Disabled trigger while serializing payload",
+        "empty": "Export CSV/MD/JSON still succeeds with empty sections",
+        "error": "Displays non-blocking status Toast describing failure",
+        "disabled": "Trigger disabled if BLUEPRINT_PAYLOAD is missing"
+      }
+    },
+    {
+      "id": "gate:multi-locale-switcher",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "localeCount": ">= 2" },
+      "componentStates": {
+        "default": "Visible ToggleGroup with active locale highlighted in primary blue",
+        "empty": "Hidden entirely when blueprint has only 1 locale",
+        "loading": "N/A (instant in-memory locale switch)",
+        "error": "Falls back to defaultLang when URL ?lang= alias is unrecognized",
+        "disabled": "N/A"
+      }
+    },
+    {
+      "id": "gate:promise-brief-trigger",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "hasExperiencePromiseOrPersonas": true },
+      "componentStates": {
+        "default": "Visible ghost/link CTA with primary blue hover and arrow icon",
+        "empty": "Entire PromiseStrip hidden on v1.1 blueprints lacking experiencePromise and targetPersonas",
+        "loading": "N/A",
+        "error": "Gracefully omits missing sub-fields inside Brief drawer",
+        "disabled": "N/A"
+      }
+    },
+    {
+      "id": "gate:scorecard-tab-visibility",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "hasScorecardOrValidationOrRecovery": true },
+      "componentStates": {
+        "default": "Visible tab with tabular item count badge",
+        "empty": "Tab hidden on v1.1 blueprints; activeTab automatically falls back to Matrix",
+        "loading": "N/A",
+        "error": "Empty subsections render localized emptySection placeholder",
+        "disabled": "N/A"
+      }
+    },
+    {
+      "id": "gate:actor-clear-button",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "actorFilterNotAll": true },
+      "componentStates": {
+        "default": "Visible ghost button to reset actorFilter to 'all'",
+        "empty": "Hidden when actorFilter === 'all'",
+        "loading": "N/A",
+        "error": "Resets to 'all' if locale switch invalidates previous actor name",
+        "disabled": "N/A"
+      }
+    },
+    {
+      "id": "gate:matrix-stage-controls",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "activeTab": "blueprint", "minStages": 1 },
+      "componentStates": {
+        "default": "All filter & density controls enabled in sticky WorkspaceRail",
+        "empty": "Control bar hidden on non-Matrix tabs; empty stage array shows localized emptyStages panel",
+        "loading": "N/A (pre-embedded payload)",
+        "error": "Missing optional stage fields degrade to '—' without runtime exceptions",
+        "disabled": "Prev/Next horizontal scroll buttons disable at scroll start/end bounds"
+      }
+    },
+    {
+      "id": "gate:inventory-search-and-filters",
+      "permissions": ["viewer", "editor", "owner"],
+      "recordStatus": { "activeTab": "inventory" },
+      "componentStates": {
+        "default": "Search input + Category/Actor selects filter table live",
+        "empty": "0 matches renders centered empty-state box with explicit Reset button",
+        "loading": "N/A",
+        "error": "Malformed optional cells fall back to empty string safely",
+        "disabled": "N/A"
+      }
+    }
+  ],
+  "rulings": [
+    {
+      "id": "RULING-001",
+      "title": "Adopt Primary Blue (#2563eb) Replacing Legacy Vermilion Accent (#b83f0a)",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-13",
+      "scope": "global:design-system",
+      "rationale": "Standardize brand identity around accessible Primary Blue (#2563eb / #1d4ed8 on Zinc light neutral) while keeping flat 1px hairlines, zero gradients, and zero box-shadow.",
+      "supersedes": ["legacy:vermilion-terracotta-accent"]
+    },
+    {
+      "id": "RULING-002",
+      "title": "Enforce 3-Tier Figma Token Hierarchy (Primitive -> Semantic -> Component)",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-13",
+      "scope": "global:tokens",
+      "rationale": "Eliminate duplicated raw #hex values across semantic variables and allow systematic theming/auditing by enforcing strict alias chains via automated tests.",
+      "supersedes": ["legacy:flat-root-css-variables"]
+    },
+    {
+      "id": "RULING-003",
+      "title": "Build-Time React + TypeScript + Tailwind CSS + shadcn/ui Compiled to Offline Single-File HTML",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-13",
+      "scope": "ui:build-pipeline",
+      "rationale": "Gain genuine Radix-backed shadcn/ui components and Tailwind utility ergonomics during development while preserving 100% Python stdlib render_blueprint.py and zero-CDN offline single-file HTML delivery.",
+      "supersedes": ["legacy:hand-maintained-monolithic-vanilla-template"]
+    },
+    {
+      "id": "RULING-004",
+      "title": "Adopt 9-Primitive Design System Ontology JSON Paired with Domain Ontology",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-13",
+      "scope": "governance:ai-reasoning",
+      "rationale": "Give AI agents explicit component, token, slot, pattern, rule, hierarchy, flow, gate, and ruling metadata so UI changes are deterministic and machine-verified.",
+      "supersedes": ["legacy:prose-only-ui-contract"]
+    },
+    {
+      "id": "RULING-005",
+      "title": "Standardize Typography on 16px Body * Golden Ratio (1.618) Rounded to 4px Grid with 12px Floor",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-13",
+      "scope": "global:typography",
+      "rationale": "Eliminate off-grid pixel sizes (13px, 14px, 28px) and unify every component to 6 mathematical 4px-grid Typography Roles (Display 40, H1 32, H2 24, H3 20, Body 16, Caption 12) enforced by render_blueprint.py hard gate DS-03.",
+      "supersedes": ["legacy:14px-28px-arbitrary-type-scale"]
+    }
+  ],
+  "slotUsages": [
+    {
+      "id": "usage:topbar-export",
+      "component": "dso:DropdownMenu",
+      "token": {
+        "color": ["cmp.select.bg", "cmp.select.border", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+        "radius": ["cmp.select.radius", "cmp.select.itemRadius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceTight"]
+      },
+      "slot": "slot:topbar.actions",
+      "pattern": "pat:app-topbar",
+      "rules": ["rule:no-native-select-or-inline-handlers", "rule:max-one-primary-per-slot", "rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:topbar-actions", "rank": 1 },
+      "flow": { "flowId": "flow:export-handbook", "step": 1 },
+      "gate": "gate:viewer-export",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:topbar-lang-toggle",
+      "component": "dso:ToggleGroup",
+      "token": {
+        "color": ["cmp.toggleGroup.trackBg", "cmp.toggleGroup.trackBorder", "cmp.toggleGroup.activeBg", "cmp.toggleGroup.activeFg"],
+        "radius": ["cmp.toggleGroup.radius", "cmp.toggleGroup.itemRadius"],
+        "spacing": ["semantic.spaceTight"]
+      },
+      "slot": "slot:topbar.actions",
+      "pattern": "pat:app-topbar",
+      "rules": ["rule:single-font-four-radii", "rule:primary-blue-light-only"],
+      "hierarchy": { "hierarchyId": "hier:topbar-actions", "rank": 2 },
+      "flow": { "flowId": "flow:export-handbook", "step": 1 },
+      "gate": "gate:multi-locale-switcher",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:promise-brief-cta",
+      "component": "dso:Button",
+      "token": {
+        "color": ["semantic.primary", "semantic.primaryHover"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["semantic.spaceTight", "semantic.spaceControlGap"]
+      },
+      "slot": "slot:promise.action",
+      "pattern": "pat:promise-strip",
+      "rules": ["rule:primary-blue-light-only", "rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:topbar-actions", "rank": 1 },
+      "flow": { "flowId": "flow:review-brief-and-personas", "step": 1 },
+      "gate": "gate:promise-brief-trigger",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:rail-tabs",
+      "component": "dso:Tabs",
+      "token": {
+        "color": ["cmp.tabs.activeIndicator", "cmp.tabs.activeFg", "cmp.tabs.inactiveFg"],
+        "radius": ["cmp.badge.radius"],
+        "spacing": ["semantic.spaceControlGap", "semantic.spaceCell"]
+      },
+      "slot": "slot:rail.tabs",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:primary-blue-light-only", "rule:no-native-select-or-inline-handlers"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 1 },
+      "flow": { "flowId": "flow:stress-test-peak-risks", "step": 3 },
+      "gate": "gate:scorecard-tab-visibility",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:rail-load-mode",
+      "component": "dso:ToggleGroup",
+      "token": {
+        "color": ["cmp.toggleGroup.trackBg", "cmp.toggleGroup.activeBg", "cmp.toggleGroup.activeFg", "semantic.warning"],
+        "radius": ["cmp.toggleGroup.radius", "cmp.toggleGroup.itemRadius"],
+        "spacing": ["semantic.spaceTight"]
+      },
+      "slot": "slot:rail.controls",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:single-font-four-radii", "rule:primary-blue-light-only"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 1 },
+      "flow": { "flowId": "flow:stress-test-peak-risks", "step": 1 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:rail-actor-select",
+      "component": "dso:Select",
+      "token": {
+        "color": ["cmp.select.bg", "cmp.select.border", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+        "radius": ["cmp.select.radius", "cmp.select.itemRadius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceControlGap"]
+      },
+      "slot": "slot:rail.controls",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:no-native-select-or-inline-handlers", "rule:three-tier-token-aliasing"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 2 },
+      "flow": { "flowId": "flow:filter-actor-ownership", "step": 1 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:rail-actor-clear",
+      "component": "dso:Button",
+      "token": {
+        "color": ["cmp.button.outlineBg", "cmp.button.outlineBorder"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceTight"]
+      },
+      "slot": "slot:rail.controls",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:max-one-primary-per-slot", "rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 3 },
+      "flow": { "flowId": "flow:filter-actor-ownership", "step": 2 },
+      "gate": "gate:actor-clear-button",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:rail-failpoints-toggle",
+      "component": "dso:Toggle",
+      "token": {
+        "color": ["cmp.toggle.pressedBg", "cmp.toggle.pressedBorder", "cmp.toggle.pressedFg"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceTight"]
+      },
+      "slot": "slot:rail.controls",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:svg-icon-discipline", "rule:three-tier-token-aliasing"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 4 },
+      "flow": { "flowId": "flow:stress-test-peak-risks", "step": 2 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:rail-density-mode",
+      "component": "dso:ToggleGroup",
+      "token": {
+        "color": ["cmp.toggleGroup.trackBg", "cmp.toggleGroup.activeBg", "cmp.toggleGroup.activeFg"],
+        "radius": ["cmp.toggleGroup.radius", "cmp.toggleGroup.itemRadius"],
+        "spacing": ["semantic.spaceTight"]
+      },
+      "slot": "slot:rail.controls",
+      "pattern": "pat:workspace-rail",
+      "rules": ["rule:single-font-four-radii", "rule:primary-blue-light-only"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 5 },
+      "flow": { "flowId": "flow:inspect-stage-details", "step": 1 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:matrix-stage-header",
+      "component": "dso:Button",
+      "token": {
+        "color": ["cmp.matrix.selectedBg", "semantic.primary", "semantic.destructive"],
+        "radius": ["cmp.badge.radius"],
+        "spacing": ["cmp.matrix.cellPad", "semantic.spaceControlGap"]
+      },
+      "slot": "slot:matrix.header",
+      "pattern": "pat:matrix-board",
+      "rules": ["rule:ordered-boundary-lines", "rule:no-inventory-ids-in-ui"],
+      "hierarchy": { "hierarchyId": "hier:rail-controls", "rank": 1 },
+      "flow": { "flowId": "flow:inspect-stage-details", "step": 1 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:inv-search-input",
+      "component": "dso:Input",
+      "token": {
+        "color": ["cmp.input.bg", "cmp.input.border", "semantic.ring"],
+        "radius": ["cmp.input.radius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceControlGap"]
+      },
+      "slot": "slot:inventory.toolbar",
+      "pattern": "pat:inventory-catalog",
+      "rules": ["rule:single-font-four-radii", "rule:no-inventory-ids-in-ui"],
+      "hierarchy": { "hierarchyId": "hier:inventory-toolbar", "rank": 1 },
+      "flow": { "flowId": "flow:audit-inventory-catalog", "step": 1 },
+      "gate": "gate:inventory-search-and-filters",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:inv-category-select",
+      "component": "dso:Select",
+      "token": {
+        "color": ["cmp.select.bg", "cmp.select.border", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+        "radius": ["cmp.select.radius", "cmp.select.itemRadius"],
+        "spacing": ["cmp.button.padX"]
+      },
+      "slot": "slot:inventory.toolbar",
+      "pattern": "pat:inventory-catalog",
+      "rules": ["rule:no-native-select-or-inline-handlers"],
+      "hierarchy": { "hierarchyId": "hier:inventory-toolbar", "rank": 2 },
+      "flow": { "flowId": "flow:audit-inventory-catalog", "step": 2 },
+      "gate": "gate:inventory-search-and-filters",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:inv-actor-select",
+      "component": "dso:Select",
+      "token": {
+        "color": ["cmp.select.bg", "cmp.select.border", "cmp.select.itemActiveBg", "cmp.select.itemActiveFg"],
+        "radius": ["cmp.select.radius", "cmp.select.itemRadius"],
+        "spacing": ["cmp.button.padX"]
+      },
+      "slot": "slot:inventory.toolbar",
+      "pattern": "pat:inventory-catalog",
+      "rules": ["rule:no-native-select-or-inline-handlers"],
+      "hierarchy": { "hierarchyId": "hier:inventory-toolbar", "rank": 3 },
+      "flow": { "flowId": "flow:audit-inventory-catalog", "step": 2 },
+      "gate": "gate:inventory-search-and-filters",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:bottleneck-stage-jump",
+      "component": "dso:Button",
+      "token": {
+        "color": ["semantic.primary", "semantic.accent", "semantic.accentBorder"],
+        "radius": ["cmp.badge.radius"],
+        "spacing": ["semantic.spaceControlGap", "semantic.spaceTight"]
+      },
+      "slot": "slot:bottlenecks.failpoints",
+      "pattern": "pat:bottleneck-analysis",
+      "rules": ["rule:primary-blue-light-only", "rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:sheet-header", "rank": 2 },
+      "flow": { "flowId": "flow:stress-test-peak-risks", "step": 3 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-001"
+    },
+    {
+      "id": "usage:sheet-close",
+      "component": "dso:Button",
+      "token": {
+        "color": ["cmp.button.outlineBg", "cmp.button.outlineBorder"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["semantic.spaceTight"]
+      },
+      "slot": "slot:sheet.header",
+      "pattern": "pat:inspector-sheet",
+      "rules": ["rule:svg-icon-discipline", "rule:no-native-select-or-inline-handlers"],
+      "hierarchy": { "hierarchyId": "hier:sheet-header", "rank": 1 },
+      "flow": { "flowId": "flow:inspect-stage-details", "step": 3 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:sheet-prev-stage",
+      "component": "dso:Button",
+      "token": {
+        "color": ["cmp.button.outlineBg", "cmp.button.outlineBorder"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceTight"]
+      },
+      "slot": "slot:sheet.header",
+      "pattern": "pat:inspector-sheet",
+      "rules": ["rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:sheet-header", "rank": 2 },
+      "flow": { "flowId": "flow:inspect-stage-details", "step": 2 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-003"
+    },
+    {
+      "id": "usage:sheet-next-stage",
+      "component": "dso:Button",
+      "token": {
+        "color": ["cmp.button.outlineBg", "cmp.button.outlineBorder"],
+        "radius": ["cmp.button.radius"],
+        "spacing": ["cmp.button.padX", "semantic.spaceTight"]
+      },
+      "slot": "slot:sheet.header",
+      "pattern": "pat:inspector-sheet",
+      "rules": ["rule:svg-icon-discipline"],
+      "hierarchy": { "hierarchyId": "hier:sheet-header", "rank": 3 },
+      "flow": { "flowId": "flow:inspect-stage-details", "step": 2 },
+      "gate": "gate:matrix-stage-controls",
+      "ruling": "RULING-003"
+    }
+  ]
+}

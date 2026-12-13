@@ -6,3 +6,8 @@ __pycache__/
 .ai/current-task.md
 .ai/handoff.md
 
+# UI build toolchain artifacts (compiled template is committed in skills/.../resources/)
+ui/node_modules/
+ui/dist/
+
+

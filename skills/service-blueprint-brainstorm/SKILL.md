@@ -12,6 +12,7 @@ Turn an Experience Promise and customer journey into an operationally grounded, 
 
 Consult:
 - [references/service-blueprint-ontology.json](references/service-blueprint-ontology.json) — canonical OWL 2 DL / JSON-LD domain ontology of Service Blueprint classes, properties, named relationships, boundary lines, formal axioms, and competency questions. Read before authoring or auditing blueprint JSON.
+- [references/design-system-ontology.json](references/design-system-ontology.json) — canonical 9-primitive Design System Ontology (component, 3-tier token, slot, pattern, rule, hierarchy, flow, gate, ruling) governing shadcn/ui + Tailwind CSS v4, Primary Blue `#2563eb`, and 16px Golden Ratio (1.618) 4px-grid typography.
 - [references/cx-blueprinting-and-seams.md](references/cx-blueprinting-and-seams.md) — outside-in seam hiding, wait engineering, and closed-loop To-Be redesign rules.
 - [references/design-rules-and-schema.md](references/design-rules-and-schema.md) — strict `Evidence` vs. `Inventory` separation, `customerFlows` branching rules, v1.1 core + optional v1.2 CX Handbook JSON schema, and color/parity contracts.
 
@@ -54,6 +55,7 @@ Build each stage from the customer downward:
 ## Hard Quality Rules
 
 - **No Dark-Mode Contamination:** `blueprint-template.html` is strictly `color-scheme: light`. Never add dark-mode overrides or external CDN dependencies.
+- **Design System Hard Gate (`DS-01` → `DS-08`, auto-enforced by `render_blueprint.py`):** Every blueprint creation or edit MUST pass all 8 Design System Hard Gates enforced automatically inside `render_blueprint.py`: Light-Theme Primary Blue `#2563eb` with zero purple/gradients/box-shadow/CDN (`DS-01`), strict 3-tier token aliasing with zero raw `#hex` outside `:root` (`DS-02`), Golden Ratio 1.618 4px-grid typography roles `{12, 16, 20, 24, 32, 40}px` with `"Be Vietnam Pro"` (`DS-03`), strict 4 non-zero radii (`DS-04`), accessible shadcn/ui controls & 16×16 SVG icons (`DS-05`), balanced CSS delimiters (`DS-06`), 3 ontology-ordered boundary lines (`DS-07`), and `IG-05` + `design-system-ontology.json` token sync (`DS-08`). Never hand-write custom HTML/CSS outside `render_blueprint.py` and `blueprint-template.html`.
 - **Strict Inventory Allocation Gate (`IG-01` → `IG-05`):**
   - **IG-01 (Atomic Item):** Every entry in `inventoryMapping[].items[]` and `inventoryCatalog[].item` must be **1 independent item/tool/account**—never bundle multiple items with `,`, `;`, ` & `, ` + `, ` và `, ` and `, or ` kèm ` (even inside parentheses). Slash alternatives for the same single role (e.g., `Laptop / iPad`, `Chổi quét sân/vỉa hè`) are allowed.
   - **IG-02 (Stage Actor Alignment):** Every `inventoryMapping[].actor` must actually execute an action in that stage's `frontstageSteps`, `backstageSteps`, or `support`.
