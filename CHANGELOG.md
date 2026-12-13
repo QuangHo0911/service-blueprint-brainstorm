@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.3.0...v1.4.0) (2026-12-13)
+
+
+### Features
+
+* **blueprint:** restore boundary lines and add ontology governance ([cb34de7](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/cb34de787994d7d814c6565b813956a9a60b68ea))
+
 ## [1.3.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.2.0...v1.3.0) (2026-12-12)
 
 
