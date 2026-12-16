@@ -6,8 +6,10 @@
   "description": "Build-time React + TypeScript + Tailwind CSS v4 + shadcn/ui source compiled into standalone offline blueprint-template.html",
   "scripts": {
     "dev": "vite",
+    "dev:storybook": "vite --config vite.storybook.config.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc --noEmit && vite build && node scripts/build-template.mjs"
+    "build": "tsc --noEmit && vite build && node scripts/build-template.mjs",
+    "build:storybook": "tsc --noEmit && vite build --config vite.storybook.config.ts && node scripts/build-storybook.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

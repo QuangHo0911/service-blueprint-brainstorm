@@ -199,7 +199,7 @@ export const App: React.FC<AppProps> = ({ payload }) => {
           aria-label={t.navRailLabel}
           className="sticky top-0 z-20 border-b border-border bg-card no-print"
         >
-          <div className="bp-wrap flex flex-col gap-3 py-1.5 xl:flex-row xl:items-center xl:justify-between xl:py-0">
+          <div className="bp-wrap flex flex-col gap-3 py-2 xl:flex-row xl:items-center xl:justify-between xl:py-0">
             <TabsList>
               <TabsTrigger value="blueprint">
                 <span>{t.tabBlueprint}</span>
@@ -232,7 +232,7 @@ export const App: React.FC<AppProps> = ({ payload }) => {
               <div
                 role="group"
                 aria-label={t.controlsGroupLabel}
-                className="flex flex-wrap items-center gap-2 pb-1.5 xl:pb-0"
+                className="flex flex-wrap items-center gap-2 pb-2 xl:pb-0"
               >
                 <ToggleGroup
                   type="single"
@@ -250,7 +250,7 @@ export const App: React.FC<AppProps> = ({ payload }) => {
                   </ToggleGroupItem>
                 </ToggleGroup>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
                   <Select
                     value={actorFilter}
                     options={actorOptions}

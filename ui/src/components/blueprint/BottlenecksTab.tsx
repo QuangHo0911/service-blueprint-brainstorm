@@ -46,19 +46,29 @@ export const BottlenecksTab: React.FC<BottlenecksTabProps> = ({
             const offPct = Math.min(100, ((Number(s.maxOff) || 0) / scale) * 100);
             const peakPct = Math.min(100, ((Number(s.maxPeak) || 0) / scale) * 100);
             return (
-              <div key={String(s.id)} className="flex flex-col gap-1.5">
+              <div key={String(s.id)} className="flex flex-col gap-2">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="flex flex-wrap items-center gap-2 text-body font-semibold text-foreground">
-                    <span>{s.name}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Typography as="span" variant="body" weight="semibold">
+                      {s.name}
+                    </Typography>
                     {s.isBottleneck && <Badge variant="destructive">{t.bottleneckBadge}</Badge>}
-                  </span>
-                  <span className="text-caption text-muted-foreground num-cell">
-                    {offLabel}: <strong className="text-foreground">{s.timeOffPeak}</strong> ·{" "}
-                    {peakLabel}:{" "}
-                    <strong className={s.isBottleneck ? "text-destructive" : "text-foreground"}>
+                  </div>
+                  <Typography as="span" variant="caption" weight="regular" tone="muted" tabular>
+                    {offLabel}:{" "}
+                    <Typography as="span" variant="caption" weight="bold" tone="default">
+                      {s.timeOffPeak}
+                    </Typography>{" "}
+                    · {peakLabel}:{" "}
+                    <Typography
+                      as="span"
+                      variant="caption"
+                      weight="bold"
+                      tone={s.isBottleneck ? "destructive" : "default"}
+                    >
                       {s.timePeak}
-                    </strong>
-                  </span>
+                    </Typography>
+                  </Typography>
                 </div>
                 <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
                   <div
@@ -82,18 +92,30 @@ export const BottlenecksTab: React.FC<BottlenecksTabProps> = ({
             </Typography>
           )}
 
-          <div className="flex flex-wrap items-center gap-4 border-t border-border pt-3 text-caption text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-primary" />
+          <div className="flex flex-wrap items-center gap-4 border-t border-border pt-3">
+            <Typography
+              as="span"
+              variant="caption"
+              weight="regular"
+              tone="muted"
+              className="inline-flex items-center gap-2"
+            >
+              <span className="inline-block h-2 w-2 rounded-sm bg-primary" aria-hidden="true" />
               <span>{offLabel}</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="inline-block h-2.5 w-2.5 rounded-sm bg-warning" />
+            </Typography>
+            <Typography
+              as="span"
+              variant="caption"
+              weight="regular"
+              tone="muted"
+              className="inline-flex items-center gap-2"
+            >
+              <span className="inline-block h-2 w-2 rounded-sm bg-warning" aria-hidden="true" />
               <span>
                 {peakLabel}
                 {data.peakDescription ? ` (${data.peakDescription})` : ""}
               </span>
-            </span>
+            </Typography>
           </div>
         </CardContent>
       </Card>
@@ -114,15 +136,15 @@ export const BottlenecksTab: React.FC<BottlenecksTabProps> = ({
               return (
                 <div key={idx} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
                   <div className="flex flex-wrap items-start justify-between gap-2">
-                    <span className="text-body font-semibold text-foreground">
+                    <Typography as="span" variant="body" weight="semibold">
                       {idx + 1}. {fp.title}
-                    </span>
+                    </Typography>
                     {matched ? (
                       <Button
                         variant="link"
-                        size="sm"
+                        size="inline"
                         onClick={() => onJumpToStage(matched.id)}
-                        className="h-auto px-1.5 py-0.5 text-caption no-print"
+                        className="no-print"
                       >
                         <span>{fp.stage}</span>
                         <SvgIcon name="arrow-right" />
@@ -131,17 +153,25 @@ export const BottlenecksTab: React.FC<BottlenecksTabProps> = ({
                       <Badge variant="primary">{fp.stage}</Badge>
                     )}
                   </div>
-                  <p className="m-0 text-body text-secondary-foreground">
-                    <strong className="text-foreground">{t.impactLabel}</strong> {fp.impact}
-                  </p>
-                  <p className="m-0 text-body text-secondary-foreground">
-                    <strong className="text-success">{t.fixLabel}</strong> {fp.fix}
-                  </p>
+                  <Typography as="p" variant="body" tone="secondary">
+                    <Typography as="span" variant="body" weight="bold" tone="default">
+                      {t.impactLabel}
+                    </Typography>{" "}
+                    {fp.impact}
+                  </Typography>
+                  <Typography as="p" variant="body" tone="secondary">
+                    <Typography as="span" variant="body" weight="bold" tone="success">
+                      {t.fixLabel}
+                    </Typography>{" "}
+                    {fp.fix}
+                  </Typography>
                 </div>
               );
             })
           ) : (
-            <div className="py-4 text-body text-muted-foreground">{t.emptySection}</div>
+            <Typography as="p" variant="body" tone="muted" className="py-4">
+              {t.emptySection}
+            </Typography>
           )}
         </CardContent>
       </Card>

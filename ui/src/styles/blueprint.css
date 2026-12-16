@@ -2,7 +2,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--primitive-font-sans);
+  --font-sans: var(--type-font-sans);
   --font-mono: initial;
 
   /* Strict 6-role Golden Ratio 4px-grid type scale (zero off-grid 14px/18px/etc.) */
@@ -136,6 +136,8 @@
 }
 
 .bp-matrix-card {
+  position: relative;
+  max-width: 100%;
   background: var(--matrix-frame-bg);
   border: 1px solid var(--matrix-frame-border);
   border-radius: var(--matrix-frame-radius);
@@ -145,6 +147,8 @@
 }
 
 .bp-grid-wrap {
+  position: relative;
+  width: 100%;
   --bp-lane-w: 152px;
   --bp-stage-w: 274px;
   --bp-stage-count: 7;
@@ -152,6 +156,8 @@
 }
 
 .bp-row {
+  position: relative;
+  width: 100%;
   display: grid;
   grid-template-columns: var(--bp-lane-w) repeat(var(--bp-stage-count), minmax(var(--bp-stage-w), 1fr));
 }
@@ -161,7 +167,7 @@
 }
 
 .bp-row-border-strong {
-  border-bottom: 1px solid var(--input);
+  border-bottom: 1px solid var(--border-ink);
 }
 
 .bp-row-subtle {
@@ -195,6 +201,8 @@
 
 /* Three Structural Service Blueprint Boundary Lines */
 .bp-divider-row {
+  position: relative;
+  width: 100%;
   display: flex;
   align-items: center;
   min-height: 28px;
@@ -223,19 +231,27 @@
   position: sticky;
   left: var(--space-stack);
   z-index: 10;
+  max-width: 100%;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-control-gap);
+  padding-block: var(--space-tight);
   font-size: var(--type-caption-size);
   line-height: var(--type-caption-lh);
-  white-space: nowrap;
 }
 
 .bp-stage-head-btn {
+  position: relative;
   width: 100%;
+  height: auto;
+  justify-content: flex-start;
+  align-items: stretch;
   text-align: left;
+  white-space: normal;
   background: var(--card);
   border: 0;
+  border-radius: 0;
   border-right: 1px solid var(--border);
   padding: var(--matrix-cell-pad) var(--space-stack);
   display: flex;
@@ -265,6 +281,7 @@
 }
 
 .bp-stage-cell {
+  position: relative;
   border-right: 1px solid var(--border);
   padding: var(--matrix-cell-pad) var(--space-stack);
   display: flex;
@@ -362,10 +379,45 @@
 .editorial-step {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-tight);
   padding-left: var(--space-control-gap);
   border-left: 2px solid var(--border);
   transition: opacity var(--transition-fast) var(--ease-default), border-color var(--transition-fast) var(--ease-default);
+}
+
+.bp-risk-callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--destructive-border);
+  background: var(--destructive-soft);
+  padding: var(--space-control-gap);
+}
+
+.bp-drawer-callout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-control-gap);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--destructive-border);
+  background: var(--destructive-soft);
+  padding: var(--space-cell);
+}
+
+.bp-drawer-kv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-tight);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border);
+  background: var(--subtle);
+  padding: var(--space-cell);
+}
+
+.bp-sheet-panel {
+  max-width: 544px;
+  transition: transform var(--transition-surface) var(--ease-default), opacity var(--transition-surface) var(--ease-default);
 }
 .editorial-step.is-match {
   border-left-color: var(--primary);
@@ -414,17 +466,26 @@
 
 /* Responsive touch targets (<= 1024px) & Mobile Matrix/Table Reflow */
 @media (max-width: 1024px) {
-  .bp-grid-wrap {
-    --bp-lane-w: 104px;
-    --bp-stage-w: 235px;
-  }
-  .touch-target {
+  .touch-target,
+  .cx-curve-node {
     min-height: 44px;
     min-width: 44px;
   }
 }
 
+@media (max-width: 767px) {
+  .bp-grid-wrap {
+    --bp-lane-w: 104px;
+    --bp-stage-w: 215px;
+  }
+}
+
 @media (max-width: 640px) {
+  .bp-responsive-table,
+  .bp-responsive-table tbody {
+    display: block;
+    width: 100%;
+  }
   .bp-responsive-table thead {
     display: none;
   }
@@ -438,8 +499,8 @@
   .bp-responsive-table td {
     display: flex;
     flex-direction: column;
-    gap: 4px;
-    padding: 4px 0;
+    gap: var(--space-tight);
+    padding: var(--space-tight) 0;
     border: 0;
   }
   .bp-responsive-table td::before {

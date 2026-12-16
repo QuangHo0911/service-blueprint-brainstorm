@@ -9,5 +9,6 @@ __pycache__/
 # UI build toolchain artifacts (compiled template is committed in skills/.../resources/)
 ui/node_modules/
 ui/dist/
+ui/dist-storybook/
 
 

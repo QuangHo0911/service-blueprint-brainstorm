@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-caption font-semibold whitespace-nowrap",
+  "inline-flex items-center gap-1 rounded-[var(--badge-radius)] border px-2 py-1 text-[length:var(--badge-fs)] leading-[var(--badge-lh)] font-[var(--fw-semibold)] whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -15,7 +15,9 @@ const badgeVariants = cva(
         warning: "border-warning-border bg-warning-soft text-warning",
         destructive:
           "border-destructive-border bg-destructive-soft text-destructive",
-        chip: "rounded-sm border-border bg-muted text-foreground font-medium whitespace-normal",
+        "actor-dot":
+          "border-border bg-muted text-secondary-foreground font-[var(--fw-semibold)]",
+        chip: "rounded-sm border-border bg-muted text-foreground font-[var(--fw-medium)] whitespace-normal",
       },
     },
     defaultVariants: {
@@ -26,8 +28,22 @@ const badgeVariants = cva(
 
 export interface BadgeProps
   extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {}
+    VariantProps<typeof badgeVariants> {
+  dotClassName?: string;
+}
 
-export function Badge({ className, variant, ...props }: BadgeProps) {
-  return <span className={cn(badgeVariants({ variant }), className)} {...props} />;
+export function Badge({ className, variant, dotClassName, children, ...props }: BadgeProps) {
+  if (variant === "actor-dot") {
+    return (
+      <span className={cn(badgeVariants({ variant }), className)} {...props}>
+        <span className={cn("actor-dot", dotClassName)} aria-hidden="true" />
+        {children}
+      </span>
+    );
+  }
+  return (
+    <span className={cn(badgeVariants({ variant }), className)} {...props}>
+      {children}
+    </span>
+  );
 }

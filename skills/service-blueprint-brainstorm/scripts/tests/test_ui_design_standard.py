@@ -115,6 +115,51 @@ class UiDesignStandardTests(unittest.TestCase):
                     self.assertEqual(px_val % 4, 0, f"Off-grid font-size {raw_fs}->{resolved_fs} in {path.name}")
                     self.assertIn(int(px_val), allowed_fs_px, f"Font-size {resolved_fs} outside Golden Ratio scale")
 
+                allowed_lh_px = {16, 24, 28, 32, 40, 48}
+                for raw_lh in re.findall(r"line-height\s*:\s*([^;{}]+)", css):
+                    clean_lh = raw_lh.strip()
+                    if clean_lh in ("inherit", "normal"):
+                        continue
+                    resolved_lh = _resolve_var(clean_lh, root_vars).lower()
+                    if resolved_lh.endswith("px"):
+                        lh_px = float(resolved_lh[:-2])
+                        self.assertIn(int(round(lh_px)), allowed_lh_px, f"Off-grid line-height {raw_lh}->{resolved_lh} in {path.name}")
+                    elif resolved_lh.endswith("rem"):
+                        lh_px = float(resolved_lh[:-3]) * 16.0
+                        self.assertIn(int(round(lh_px)), allowed_lh_px, f"Off-grid line-height {raw_lh}->{resolved_lh} in {path.name}")
+                    elif re.fullmatch(r"\d+(?:\.\d+)?", resolved_lh):
+                        num_lh = float(resolved_lh)
+                        self.assertIn(num_lh, (0.0, 1.0, 1.5), f"Unitless off-grid line-height {raw_lh} in {path.name}")
+
+                # Layout containment (INT-01, INT-03, INT-08): prevent .sr-only page horizontal overflow & mobile table overflow
+                matrix_card_m = re.search(r"\.bp-matrix-card\s*\{([^}]*)\}", css, flags=re.DOTALL)
+                self.assertIsNotNone(matrix_card_m, f"Missing .bp-matrix-card rule in {path.name}")
+                self.assertRegex(matrix_card_m.group(1), r"position\s*:\s*relative")
+                self.assertRegex(matrix_card_m.group(1), r"max-width\s*:\s*100%")
+
+                grid_wrap_m = re.search(r"\.bp-grid-wrap\s*\{([^}]*)\}", css, flags=re.DOTALL)
+                self.assertIsNotNone(grid_wrap_m, f"Missing .bp-grid-wrap rule in {path.name}")
+                self.assertRegex(grid_wrap_m.group(1), r"position\s*:\s*relative")
+                self.assertRegex(grid_wrap_m.group(1), r"(?<![-\w])width\s*:\s*100%")
+
+                resp_tbl_m = re.search(
+                    r"\.bp-responsive-table\s*,\s*\.bp-responsive-table\s+tbody\s*\{([^}]*)\}",
+                    css,
+                    flags=re.DOTALL,
+                )
+                self.assertIsNotNone(resp_tbl_m, f"Missing mobile .bp-responsive-table block in {path.name}")
+                self.assertRegex(resp_tbl_m.group(1), r"display\s*:\s*block")
+                self.assertRegex(resp_tbl_m.group(1), r"(?<![-\w])width\s*:\s*100%")
+                self.assertRegex(css, r"\.cx-curve-node[^{]*\{[^}]*min-height\s*:\s*44px")
+
+                # Zero Tier-1 primitive leaks outside :root
+                non_root_check = self._strip_print_block(self._strip_root_block(css))
+                self.assertEqual(
+                    re.findall(r"var\(\s*--primitive-[a-zA-Z0-9-]+\s*\)", non_root_check),
+                    [],
+                    f"Tier-1 primitive token leaked outside :root in {path.name}",
+                )
+
                 chrome_parts = text.split("/* === BLUEPRINT_PAYLOAD_START === */")
                 if len(chrome_parts) == 2 and "/* === BLUEPRINT_PAYLOAD_END === */" in chrome_parts[1]:
                     chrome_text = chrome_parts[0] + chrome_parts[1].split("/* === BLUEPRINT_PAYLOAD_END === */")[1]

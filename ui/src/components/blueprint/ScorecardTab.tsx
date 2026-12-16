@@ -47,7 +47,7 @@ export const ScorecardTab: React.FC<ScorecardTabProps> = ({
             </Typography>
           </CardHeader>
           <CardContent>
-            <Table>
+            <Table variant="scorecard">
               <TableHeader>
                 <TableRow>
                   {t.scCols.map((c, idx) => (
@@ -59,7 +59,7 @@ export const ScorecardTab: React.FC<ScorecardTabProps> = ({
                 {scRows.length ? (
                   scRows.map((r, idx) => (
                     <TableRow key={idx}>
-                      <TableCell data-label={t.scCols[0] || ""} className="font-semibold">
+                      <TableCell data-label={t.scCols[0] || ""} className="font-[var(--fw-semibold)]">
                         {r.metric}
                       </TableCell>
                       <TableCell data-label={t.scCols[1] || ""}>
@@ -116,14 +116,14 @@ export const ScorecardTab: React.FC<ScorecardTabProps> = ({
               valRows.map((v, idx) => {
                 const matched = findStageByLabel(stages, v.stage);
                 return (
-                  <div key={idx} className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0">
+                  <div key={idx} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       {matched ? (
                         <Button
                           variant="link"
-                          size="sm"
+                          size="inline"
                           onClick={() => onJumpToStage(matched.id)}
-                          className="h-auto px-0 text-caption no-print"
+                          className="no-print"
                         >
                           <span>{v.stage}</span>
                           <SvgIcon name="arrow-right" />
@@ -132,26 +132,38 @@ export const ScorecardTab: React.FC<ScorecardTabProps> = ({
                         <Badge variant="ink">{v.stage}</Badge>
                       )}
                       {v.cadence && (
-                        <span className="text-caption text-muted-foreground num-cell">{v.cadence}</span>
+                        <Typography as="span" variant="caption" weight="regular" tone="muted" tabular>
+                          {v.cadence}
+                        </Typography>
                       )}
                     </div>
-                    <p className="m-0 text-body text-secondary-foreground">
-                      <strong className="text-foreground">{t.valSignal}</strong> {v.dropOffSignal}
-                    </p>
-                    <p className="m-0 text-body text-secondary-foreground">
-                      <strong className="text-foreground">{t.valQuestion}</strong>{" "}
+                    <Typography as="p" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.valSignal}
+                      </Typography>{" "}
+                      {v.dropOffSignal}
+                    </Typography>
+                    <Typography as="p" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.valQuestion}
+                      </Typography>{" "}
                       {v.researchQuestion}
-                    </p>
+                    </Typography>
                     {v.method && (
-                      <p className="m-0 text-caption text-muted-foreground">
-                        <strong>{t.valMethod}</strong> {v.method}
-                      </p>
+                      <Typography as="p" variant="caption" weight="regular" tone="muted">
+                        <Typography as="span" variant="caption" weight="bold" tone="muted">
+                          {t.valMethod}
+                        </Typography>{" "}
+                        {v.method}
+                      </Typography>
                     )}
                   </div>
                 );
               })
             ) : (
-              <div className="py-4 text-body text-muted-foreground">{t.emptySection}</div>
+              <Typography as="p" variant="body" tone="muted" className="py-4">
+                {t.emptySection}
+              </Typography>
             )}
           </CardContent>
         </Card>
@@ -167,55 +179,64 @@ export const ScorecardTab: React.FC<ScorecardTabProps> = ({
           </Typography>
         </CardHeader>
         <CardContent>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             {recStages.length ? (
               recStages.map((s) => {
                 const rp = s.recoveryPlaybook!;
                 return (
                   <div
                     key={String(s.id)}
-                    className="flex flex-col gap-2 rounded-md border border-border bg-subtle p-4"
+                    className="flex flex-col gap-2 border-t border-border pt-4"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Button
                         variant="link"
-                        size="sm"
+                        size="inline"
                         onClick={() => onJumpToStage(s.id)}
-                        className="h-auto px-0 text-body no-print"
+                        className="no-print"
                       >
-                        <span>
+                        <Typography as="span" variant="body" weight="semibold" tone="primary">
                           {s.code} · {cleanStageTitle(s.name)}
-                        </span>
+                        </Typography>
                         <SvgIcon name="arrow-right" />
                       </Button>
                       <Badge variant="destructive">{rp.sla}</Badge>
                     </div>
-                    <p className="m-0 text-body text-secondary-foreground">
-                      <strong className="text-foreground">{t.recTrigger}</strong> {rp.trigger}
-                    </p>
-                    <div className="flex flex-wrap items-center gap-2 text-body">
-                      <strong className="text-foreground">{t.recOwner}</strong>
-                      <Badge variant="neutral">
-                        <span
-                          className={`actor-dot ${actorDotClass(rp.owner, actors)}`}
-                          aria-hidden="true"
-                        />
+                    <Typography as="p" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.recTrigger}
+                      </Typography>{" "}
+                      {rp.trigger}
+                    </Typography>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.recOwner}
+                      </Typography>
+                      <Badge variant="actor-dot" dotClassName={actorDotClass(rp.owner, actors)}>
                         <span>{rp.owner}</span>
                       </Badge>
                     </div>
-                    <p className="m-0 text-body text-secondary-foreground">
-                      <strong className="text-foreground">{t.recAction}</strong> {rp.action}
-                    </p>
+                    <Typography as="p" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.recAction}
+                      </Typography>{" "}
+                      {rp.action}
+                    </Typography>
                     {rp.compensation && (
-                      <p className="m-0 text-body text-secondary-foreground">
-                        <strong className="text-foreground">{t.recComp}</strong> {rp.compensation}
-                      </p>
+                      <Typography as="p" variant="body" tone="secondary">
+                        <Typography as="span" variant="body" weight="bold" tone="default">
+                          {t.recComp}
+                        </Typography>{" "}
+                        {rp.compensation}
+                      </Typography>
                     )}
                   </div>
                 );
               })
             ) : (
-              <div className="text-body text-muted-foreground">{t.emptySection}</div>
+              <Typography as="p" variant="body" tone="muted">
+                {t.emptySection}
+              </Typography>
             )}
           </div>
         </CardContent>

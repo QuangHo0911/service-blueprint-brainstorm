@@ -27,6 +27,10 @@ interface TopbarProps {
   onOpenBrief: () => void;
 }
 
+function preserveShortHyphenTokens(text: string): string {
+  return text.replace(/\b(As|To)-(Is|Be)\b/gi, "$1\u2011$2");
+}
+
 export const Topbar: React.FC<TopbarProps> = ({
   data,
   t,
@@ -41,7 +45,9 @@ export const Topbar: React.FC<TopbarProps> = ({
   onOpenBrief,
 }) => {
   const rawTitle = data.title || t.badgeBlueprint;
-  const cleanTitle = rawTitle.replace(/^Service Blueprint\s*[—–:-]\s*/i, "").trim() || rawTitle;
+  const cleanTitle = preserveShortHyphenTokens(
+    rawTitle.replace(/^Service Blueprint\s*[—–:-]\s*/i, "").trim() || rawTitle,
+  );
   const metaText = [data.businessModel, data.location].filter(Boolean).join(" · ") || t.badgeBlueprint;
   const kpis = (data.kpis || []).slice(0, 3);
   const ep = data.experiencePromise;
@@ -50,12 +56,12 @@ export const Topbar: React.FC<TopbarProps> = ({
 
   return (
     <header className="border-b border-border bg-card">
-      <div className="bp-wrap py-6 flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between xl:gap-8">
-        <div className="min-w-0 flex-1 flex flex-col gap-1.5">
+      <div className="bp-wrap py-6 flex flex-col gap-5 xl:flex-row xl:items-start xl:justify-between xl:gap-[var(--space-split)]">
+        <div className="min-w-0 flex-1 flex flex-col gap-2">
           <Typography
             as="h1"
-            variant="h2"
-            className="md:text-h1 md:tracking-[var(--type-h1-ls)]"
+            variant="h1"
+            className="max-md:text-h2"
           >
             {cleanTitle}
           </Typography>
@@ -70,27 +76,40 @@ export const Topbar: React.FC<TopbarProps> = ({
           </Typography>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-5 xl:justify-end">
+        <div className="flex flex-wrap items-center justify-between gap-5 xl:justify-end xl:shrink-0">
           {kpis.length > 0 && (
             <dl className="m-0 flex flex-wrap items-baseline gap-x-6 gap-y-2">
               {kpis.map((k, idx) => {
                 const val =
                   mode === "offpeak" ? k.valueOffPeak || "" : k.valuePeak || k.valueOffPeak || "";
-                const isAccent =
-                  (k.accent === "dynamic" && mode === "peak") ||
-                  k.accent === "primary" ||
-                  k.accent === "warning";
+                const kpiTone: "default" | "primary" | "warning" =
+                  k.accent === "warning"
+                    ? "warning"
+                    : k.accent === "dynamic"
+                      ? mode === "peak"
+                        ? "warning"
+                        : "primary"
+                      : k.accent === "primary"
+                        ? "primary"
+                        : "default";
                 return (
-                  <div key={idx} className="flex flex-col gap-0.5">
-                    <Typography as="dt" variant="caption" weight="medium" tone="muted">
+                  <div key={idx} className="flex flex-col gap-1">
+                    <Typography
+                      as="dt"
+                      variant="caption"
+                      kpiRole="label"
+                      weight="medium"
+                      tone="muted"
+                    >
                       {k.label}
                     </Typography>
                     <Typography
                       as="dd"
                       variant="h3"
+                      kpiRole="value"
                       weight="bold"
                       tabular
-                      tone={isAccent ? "primary" : "default"}
+                      tone={kpiTone}
                     >
                       {val}
                     </Typography>
@@ -108,7 +127,7 @@ export const Topbar: React.FC<TopbarProps> = ({
                   <SvgIcon name="chevron-down" className="text-muted-foreground" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent>
+              <DropdownMenuContent variant="compact">
                 <DropdownMenuItem onSelect={onExportPrint}>{t.exportPrint}</DropdownMenuItem>
                 <DropdownMenuItem onSelect={onExportCsv}>{t.exportCsv}</DropdownMenuItem>
                 <DropdownMenuItem onSelect={onExportMd}>{t.exportMd}</DropdownMenuItem>
@@ -142,7 +161,7 @@ export const Topbar: React.FC<TopbarProps> = ({
             aria-label={t.promiseStripLabel}
             className="flex flex-col gap-3 border-t border-border py-3 sm:flex-row sm:items-center sm:justify-between"
           >
-            <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               {ep?.headline && (
                 <>
                   <Badge variant="primary">{t.promiseBadge}</Badge>
@@ -152,7 +171,12 @@ export const Topbar: React.FC<TopbarProps> = ({
                 </>
               )}
             </div>
-            <Button variant="link" size="sm" onClick={onOpenBrief} className="shrink-0 self-start sm:self-auto no-print">
+            <Button
+              variant="link"
+              size="inline"
+              onClick={onOpenBrief}
+              className="shrink-0 self-start sm:self-auto no-print"
+            >
               <span>
                 {t.briefBtn}
                 {personas.length ? ` (${personas.length})` : ""}

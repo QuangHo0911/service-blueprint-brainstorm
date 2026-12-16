@@ -2,6 +2,8 @@ import React from "react";
 import type { BlueprintStage } from "@/lib/types";
 import type { UiStrings } from "@/lib/i18n";
 import { cleanStageTitle } from "@/lib/i18n";
+import { Button } from "@/components/ui/button";
+import { Typography } from "@/components/ui/typography";
 
 interface EmotionSplineChartProps {
   stages: BlueprintStage[];
@@ -53,8 +55,12 @@ export const EmotionSplineChart: React.FC<EmotionSplineChartProps> = ({
   return (
     <div className="bp-row">
       <div className="bp-lane-label is-subtle border-b border-border">
-        <span>{t.laneEmotionTitle}</span>
-        <span className="font-normal text-muted-foreground">{t.laneEmotionSub}</span>
+        <Typography as="span" variant="caption" weight="semibold">
+          {t.laneEmotionTitle}
+        </Typography>
+        <Typography as="span" variant="caption" weight="regular" tone="muted">
+          {t.laneEmotionSub}
+        </Typography>
       </div>
       <div className="cx-curve-canvas">
         {selIdx >= 0 && (
@@ -98,16 +104,17 @@ export const EmotionSplineChart: React.FC<EmotionSplineChartProps> = ({
             String(p.stage.id) === String(selectedStageId) ? "is-selected" : "";
           const scoreLabel = p.stage.emotion != null ? String(p.stage.emotion) : "—";
           return (
-            <button
+            <Button
               key={String(p.stage.id)}
-              type="button"
+              variant="ghost"
+              size="icon"
               onClick={() => onSelectStage(p.stage.id)}
               className={`cx-curve-node ${roleCls} ${selCls}`}
               style={{ left: `${p.xPct}%`, top: `${p.yPct}%` }}
               aria-label={`${p.stage.code} ${cleanStageTitle(p.stage.name)} ${t.emotionWord} ${scoreLabel} ${t.outOfFive}`}
             >
               <span>{scoreLabel}</span>
-            </button>
+            </Button>
           );
         })}
       </div>

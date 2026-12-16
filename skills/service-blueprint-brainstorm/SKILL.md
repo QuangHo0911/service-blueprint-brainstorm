@@ -52,10 +52,24 @@ Build each stage from the customer downward:
    PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s scripts/tests -v
    ```
 
-## Hard Quality Rules
+## Quality Gates (Soft Gate + Hard Gate)
+
+Every Service Blueprint creation or edit MUST pass both the **Soft Gate** (semantic, UX, visual, and responsive audit) and the **Hard Gate** (automated blocking checks in `render_blueprint.py` + `unittest`):
+
+### Soft Gate Checklist (`SG-01` → `SG-08`)
+- **SG-01 (Outside-In CX & Evidence Separation):** Customer goals, `physicalEvidence`/`digitalEvidence` (customer-perceived only), branching `customerFlows` (`connectorBefore`), and closed-loop fail-point mitigations are wired into stages, actors, and inventory.
+- **SG-02 (KPI Truth & Semantic Accents):** KPIs match exact counts (`Stages`, `Lanes`, `Actors`, `Inventory`); sibling KPIs share unified `H3 (20px)` tabular role; `accent="dynamic"` maps Off-peak to `primary` Blue and Peak to `warning` Amber; `accent="warning"` renders `warning` Amber.
+- **SG-03 (100% Design System Adoption):** Never bypass `blueprint-template.html` or `ui/src/components/ui/*` primitives; zero card-in-card nesting; zero off-grid typography (`leading-snug`) or spacing (`3px`/half-steps).
+- **SG-04 (Zero Page Horizontal Overflow):** Verified at `1440×900`, `1024×768`, and `375×812` that `document.documentElement.scrollWidth === document.documentElement.clientWidth` on all tabs and mobile tables reflow cleanly.
+- **SG-05 (Full Interactive Parity):** Actor filter highlights Frontstage, Backstage, Support, and Recovery; `Select` supports `ArrowDown`/`ArrowUp`/`Home`/`End`/`Escape`; Matrix stage range updates accurately across scroll/tab/locale changes; touch targets `>= 44×44px` at `<= 1024px`.
+- **SG-06 (No Console Errors & Clean Typography):** Live browser load reports `0` console/page errors, clean AA contrast, and no broken hyphenation in Topbar `<h1>`.
+- **SG-07 (Ontology & Storybook Sync):** Any UI/token change stays synced with `references/design-system-ontology.json`, compiled `resources/blueprint-template.html`, and `docs/design-system/index.html`.
+- **SG-08 (No Unconfirmed CapEx & Clean Outputs):** Never invent expensive CapEx hardware without user confirmation; never hand-edit rendered HTML outputs.
+
+### Hard Quality Rules (`DS-01` → `DS-10` & `IG-01` → `IG-05`)
 
 - **No Dark-Mode Contamination:** `blueprint-template.html` is strictly `color-scheme: light`. Never add dark-mode overrides or external CDN dependencies.
-- **Design System Hard Gate (`DS-01` → `DS-08`, auto-enforced by `render_blueprint.py`):** Every blueprint creation or edit MUST pass all 8 Design System Hard Gates enforced automatically inside `render_blueprint.py`: Light-Theme Primary Blue `#2563eb` with zero purple/gradients/box-shadow/CDN (`DS-01`), strict 3-tier token aliasing with zero raw `#hex` outside `:root` (`DS-02`), Golden Ratio 1.618 4px-grid typography roles `{12, 16, 20, 24, 32, 40}px` with `"Be Vietnam Pro"` (`DS-03`), strict 4 non-zero radii (`DS-04`), accessible shadcn/ui controls & 16×16 SVG icons (`DS-05`), balanced CSS delimiters (`DS-06`), 3 ontology-ordered boundary lines (`DS-07`), and `IG-05` + `design-system-ontology.json` token sync (`DS-08`). Never hand-write custom HTML/CSS outside `render_blueprint.py` and `blueprint-template.html`.
+- **Design System Hard Gate (`DS-01` → `DS-10`, auto-enforced by `render_blueprint.py`):** Every blueprint creation or edit MUST pass all 10 Design System Hard Gates enforced automatically inside `render_blueprint.py`: Light-Theme Primary Blue `#2563eb` with zero purple/gradients/box-shadow/CDN (`DS-01`), strict 3-tier token aliasing with zero raw `#hex` outside `:root` (`DS-02`), Golden Ratio 1.618 4px-grid font sizes `{12, 16, 20, 24, 32, 40}px` AND 4px-grid line-heights `{16, 24, 28, 32, 40, 48}px` with `"Be Vietnam Pro"` (`DS-03`), strict 4 non-zero radii (`DS-04`), accessible shadcn/ui controls & 16×16 SVG icons (`DS-05`), balanced CSS delimiters (`DS-06`), 3 ontology-ordered boundary lines (`DS-07`), `IG-05` + `design-system-ontology.json` token sync (`DS-08`), Matrix `position: relative` containment + mobile `<= 640px` table block reflow + `>= 44px` `.cx-curve-node` touch targets (`DS-09`), and zero `--primitive-*` leaks outside `:root` + zero dead Tier-3 component tokens (`DS-10`). Never hand-write custom HTML/CSS outside `render_blueprint.py` and `blueprint-template.html`.
 - **Strict Inventory Allocation Gate (`IG-01` → `IG-05`):**
   - **IG-01 (Atomic Item):** Every entry in `inventoryMapping[].items[]` and `inventoryCatalog[].item` must be **1 independent item/tool/account**—never bundle multiple items with `,`, `;`, ` & `, ` + `, ` và `, ` and `, or ` kèm ` (even inside parentheses). Slash alternatives for the same single role (e.g., `Laptop / iPad`, `Chổi quét sân/vỉa hè`) are allowed.
   - **IG-02 (Stage Actor Alignment):** Every `inventoryMapping[].actor` must actually execute an action in that stage's `frontstageSteps`, `backstageSteps`, or `support`.
@@ -63,7 +77,6 @@ Build each stage from the customer downward:
   - **IG-04 (Cross-Locale Parity):** Multi-locale bundles must match item counts and `catalogIds` per stage mapping.
   - **IG-05 (No Inventory IDs in HTML UI):** Internal IDs (`inv-01`, `catalogIds`) stay strictly in JSON data for validation—never display them in rendered HTML UI chrome or inside human-facing item names.
 - **No Unwired Fail-Point Fixes:** Never describe a mitigation or recovery idea in `failPoints[]` without wiring its operational steps, actor owner, and inventory items into the To-Be stages.
-- **Ask Rather Than Invent Capex:** Do not fabricate expensive CapEx hardware (e.g., extra espresso groups, custom kiosks) without user confirmation. Offer operational/queueing options cleanly.
 - **Mandatory Verification:** Always finish by running `render_blueprint.py <input.json> <output.html> --verify` and confirming exit code `0`.
 
 ## Handoff

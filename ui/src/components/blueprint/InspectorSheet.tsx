@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Typography } from "@/components/ui/typography";
 import { SvgIcon } from "./SvgIcon";
 
 interface InspectorSheetProps {
@@ -68,19 +69,26 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent>
+      <SheetContent variant="right-inspector">
         {mode === "stage" && stage ? (
           <>
             <div className="flex flex-col gap-2 border-b border-border p-[var(--sheet-pad)]">
               <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-primary num-cell">
+                <Typography
+                  as="span"
+                  variant="caption"
+                  weight="semibold"
+                  tone="primary"
+                  tabular
+                  className="inline-flex items-center gap-2"
+                >
                   <span>{stage.code}</span>
                   <span aria-hidden="true">·</span>
                   <span>
                     {idx + 1} / {stages.length}
                   </span>
-                </span>
-                <div className="flex items-center gap-1.5">
+                </Typography>
+                <div className="flex items-center gap-2">
                   <Button
                     variant="outline"
                     size="sm"
@@ -106,9 +114,11 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                   </SheetClose>
                 </div>
               </div>
-              <SheetTitle className="m-0 text-h3 font-bold text-foreground">
-                {cleanStageTitle(stage.name)}
-                {stage.en ? ` (${stage.en})` : ""}
+              <SheetTitle asChild>
+                <Typography as="h2" variant="h3" weight="bold">
+                  {cleanStageTitle(stage.name)}
+                  {stage.en ? ` (${stage.en})` : ""}
+                </Typography>
               </SheetTitle>
               <SheetDescription className="sr-only">{stage.goal}</SheetDescription>
             </div>
@@ -119,10 +129,10 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
             >
               {/* Goal */}
               <section className="drawer-section flex flex-col gap-2">
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-primary">
+                <Typography as="h3" variant="caption" weight="bold" tone="primary" className="uppercase">
                   {t.goalAtStage}
-                </h3>
-                <div className="flex flex-wrap items-center gap-1.5">
+                </Typography>
+                <div className="flex flex-wrap items-center gap-2">
                   {stage.cxRole === "signature-peak" && (
                     <Badge variant="warning">
                       <SvgIcon name="star" />
@@ -142,69 +152,89 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                   )}
                   {stage.peakEndTag && <Badge variant="neutral">{stage.peakEndTag}</Badge>}
                 </div>
-                <p className="m-0 text-body font-medium text-foreground">{stage.goal}</p>
+                <Typography as="p" variant="body" weight="medium">
+                  {stage.goal}
+                </Typography>
                 {stage.emotionNote && (
-                  <p className="m-0 text-body text-secondary-foreground">{stage.emotionNote}</p>
+                  <Typography as="p" variant="body" tone="secondary">
+                    {stage.emotionNote}
+                  </Typography>
                 )}
               </section>
 
               {/* KPIs & Wait Design */}
               <section className="drawer-section flex flex-col gap-2 border-t border-border pt-4">
-                <h3 className="m-0 flex items-center gap-1.5 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography
+                  as="h3"
+                  variant="caption"
+                  weight="bold"
+                  tone="muted"
+                  className="flex items-center gap-2 uppercase"
+                >
                   <SvgIcon name="clock" />
                   <span>{t.kpisAndWaitTitle}</span>
-                </h3>
+                </Typography>
                 <dl className="m-0 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="rounded-md border border-border bg-subtle p-2.5">
-                    <dt className="text-caption font-medium text-muted-foreground">{offLabel}</dt>
-                    <dd className="m-0 pt-0.5 text-body font-semibold text-foreground num-cell">
+                  <div className="bp-drawer-kv">
+                    <Typography as="dt" variant="caption" weight="medium" tone="muted">
+                      {offLabel}
+                    </Typography>
+                    <Typography as="dd" variant="body" weight="semibold" tabular>
                       {stage.timeOffPeak}
-                    </dd>
+                    </Typography>
                   </div>
-                  <div className="rounded-md border border-border bg-subtle p-2.5">
-                    <dt className="text-caption font-medium text-muted-foreground">{peakLabel}</dt>
-                    <dd
-                      className={`m-0 pt-0.5 text-body font-semibold num-cell ${
-                        stage.isBottleneck ? "text-destructive" : "text-foreground"
-                      }`}
+                  <div className="bp-drawer-kv">
+                    <Typography as="dt" variant="caption" weight="medium" tone="muted">
+                      {peakLabel}
+                    </Typography>
+                    <Typography
+                      as="dd"
+                      variant="body"
+                      weight="semibold"
+                      tone={stage.isBottleneck ? "destructive" : "default"}
+                      tabular
                     >
                       {stage.timePeak}
-                    </dd>
+                    </Typography>
                   </div>
                   {stage.waitDesign?.preProcessAck && (
-                    <div className="rounded-md border border-border bg-subtle p-2.5 sm:col-span-2">
-                      <dt className="text-caption font-medium text-muted-foreground">{t.waitPreAck}</dt>
-                      <dd className="m-0 pt-0.5 text-body text-foreground">
+                    <div className="bp-drawer-kv sm:col-span-2">
+                      <Typography as="dt" variant="caption" weight="medium" tone="muted">
+                        {t.waitPreAck}
+                      </Typography>
+                      <Typography as="dd" variant="body">
                         {stage.waitDesign.preProcessAck}
-                      </dd>
+                      </Typography>
                     </div>
                   )}
                   {stage.waitDesign?.occupiedStrategy && (
-                    <div className="rounded-md border border-border bg-subtle p-2.5 sm:col-span-2">
-                      <dt className="text-caption font-medium text-muted-foreground">
+                    <div className="bp-drawer-kv sm:col-span-2">
+                      <Typography as="dt" variant="caption" weight="medium" tone="muted">
                         {t.waitOccupied}
-                      </dt>
-                      <dd className="m-0 pt-0.5 text-body text-foreground">
+                      </Typography>
+                      <Typography as="dd" variant="body">
                         {stage.waitDesign.occupiedStrategy}
-                      </dd>
+                      </Typography>
                     </div>
                   )}
                   {stage.waitDesign?.explanationCopy && (
-                    <div className="rounded-md border border-border bg-subtle p-2.5 sm:col-span-2">
-                      <dt className="text-caption font-medium text-muted-foreground">{t.waitExplain}</dt>
-                      <dd className="m-0 pt-0.5 text-body text-foreground">
+                    <div className="bp-drawer-kv sm:col-span-2">
+                      <Typography as="dt" variant="caption" weight="medium" tone="muted">
+                        {t.waitExplain}
+                      </Typography>
+                      <Typography as="dd" variant="body">
                         {stage.waitDesign.explanationCopy}
-                      </dd>
+                      </Typography>
                     </div>
                   )}
                   {stage.waitDesign?.completionFeedback && (
-                    <div className="rounded-md border border-border bg-subtle p-2.5 sm:col-span-2">
-                      <dt className="text-caption font-medium text-muted-foreground">
+                    <div className="bp-drawer-kv sm:col-span-2">
+                      <Typography as="dt" variant="caption" weight="medium" tone="muted">
                         {t.waitFeedback}
-                      </dt>
-                      <dd className="m-0 pt-0.5 text-body text-foreground">
+                      </Typography>
+                      <Typography as="dd" variant="body">
                         {stage.waitDesign.completionFeedback}
-                      </dd>
+                      </Typography>
                     </div>
                   )}
                 </dl>
@@ -215,15 +245,14 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 id="drawer-touchpoints-section"
                 className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.evidenceTitle}
-                </h3>
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                    <span className="actor-dot dot-physical" aria-hidden="true" />
+                </Typography>
+                <div className="flex flex-col gap-2">
+                  <Badge variant="actor-dot" dotClassName="dot-physical" className="self-start">
                     <span>{t.physicalLabel}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  </Badge>
+                  <div className="flex flex-wrap gap-2">
                     {(stage.physicalEvidence || []).length ? (
                       (stage.physicalEvidence || []).map((item, i) => (
                         <Badge key={i} variant="chip">
@@ -231,16 +260,17 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                         </Badge>
                       ))
                     ) : (
-                      <span className="text-caption text-muted-foreground">{t.noneText}</span>
+                      <Typography as="span" variant="caption" weight="regular" tone="muted">
+                        {t.noneText}
+                      </Typography>
                     )}
                   </div>
                 </div>
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                    <span className="actor-dot dot-digital" aria-hidden="true" />
+                <div className="flex flex-col gap-2">
+                  <Badge variant="actor-dot" dotClassName="dot-digital" className="self-start">
                     <span>{t.digitalLabel}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5">
+                  </Badge>
+                  <div className="flex flex-wrap gap-2">
                     {(stage.digitalEvidence || []).length ? (
                       (stage.digitalEvidence || []).map((item, i) => (
                         <Badge key={i} variant="chip">
@@ -248,7 +278,9 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                         </Badge>
                       ))
                     ) : (
-                      <span className="text-caption text-muted-foreground">{t.noneText}</span>
+                      <Typography as="span" variant="caption" weight="regular" tone="muted">
+                        {t.noneText}
+                      </Typography>
                     )}
                   </div>
                 </div>
@@ -259,26 +291,28 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 id="drawer-journey-section"
                 className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.journeyTitle}
-                </h3>
+                </Typography>
                 {(stage.customerFlows || []).map((fl, fIdx) => (
-                  <div key={fIdx} className="flex flex-col gap-1.5">
+                  <div key={fIdx} className="flex flex-col gap-2">
                     {fl.label && (
-                      <div className="text-caption font-semibold text-primary">
+                      <Typography as="div" variant="caption" weight="semibold" tone="primary">
                         {fIdx > 0 && fl.connectorBefore
                           ? `${cleanConnectorText(fl.connectorBefore)} · `
                           : ""}
                         {fl.label}
-                      </div>
+                      </Typography>
                     )}
-                    <ol className="m-0 list-none p-0 flex flex-col gap-1.5">
+                    <ol className="m-0 list-none p-0 flex flex-col gap-2">
                       {(fl.steps || []).map((st, sIdx) => (
-                        <li key={sIdx} className="flex items-start gap-1.5 text-body">
-                          <span className="font-semibold text-muted-foreground num-cell">
+                        <li key={sIdx} className="flex items-start gap-2">
+                          <Typography as="span" variant="body" weight="semibold" tone="muted" tabular>
                             {st.num}.
-                          </span>
-                          <span>{st.text}</span>
+                          </Typography>
+                          <Typography as="span" variant="body">
+                            {st.text}
+                          </Typography>
                         </li>
                       ))}
                     </ol>
@@ -289,28 +323,32 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
               {/* Frontstage */}
               <section
                 id="drawer-frontstage-section"
-                className="drawer-section flex flex-col gap-2.5 border-t border-border pt-4"
+                className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.frontstageTitle}
-                </h3>
+                </Typography>
                 {(stage.frontstageSteps || []).length ? (
-                  <div className="flex flex-col gap-2.5">
+                  <div className="flex flex-col gap-3">
                     {(stage.frontstageSteps || []).map((st, i) => (
                       <div key={i} className="editorial-step">
-                        <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                          <span
-                            className={`actor-dot ${actorDotClass(st.actor, actors)}`}
-                            aria-hidden="true"
-                          />
+                        <Badge
+                          variant="actor-dot"
+                          dotClassName={actorDotClass(st.actor, actors)}
+                          className="self-start"
+                        >
                           <span>{st.actor}</span>
-                        </span>
-                        <p className="m-0 text-body text-secondary-foreground">{st.text}</p>
+                        </Badge>
+                        <Typography as="p" variant="body" tone="secondary">
+                          {st.text}
+                        </Typography>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <span className="text-caption text-muted-foreground">{t.noneText}</span>
+                  <Typography as="span" variant="caption" weight="regular" tone="muted">
+                    {t.noneText}
+                  </Typography>
                 )}
               </section>
 
@@ -319,43 +357,47 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 id="drawer-backstage-section"
                 className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.backstageSupportTitle}
-                </h3>
+                </Typography>
                 {(stage.backstageSteps || []).length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <div className="text-caption font-semibold text-muted-foreground">
+                    <Typography as="div" variant="caption" weight="semibold" tone="muted">
                       {t.backstageLabel}
-                    </div>
+                    </Typography>
                     {(stage.backstageSteps || []).map((st, i) => (
                       <div key={i} className="editorial-step">
-                        <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                          <span
-                            className={`actor-dot ${actorDotClass(st.actor, actors)}`}
-                            aria-hidden="true"
-                          />
+                        <Badge
+                          variant="actor-dot"
+                          dotClassName={actorDotClass(st.actor, actors)}
+                          className="self-start"
+                        >
                           <span>{st.actor}</span>
-                        </span>
-                        <p className="m-0 text-body text-secondary-foreground">{st.text}</p>
+                        </Badge>
+                        <Typography as="p" variant="body" tone="secondary">
+                          {st.text}
+                        </Typography>
                       </div>
                     ))}
                   </div>
                 )}
                 {(stage.support || []).length > 0 && (
                   <div className="flex flex-col gap-2">
-                    <div className="text-caption font-semibold text-muted-foreground">
+                    <Typography as="div" variant="caption" weight="semibold" tone="muted">
                       {t.supportLabel}
-                    </div>
+                    </Typography>
                     {(stage.support || []).map((sp, i) => (
                       <div key={i} className="editorial-step">
-                        <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                          <span
-                            className={`actor-dot ${actorDotClass(sp.actor, actors)}`}
-                            aria-hidden="true"
-                          />
+                        <Badge
+                          variant="actor-dot"
+                          dotClassName={actorDotClass(sp.actor, actors)}
+                          className="self-start"
+                        >
                           <span>{sp.actor}</span>
-                        </span>
-                        <p className="m-0 text-body text-secondary-foreground">{sp.text}</p>
+                        </Badge>
+                        <Typography as="p" variant="body" tone="secondary">
+                          {sp.text}
+                        </Typography>
                       </div>
                     ))}
                   </div>
@@ -367,9 +409,9 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 id="drawer-inventory-section"
                 className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.inventoryAllocatedTitle}
-                </h3>
+                </Typography>
                 {(stage.inventoryMapping || []).length ? (
                   <div className="flex flex-col divide-y divide-border">
                     {(stage.inventoryMapping || []).map((m, i) => {
@@ -379,22 +421,20 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                       }`;
                       return (
                         <div key={i} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
-                          <div className="flex flex-wrap items-center gap-2 text-body">
-                            <Badge variant="neutral">
-                              <span
-                                className={`actor-dot ${actorDotClass(m.actor, actors)}`}
-                                aria-hidden="true"
-                              />
+                          <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="actor-dot" dotClassName={actorDotClass(m.actor, actors)}>
                               <span>{m.actor}</span>
                             </Badge>
-                            <span className="font-medium text-foreground">{m.action}</span>
+                            <Typography as="span" variant="body" weight="medium">
+                              {m.action}
+                            </Typography>
                             {items.length > 0 && (
                               <Badge variant="primary" className="num-cell">
                                 {countLabel}
                               </Badge>
                             )}
                           </div>
-                          <div className="flex flex-wrap gap-1.5">
+                          <div className="flex flex-wrap gap-2">
                             {items.map((it, j) => (
                               <Badge key={j} variant="chip">
                                 {it}
@@ -406,7 +446,9 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                     })}
                   </div>
                 ) : (
-                  <span className="text-caption text-muted-foreground">{t.noneText}</span>
+                  <Typography as="span" variant="caption" weight="regular" tone="muted">
+                    {t.noneText}
+                  </Typography>
                 )}
               </section>
 
@@ -415,16 +457,20 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 id="drawer-recovery-section"
                 className="drawer-section flex flex-col gap-3 border-t border-border pt-4"
               >
-                <h3
-                  className={`m-0 flex items-center gap-1.5 text-caption font-bold uppercase tracking-wide ${
+                <Typography
+                  as="h3"
+                  variant="caption"
+                  weight="bold"
+                  tone={
                     stage.failPoint || (stage.failPointsList && stage.failPointsList.length)
-                      ? "text-destructive"
-                      : "text-muted-foreground"
-                  }`}
+                      ? "destructive"
+                      : "muted"
+                  }
+                  className="flex items-center gap-2 uppercase"
                 >
                   <SvgIcon name="alert" />
                   <span>{t.failRecoveryTitle}</span>
-                </h3>
+                </Typography>
 
                 {Array.isArray(stage.failPointsList) && stage.failPointsList.length > 0 ? (
                   <div className="flex flex-col divide-y divide-border">
@@ -434,36 +480,47 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                           <Badge variant="destructive" className="num-cell">
                             #{i + 1}
                           </Badge>
-                          <span className="text-body font-semibold text-foreground">{fp.title}</span>
+                          <Typography as="span" variant="body" weight="semibold">
+                            {fp.title}
+                          </Typography>
                         </div>
-                        <p className="m-0 text-body font-medium text-foreground">{fp.failPoint}</p>
+                        <Typography as="p" variant="body" weight="medium">
+                          {fp.failPoint}
+                        </Typography>
                         {fp.mitigation && (
-                          <p className="m-0 text-body text-secondary-foreground">
-                            <strong className="text-success">{t.mitigationLabel}</strong>{" "}
+                          <Typography as="p" variant="body" tone="secondary">
+                            <Typography as="span" variant="body" weight="bold" tone="success">
+                              {t.mitigationLabel}
+                            </Typography>{" "}
                             {fp.mitigation}
-                          </p>
+                          </Typography>
                         )}
                         {fp.recovery && (
-                          <div className="flex flex-col gap-1.5 rounded-md border border-destructive-border bg-destructive-soft p-3 text-body">
+                          <div className="bp-drawer-callout">
                             <div className="flex flex-wrap items-center gap-2">
-                              <Badge variant="neutral">
-                                <span
-                                  className={`actor-dot ${actorDotClass(fp.recovery.owner, actors)}`}
-                                  aria-hidden="true"
-                                />
+                              <Badge
+                                variant="actor-dot"
+                                dotClassName={actorDotClass(fp.recovery.owner, actors)}
+                              >
                                 <span>{fp.recovery.owner}</span>
                               </Badge>
                               <Badge variant="destructive">
                                 {t.recSla} {fp.recovery.sla}
                               </Badge>
                             </div>
-                            <p className="m-0 text-foreground">
-                              <strong>{t.recAction}</strong> {fp.recovery.action}
-                            </p>
+                            <Typography as="p" variant="body">
+                              <Typography as="span" variant="body" weight="bold">
+                                {t.recAction}
+                              </Typography>{" "}
+                              {fp.recovery.action}
+                            </Typography>
                             {fp.recovery.compensation && (
-                              <p className="m-0 text-secondary-foreground">
-                                <strong>{t.recComp}</strong> {fp.recovery.compensation}
-                              </p>
+                              <Typography as="p" variant="body" tone="secondary">
+                                <Typography as="span" variant="body" weight="bold">
+                                  {t.recComp}
+                                </Typography>{" "}
+                                {fp.recovery.compensation}
+                              </Typography>
                             )}
                           </div>
                         )}
@@ -472,42 +529,49 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                   </div>
                 ) : (
                   <div className="flex flex-col gap-2">
-                    <p className="m-0 text-body font-medium text-foreground">
+                    <Typography as="p" variant="body" weight="medium">
                       {stage.failPoint || "—"}
-                    </p>
+                    </Typography>
                     {stage.mitigation && (
-                      <p className="m-0 text-body text-secondary-foreground">
-                        <strong className="text-success">{t.mitigationLabel}</strong>{" "}
+                      <Typography as="p" variant="body" tone="secondary">
+                        <Typography as="span" variant="body" weight="bold" tone="success">
+                          {t.mitigationLabel}
+                        </Typography>{" "}
                         {stage.mitigation}
-                      </p>
+                      </Typography>
                     )}
                     {stage.recoveryPlaybook && (
-                      <div className="flex flex-col gap-1.5 rounded-md border border-destructive-border bg-destructive-soft p-3 text-body">
+                      <div className="bp-drawer-callout">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="neutral">
-                            <span
-                              className={`actor-dot ${actorDotClass(
-                                stage.recoveryPlaybook.owner,
-                                actors,
-                              )}`}
-                              aria-hidden="true"
-                            />
+                          <Badge
+                            variant="actor-dot"
+                            dotClassName={actorDotClass(stage.recoveryPlaybook.owner, actors)}
+                          >
                             <span>{stage.recoveryPlaybook.owner}</span>
                           </Badge>
                           <Badge variant="destructive">
                             {t.recSla} {stage.recoveryPlaybook.sla}
                           </Badge>
                         </div>
-                        <p className="m-0 text-foreground">
-                          <strong>{t.recTrigger}</strong> {stage.recoveryPlaybook.trigger}
-                        </p>
-                        <p className="m-0 text-foreground">
-                          <strong>{t.recAction}</strong> {stage.recoveryPlaybook.action}
-                        </p>
+                        <Typography as="p" variant="body">
+                          <Typography as="span" variant="body" weight="bold">
+                            {t.recTrigger}
+                          </Typography>{" "}
+                          {stage.recoveryPlaybook.trigger}
+                        </Typography>
+                        <Typography as="p" variant="body">
+                          <Typography as="span" variant="body" weight="bold">
+                            {t.recAction}
+                          </Typography>{" "}
+                          {stage.recoveryPlaybook.action}
+                        </Typography>
                         {stage.recoveryPlaybook.compensation && (
-                          <p className="m-0 text-secondary-foreground">
-                            <strong>{t.recComp}</strong> {stage.recoveryPlaybook.compensation}
-                          </p>
+                          <Typography as="p" variant="body" tone="secondary">
+                            <Typography as="span" variant="body" weight="bold">
+                              {t.recComp}
+                            </Typography>{" "}
+                            {stage.recoveryPlaybook.compensation}
+                          </Typography>
                         )}
                       </div>
                     )}
@@ -519,8 +583,10 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
         ) : (
           <>
             <div className="flex items-center justify-between gap-2 border-b border-border p-[var(--sheet-pad)]">
-              <SheetTitle className="m-0 text-h3 font-bold text-foreground">
-                {t.briefTitle}
+              <SheetTitle asChild>
+                <Typography as="h2" variant="h3" weight="bold">
+                  {t.briefTitle}
+                </Typography>
               </SheetTitle>
               <SheetDescription className="sr-only">{t.opContextTitle}</SheetDescription>
               <SheetClose asChild>
@@ -536,36 +602,36 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
             >
               {(data.operationalContext || data.subtitle || data.durationNote || data.stayPhaseNote) && (
                 <section className="flex flex-col gap-2">
-                  <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                  <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                     {t.opContextTitle}
-                  </h3>
+                  </Typography>
                   {(data.operationalContext || data.subtitle) && (
-                    <p className="m-0 text-body font-medium text-foreground">
+                    <Typography as="p" variant="body" weight="medium">
                       {data.operationalContext || data.subtitle}
-                    </p>
+                    </Typography>
                   )}
                   {(data.durationNote || data.stayPhaseNote) && (
-                    <p className="m-0 text-body text-secondary-foreground">
+                    <Typography as="p" variant="body" tone="secondary">
                       {data.durationNote || data.stayPhaseNote}
-                    </p>
+                    </Typography>
                   )}
                 </section>
               )}
 
               {data.experiencePromise && (
                 <section className="flex flex-col gap-3 border-t border-border pt-4">
-                  <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-primary">
+                  <Typography as="h3" variant="caption" weight="bold" tone="primary" className="uppercase">
                     {t.promiseBadge}
-                  </h3>
-                  <p className="m-0 text-body font-semibold text-foreground">
+                  </Typography>
+                  <Typography as="p" variant="body" weight="semibold">
                     {data.experiencePromise.headline}
-                  </p>
+                  </Typography>
                   {(data.experiencePromise.pillars || []).length > 0 && (
-                    <div className="flex flex-col gap-1.5">
-                      <div className="text-caption font-semibold text-muted-foreground">
+                    <div className="flex flex-col gap-2">
+                      <Typography as="div" variant="caption" weight="semibold" tone="muted">
                         {t.designPillarsLabel}
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
+                      </Typography>
+                      <div className="flex flex-wrap gap-2">
                         {(data.experiencePromise.pillars || []).map((p, i) => (
                           <Badge key={i} variant="primary">
                             {p}
@@ -576,13 +642,13 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                   )}
                   {(data.experiencePromise.antiPatterns || []).length > 0 && (
                     <div className="flex flex-col gap-1">
-                      <div className="text-caption font-semibold text-muted-foreground">
+                      <Typography as="div" variant="caption" weight="semibold" tone="muted">
                         {t.antiPatternsLabel}
-                      </div>
+                      </Typography>
                       {(data.experiencePromise.antiPatterns || []).map((ap, i) => (
-                        <p key={i} className="m-0 text-body text-secondary-foreground">
+                        <Typography key={i} as="p" variant="body" tone="secondary">
                           {ap}
-                        </p>
+                        </Typography>
                       ))}
                     </div>
                   )}
@@ -591,19 +657,25 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
 
               {(data.targetPersonas || []).length > 0 && (
                 <section className="flex flex-col gap-3 border-t border-border pt-4">
-                  <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                  <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                     {t.personasTitle}
-                  </h3>
+                  </Typography>
                   <div className="flex flex-col divide-y divide-border">
                     {(data.targetPersonas || []).map((p, i) => (
-                      <div key={i} className="flex flex-col gap-1.5 py-3 first:pt-0 last:pb-0">
-                        <div className="text-body font-semibold text-foreground">{p.name}</div>
-                        <p className="m-0 text-body text-secondary-foreground">{p.jtbd}</p>
+                      <div key={i} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
+                        <Typography as="div" variant="body" weight="semibold">
+                          {p.name}
+                        </Typography>
+                        <Typography as="p" variant="body" tone="secondary">
+                          {p.jtbd}
+                        </Typography>
                         {p.edgeOutcome && (
-                          <p className="m-0 text-body text-secondary-foreground">
-                            <strong className="text-primary">{t.edgeOutcomePrefix}</strong>{" "}
+                          <Typography as="p" variant="body" tone="secondary">
+                            <Typography as="span" variant="body" weight="bold" tone="primary">
+                              {t.edgeOutcomePrefix}
+                            </Typography>{" "}
                             {p.edgeOutcome}
-                          </p>
+                          </Typography>
                         )}
                       </div>
                     ))}
@@ -613,9 +685,9 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
 
               {(data.validationPlan || []).length > 0 && (
                 <section className="flex flex-col gap-3 border-t border-border pt-4">
-                  <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+                  <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                     {t.validationPreviewTitle}
-                  </h3>
+                  </Typography>
                   <div className="flex flex-col divide-y divide-border">
                     {(data.validationPlan || []).map((v, i) => {
                       const matched = findStageByLabel(stages, v.stage);
@@ -625,9 +697,8 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                             {matched ? (
                               <Button
                                 variant="link"
-                                size="sm"
+                                size="inline"
                                 onClick={() => onSelectStage(matched.id)}
-                                className="h-auto px-0 text-caption"
                               >
                                 <span>{v.stage}</span>
                                 <SvgIcon name="arrow-right" />
@@ -636,16 +707,20 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                               <Badge variant="ink">{v.stage}</Badge>
                             )}
                             {v.cadence && (
-                              <span className="text-caption text-muted-foreground">{v.cadence}</span>
+                              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                                {v.cadence}
+                              </Typography>
                             )}
                           </div>
-                          <p className="m-0 text-body text-secondary-foreground">
-                            <strong className="text-foreground">{t.valSignal}</strong>{" "}
+                          <Typography as="p" variant="body" tone="secondary">
+                            <Typography as="span" variant="body" weight="bold" tone="default">
+                              {t.valSignal}
+                            </Typography>{" "}
                             {v.dropOffSignal}
-                          </p>
-                          <p className="m-0 text-body text-secondary-foreground">
+                          </Typography>
+                          <Typography as="p" variant="body" tone="secondary">
                             {v.researchQuestion}
-                          </p>
+                          </Typography>
                         </div>
                       );
                     })}
@@ -653,52 +728,64 @@ export const InspectorSheet: React.FC<InspectorSheetProps> = ({
                 </section>
               )}
 
-              <section className="flex flex-col gap-2.5 border-t border-border pt-4">
-                <h3 className="m-0 text-caption font-bold uppercase tracking-wide text-muted-foreground">
+              <section className="flex flex-col gap-3 border-t border-border pt-4">
+                <Typography as="h3" variant="caption" weight="bold" tone="muted" className="uppercase">
                   {t.legendKeyTitle}
-                </h3>
-                <div className="flex flex-col gap-2 text-body text-secondary-foreground">
-                  <div className="flex items-center gap-2.5">
+                </Typography>
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-3">
                     <span className="dash-sample line-interaction" aria-hidden="true" />
-                    <span>
-                      <strong className="text-foreground">{t.divInteractionTitle}:</strong>{" "}
+                    <Typography as="span" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.divInteractionTitle}:
+                      </Typography>{" "}
                       {t.divInteractionDesc}
-                    </span>
+                    </Typography>
                   </div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <span className="dash-sample line-visibility" aria-hidden="true" />
-                    <span>
-                      <strong className="text-foreground">{t.divVisibilityTitle}:</strong>{" "}
+                    <Typography as="span" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.divVisibilityTitle}:
+                      </Typography>{" "}
                       {t.divVisibilityDesc}
-                    </span>
+                    </Typography>
                   </div>
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-3">
                     <span className="dash-sample line-internal" aria-hidden="true" />
-                    <span>
-                      <strong className="text-foreground">{t.divInternalTitle}:</strong>{" "}
+                    <Typography as="span" variant="body" tone="secondary">
+                      <Typography as="span" variant="body" weight="bold" tone="default">
+                        {t.divInternalTitle}:
+                      </Typography>{" "}
                       {t.divInternalDesc}
-                    </span>
+                    </Typography>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="warning">
                       <SvgIcon name="star" />
                       <span>{t.rolePeak}</span>
                     </Badge>
-                    <span>{t.legendPeakText}</span>
+                    <Typography as="span" variant="body" tone="secondary">
+                      {t.legendPeakText}
+                    </Typography>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="primary">
                       <SvgIcon name="check" />
                       <span>{t.roleEnding}</span>
                     </Badge>
-                    <span>{t.legendEndingText}</span>
+                    <Typography as="span" variant="body" tone="secondary">
+                      {t.legendEndingText}
+                    </Typography>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="destructive">
                       <SvgIcon name="shield" />
                       <span>{t.recoverySlaPrefix}</span>
                     </Badge>
-                    <span>{t.legendSeverityText}</span>
+                    <Typography as="span" variant="body" tone="secondary">
+                      {t.legendSeverityText}
+                    </Typography>
                   </div>
                 </div>
               </section>

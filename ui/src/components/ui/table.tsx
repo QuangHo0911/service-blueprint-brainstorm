@@ -1,13 +1,15 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export function Table({
-  className,
-  ...props
-}: React.TableHTMLAttributes<HTMLTableElement>) {
+export interface TableProps extends React.TableHTMLAttributes<HTMLTableElement> {
+  variant?: "catalog" | "scorecard";
+}
+
+export function Table({ className, variant = "catalog", ...props }: TableProps) {
   return (
     <div className="w-full overflow-x-auto" tabIndex={0}>
       <table
+        data-variant={variant}
         className={cn("w-full border-collapse text-body bp-responsive-table", className)}
         {...props}
       />
@@ -43,7 +45,7 @@ export function TableHead({
   return (
     <th
       className={cn(
-        "px-3 py-2.5 text-left text-caption font-semibold text-muted-foreground whitespace-nowrap",
+        "px-3 py-3 text-left text-caption font-[var(--fw-semibold)] text-muted-foreground whitespace-nowrap",
         className,
       )}
       {...props}

@@ -109,7 +109,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
       </CardHeader>
 
       <CardContent>
-        <Table>
+        <Table variant="catalog">
           <TableHeader>
             <TableRow>
               {t.invCols.map((col, idx) => (
@@ -121,20 +121,16 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
             {filtered.length ? (
               filtered.map((row, idx) => (
                 <TableRow key={idx}>
-                  <TableCell data-label={t.invCols[0] || ""} className="font-semibold">
+                  <TableCell data-label={t.invCols[0] || ""} className="font-[var(--fw-semibold)]">
                     {row.item}
                   </TableCell>
                   <TableCell data-label={t.invCols[1] || ""}>
-                    <Badge variant="chip" className="whitespace-nowrap">
+                    <Badge variant="chip" className="sm:whitespace-nowrap">
                       {row.cat}
                     </Badge>
                   </TableCell>
                   <TableCell data-label={t.invCols[2] || ""}>
-                    <Badge variant="neutral">
-                      <span
-                        className={`actor-dot ${actorDotClass(row.actor, actors)}`}
-                        aria-hidden="true"
-                      />
+                    <Badge variant="actor-dot" dotClassName={actorDotClass(row.actor, actors)}>
                       <span>{row.actor}</span>
                     </Badge>
                   </TableCell>
@@ -146,7 +142,7 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
                   </TableCell>
                   <TableCell
                     data-label={t.invCols[4] || ""}
-                    className="font-semibold whitespace-nowrap"
+                    className="font-[var(--fw-semibold)] sm:whitespace-nowrap"
                   >
                     {row.stage}
                   </TableCell>
@@ -162,10 +158,10 @@ export const InventoryTab: React.FC<InventoryTabProps> = ({
               <TableRow>
                 <TableCell colSpan={6}>
                   <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-                    <div className="text-body text-muted-foreground">
+                    <Typography as="p" variant="body" tone="muted">
                       {t.invEmpty}
                       {search.trim() ? `: "${search.trim()}"` : ""}
-                    </div>
+                    </Typography>
                     <Button variant="outline" size="sm" onClick={onReset}>
                       {t.invResetBtn}
                     </Button>

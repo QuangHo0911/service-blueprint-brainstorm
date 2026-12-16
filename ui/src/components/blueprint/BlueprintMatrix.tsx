@@ -5,6 +5,7 @@ import { cleanConnectorText, cleanStageTitle } from "@/lib/i18n";
 import { actorDotClass, hasCxMatrixRow, matchesActorFilter } from "@/lib/helpers";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Typography } from "@/components/ui/typography";
 import { SvgIcon } from "./SvgIcon";
 import { EmotionSplineChart } from "./EmotionSplineChart";
 
@@ -37,8 +38,8 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
   const rafRef = useRef<number>(0);
   const [navInfo, setNavInfo] = useState({
     visible: false,
-    first: 1,
-    last: stages.length,
+    firstCode: stages[0]?.code || "S1",
+    lastCode: stages[stages.length - 1]?.code || `S${stages.length}`,
     canPrev: false,
     canNext: false,
   });
@@ -50,28 +51,42 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
     const updateNav = () => {
       rafRef.current = 0;
       const maxScroll = el.scrollWidth - el.clientWidth;
-      if (maxScroll <= 8 || stages.length <= 1) {
+      if (maxScroll <= 8 || stages.length <= 1 || el.clientWidth === 0) {
         setNavInfo({
           visible: false,
-          first: 1,
-          last: stages.length,
+          firstCode: stages[0]?.code || "S1",
+          lastCode: stages[stages.length - 1]?.code || `S${stages.length}`,
           canPrev: false,
           canNext: false,
         });
         return;
       }
-      const laneW = window.innerWidth <= 1024 ? 104 : 152;
-      const colW = Math.max(180, (el.scrollWidth - laneW) / stages.length);
-      const viewW = Math.max(colW, el.clientWidth - laneW);
-      const first = Math.min(stages.length, Math.max(1, Math.floor(el.scrollLeft / colW) + 1));
-      const last = Math.min(
-        stages.length,
-        Math.max(first, Math.ceil((el.scrollLeft + viewW) / colW)),
-      );
+
+      const containerRect = el.getBoundingClientRect();
+      const laneEl = el.querySelector<HTMLElement>(".bp-lane-label.is-header");
+      const laneWidth = laneEl ? laneEl.getBoundingClientRect().width : 0;
+      const visibleLeft = containerRect.left + laneWidth;
+      const visibleRight = containerRect.right;
+
+      const headBtns = Array.from(el.querySelectorAll<HTMLElement>(".bp-stage-head-btn"));
+      const visibleIndices: number[] = [];
+      headBtns.forEach((btn, idx) => {
+        const rect = btn.getBoundingClientRect();
+        const overlap = Math.min(rect.right, visibleRight) - Math.max(rect.left, visibleLeft);
+        if (overlap >= 80) {
+          visibleIndices.push(idx);
+        }
+      });
+
+      const firstIdx = visibleIndices.length ? visibleIndices[0] : 0;
+      const lastIdx = visibleIndices.length
+        ? visibleIndices[visibleIndices.length - 1]
+        : firstIdx;
+
       setNavInfo({
         visible: true,
-        first,
-        last,
+        firstCode: stages[firstIdx]?.code || `S${firstIdx + 1}`,
+        lastCode: stages[lastIdx]?.code || `S${lastIdx + 1}`,
         canPrev: el.scrollLeft > 4,
         canNext: el.scrollLeft < maxScroll - 4,
       });
@@ -86,17 +101,26 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
     schedule();
     el.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule, { passive: true });
+
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(schedule);
+      ro.observe(el);
+    }
+
     return () => {
       el.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
+      if (ro) ro.disconnect();
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
     };
-  }, [stages.length]);
+  }, [stages]);
 
   const scrollByStage = (dir: -1 | 1) => {
     const el = scrollRef.current;
     if (!el) return;
-    const step = window.innerWidth <= 1024 ? 240 : 280;
+    const firstHead = el.querySelector<HTMLElement>(".bp-stage-head-btn");
+    const step = firstHead ? Math.round(firstHead.getBoundingClientRect().width) : 274;
     const prefersReduced =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollBy({ left: dir * step, behavior: prefersReduced ? "auto" : "smooth" });
@@ -105,7 +129,9 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
   if (!stages.length) {
     return (
       <div className="bp-matrix-card">
-        <div className="py-12 text-center text-body text-muted-foreground">{t.emptyStages}</div>
+        <Typography as="div" variant="body" tone="muted" className="py-12 text-center">
+          {t.emptyStages}
+        </Typography>
       </div>
     );
   }
@@ -118,6 +144,9 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
     });
     (stage.backstageSteps || []).forEach((st) => {
       if (matchesActorFilter(st.actor, actorFilter)) count++;
+    });
+    (stage.support || []).forEach((sp) => {
+      if (matchesActorFilter(sp.actor, actorFilter)) count++;
     });
     if (stage.recoveryPlaybook && matchesActorFilter(stage.recoveryPlaybook.owner, actorFilter)) {
       count++;
@@ -138,13 +167,13 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
   const showEmotion = hasCxMatrixRow(stages);
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="min-w-0 flex flex-col gap-3">
       {navInfo.visible && (
         <div className="flex items-center justify-between gap-2 no-print">
-          <span className="text-caption font-medium text-muted-foreground num-cell">
-            {t.stagesRangePrefix} {navInfo.first}–{navInfo.last} {t.stagesOf} {stages.length}
-          </span>
-          <div className="flex items-center gap-1.5">
+          <Typography as="span" variant="caption" weight="medium" tone="muted" tabular>
+            {t.stagesRangePrefix} {navInfo.firstCode}–{navInfo.lastCode} {t.stagesOf} {stages.length}
+          </Typography>
+          <div className="flex items-center gap-2">
             <Button
               variant="outline"
               size="icon"
@@ -181,8 +210,12 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           {/* Stage Header Row */}
           <div className="bp-row bp-row-border-strong">
             <div className="bp-lane-label is-header">
-              <span>{t.laneStage}</span>
-              <span className="font-normal text-muted-foreground">{t.laneDuration}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneStage}
+              </Typography>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.laneDuration}
+              </Typography>
             </div>
             {stages.map((stage) => {
               const showFailBadge = showFailPoints && Boolean(stage.isBottleneck);
@@ -190,16 +223,18 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
               const isPeakHot = mode === "peak" && Boolean(stage.isBottleneck);
               const hits = countActorHits(stage);
               return (
-                <button
+                <Button
                   key={String(stage.id)}
-                  type="button"
+                  variant="ghost"
                   onClick={() => onOpenStage(stage.id)}
                   className={`bp-stage-head-btn ${stageColCls(stage)} ${
                     showFailBadge ? "is-fail-ring" : ""
                   }`}
                 >
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="text-caption font-bold text-primary num-cell">{stage.code}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Typography as="span" variant="caption" weight="bold" tone="primary" tabular>
+                      {stage.code}
+                    </Typography>
                     {stage.cxRole === "signature-peak" && (
                       <Badge variant="warning">{t.rolePeak}</Badge>
                     )}
@@ -213,24 +248,26 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                       </Badge>
                     )}
                   </div>
-                  <div className="text-body font-semibold leading-snug text-foreground">
+                  <Typography as="div" variant="body" weight="semibold">
                     {cleanStageTitle(stage.name)}
-                  </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                    <span
-                      className={`text-caption font-medium num-cell ${
-                        isPeakHot ? "font-semibold text-destructive" : "text-muted-foreground"
-                      }`}
+                  </Typography>
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <Typography
+                      as="span"
+                      variant="caption"
+                      weight={isPeakHot ? "semibold" : "medium"}
+                      tone={isPeakHot ? "destructive" : "muted"}
+                      tabular
                     >
                       {dur}
-                    </span>
+                    </Typography>
                     {actorFilter !== "all" && hits > 0 && (
                       <Badge variant="primary" className="num-cell">
                         {hits} {hits === 1 ? t.actionSingular : t.actionPlural}
                       </Badge>
                     )}
                   </div>
-                </button>
+                </Button>
               );
             })}
           </div>
@@ -248,17 +285,17 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           {/* Lane 2: Touchpoints & KPI */}
           <div className="bp-row bp-row-border">
             <div className="bp-lane-label">
-              <span>{t.laneTouchpointsTitle}</span>
-              <span className="flex flex-wrap items-center gap-2 font-normal text-muted-foreground">
-                <span className="inline-flex items-center gap-1">
-                  <span className="actor-dot dot-physical" aria-hidden="true" />
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneTouchpointsTitle}
+              </Typography>
+              <div className="flex flex-wrap items-center gap-1">
+                <Badge variant="actor-dot" dotClassName="dot-physical">
                   <span>{t.physicalLabel}</span>
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <span className="actor-dot dot-digital" aria-hidden="true" />
+                </Badge>
+                <Badge variant="actor-dot" dotClassName="dot-digital">
                   <span>{t.digitalLabel}</span>
-                </span>
-              </span>
+                </Badge>
+              </div>
             </div>
             {stages.map((s) => {
               const combined = [
@@ -283,11 +320,11 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
               return (
                 <div key={String(s.id)} className={`bp-stage-cell ${stageColCls(s)}`}>
                   {visibleItems.length ? (
-                    <ul className="m-0 list-none p-0 flex flex-col gap-1.5">
+                    <ul className="m-0 list-none p-0 flex flex-col gap-2">
                       {visibleItems.map((tp, idx) => (
-                        <li key={idx} className="flex items-start gap-2 text-body text-foreground">
+                        <li key={idx} className="flex items-start gap-2">
                           <span
-                            className={`actor-dot mt-1.5 ${
+                            className={`actor-dot mt-2 ${
                               tp.kind === "physical" ? "dot-physical" : "dot-digital"
                             }`}
                             aria-hidden="true"
@@ -295,45 +332,61 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                           <span className="sr-only">
                             {tp.kind === "physical" ? t.physicalLabel : t.digitalLabel}:{" "}
                           </span>
-                          <span>{tp.text}</span>
+                          <Typography as="span" variant="body">
+                            {tp.text}
+                          </Typography>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <span className="text-caption text-muted-foreground">—</span>
+                    <Typography as="span" variant="caption" weight="regular" tone="muted">
+                      —
+                    </Typography>
                   )}
 
                   {showFull && waitLine && (
-                    <div className="text-caption text-muted-foreground">{waitLine}</div>
+                    <Typography as="div" variant="caption" weight="regular" tone="muted">
+                      {waitLine}
+                    </Typography>
                   )}
 
                   <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-                    <span
-                      className={`text-caption font-semibold num-cell ${
-                        isPeakHot ? "text-destructive" : "text-secondary-foreground"
-                      }`}
+                    <Typography
+                      as="span"
+                      variant="caption"
+                      weight="semibold"
+                      tone={isPeakHot ? "destructive" : "secondary"}
+                      tabular
                     >
                       {dur}
-                    </span>
+                    </Typography>
                     {delta && <Badge variant="warning">{delta}</Badge>}
                   </div>
 
                   {showFailPoints && s.isBottleneck && s.failPoint && (
-                    <div className="rounded-sm border border-destructive-border bg-destructive-soft p-2 text-caption text-destructive">
-                      <div className="mb-0.5 flex items-center gap-1 font-semibold">
+                    <div className="bp-risk-callout">
+                      <Typography
+                        as="div"
+                        variant="caption"
+                        weight="semibold"
+                        tone="destructive"
+                        className="flex items-center gap-1"
+                      >
                         <SvgIcon name="alert" />
                         <span>{t.riskLabel}</span>
-                      </div>
-                      <div className="text-foreground">{s.failPoint}</div>
+                      </Typography>
+                      <Typography as="div" variant="caption" weight="regular">
+                        {s.failPoint}
+                      </Typography>
                     </div>
                   )}
 
                   {!showFull && extraCount > 0 && (
                     <Button
                       variant="link"
-                      size="sm"
+                      size="inline"
                       onClick={() => onOpenStage(s.id, "touchpoints")}
-                      className="self-start px-0 h-auto no-print"
+                      className="self-start no-print"
                     >
                       <span>
                         {t.morePrefix}
@@ -350,8 +403,12 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           {/* Lane 3: Customer Journey */}
           <div className="bp-row bp-row-subtle">
             <div className="bp-lane-label is-subtle">
-              <span>{t.laneJourneyTitle}</span>
-              <span className="font-normal text-muted-foreground">{t.laneJourneySub}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneJourneyTitle}
+              </Typography>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.laneJourneySub}
+              </Typography>
             </div>
             {stages.map((s) => {
               const flows = s.customerFlows || [];
@@ -378,22 +435,28 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
               return (
                 <div key={String(s.id)} className={`bp-stage-cell ${stageColCls(s)}`}>
                   {showFull && firstLabel && (
-                    <div className="text-caption font-semibold text-primary">{firstLabel}</div>
+                    <Typography as="div" variant="caption" weight="semibold" tone="primary">
+                      {firstLabel}
+                    </Typography>
                   )}
-                  <ol className="m-0 list-none p-0 flex flex-col gap-1.5">
+                  <ol className="m-0 list-none p-0 flex flex-col gap-2">
                     {visible.map((st, idx) => (
                       <React.Fragment key={idx}>
                         {st.scenario && (
-                          <li className="pt-1 text-caption font-semibold text-primary">
-                            {st.connector ? `${st.connector} · ` : ""}
-                            {st.scenario}
+                          <li className="pt-1">
+                            <Typography as="span" variant="caption" weight="semibold" tone="primary">
+                              {st.connector ? `${st.connector} · ` : ""}
+                              {st.scenario}
+                            </Typography>
                           </li>
                         )}
-                        <li className="flex items-start gap-1.5 text-body">
-                          <span className="font-semibold text-muted-foreground num-cell">
+                        <li className="flex items-start gap-2">
+                          <Typography as="span" variant="body" weight="semibold" tone="muted" tabular>
                             {st.num}.
-                          </span>
-                          <span>{st.text}</span>
+                          </Typography>
+                          <Typography as="span" variant="body">
+                            {st.text}
+                          </Typography>
                         </li>
                       </React.Fragment>
                     ))}
@@ -401,9 +464,9 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                   {!showFull && extraCount > 0 && (
                     <Button
                       variant="link"
-                      size="sm"
+                      size="inline"
                       onClick={() => onOpenStage(s.id, "journey")}
-                      className="self-start px-0 h-auto no-print"
+                      className="self-start no-print"
                     >
                       <span>
                         {t.morePrefix}
@@ -426,17 +489,25 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           >
             <div className="bp-divider-sticky">
               <SvgIcon name="chevron-down" />
-              <span className="font-semibold">{t.divInteractionTitle}</span>
+              <Typography as="span" variant="caption" weight="semibold" className="text-inherit">
+                {t.divInteractionTitle}
+              </Typography>
               <span aria-hidden="true">·</span>
-              <span className="font-normal">{t.divInteractionDesc}</span>
+              <Typography as="span" variant="caption" weight="regular" className="text-inherit">
+                {t.divInteractionDesc}
+              </Typography>
             </div>
           </div>
 
           {/* Lane 4: Frontstage */}
           <div className="bp-row">
             <div className="bp-lane-label">
-              <span>{t.laneFrontTitle}</span>
-              <span className="font-normal text-muted-foreground">{t.laneFrontSub}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneFrontTitle}
+              </Typography>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.laneFrontSub}
+              </Typography>
             </div>
             {stages.map((s) => {
               const steps = s.frontstageSteps || [];
@@ -456,27 +527,31 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                               : "is-dimmed";
                         return (
                           <div key={idx} className={`editorial-step ${cls}`}>
-                            <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                              <span
-                                className={`actor-dot ${actorDotClass(item.actor, actors)}`}
-                                aria-hidden="true"
-                              />
+                            <Badge
+                              variant="actor-dot"
+                              dotClassName={actorDotClass(item.actor, actors)}
+                              className="self-start"
+                            >
                               <span>{item.actor}</span>
-                            </span>
-                            <div className="text-body text-secondary-foreground">{item.text}</div>
+                            </Badge>
+                            <Typography as="div" variant="body" tone="secondary">
+                              {item.text}
+                            </Typography>
                           </div>
                         );
                       })}
                     </div>
                   ) : (
-                    <span className="text-caption text-muted-foreground">—</span>
+                    <Typography as="span" variant="caption" weight="regular" tone="muted">
+                      —
+                    </Typography>
                   )}
                   {!showFull && extraCount > 0 && (
                     <Button
                       variant="link"
-                      size="sm"
+                      size="inline"
                       onClick={() => onOpenStage(s.id, "frontstage")}
-                      className="self-start px-0 h-auto no-print"
+                      className="self-start no-print"
                     >
                       <span>
                         {t.morePrefix}
@@ -499,17 +574,25 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           >
             <div className="bp-divider-sticky">
               <SvgIcon name="chevron-down" />
-              <span className="font-semibold">{t.divVisibilityTitle}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.divVisibilityTitle}
+              </Typography>
               <span aria-hidden="true">·</span>
-              <span className="font-normal text-secondary-foreground">{t.divVisibilityDesc}</span>
+              <Typography as="span" variant="caption" weight="regular" tone="secondary">
+                {t.divVisibilityDesc}
+              </Typography>
             </div>
           </div>
 
           {/* Lane 5: Backstage & Recovery */}
           <div className="bp-row bp-row-subtle">
             <div className="bp-lane-label is-subtle">
-              <span>{t.laneBackTitle}</span>
-              <span className="font-normal text-muted-foreground">{t.laneBackSub}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneBackTitle}
+              </Typography>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.laneBackSub}
+              </Typography>
             </div>
             {stages.map((s) => {
               const steps = s.backstageSteps || [];
@@ -530,20 +613,24 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                               : "is-dimmed";
                         return (
                           <div key={idx} className={`editorial-step ${cls}`}>
-                            <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                              <span
-                                className={`actor-dot ${actorDotClass(item.actor, actors)}`}
-                                aria-hidden="true"
-                              />
+                            <Badge
+                              variant="actor-dot"
+                              dotClassName={actorDotClass(item.actor, actors)}
+                              className="self-start"
+                            >
                               <span>{item.actor}</span>
-                            </span>
-                            <div className="text-body text-secondary-foreground">{item.text}</div>
+                            </Badge>
+                            <Typography as="div" variant="body" tone="secondary">
+                              {item.text}
+                            </Typography>
                           </div>
                         );
                       })}
                     </div>
                   ) : (
-                    <span className="text-caption text-muted-foreground">—</span>
+                    <Typography as="span" variant="caption" weight="regular" tone="muted">
+                      —
+                    </Typography>
                   )}
 
                   {hasRecPill && s.recoveryPlaybook && (
@@ -551,7 +638,7 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                       variant="destructive"
                       size="sm"
                       onClick={() => onOpenStage(s.id, "recovery")}
-                      className="self-start rounded-full h-7 text-caption no-print"
+                      className="self-start no-print"
                     >
                       <SvgIcon name="shield" />
                       <span>
@@ -561,21 +648,29 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                   )}
 
                   {showFailPoints && s.failPoint && (
-                    <div className="rounded-sm border border-destructive-border bg-destructive-soft p-2 text-caption text-destructive">
-                      <div className="mb-0.5 flex items-center gap-1 font-semibold">
+                    <div className="bp-risk-callout">
+                      <Typography
+                        as="div"
+                        variant="caption"
+                        weight="semibold"
+                        tone="destructive"
+                        className="flex items-center gap-1"
+                      >
                         <SvgIcon name="alert" />
                         <span>{t.riskLabel}</span>
-                      </div>
-                      <div className="text-foreground">{s.failPoint}</div>
+                      </Typography>
+                      <Typography as="div" variant="caption" weight="regular">
+                        {s.failPoint}
+                      </Typography>
                     </div>
                   )}
 
                   {!showFull && extraCount > 0 && (
                     <Button
                       variant="link"
-                      size="sm"
+                      size="inline"
                       onClick={() => onOpenStage(s.id, "backstage")}
-                      className="self-start px-0 h-auto no-print"
+                      className="self-start no-print"
                     >
                       <span>
                         {t.morePrefix}
@@ -598,17 +693,25 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
           >
             <div className="bp-divider-sticky">
               <SvgIcon name="chevron-down" />
-              <span className="font-semibold">{t.divInternalTitle}</span>
+              <Typography as="span" variant="caption" weight="semibold" tone="secondary">
+                {t.divInternalTitle}
+              </Typography>
               <span aria-hidden="true">·</span>
-              <span className="font-normal text-muted-foreground">{t.divInternalDesc}</span>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.divInternalDesc}
+              </Typography>
             </div>
           </div>
 
           {/* Lane 6: Support & Inventory */}
           <div className="bp-row">
             <div className="bp-lane-label">
-              <span>{t.laneSupportInvTitle}</span>
-              <span className="font-normal text-muted-foreground">{t.laneSupportInvSub}</span>
+              <Typography as="span" variant="caption" weight="semibold">
+                {t.laneSupportInvTitle}
+              </Typography>
+              <Typography as="span" variant="caption" weight="regular" tone="muted">
+                {t.laneSupportInvSub}
+              </Typography>
             </div>
             {stages.map((s) => {
               const sysList = s.support || [];
@@ -630,28 +733,32 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                               : "is-dimmed";
                         return (
                           <div key={idx} className={`editorial-step ${cls}`}>
-                            <span className="inline-flex items-center gap-1.5 text-caption font-semibold text-foreground">
-                              <span
-                                className={`actor-dot ${actorDotClass(sp.actor, actors)}`}
-                                aria-hidden="true"
-                              />
+                            <Badge
+                              variant="actor-dot"
+                              dotClassName={actorDotClass(sp.actor, actors)}
+                              className="self-start"
+                            >
                               <span>{sp.actor}</span>
-                            </span>
-                            <div className="text-body text-secondary-foreground">{sp.text}</div>
+                            </Badge>
+                            <Typography as="div" variant="body" tone="secondary">
+                              {sp.text}
+                            </Typography>
                           </div>
                         );
                       })}
                     </div>
                   ) : (
-                    <span className="text-caption text-muted-foreground">—</span>
+                    <Typography as="span" variant="caption" weight="regular" tone="muted">
+                      —
+                    </Typography>
                   )}
 
                   {invItems.length > 0 ? (
                     <Button
                       variant="link"
-                      size="sm"
+                      size="inline"
                       onClick={() => onOpenStage(s.id, "inventory")}
-                      className="self-start px-0 h-auto num-cell no-print"
+                      className="self-start num-cell no-print"
                     >
                       <span>
                         {invItems.length} {invWord}
@@ -659,11 +766,13 @@ export const BlueprintMatrix: React.FC<BlueprintMatrixProps> = ({
                       <SvgIcon name="arrow-right" />
                     </Button>
                   ) : (
-                    <span className="text-caption text-muted-foreground">—</span>
+                    <Typography as="span" variant="caption" weight="regular" tone="muted">
+                      —
+                    </Typography>
                   )}
 
                   {showFull && invItems.length > 0 && (
-                    <div className="flex flex-wrap gap-1.5">
+                    <div className="flex flex-wrap gap-2">
                       {invItems.map((it, idx) => (
                         <Badge key={idx} variant="chip">
                           {it}

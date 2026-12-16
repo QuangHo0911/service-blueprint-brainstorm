@@ -10,7 +10,7 @@ export const Toast: React.FC<ToastProps> = ({ message }) => (
     role="status"
     aria-live="polite"
     className={cn(
-      "fixed bottom-5 right-5 z-50 rounded-md bg-[var(--toast-bg)] px-4 py-2.5 text-caption font-semibold text-[var(--toast-fg)] transition-opacity no-print",
+      "fixed bottom-5 right-5 z-50 rounded-[var(--toast-radius)] bg-[var(--toast-bg)] px-4 py-2 text-[length:var(--toast-fs)] leading-[var(--toast-lh)] font-[var(--fw-semibold)] text-[var(--toast-fg)] transition-opacity no-print",
       message ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none",
     )}
   >

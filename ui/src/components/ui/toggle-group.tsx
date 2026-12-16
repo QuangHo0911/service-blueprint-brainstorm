@@ -9,7 +9,7 @@ export const ToggleGroup = React.forwardRef<
   <ToggleGroupPrimitive.Root
     ref={ref}
     className={cn(
-      "inline-flex items-center rounded-md border border-[var(--toggle-group-border)] bg-[var(--toggle-group-bg)] p-[3px] gap-0.5",
+      "inline-flex items-center rounded-[var(--toggle-group-radius)] border border-[var(--toggle-group-border)] bg-[var(--toggle-group-bg)] p-[var(--space-tight)] gap-[var(--space-tight)]",
       className,
     )}
     {...props}
@@ -29,7 +29,7 @@ export const ToggleGroupItem = React.forwardRef<
   <ToggleGroupPrimitive.Item
     ref={ref}
     className={cn(
-      "inline-flex h-7 items-center justify-center whitespace-nowrap rounded-sm px-2.5 text-caption font-medium text-secondary-foreground cursor-pointer transition-colors touch-target data-[state=on]:bg-[var(--toggle-group-active-bg)] data-[state=on]:font-semibold data-[state=on]:border data-[state=on]:border-border",
+      "inline-flex h-8 items-center justify-center whitespace-nowrap rounded-[var(--toggle-group-item-radius)] px-3 text-[length:var(--toggle-group-fs)] leading-[var(--toggle-group-lh)] font-[var(--fw-medium)] text-secondary-foreground cursor-pointer transition-colors touch-target data-[state=on]:bg-[var(--toggle-group-active-bg)] data-[state=on]:font-[var(--fw-semibold)] data-[state=on]:border data-[state=on]:border-border",
       tone === "warning"
         ? "data-[state=on]:text-warning"
         : "data-[state=on]:text-[var(--toggle-group-active-fg)]",

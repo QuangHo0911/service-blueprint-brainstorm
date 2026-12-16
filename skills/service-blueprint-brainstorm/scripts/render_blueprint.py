@@ -62,6 +62,7 @@ UI_CATALOG_ID_REF_RX = re.compile(r"\bcatalogIds\b")
 FORBIDDEN_PURPLE_HEX = ("#7c3aed", "#6d28d9", "#f5f3ff", "#ddd6fe", "#8b5cf6", "#a855f7")
 DECORATIVE_UNICODE = ("★", "✓", "▼", "↓", "←", "→")
 ALLOWED_FONT_SIZES_PX = frozenset({12, 16, 20, 24, 32, 40})
+ALLOWED_LINE_HEIGHTS_PX = frozenset({16, 24, 28, 32, 40, 48})
 ALLOWED_NONZERO_RADII = frozenset({"4px", "8px", "12px", "9999px"})
 
 
@@ -117,7 +118,7 @@ def check_design_system_gates(
     html_text: str,
     ontology_path: Path | None = None,
 ) -> list[str]:
-    """Enforce Design System Hard Gates (DS-01 -> DS-08) on every rendered blueprint HTML."""
+    """Enforce Design System Hard Gates (DS-01 -> DS-10) on every rendered blueprint HTML."""
     errors: list[str] = []
     style_m = re.search(r"<style>(.*?)</style>", html_text, re.DOTALL)
     if not style_m:
@@ -181,6 +182,26 @@ def check_design_system_gates(
         errors.append(
             "DS-03 failed: font-size(s) outside 4px-grid Golden Ratio scale "
             f"{sorted(ALLOWED_FONT_SIZES_PX)}: {sorted(bad_sizes)}"
+        )
+
+    bad_lhs: set[str] = set()
+    for raw_lh in re.findall(r"line-height\s*:\s*([^;{}]+)", css):
+        raw_clean = raw_lh.strip()
+        if raw_clean in ("inherit", "normal"):
+            continue
+        resolved = _resolve_css_var(raw_clean, root_vars)
+        px = _css_length_to_px(resolved)
+        if px is not None:
+            if abs(px - round(px)) > 1e-6 or int(round(px)) not in ALLOWED_LINE_HEIGHTS_PX:
+                bad_lhs.add(f"{raw_clean}->{resolved} ({px:g}px)")
+        elif re.fullmatch(r"\d+(?:\.\d+)?", resolved):
+            num_val = float(resolved)
+            if abs(num_val) > 1e-6 and abs(num_val - 1.5) > 1e-6 and abs(num_val - 1.0) > 1e-6:
+                bad_lhs.add(f"{raw_clean} (unitless {resolved} breaks 4px line-height grid)")
+    if bad_lhs:
+        errors.append(
+            "DS-03 failed: line-height(s) outside 4px-grid scale "
+            f"{sorted(ALLOWED_LINE_HEIGHTS_PX)}: {sorted(bad_lhs)}"
         )
 
     # DS-04: Strict 4 non-zero border radii (4px, 8px, 12px, 9999px)
@@ -267,6 +288,59 @@ def check_design_system_gates(
                 )
         except Exception as exc:
             errors.append(f"DS-08 failed: unable to read design-system-ontology.json: {exc}")
+
+    # DS-09: Matrix layout containment, mobile table reflow, and touch targets (INT-01, INT-03, INT-08)
+    matrix_card_m = re.search(r"\.bp-matrix-card\s*\{([^}]*)\}", css, flags=re.DOTALL)
+    if not matrix_card_m or not re.search(r"position\s*:\s*relative", matrix_card_m.group(1)):
+        errors.append("DS-09 failed: '.bp-matrix-card' must declare 'position: relative' to contain .sr-only")
+    if not matrix_card_m or not re.search(r"max-width\s*:\s*100%", matrix_card_m.group(1)):
+        errors.append("DS-09 failed: '.bp-matrix-card' must declare 'max-width: 100%'")
+
+    grid_wrap_m = re.search(r"\.bp-grid-wrap\s*\{([^}]*)\}", css, flags=re.DOTALL)
+    if not grid_wrap_m or not re.search(r"position\s*:\s*relative", grid_wrap_m.group(1)):
+        errors.append("DS-09 failed: '.bp-grid-wrap' must declare 'position: relative'")
+    if not grid_wrap_m or not re.search(r"(?<![-\w])width\s*:\s*100%", grid_wrap_m.group(1)):
+        errors.append("DS-09 failed: '.bp-grid-wrap' must declare 'width: 100%'")
+
+    resp_tbl_m = re.search(
+        r"\.bp-responsive-table\s*,\s*\.bp-responsive-table\s+tbody\s*\{([^}]*)\}",
+        css,
+        flags=re.DOTALL,
+    )
+    if (
+        not resp_tbl_m
+        or not re.search(r"display\s*:\s*block", resp_tbl_m.group(1))
+        or not re.search(r"(?<![-\w])width\s*:\s*100%", resp_tbl_m.group(1))
+    ):
+        errors.append(
+            "DS-09 failed: mobile <= 640px '.bp-responsive-table, .bp-responsive-table tbody' must set 'display: block; width: 100%'"
+        )
+
+    if not re.search(r"\.cx-curve-node[^{]*\{[^}]*min-height\s*:\s*44px", css, flags=re.DOTALL):
+        errors.append("DS-09 failed: '.cx-curve-node' must declare >= 44px touch target at <= 1024px")
+
+    # DS-10: Zero Tier-1 primitive leaks outside :root & zero dead Tier-3 component tokens
+    primitive_leaks = re.findall(r"var\(\s*--primitive-[a-zA-Z0-9-]+\s*\)", non_root_css)
+    if primitive_leaks:
+        errors.append(
+            f"DS-10 failed: Tier-1 primitive token(s) referenced outside :root: {sorted(set(primitive_leaks))[:5]}"
+        )
+
+    if onto_file.is_file():
+        try:
+            onto = json.loads(onto_file.read_text(encoding="utf-8"))
+            comp_tokens = _flatten_ontology_tokens(onto["tokens"]["component"])
+            dead_comp_tokens = [
+                tok["cssVar"]
+                for tok in comp_tokens.values()
+                if f"var({tok['cssVar']})" not in non_root_css and f"var({tok['cssVar']})" not in chrome
+            ]
+            if dead_comp_tokens:
+                errors.append(
+                    f"DS-10 failed: dead Tier-3 component token(s) never referenced in UI: {dead_comp_tokens[:8]}"
+                )
+        except Exception as exc:
+            errors.append(f"DS-10 failed: unable to inspect component tokens: {exc}")
 
     return errors
 
@@ -906,7 +980,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ds_errors = check_design_system_gates(rendered)
     if ds_errors:
-        print("Design System Hard Gate failed (DS-01..DS-08):", file=sys.stderr)
+        print("Design System Hard Gate failed (DS-01..DS-10):", file=sys.stderr)
         for derr in ds_errors:
             print(f"  - {derr}", file=sys.stderr)
         return 1

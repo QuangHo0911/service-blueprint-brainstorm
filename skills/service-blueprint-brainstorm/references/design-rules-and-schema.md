@@ -249,7 +249,7 @@ Every `stage` in `stages[]` may optionally include:
   ```
 
 ### Valid Tokens & Integrity Checks
-- **Allowed `color` values:** `c1` (Ink / Primary), `c2` (Forest / Success), `c3` (Teal), `c4` (Zinc / Secondary), `c5` (Vermilion Accent), `c6` (Slate / System), `primary`, `success`, `warning`, `error` (mapped onto neutral pills with semantic dot indicators on the monochrome + single orange accent surface).
+- **Allowed `color` values:** `c1` (Ink / Primary), `c2` (Forest / Success), `c3` (Teal), `c4` (Zinc / Secondary), `c5` (Primary Blue Accent), `c6` (Slate / System), `primary`, `success`, `warning`, `error` (mapped onto neutral pills with semantic dot indicators on the Light-Theme Zinc + Primary Blue `#2563eb` surface).
 - **Allowed KPI `accent` values:** `default`, `primary`, `warning`, `dynamic` (automatically switches from `primary` in off-peak to `warning` in peak mode).
 - **Allowed `cxRole` values (when provided):** `hygiene`, `signature-peak`, `positive-ending`.
 - **Allowed `emotion` values (when provided):** integer `1` through `5`.

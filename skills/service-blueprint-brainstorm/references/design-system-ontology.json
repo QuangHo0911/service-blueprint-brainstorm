@@ -161,6 +161,7 @@
       },
       "typography": {
         "semantic.fontSans": { "cssVar": "--font-sans", "aliasOf": "primitive.font.sans", "usage": "Global UI font family" },
+        "semantic.typeFontSans": { "cssVar": "--type-font-sans", "aliasOf": "primitive.font.sans", "usage": "Tailwind @theme font-sans binding (zero primitive leak)" },
         "semantic.typeDisplaySize": { "cssVar": "--type-display-size", "aliasOf": "primitive.fs.40", "usage": "Display role size (40px)" },
         "semantic.typeDisplayLh": { "cssVar": "--type-display-lh", "aliasOf": "primitive.lh.48", "usage": "Display role line-height (48px)" },
         "semantic.typeDisplayFw": { "cssVar": "--type-display-fw", "aliasOf": "primitive.fw.bold", "usage": "Display role default weight (700)" },
@@ -293,7 +294,7 @@
       "source": "shadcn/ui",
       "file": "ui/src/components/ui/button.tsx",
       "variants": ["default", "outline", "ghost", "link", "destructive"],
-      "sizes": ["sm", "default", "icon"],
+      "sizes": ["sm", "default", "inline", "icon"],
       "states": ["default", "hover", "active", "focus-visible", "disabled", "loading"],
       "tokens": ["cmp.button.primaryBg", "cmp.button.primaryHoverBg", "cmp.button.primaryFg", "cmp.button.outlineBg", "cmp.button.outlineBorder", "cmp.button.radius", "cmp.button.padX"],
       "a11y": "Native <button type='button'>, focus-visible ring, >= 44x44px touch target at <= 1024px"
@@ -360,6 +361,7 @@
       "file": "ui/src/components/ui/typography.tsx",
       "variants": ["display", "h1", "h2", "h3", "body", "caption"],
       "weights": ["regular", "medium", "semibold", "bold"],
+      "tones": ["default", "secondary", "muted", "primary", "warning", "destructive", "success"],
       "states": ["static"],
       "tokens": [
         "semantic.fontSans",
@@ -389,7 +391,7 @@
       "label": "Badge",
       "source": "shadcn/ui",
       "file": "ui/src/components/ui/badge.tsx",
-      "variants": ["neutral", "primary", "ink", "success", "warning", "destructive", "actor-dot"],
+      "variants": ["neutral", "primary", "ink", "success", "warning", "destructive", "actor-dot", "chip"],
       "states": ["static"],
       "tokens": ["cmp.badge.radius", "cmp.badge.primaryBg", "cmp.badge.primaryBorder", "cmp.badge.primaryFg"],
       "a11y": "Neutral-hosted semantic pills with accessible AA ink contrast"
@@ -713,6 +715,18 @@
       "label": "Zero-CDN Offline Single-File Compilation",
       "severity": "error",
       "description": "Compiled blueprint-template.html must contain zero external HTTP(S) asset requests, valid classic IIFE <script> blocks passing node --check, and intact BLUEPRINT_PAYLOAD_START..END markers."
+    },
+    {
+      "id": "rule:four-px-line-height-and-token-binding",
+      "label": "Strict 4px-Grid Line-Heights & Zero Dead Component Tokens",
+      "severity": "error",
+      "description": "Every line-height in compiled blueprint CSS must stay on the 4px grid {16, 24, 28, 32, 40, 48}px (never Tailwind leading-snug 22px), every Tier-3 component token must be actively referenced in UI components/CSS, and every UI primitive variant/state must match design-system-ontology.json 1-to-1."
+    },
+    {
+      "id": "rule:interaction-and-layout-containment",
+      "label": "Zero Page Horizontal Overflow & Full Actor/Keyboard Parity",
+      "severity": "error",
+      "description": ".bp-matrix-card and .bp-grid-wrap must declare position: relative and width/max-width: 100% so .sr-only elements never escape to <html>; mobile <= 640px tables must reflow without overflow; Select must implement WAI-ARIA ArrowDown/ArrowUp/Home/End/Escape keyboard navigation; actor filtering must count Frontstage, Backstage, Support, and Recovery ownership."
     }
   ],
   "hierarchies": [
@@ -945,6 +959,15 @@
       "scope": "global:typography",
       "rationale": "Eliminate off-grid pixel sizes (13px, 14px, 28px) and unify every component to 6 mathematical 4px-grid Typography Roles (Display 40, H1 32, H2 24, H3 20, Body 16, Caption 12) enforced by render_blueprint.py hard gate DS-03.",
       "supersedes": ["legacy:14px-28px-arbitrary-type-scale"]
+    },
+    {
+      "id": "RULING-006",
+      "title": "Enforce Zero Dead Component Tokens, Variant Parity, 4px Line-Heights & Layout Containment",
+      "decidedBy": "QuangHo0911",
+      "decidedAt": "2026-12-14",
+      "scope": "global:design-system-and-interaction",
+      "rationale": "Bind all Tier-3 component tokens directly in ui/src/components/ui/*.tsx, require strict variant/state parity against design-system-ontology.json, enforce 4px-grid line-heights {16,24,28,32,40,48}px via DS-03, and enforce zero page horizontal overflow + full Support actor ownership & keyboard Select parity via Hard Gates DS-09..DS-10.",
+      "supersedes": ["legacy:unbound-component-tokens-and-unchecked-line-heights"]
     }
   ],
   "slotUsages": [

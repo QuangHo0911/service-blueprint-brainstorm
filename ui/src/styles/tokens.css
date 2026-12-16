@@ -149,6 +149,7 @@
 
   /* Typography Role Semantics (6 Roles -> Tier 1 only) */
   --font-sans: var(--primitive-font-sans);
+  --type-font-sans: var(--primitive-font-sans);
 
   --type-display-size: var(--primitive-fs-40);
   --type-display-lh: var(--primitive-lh-48);

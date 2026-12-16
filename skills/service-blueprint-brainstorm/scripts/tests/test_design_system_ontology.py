@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import re
+import subprocess
 import unittest
 from pathlib import Path
 from typing import Any
@@ -15,6 +16,7 @@ REPO_ROOT = SKILL_DIR.parent.parent
 ONTOLOGY_PATH = SKILL_DIR / "references" / "design-system-ontology.json"
 TOKENS_CSS_PATH = REPO_ROOT / "ui" / "src" / "styles" / "tokens.css"
 TEMPLATE_PATH = SKILL_DIR / "resources" / "blueprint-template.html"
+STORYBOOK_PATH = REPO_ROOT / "docs" / "design-system" / "index.html"
 
 FORBIDDEN_PURPLE_HEX = ("#7c3aed", "#6d28d9", "#f5f3ff", "#ddd6fe", "#8b5cf6", "#a855f7")
 
@@ -226,6 +228,122 @@ class DesignSystemOntologyTests(unittest.TestCase):
                 compiled_css,
                 f"Token '{key}' ({css_var}) missing in compiled blueprint-template.html",
             )
+
+    def test_storybook_html_built_valid_and_synced(self) -> None:
+        self.assertTrue(STORYBOOK_PATH.is_file(), f"Missing Storybook portal: {STORYBOOK_PATH}")
+        html = STORYBOOK_PATH.read_text(encoding="utf-8")
+        style_m = re.search(r"<style>(.*?)</style>", html, re.DOTALL)
+        self.assertIsNotNone(style_m, "Missing <style> block in Storybook HTML")
+        css = re.sub(r"/\*.*?\*/", "", style_m.group(1), flags=re.DOTALL)
+        self.assertEqual(css.count("{"), css.count("}"), "Unbalanced braces in Storybook CSS")
+        self.assertEqual(css.count("("), css.count(")"), "Unbalanced parens in Storybook CSS")
+        self.assertEqual(re.findall(r'(?:src|href)=["\']https?:', html), [], "External CDN found in Storybook HTML")
+        self.assertIn(self.ontology["ontologyMeta"]["name"], html)
+
+        scripts = [b.strip() for b in re.findall(r"<script(?:\s[^>]*)?>(.*?)</script>", html, re.DOTALL) if b.strip()]
+        self.assertTrue(scripts)
+        for block in scripts:
+            proc = subprocess.run(["node", "--check"], input=block, text=True, capture_output=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+
+    def test_zero_dead_tier3_component_tokens(self) -> None:
+        ui_root = REPO_ROOT / "ui" / "src"
+        ui_sources = "\n".join(
+            p.read_text(encoding="utf-8")
+            for p in list((ui_root / "components").rglob("*.tsx"))
+            + [ui_root / "App.tsx", ui_root / "styles" / "blueprint.css"]
+        )
+        template_html = TEMPLATE_PATH.read_text(encoding="utf-8")
+        style_m = re.search(r"<style>(.*?)</style>", template_html, re.DOTALL)
+        self.assertIsNotNone(style_m)
+        non_root_css = re.sub(r":root(?:\s*,\s*:host)?\s*\{.*?\}", "", style_m.group(1), flags=re.DOTALL)
+
+        dead_in_src: list[str] = []
+        dead_in_template: list[str] = []
+        for key, tok in self.components_tokens.items():
+            var_ref = f"var({tok['cssVar']})"
+            if var_ref not in ui_sources:
+                dead_in_src.append(f"{key} ({tok['cssVar']})")
+            if var_ref not in non_root_css and var_ref not in template_html:
+                dead_in_template.append(f"{key} ({tok['cssVar']})")
+
+        self.assertEqual(dead_in_src, [], f"Dead Tier-3 component tokens in ui/src: {dead_in_src}")
+        self.assertEqual(dead_in_template, [], f"Dead Tier-3 component tokens in template: {dead_in_template}")
+
+    def test_ui_component_variants_states_and_interactions_match_ontology(self) -> None:
+        by_id = {c["id"]: c for c in self.ontology["components"]}
+
+        def _extract_cva_keys(src: str, block_name: str) -> set[str]:
+            m = re.search(rf"\b{block_name}\s*:\s*\{{(.*?)\n\s*\}}", src, re.DOTALL)
+            self.assertIsNotNone(m, f"Missing '{block_name}' block")
+            return set(re.findall(r'^\s*["\']?([a-zA-Z0-9_-]+)["\']?\s*:', m.group(1), re.MULTILINE))
+
+        # Badge variants 1-to-1 parity
+        badge_src = (REPO_ROOT / by_id["dso:Badge"]["file"]).read_text(encoding="utf-8")
+        self.assertEqual(
+            _extract_cva_keys(badge_src, "variant"),
+            set(by_id["dso:Badge"]["variants"]),
+            "dso:Badge variants out of sync with badge.tsx",
+        )
+
+        # Button variants, sizes, and loading state parity
+        btn_src = (REPO_ROOT / by_id["dso:Button"]["file"]).read_text(encoding="utf-8")
+        self.assertEqual(
+            _extract_cva_keys(btn_src, "variant"),
+            set(by_id["dso:Button"]["variants"]),
+            "dso:Button variants out of sync with button.tsx",
+        )
+        self.assertEqual(
+            _extract_cva_keys(btn_src, "size"),
+            set(by_id["dso:Button"]["sizes"]),
+            "dso:Button sizes out of sync with button.tsx",
+        )
+        self.assertIn("loading?: boolean", btn_src, "dso:Button missing loading state prop")
+
+        # Typography variants, weights, and tones parity
+        typo_src = (REPO_ROOT / by_id["dso:Typography"]["file"]).read_text(encoding="utf-8")
+        self.assertEqual(
+            _extract_cva_keys(typo_src, "variant"),
+            set(by_id["dso:Typography"]["variants"]),
+        )
+        self.assertEqual(
+            _extract_cva_keys(typo_src, "weight"),
+            set(by_id["dso:Typography"]["weights"]),
+        )
+        self.assertEqual(
+            _extract_cva_keys(typo_src, "tone"),
+            set(by_id["dso:Typography"]["tones"]),
+        )
+
+        # Select WAI-ARIA keyboard navigation & compact variant
+        select_src = (REPO_ROOT / by_id["dso:Select"]["file"]).read_text(encoding="utf-8")
+        for key_name in ("ArrowDown", "ArrowUp", "Home", "End", "Escape"):
+            self.assertIn(f'"{key_name}"', select_src, f"dso:Select missing keyboard handler '{key_name}'")
+        self.assertIn('"compact"', select_src)
+
+        # DropdownMenu, Table, Sheet variants
+        dd_src = (REPO_ROOT / by_id["dso:DropdownMenu"]["file"]).read_text(encoding="utf-8")
+        self.assertIn('"compact"', dd_src)
+        table_src = (REPO_ROOT / by_id["dso:Table"]["file"]).read_text(encoding="utf-8")
+        self.assertIn('"catalog"', table_src)
+        self.assertIn('"scorecard"', table_src)
+        sheet_src = (REPO_ROOT / by_id["dso:Sheet"]["file"]).read_text(encoding="utf-8")
+        self.assertIn('"right-inspector"', sheet_src)
+
+        # Blueprint regression guards (INT-02, INT-05, DS-VIO-01, DS-VIO-02, DS-VIO-04)
+        matrix_src = (REPO_ROOT / "ui/src/components/blueprint/BlueprintMatrix.tsx").read_text(encoding="utf-8")
+        self.assertIn("stage.support", matrix_src, "countActorHits must include stage.support (INT-02)")
+        self.assertIn("ResizeObserver", matrix_src, "BlueprintMatrix nav must use ResizeObserver (INT-06)")
+        self.assertNotIn("leading-snug", matrix_src, "leading-snug (22px) breaks 4px line-height grid (DS-VIO-01)")
+
+        inspector_src = (REPO_ROOT / "ui/src/components/blueprint/InspectorSheet.tsx").read_text(encoding="utf-8")
+        self.assertNotIn("tracking-wide", inspector_src, "InspectorSheet must use Typography caption tracking (DS-VIO-02)")
+
+        topbar_src = (REPO_ROOT / "ui/src/components/blueprint/Topbar.tsx").read_text(encoding="utf-8")
+        self.assertIn('? "warning"', topbar_src, "Topbar KPI warning/dynamic peak accent must map to warning tone (INT-05)")
+
+        toggle_group_src = (REPO_ROOT / "ui/src/components/ui/toggle-group.tsx").read_text(encoding="utf-8")
+        self.assertNotIn("p-[3px]", toggle_group_src, "Off-grid p-[3px] forbidden (DS-VIO-04)")
 
 
 if __name__ == "__main__":

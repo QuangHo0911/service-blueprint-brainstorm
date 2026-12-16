@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -369,8 +370,8 @@ class RenderBlueprintTests(unittest.TestCase):
         self.assertTrue(any("cxScorecard" in e for e in errs))
         self.assertTrue(any("experiencePromise" in e for e in errs))
 
-    def test_design_system_hard_gates_ds01_to_ds08(self) -> None:
-        # Clean compiled template must pass all DS-01..DS-08 gates
+    def test_design_system_hard_gates_ds01_to_ds10(self) -> None:
+        # Clean compiled template must pass all DS-01..DS-10 gates
         self.assertEqual(rb.check_design_system_gates(self.template_html), [])
 
         # DS-01: Reject purple hex / box-shadow
@@ -379,15 +380,35 @@ class RenderBlueprintTests(unittest.TestCase):
         self.assertTrue(any("DS-01" in e for e in errs_shadow), errs_shadow)
         self.assertTrue(any("DS-02" in e for e in errs_shadow), errs_shadow)
 
-        # DS-03: Reject off-grid font sizes (13px / 14px not divisible by 4)
+        # DS-03: Reject off-grid font sizes (13px / 14px not divisible by 4) and off-grid line-heights (22px / 1.375)
         bad_fs = self.template_html.replace("</style>", ".bad{font-size:13px}</style>", 1)
         errs_fs = rb.check_design_system_gates(bad_fs)
         self.assertTrue(any("DS-03" in e for e in errs_fs), errs_fs)
+
+        bad_lh = self.template_html.replace("</style>", ".bad{line-height:22px}</style>", 1)
+        errs_lh = rb.check_design_system_gates(bad_lh)
+        self.assertTrue(any("DS-03" in e and "line-height" in e for e in errs_lh), errs_lh)
 
         # DS-04: Reject non-standard border-radius (6px)
         bad_rad = self.template_html.replace("</style>", ".bad{border-radius:6px}</style>", 1)
         errs_rad = rb.check_design_system_gates(bad_rad)
         self.assertTrue(any("DS-04" in e for e in errs_rad), errs_rad)
+
+        # DS-09: Reject missing position:relative on .bp-matrix-card
+        bad_pos = re.sub(
+            r"(\.bp-matrix-card\s*\{[^}]*)position\s*:\s*relative\s*;?",
+            r"\1",
+            self.template_html,
+            count=1,
+            flags=re.DOTALL,
+        )
+        errs_pos = rb.check_design_system_gates(bad_pos)
+        self.assertTrue(any("DS-09" in e for e in errs_pos), errs_pos)
+
+        # DS-10: Reject Tier-1 primitive leak outside :root
+        bad_prim = self.template_html.replace("</style>", ".bad{color:var(--primitive-blue-600)}</style>", 1)
+        errs_prim = rb.check_design_system_gates(bad_prim)
+        self.assertTrue(any("DS-10" in e for e in errs_prim), errs_prim)
 
         # DS-06: Reject unbalanced CSS parentheses
         bad_paren = self.template_html.replace("</style>", ".bad{color:var(--primary}</style>", 1)
