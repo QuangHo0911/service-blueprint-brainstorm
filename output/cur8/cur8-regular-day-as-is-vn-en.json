@@ -1,0 +1,3929 @@
+{
+  "defaultLang": "vi",
+  "locales": {
+    "vi": {
+      "lang": "vi",
+      "title": "Service Blueprint (As-Is) — CUR8 Saigon (Ngày thường)",
+      "subtitle": "Hiện trạng vận hành Ngày thường không event (Thứ 3, Thứ 5, Chủ nhật • đóng cửa Thứ Hai) bao phủ trọn ngày từ mở cửa 09:00 (setup 08:30) đến đóng cửa 24:00 (T5: 01:00). Không gồm Studio cho thuê (90k/h).",
+      "businessModel": "Listening Café (sáng trả sau) → Cocktail & Bottle Bar (tối) + Bán đĩa vinyl/CD",
+      "location": "49 Phó Đức Chính, Bến Thành, Q.1, TP.HCM • T3, T5, CN (09:00–24:00 / T5 01:00 • Nghỉ Thứ 2)",
+      "offPeakLabel": "Sáng / Trưa–Chiều (09:00–19:00)",
+      "peakLabel": "Tối (20:00–24:00 / T5 đông)",
+      "peakDescription": "Google Maps Popular Times: T3 ~18–30% (đỉnh nhẹ 23:00), T5 ~18–32% (đỉnh 20:00–23:00), CN ~15–38% (đỉnh 20:00–22:00); sáng fill ~20%",
+      "timeUnit": "phút",
+      "stayPhaseNote": "S7 (Thưởng thức & Refill, 45–150 phút) là giai đoạn khách lưu lại tùy chọn (dwell phase) nên không cộng vào tổng Express Flow.",
+      "experiencePromise": {
+        "headline": "Không gian trải nghiệm âm nhạc hi-fi kết hợp vị giác, nơi mọi khách đều được đón tiếp ấm áp như 'bạn bè đến chơi nhà'.",
+        "pillars": [
+          "Chào đón niềm nở, không xa cách kiểu club",
+          "Âm nhạc curated bởi CUR8 & đĩa vinyl/CD",
+          "Phân khu rõ ràng giữa bàn rượu và cocktail"
+        ],
+        "antiPatterns": [
+          "Ép nhân viên KPI bán đĩa",
+          "Bắt khách cà phê sáng trả tiền trước",
+          "Hành xử formal xa cách kiểu club",
+          "Đổ lỗi nội bộ bar/bếp trước mặt khách"
+        ]
+      },
+      "kpis": [
+        {
+          "label": "Cấu trúc As-Is",
+          "valueOffPeak": "8 Stages • 6 Lanes",
+          "valuePeak": "8 Stages • 6 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "Express Flow",
+          "valueOffPeak": "≤ 38 phút",
+          "valuePeak": "≤ 79 phút",
+          "accent": "dynamic"
+        },
+        {
+          "label": "Sức chứa / Nhân sự",
+          "valueOffPeak": "10 trệt • 1–3 NV (M8)",
+          "valuePeak": "10+25 ghế • 5–6 NV",
+          "accent": "default"
+        },
+        {
+          "label": "Điểm nghẽn / Vật tư",
+          "valueOffPeak": "4 nghẽn • 84 mục",
+          "valuePeak": "4 nghẽn • 84 mục",
+          "accent": "warning"
+        }
+      ],
+      "actors": [
+        {
+          "name": "GM",
+          "label": "GM (Song Uyên • A)",
+          "color": "c5"
+        },
+        {
+          "name": "Barista",
+          "label": "Barista (Quân • M8)",
+          "color": "c3"
+        },
+        {
+          "name": "Head Bar / Bartender",
+          "label": "Head Bar / Bartender (Phú • Tín)",
+          "color": "c1"
+        },
+        {
+          "name": "Phục vụ",
+          "label": "Phục vụ (Bar-Service)",
+          "color": "c2"
+        },
+        {
+          "name": "Cashier",
+          "label": "Cashier (Minh Ngọc • A6/A4)",
+          "color": "c4"
+        },
+        {
+          "name": "Bếp",
+          "label": "Bếp solo (Khanh • A4)",
+          "color": "c5"
+        },
+        {
+          "name": "Bộ đàm",
+          "label": "Bộ đàm nội bộ",
+          "color": "c6"
+        },
+        {
+          "name": "MISA CukCuk",
+          "label": "POS MISA CukCuk / Docket",
+          "color": "c6"
+        }
+      ],
+      "targetPersonas": [
+        {
+          "name": "Khách sáng — Indie / Vintage / Lớn tuổi / Khách Tây hiền",
+          "jtbd": "Nghe nhạc hi-fi, uống cà phê 75k, lật đĩa hoặc mang đĩa riêng tới nghe trong mood phòng khách sáng ấm.",
+          "edgeOutcome": "Nếu ≥3 người chọn đĩa cùng lúc, nghe tối đa 2 bài/lượt; không có list đĩa tra cứu sẵn."
+        },
+        {
+          "name": "Khách du lịch vãng lai buổi sáng (tập muốn tăng trưởng)",
+          "jtbd": "Nghỉ chân gần Chợ Bến Thành, thử cà phê đặc trưng và mua đĩa lưu niệm (CD 150k / vinyl 250k).",
+          "edgeOutcome": "Nhân viên tiếng Anh yếu dễ kiệm lời nếu không kịp chuyển sang bạn nói tốt."
+        },
+        {
+          "name": "Khách văn phòng / Ngân hàng lân cận (<10%)",
+          "jtbd": "Cấp quản lý/giám đốc ghé gặp gỡ nhanh buổi sáng (giá 75k ngang Phúc Long).",
+          "edgeOutcome": "Đóng cửa Thứ Hai nên mất luồng đầu tuần; ít phù hợp nhóm nhân viên chuộng cà phê giá rẻ."
+        },
+        {
+          "name": "Khách tối Cocktail / Bàn rượu đặt trước (VIP / Người quen)",
+          "jtbd": "Gặp gỡ bạn bè trong âm thanh tốt, được take care đá/nước đều mà không quá cứng nhắc kiểu club.",
+          "edgeOutcome": "Nếu T5 đông đột biến >20 khách phải pre-pay dưới trệt; nhóm 8 cocktail ngồi tạm sofa có thể phải dời sang bàn đứng."
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Khám phá, Đặt bàn & Mở cửa sáng",
+          "en": "Discovery, Booking & Opening",
+          "goal": "Biết đến CUR8, kiểm tra giờ mở cửa (đóng Thứ Hai) và đặt trước nếu đi bàn rượu.",
+          "timeOffPeak": "2 – 5 phút",
+          "timePeak": "5 – 15 phút",
+          "maxOff": 5,
+          "maxPeak": 15,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "Đánh giá Google cao (5.0★) tạo niềm tin; nhưng chưa có thông tin công khai về cọc bàn hay last order.",
+          "physicalEvidence": [
+            "Mặt tiền 49 Phó Đức Chính (nhà phố thập niên 60)",
+            "Ánh sáng vàng cam + spotlight ấm ban ngày"
+          ],
+          "digitalEvidence": [
+            "Google Maps 5.0★ (>200 đánh giá)",
+            "Website cur8sgn.com & IG @cur8.sgn",
+            "Hotline +84 97 405 5548"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Khách vãng lai / Du lịch buổi sáng (Walk-in)",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Đi ngang Phó Đức Chính hoặc tìm Google Maps gần Chợ Bến Thành / Bảo tàng Mỹ thuật và ghé vào."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Khách bàn rượu / Đặt trước",
+              "connectorBefore": "hoặc",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Nhắn IG @cur8.sgn, gọi hotline, hoặc nhắn trực tiếp GM Song Uyên / anh Vũ để giữ sofa."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "GM",
+              "text": "Xác nhận yêu cầu bàn rượu qua hotline / IG / tin nhắn cá nhân và nhắn lịch xuống nhân viên trực."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Phục vụ",
+              "text": "Mở cửa đón khách từ 09:00 đúng giờ (sau ca chuẩn bị sáng 08:30)."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Barista",
+              "text": "Vào ca M8 lúc 08:30: bật đèn vàng cam + spotlight, mở nhạc từ sáng, kiểm tra quầy và lấy ly từ thang vận xuống rửa."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Phục vụ",
+              "text": "Dọn tồn ca tối hôm trước (nếu cuối tuần về trễ), lau bàn ghế và vệ sinh WC chính; đóng kín các tầng trên buổi sáng."
+            }
+          ],
+          "support": [
+            {
+              "actor": "GM",
+              "text": "Chưa có chính sách văn bản công khai về tiền cọc, thời gian giữ bàn trễ, và giờ last order; công bố đóng cửa Thứ Hai."
+            }
+          ],
+          "failPoint": "Ca sáng phải gánh dọn dẹp tồn từ tối cuối tuần; thiếu chính sách đặt cọc / giữ bàn trễ bằng văn bản.",
+          "mitigation": "[As-Is workaround] Nếu sáng đông khách liên tục, bỏ qua dọn lầu trên để ca chiều xử lý sau.",
+          "inventoryMapping": [
+            {
+              "actor": "GM",
+              "action": "Nhận đặt bàn qua hotline hoặc IG",
+              "items": [
+                "Điện thoại hotline quán",
+                "Tài khoản Instagram @cur8.sgn"
+              ],
+              "catalogIds": [
+                "inv-01",
+                "inv-02"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Bật đèn mood sáng 08:30",
+              "items": [
+                "Công tắc đèn vàng cam spotlight",
+                "Đèn bàn sạc không dây",
+                "Điều hòa treo tường tầng trệt"
+              ],
+              "catalogIds": [
+                "inv-03",
+                "inv-45",
+                "inv-58"
+              ]
+            },
+            {
+              "actor": "Phục vụ",
+              "action": "Dọn quầy bàn ghế WC sáng",
+              "items": [
+                "Chổi quét sàn",
+                "Khăn lau mặt bàn",
+                "Nước rửa tay nhà vệ sinh"
+              ],
+              "catalogIds": [
+                "inv-04",
+                "inv-05",
+                "inv-06"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Đến quán & Mở cửa cần gạt",
+          "en": "Arrival & Lever-Handle Door",
+          "goal": "Mở được cửa vào quán dễ dàng và được chào đón ngay khi bước qua ngưỡng cửa.",
+          "timeOffPeak": "0.5 – 1 phút",
+          "timePeak": "1 – 2 phút",
+          "maxOff": 1,
+          "maxPeak": 2,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 2,
+          "emotionNote": "Dễ bối rối vì cửa cần gạt trông như bị khóa; khách có thể ngại quay đi nếu nhân viên không mở kịp.",
+          "physicalEvidence": [
+            "Cửa chính gắn tay nắm cần gạt khó thao tác",
+            "Khoảng sảnh trệt nhỏ nhìn thấy quầy bar",
+            "Biển EXIT xanh phát sáng trên cửa chính"
+          ],
+          "digitalEvidence": [
+            "Chưa có biển hướng dẫn / chỉ dẫn mở cửa số hóa"
+          ],
+          "customerFlows": [
+            {
+              "label": "Bước vào cửa chính",
+              "connectorBefore": null,
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Thử đẩy cửa nhưng gặp tay nắm cần gạt, dễ tưởng quán bị khóa."
+                },
+                {
+                  "num": 2,
+                  "text": "Chờ nhân viên từ bên trong mở cửa mời vào."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Khi có 2 người trực: 1 bạn mở cửa, 1 bạn đứng trong mời vào bàn. Nếu chỉ có 1 bạn: mở cửa rồi chạy đi trước dẫn khách."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Duy trì tầm nhìn ra cửa; tuy nhiên hay bị hổng vị trí khi phải chạy lên lầu hoặc vô lấy đá."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Phục vụ",
+              "text": "Chưa có khóa đẩy tự do hoặc biển chỉ dẫn cách gạt cửa."
+            }
+          ],
+          "failPoint": "Khách tưởng cửa khóa; nhân viên mở cửa xong bị kẹt phía sau khách hoặc bỏ trống cửa khi đi hỗ trợ chéo.",
+          "mitigation": "[As-Is workaround] Nhắc miệng nhân viên luôn để 1 người đứng gần cửa; chưa có giải pháp phần cứng.",
+          "inventoryMapping": [
+            {
+              "actor": "Phục vụ",
+              "action": "Mở cửa cần gạt từ bên trong",
+              "items": [
+                "Cửa chính tay nắm cần gạt",
+                "Biển đèn EXIT thoát hiểm"
+              ],
+              "catalogIds": [
+                "inv-07",
+                "inv-60"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Phân khu & Chọn chỗ ngồi",
+          "en": "Zoning & Seating",
+          "goal": "Có chỗ ngồi phù hợp khung giờ (cà phê sáng yên tĩnh, cocktail hoặc sofa bàn rượu buổi tối).",
+          "timeOffPeak": "1 – 2 phút",
+          "timePeak": "2 – 5 phút",
+          "maxOff": 2,
+          "maxPeak": 5,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "Phân khu rõ ràng; đa số khách đồng ý dời chỗ khi được confirm trước, nhưng khu ngoài trời L3 đang bị bỏ phí.",
+          "physicalEvidence": [
+            "Trệt: 10 seat ngồi cố định",
+            "Sound Lab L1: ~25 seat ngồi (sofa bàn rượu & bàn đứng)",
+            "Ngoài trời L3 (~30 seat) hiện không khai thác vì nóng & leo mệt",
+            "Bảng chỉ dẫn phát sáng: L1 SOUND LAB | L2 RECORD SHOP | L3 ... SPACE",
+            "Đèn bàn sạc không dây ánh ấm trên mỗi bàn gỗ"
+          ],
+          "digitalEvidence": [
+            "Sơ đồ bàn 1–8 (ghép/tách) trên MISA CukCuk"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Ca sáng / chiều (09:00–17:00)",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chọn chỗ tại trệt (10 seat, max ~12–15 khách luân phiên); không lên các tầng trên do đóng và tối."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Buổi tối thường dưới 20 khách",
+              "connectorBefore": "hoặc",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Chọn ngồi trệt hoặc lên Sound Lab (bàn 1–8); nếu đi nhóm 8 uống cocktail ≥2 round/người sẽ ngồi tạm sofa và chấp nhận dời bàn khi bàn rượu đến."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản C: Khách bàn rượu / VIP đặt trước",
+              "connectorBefore": "hoặc",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Được nhân viên/GM dẫn tận nơi vào khu sofa riêng đã chừa sẵn."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Phân khu theo đồ uống: sofa ưu tiên bàn rượu; xác nhận trước với khách cocktail nếu cần dời sang bàn đứng."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "GM",
+              "text": "Ưu tiên khách quen / VIP đặt trước nhưng không chen ngang nhóm khách lạ đang settle vào bàn."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "GM",
+              "text": "Tách hoặc ghép bàn (ví dụ ghép 3 bàn cho nhóm đông, tách bàn 2 người) trên sơ đồ bàn 1–8."
+            }
+          ],
+          "support": [
+            {
+              "actor": "MISA CukCuk",
+              "text": "Quản lý trạng thái ghép/tách bàn 1–8 đồng bộ với order cầm tay."
+            }
+          ],
+          "failPoint": "Tầng ngoài trời L3 (~30 seat) nóng (6 cục nóng vs 2 quạt) và rời rạc nên bỏ không; T5 đôi khi đông đột biến cần mở gấp Sound Lab dù chưa có event.",
+          "mitigation": "[As-Is workaround] Luôn giữ bàn spare cho VIP/walk-in chi tiêu cao; tạm ngưng khai thác khu ngoài trời.",
+          "inventoryMapping": [
+            {
+              "actor": "Phục vụ",
+              "action": "Xếp sofa hoặc bàn đứng",
+              "items": [
+                "Bộ sofa khu bàn rượu",
+                "Bàn đứng cao dựa quầy",
+                "Bảng chỉ dẫn tầng phát sáng L1-L2-L3",
+                "Bàn gỗ vuông tầng trệt",
+                "Ghế gỗ đệm xanh tầng trệt",
+                "Ghế băng dài bọc nệm nâu tầng trệt",
+                "Móc treo túi xách dưới quầy bar đỏ",
+                "Điều hòa âm trần cassette Sound Lab",
+                "Cửa thoát hiểm xanh có thanh đẩy Sound Lab",
+                "Bàn tròn nhỏ mặt đá cạnh sofa Sound Lab",
+                "Ghế bar cao đệm đen Sound Lab"
+              ],
+              "catalogIds": [
+                "inv-08",
+                "inv-09",
+                "inv-44",
+                "inv-47",
+                "inv-48",
+                "inv-49",
+                "inv-50",
+                "inv-59",
+                "inv-63",
+                "inv-64",
+                "inv-65"
+              ]
+            },
+            {
+              "actor": "GM",
+              "action": "Cấu hình ghép tách bàn 1-8",
+              "items": [
+                "Bàn ghép khu Sound Lab"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "MISA CukCuk",
+              "action": "Hiển thị sơ đồ bàn số",
+              "items": [
+                "Sơ đồ bàn trên MISA CukCuk"
+              ],
+              "catalogIds": [
+                "inv-11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Xem Menu, Chọn nhạc & Đĩa",
+          "en": "Menu, Vinyl & CD Discovery",
+          "goal": "Chọn đúng đồ uống/món ăn hợp vị và chọn đĩa nhạc yêu thích để nghe hoặc mua.",
+          "timeOffPeak": "3 – 10 phút",
+          "timePeak": "5 – 12 phút",
+          "maxOff": 10,
+          "maxPeak": 12,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "signature-peak",
+          "emotion": 4,
+          "emotionNote": "Điểm chạm bản sắc CUR8 (lật đĩa, nghe nhạc curated); giảm điểm nhẹ do nhân viên chưa nếm cocktail mới và thiếu list đĩa.",
+          "physicalEvidence": [
+            "Kệ đĩa vinyl & CD phân loại (jazz / vocal / nhạc cụ)",
+            "Giá cố định: CD 150k / Vinyl 250k",
+            "Ánh sáng phòng khách buổi sáng vs ấm tối buổi tối",
+            "Cặp loa horn hi-fi cỡ lớn âm tường tầng trệt"
+          ],
+          "digitalEvidence": [
+            "Hình ảnh pizza / pasta / món mới trên màn hình (classic & cà phê chưa có ảnh)",
+            "Menu online cur8sgn.com/menu (7 trang ảnh mới • chưa gồm VAT & phí phục vụ • cần rà lệch giá với PDF Google Drive cũ)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Chọn đồ uống & món ăn",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Xem menu cà phê (75k/ly), cocktail mới, rượu, pizza/pasta và hỏi nhân viên gợi ý hương vị."
+                }
+              ]
+            },
+            {
+              "label": "Chọn đĩa nghe tại chỗ — Kịch bản A: Chọn tại quán",
+              "connectorBefore": "↓ rẽ nhánh",
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Tự lật (flip) kệ đĩa để tìm gu và đưa nhân viên gắn lên máy phát (không tự vào khu máy)."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Mang đĩa cá nhân đến nghe",
+              "connectorBefore": "hoặc",
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Đưa đĩa vinyl/CD cá nhân cho nhân viên phát miễn phí (miễn là gọi nước)."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Giới thiệu menu theo tên món; hướng dẫn khách tự lật đĩa theo thể loại (không ép KPI bán đĩa)."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Barista",
+              "text": "Gắn đĩa than/CD khách chọn; nếu ≥3 khách chờ cùng lúc thì báo trước giới hạn 2 bài/người rồi đổi."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Barista",
+              "text": "Phối hợp chuyển giao mềm sang nhân viên giỏi tiếng Anh khi gặp khách nước ngoài hỏi sâu về đồ uống hoặc nhạc."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Phục vụ",
+              "text": "Kiến thức menu rượu nắm khoảng 70–80% (quên 2–3 dòng lâu không bán); chưa có catalog list đĩa như record shop."
+            }
+          ],
+          "failPoint": "Nhân viên chưa được nếm thử cocktail mới nên chỉ đọc tên; thiếu list/catalog đĩa tra cứu theo nghệ sĩ; khả năng giao tiếp tiếng Anh không đồng đều.",
+          "mitigation": "[As-Is workaround] Nhờ bạn giỏi tiếng Anh hỗ trợ khách Tây; hẹn training menu mới vào 16:00 ngày 30/12.",
+          "inventoryMapping": [
+            {
+              "actor": "Phục vụ",
+              "action": "Mở menu hoặc chỉ kệ đĩa",
+              "items": [
+                "Menu thức uống đồ ăn trên màn hình",
+                "Kệ đĩa vinyl phân loại thể loại",
+                "Kệ gỗ trưng bìa đĩa vinyl âm tường Sound Lab"
+              ],
+              "catalogIds": [
+                "inv-12",
+                "inv-13",
+                "inv-66"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Tư vấn cơ bản gắn đĩa than CD",
+              "items": [
+                "Kho đĩa CD bán lẻ 150k",
+                "Kho đĩa than vinyl bán lẻ 250k",
+                "Mâm đĩa than hi-fi",
+                "Đầu phát CD",
+                "Cặp loa horn hi-fi âm tường tầng trệt"
+              ],
+              "catalogIds": [
+                "inv-14",
+                "inv-15",
+                "inv-16",
+                "inv-17",
+                "inv-46"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Gọi món & Thanh toán (Trả sau vs Trả trước)",
+          "en": "Ordering & Payment Mode",
+          "goal": "Gọi món nhanh, rõ tổng tiền và không phải chờ đợi lâu ở quầy hoặc bàn.",
+          "timeOffPeak": "2 – 4 phút",
+          "timePeak": "4 – 10 phút",
+          "maxOff": 4,
+          "maxPeak": 10,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "Sáng trả sau thoải mái; tối đông trên 20 khách chuyển sang trả liền tại trệt để giảm tải cho phục vụ lầu 1.",
+          "physicalEvidence": [
+            "Phiếu docket nhiệt in tại bar/bếp",
+            "Vòng tay nhận diện (khi đông >20 khách)",
+            "Bảng mã VietQR tại quầy",
+            "Quầy bar gỗ sơn đỏ LED hắt chân kèm móc treo túi"
+          ],
+          "digitalEvidence": [
+            "Ứng dụng MISA CukCuk trên máy POS cầm tay",
+            "Biên lai thanh toán / chuyển khoản VietQR"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Ca sáng / chiều Café (trả sau)",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Gọi đồ uống tại quầy/bàn và ngồi thưởng thức, thanh toán khi ra về (không thu trước)."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Tối thường dưới 20 khách",
+              "connectorBefore": "hoặc",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Gọi món trực tiếp tại bàn; nhân viên bấm order trên máy POS cầm tay."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản C: Tối T5 đông đột biến trên 20 khách",
+              "connectorBefore": "hoặc",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Order và thanh toán liền ngay dưới trệt (VietQR / thẻ / tiền mặt / VAT), nhận vòng tay rồi tự cầm nước lên lầu."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Bấm order trên máy POS cầm tay, ghi chú 'bill' nếu khách cần in hóa đơn mang lên thu tiền tại bàn."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Barista",
+              "text": "Ca sáng kiêm Cashier: thu tiền mặt / quẹt thẻ / VietQR và chốt kết ca sáng."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Cashier",
+              "text": "Ca tối (A6 T3/T5, A4 CN): thu tiền trực tiếp khi đông >20, phát vòng tay và đọc docket có chữ 'bill'."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Cashier",
+              "text": "Tự canh phiếu docket chạy ra để kẹp bill giấy lên cùng nước hoặc đẩy bill trước qua thang vận."
+            }
+          ],
+          "support": [
+            {
+              "actor": "MISA CukCuk",
+              "text": "Đồng bộ order cầm tay → quầy bar/bếp in docket giấy (chưa xác nhận có màn hình KDS hay không)."
+            }
+          ],
+          "failPoint": "Dễ bấm order lộn hoặc quên ghi chú 'bill'; quy tắc nội bộ hiện là 'order lộn thì bạn chịu' — chưa có quy trình recovery hướng tới khách.",
+          "mitigation": "[As-Is workaround] Nhắc phục vụ đọc kỹ docket & giao tiếp miệng lại với cashier; chưa có playbook xin lỗi/remake chuẩn.",
+          "inventoryMapping": [
+            {
+              "actor": "Phục vụ",
+              "action": "Nhận order cầm tay ghi bill",
+              "items": [
+                "Máy POS cầm tay"
+              ],
+              "catalogIds": [
+                "inv-18"
+              ]
+            },
+            {
+              "actor": "MISA CukCuk",
+              "action": "Đẩy đơn về máy bar bếp",
+              "items": [
+                "Phần mềm MISA CukCuk POS"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Cashier",
+              "action": "In docket thu tiền phát vòng tay",
+              "items": [
+                "Máy in phiếu docket nhiệt",
+                "Bảng mã VietQR quầy thu ngân",
+                "Hộp tiền mặt lẻ thu ngân",
+                "Vòng tay sự kiện peak",
+                "Màn hình cảm ứng POS cố định tại quầy"
+              ],
+              "catalogIds": [
+                "inv-20",
+                "inv-21",
+                "inv-23",
+                "inv-24",
+                "inv-51"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Thu tiền quẹt thẻ ca sáng",
+              "items": [
+                "Máy cà thẻ POS ngân hàng"
+              ],
+              "catalogIds": [
+                "inv-22"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Pha chế, Bếp L3–L4 & Thang vận",
+          "en": "Prep, Kitchen & Dumbwaiter",
+          "goal": "Nhận đúng món ăn và đồ uống ngon, đúng chuẩn nhiệt độ trong thời gian hợp lý.",
+          "timeOffPeak": "4 – 10 phút",
+          "timePeak": "10 – 25 phút",
+          "maxOff": 10,
+          "maxPeak": 25,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 2,
+          "emotionNote": "Nút cổ chai lớn nhất quán: nhiễu bộ đàm giữa bếp L3–L4 và bar khiến món dễ trễ/sót; miss order khách phải tự đi hỏi.",
+          "physicalEvidence": [
+            "Ly rocks / highball / coupe / lon bia (vừa hộc bàn riêng)",
+            "Cửa thang vận thực phẩm nối L3–L4 → L1 → Trệt",
+            "Món ăn pizza / pasta / đồ uống"
+          ],
+          "digitalEvidence": [
+            "Docket giấy đính kèm theo từng khay nước"
+          ],
+          "customerFlows": [
+            {
+              "label": "Chờ & Nhận món",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Ngồi nghe nhạc chờ pha chế cà phê/cocktail hoặc đồ ăn từ bếp trên lầu."
+                },
+                {
+                  "num": 2,
+                  "text": "Nhận món từ nhân viên phục vụ (nhớ mặt khách); nếu bị miss order phải tự đi tìm nhân viên báo lại."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Barista",
+              "text": "Pha cà phê ca sáng/chiều (hoặc cocktail cơ bản khi khách gọi sớm) tại quầy trệt."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Head Bar / Bartender",
+              "text": "Pha cocktail/rượu, kiểm soát đúng loại ly (rocks, highball, coupe) và chất lượng trước khi đẩy lên thang vận."
+            },
+            {
+              "step": "Bước 3",
+              "actor": "Phục vụ",
+              "text": "Đọc docket ở cửa thang vận, lấy đúng món theo tầng và giao tận tay đúng mặt khách."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Bếp",
+              "text": "1 bạn part-time solo (Khanh, A4 16:00–24:00) tự nấu món tại L3–L4 (chưa có SOP chuẩn hóa), sấy garnish và giữ đá dự phòng trong 2 tủ đông chung."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Bếp",
+              "text": "Gửi món xuống bằng thang vận và gọi bộ đàm báo có món."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Bộ đàm",
+              "text": "Kênh liên lạc chính bar–phục vụ–bếp nhưng tầng 3–4 quá cao gây NHIỄU SÓNG nghiêm trọng (lỗi vận hành nặng nhất)."
+            }
+          ],
+          "failPoint": "Nhiễu bộ đàm bếp L3–L4; bếp solo chưa có SOP (single point of failure); bar làm lộn hoặc phục vụ bưng lộn / miss order (chưa có SLA báo trễ).",
+          "mitigation": "[As-Is workaround] Phục vụ tự chạy thang bộ kiểm tra chéo khi không nghe rõ đàm; chưa có KDS hay kênh dự phòng chuẩn.",
+          "inventoryMapping": [
+            {
+              "actor": "Barista",
+              "action": "Pha cà phê ca sáng chiều",
+              "items": [
+                "Máy pha cà phê espresso Bezzera 2 group",
+                "Máy xay cà phê espresso màu trắng",
+                "Bồn rửa inox vòi cổ ngỗng quầy bar",
+                "Hạt cà phê rang pha espresso",
+                "Sữa tươi thanh trùng Meiji",
+                "Trà lá Earl Grey / Hoa nhài",
+                "Bánh quy Cookie nướng",
+                "Bánh sừng bò Croissant",
+                "Bánh nhân nấm Mushroom Pie",
+                "Chai Junbucha kombucha có gas"
+              ],
+              "catalogIds": [
+                "inv-25",
+                "inv-52",
+                "inv-55",
+                "inv-67",
+                "inv-68",
+                "inv-69",
+                "inv-70",
+                "inv-71",
+                "inv-72",
+                "inv-73"
+              ]
+            },
+            {
+              "actor": "Head Bar / Bartender",
+              "action": "Pha cocktail rót đúng ly",
+              "items": [
+                "Tủ lạnh quầy bar",
+                "Tủ chill ly quầy bar",
+                "Ly rocks",
+                "Ly highball",
+                "Ly coupe cocktail",
+                "Máy xay sinh tố công nghiệp",
+                "Thiết bị bar thân đen mini cạnh máy xay",
+                "Ly rượu vang chân cao",
+                "Kệ gỗ trưng bày rượu 2 tầng sau quầy",
+                "Nước suối đóng chai",
+                "Lon bia Saigon Special",
+                "Lon nước ngọt mixer",
+                "Lon Singha Soda / Redbull",
+                "Chai rượu mạnh nền pha chế",
+                "Chai rượu vang trắng đỏ sủi",
+                "Cordial syrup thủ công quầy bar",
+                "Nước ép trái cây tươi"
+              ],
+              "catalogIds": [
+                "inv-26",
+                "inv-27",
+                "inv-34",
+                "inv-35",
+                "inv-36",
+                "inv-53",
+                "inv-54",
+                "inv-56",
+                "inv-57",
+                "inv-74",
+                "inv-75",
+                "inv-76",
+                "inv-77",
+                "inv-78",
+                "inv-79",
+                "inv-80",
+                "inv-81"
+              ]
+            },
+            {
+              "actor": "Bếp",
+              "action": "Nấu món sấy garnish quản kho đông",
+              "items": [
+                "Tủ đông kho bếp chung số 1",
+                "Tủ đông kho bếp chung số 2",
+                "Máy sấy trái cây garnish",
+                "Bộ dụng cụ bếp nóng pizza pasta",
+                "Nguyên liệu Pasta thủ công Apero",
+                "Nguyên liệu Pizzetta Apero",
+                "Nguyên liệu món ăn nhẹ Bar Bites"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30",
+                "inv-31",
+                "inv-82",
+                "inv-83",
+                "inv-84"
+              ]
+            },
+            {
+              "actor": "Phục vụ",
+              "action": "Chuyển nhận món qua thang vận",
+              "items": [
+                "Thang vận thực phẩm"
+              ],
+              "catalogIds": [
+                "inv-32"
+              ]
+            },
+            {
+              "actor": "Bộ đàm",
+              "action": "Truyền tin báo món giữa các tầng",
+              "items": [
+                "Máy bộ đàm cầm tay"
+              ],
+              "catalogIds": [
+                "inv-33"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Thưởng thức, Refill & Đổi đĩa",
+          "en": "Listening, Refill & Upsell",
+          "goal": "Thư giãn trọn vẹn trong không gian hi-fi ấm áp như 'bạn bè đến chơi nhà' và luôn được tiếp đá/nước kịp thời.",
+          "timeOffPeak": "45 – 120 phút",
+          "timePeak": "60 – 150 phút",
+          "maxOff": 120,
+          "maxPeak": 150,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "cxRole": "signature-peak",
+          "emotion": 4,
+          "emotionNote": "Đỉnh cảm xúc thương hiệu: bartender/anh Vũ trò chuyện sâu về đồ uống & âm nhạc khi quán vắng; sáng chill với đèn vàng ấm.",
+          "physicalEvidence": [
+            "Chất lượng âm thanh loa hi-fi",
+            "Xô đá inox lớn gần bar L1 & xô nhỏ tại bàn rượu",
+            "Mùi cà phê / cocktail ấm cúng"
+          ],
+          "digitalEvidence": [
+            "Chưa có công cụ Digital ghi nhận lượt xếp hàng đĩa nhạc"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kịch bản A: Khách thưởng thức yên tĩnh / Sáng Café",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Nhâm nhi cà phê/cocktail, nghe hết 2 bài (hoặc trọn đĩa nếu sáng vắng), trò chuyện nhẹ với bartender."
+                }
+              ]
+            },
+            {
+              "label": "Kịch bản B: Nhóm tối / Bàn rượu gọi refill",
+              "connectorBefore": "hoặc",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Giơ tay gọi thêm nước/đá hoặc nhờ nhân viên fill xô đá; khi có bàn rượu đến thì nhóm cocktail dời sang bàn đứng như đã confirm."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Fill đá kịp thời từ xô inox lớn, upsell thêm đồ uống/cocktail cho bàn rượu, xử lý ngay nếu đổ bể hoặc khách nôn ói."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Head Bar / Bartender",
+              "text": "Khi quán vắng, chủ động bước ra quầy trò chuyện với khách về kỹ thuật pha chế & câu chuyện ly nước."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Báo bộ đàm xuống quầy dưới múc thêm đá viên từ tủ đông dự phòng đẩy thang vận lên xô lớn khi gần cạn."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Phục vụ",
+              "text": "Dùng bộ kit dọn sẵn khi xảy ra vỡ ly hoặc khách nôn ói."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Head Bar / Bartender",
+              "text": "Chăm sóc đá dự phòng (gọi đá viên giao ngoài); không áp dụng kịch bản phục vụ quá formal kiểu club."
+            }
+          ],
+          "failPoint": "Thỉnh thoảng quên fill đá/nước, lơ đễnh sót ly chưa dọn; chạy phụ lấy đá khiến bỏ trống vị trí trực.",
+          "mitigation": "[As-Is workaround] Đặt sẵn xô đá inox lớn trên L1 để giảm số lần chạy xuống trệt lấy đá.",
+          "inventoryMapping": [
+            {
+              "actor": "Phục vụ",
+              "action": "Fill đá xô inox xử lý đổ bể",
+              "items": [
+                "Xô đá inox lớn",
+                "Xô đá inox nhỏ",
+                "Bộ dụng cụ dọn đổ bể nôn ói"
+              ],
+              "catalogIds": [
+                "inv-37",
+                "inv-38",
+                "inv-40"
+              ]
+            },
+            {
+              "actor": "Head Bar / Bartender",
+              "action": "Cấp đá viên dự phòng cho lầu 1",
+              "items": [
+                "Đá viên giao ngoài"
+              ],
+              "catalogIds": [
+                "inv-39"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "code": "S8",
+          "name": "8. Thanh toán cuối, Wrap-up & Đóng cửa",
+          "en": "Final Bill, Wrap-up & Close",
+          "goal": "Thanh toán rõ ràng (kể cả xuất VAT), kết thúc êm ái và không hụt hẫng khi rời quán.",
+          "timeOffPeak": "3 – 6 phút",
+          "timePeak": "5 – 10 phút",
+          "maxOff": 6,
+          "maxPeak": 10,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "positive-ending",
+          "emotion": 3,
+          "emotionNote": "Đầy đủ hình thức thanh toán (VietQR/thẻ/tiền mặt/VAT); nhưng chưa có quy định last order rõ và chưa có follow-up/review.",
+          "physicalEvidence": [
+            "Hóa đơn thanh toán cuối",
+            "Âm lượng nhạc hạ dần cuối giờ (24:00 T3/CN, 01:00 T5)"
+          ],
+          "digitalEvidence": [
+            "Chuyển khoản VietQR / hóa đơn điện tử VAT",
+            "Chưa có tin nhắn cảm ơn / QR Google Review"
+          ],
+          "customerFlows": [
+            {
+              "label": "Kết thúc & Rời quán",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Gọi tính tiền (nhất là khách cà phê sáng trả sau và khách bàn rượu tối)."
+                },
+                {
+                  "num": 2,
+                  "text": "Thanh toán qua VietQR, thẻ, hoặc tiền mặt; yêu cầu xuất VAT nếu cần và rời đi."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Cashier",
+              "text": "In bill cuối, nhận thanh toán VietQR/thẻ/tiền mặt, xuất VAT nếu khách yêu cầu."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "GM",
+              "text": "Chủ động nhắc nhóm hạ nhạc wrap-up gần giờ đóng cửa tránh phiền 2 nhà hàng xóm sát vách."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Bước 1",
+              "actor": "Phục vụ",
+              "text": "Phụ ôm tiền mỗi lầu, gom toàn bộ ly bẩn đẩy vào thang vận cuối ca để ca sáng hôm sau lấy ra rửa."
+            },
+            {
+              "step": "Bước 2",
+              "actor": "Cashier",
+              "text": "Đối soát doanh thu ca tối (riêng ca sáng do Barista kết ca)."
+            }
+          ],
+          "support": [
+            {
+              "actor": "GM",
+              "text": "Chưa quy định mốc giờ last order chuẩn; chưa có quy trình thu thập feedback sau rời quán."
+            }
+          ],
+          "failPoint": "Hết ca tối muộn thường không dọn hết → dồn sang ca sáng hôm sau; từng bị hàng xóm complain khi âm thanh vang lớn; thiếu last order & post-visit follow-up.",
+          "mitigation": "[As-Is workaround] Ca sáng M8 tiếp quản phần ly bẩn trong thang vận và dọn tiếp phần còn lại.",
+          "inventoryMapping": [
+            {
+              "actor": "GM",
+              "action": "Hạ âm lượng wrap-up cuối giờ",
+              "items": [
+                "Cặp loa hi-fi JBL âm tường Sound Lab",
+                "Đầu báo khói gắn trần",
+                "Camera an ninh dome gắn tường"
+              ],
+              "catalogIds": [
+                "inv-41",
+                "inv-61",
+                "inv-62"
+              ]
+            },
+            {
+              "actor": "Cashier",
+              "action": "Xuất VAT khi khách yêu cầu",
+              "items": [
+                "Sổ xuất hóa đơn VAT điện tử"
+              ],
+              "catalogIds": [
+                "inv-42"
+              ]
+            },
+            {
+              "actor": "Phục vụ",
+              "action": "Gom ly bẩn vô thang vận cuối ca",
+              "items": [
+                "Khay thu gom ly bẩn"
+              ],
+              "catalogIds": [
+                "inv-43"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        {
+          "id": "inv-01",
+          "item": "Điện thoại hotline quán",
+          "cat": "Liên lạc đặt bàn",
+          "actor": "GM",
+          "action": "Nhận yêu cầu đặt bàn rượu",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Hàng ngày [chờ xác nhận]"
+        },
+        {
+          "id": "inv-02",
+          "item": "Tài khoản Instagram @cur8.sgn",
+          "cat": "Kênh số",
+          "actor": "GM",
+          "action": "Nhận tin nhắn đặt bàn",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Hàng ngày [chờ xác nhận]"
+        },
+        {
+          "id": "inv-03",
+          "item": "Công tắc đèn vàng cam spotlight",
+          "cat": "Không gian",
+          "actor": "Barista",
+          "action": "Bật mood sáng phòng khách",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Mỗi sáng 08:30"
+        },
+        {
+          "id": "inv-04",
+          "item": "Chổi quét sàn",
+          "cat": "Vệ sinh",
+          "actor": "Phục vụ",
+          "action": "Dọn khu trệt đầu ca sáng",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Hàng ngày [chờ xác nhận]"
+        },
+        {
+          "id": "inv-05",
+          "item": "Khăn lau mặt bàn",
+          "cat": "Vệ sinh",
+          "actor": "Phục vụ",
+          "action": "Lau bàn ghế đầu ca",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Thay mỗi ca [chờ xác nhận]"
+        },
+        {
+          "id": "inv-06",
+          "item": "Nước rửa tay nhà vệ sinh",
+          "cat": "Vệ sinh",
+          "actor": "Phục vụ",
+          "action": "Vệ sinh WC đầu ca sáng",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Kiểm tra cuối tuần [chờ xác nhận]"
+        },
+        {
+          "id": "inv-07",
+          "item": "Cửa chính tay nắm cần gạt",
+          "cat": "Cơ sở vật chất",
+          "actor": "Phục vụ",
+          "action": "Mở cửa từ bên trong đón khách",
+          "stage": "S2 • Đến quán & Vào cửa",
+          "cycle": "Bảo trì định kỳ [chờ xác nhận]"
+        },
+        {
+          "id": "inv-08",
+          "item": "Bộ sofa khu bàn rượu",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Sắp chỗ nhóm bàn rượu",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Hàng ngày"
+        },
+        {
+          "id": "inv-09",
+          "item": "Bàn đứng cao dựa quầy",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Xếp khách uống cocktail",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Hàng ngày"
+        },
+        {
+          "id": "inv-10",
+          "item": "Bàn ghép khu Sound Lab",
+          "cat": "Nội thất",
+          "actor": "GM",
+          "action": "Cấu hình bàn 1-8 theo nhóm",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Theo lượng khách đặt"
+        },
+        {
+          "id": "inv-11",
+          "item": "Sơ đồ bàn trên MISA CukCuk",
+          "cat": "POS & IT",
+          "actor": "MISA CukCuk",
+          "action": "Tách ghép bàn số 1-8",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Cập nhật khi đổi layout"
+        },
+        {
+          "id": "inv-12",
+          "item": "Menu thức uống đồ ăn trên màn hình",
+          "cat": "Menu",
+          "actor": "Phục vụ",
+          "action": "Giới thiệu món ăn cocktail",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Cập nhật khi đổi menu"
+        },
+        {
+          "id": "inv-13",
+          "item": "Kệ đĩa vinyl phân loại thể loại",
+          "cat": "Âm nhạc",
+          "actor": "Phục vụ",
+          "action": "Hướng dẫn khu chọn đĩa",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Chưa có list [chờ kiểm kê]"
+        },
+        {
+          "id": "inv-14",
+          "item": "Kho đĩa CD bán lẻ 150k",
+          "cat": "Hàng bán lẻ",
+          "actor": "Barista",
+          "action": "Tư vấn cơ bản dòng nhạc",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Chưa có par-level [chờ xác nhận]"
+        },
+        {
+          "id": "inv-15",
+          "item": "Kho đĩa than vinyl bán lẻ 250k",
+          "cat": "Hàng bán lẻ",
+          "actor": "Barista",
+          "action": "Gắn đĩa than khách chọn",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Chưa có par-level [chờ xác nhận]"
+        },
+        {
+          "id": "inv-16",
+          "item": "Mâm đĩa than hi-fi",
+          "cat": "Thiết bị âm thanh",
+          "actor": "Barista",
+          "action": "Phát đĩa than theo lượt",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Bảo trì định kỳ [chờ xác nhận]"
+        },
+        {
+          "id": "inv-17",
+          "item": "Đầu phát CD",
+          "cat": "Thiết bị âm thanh",
+          "actor": "Barista",
+          "action": "Phát đĩa CD khách chọn",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Bảo trì định kỳ [chờ xác nhận]"
+        },
+        {
+          "id": "inv-18",
+          "item": "Máy POS cầm tay",
+          "cat": "POS & IT",
+          "actor": "Phục vụ",
+          "action": "Bấm order tại bàn",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Sạc mỗi ca [chờ đếm SL]"
+        },
+        {
+          "id": "inv-19",
+          "item": "Phần mềm MISA CukCuk POS",
+          "cat": "POS & IT",
+          "actor": "MISA CukCuk",
+          "action": "Đồng bộ đơn hàng xuống bar bếp",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Thuê bao hàng tháng"
+        },
+        {
+          "id": "inv-20",
+          "item": "Máy in phiếu docket nhiệt",
+          "cat": "POS & IT",
+          "actor": "Cashier",
+          "action": "In docket kiểm soát chữ bill",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Giấy in K80 [chờ par-level]"
+        },
+        {
+          "id": "inv-21",
+          "item": "Bảng mã VietQR quầy thu ngân",
+          "cat": "Thanh toán",
+          "actor": "Cashier",
+          "action": "Thu tiền chuyển khoản nhanh",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Cố định tại quầy"
+        },
+        {
+          "id": "inv-22",
+          "item": "Máy cà thẻ POS ngân hàng",
+          "cat": "Thanh toán",
+          "actor": "Barista",
+          "action": "Quẹt thẻ ca sáng",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Đối soát cuối ngày"
+        },
+        {
+          "id": "inv-23",
+          "item": "Hộp tiền mặt lẻ thu ngân",
+          "cat": "Thanh toán",
+          "actor": "Cashier",
+          "action": "Thối tiền khách thanh toán",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Kiểm đầu cuối ca"
+        },
+        {
+          "id": "inv-24",
+          "item": "Vòng tay sự kiện peak",
+          "cat": "Check-in",
+          "actor": "Cashier",
+          "action": "Phát khi tối đông trên 20 khách",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Bổ sung theo đợt [chờ par-level]"
+        },
+        {
+          "id": "inv-25",
+          "item": "Máy pha cà phê espresso Bezzera 2 group",
+          "cat": "Thiết bị bar",
+          "actor": "Barista",
+          "action": "Pha cà phê 75k ca sáng chiều",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Vệ sinh cuối ca"
+        },
+        {
+          "id": "inv-26",
+          "item": "Tủ lạnh quầy bar",
+          "cat": "Thiết bị bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Bảo quản siro nguyên liệu lạnh",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm nhiệt độ mỗi ngày"
+        },
+        {
+          "id": "inv-27",
+          "item": "Tủ chill ly quầy bar",
+          "cat": "Thiết bị bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Làm lạnh ly trước khi rót",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tra mỗi ca"
+        },
+        {
+          "id": "inv-28",
+          "item": "Tủ đông kho bếp chung số 1",
+          "cat": "Lưu trữ lạnh",
+          "actor": "Bếp",
+          "action": "Trữ thực phẩm bếp đá dự phòng",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm kê tuần [chờ xác nhận]"
+        },
+        {
+          "id": "inv-29",
+          "item": "Tủ đông kho bếp chung số 2",
+          "cat": "Lưu trữ lạnh",
+          "actor": "Bếp",
+          "action": "Trữ nguyên liệu đông lạnh",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm kê tuần [chờ xác nhận]"
+        },
+        {
+          "id": "inv-30",
+          "item": "Máy sấy trái cây garnish",
+          "cat": "Thiết bị bar",
+          "actor": "Bếp",
+          "action": "Sấy nguyên liệu trang trí bar",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Theo mẻ [chờ xác nhận]"
+        },
+        {
+          "id": "inv-31",
+          "item": "Bộ dụng cụ bếp nóng pizza pasta",
+          "cat": "Thiết bị bếp",
+          "actor": "Bếp",
+          "action": "Chế biến đồ ăn tại L3-L4",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Vệ sinh cuối ca 24:00"
+        },
+        {
+          "id": "inv-32",
+          "item": "Thang vận thực phẩm",
+          "cat": "Cơ sở vật chất",
+          "actor": "Phục vụ",
+          "action": "Nhận nước lên đồ ăn xuống",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Bảo trì định kỳ [chờ xác nhận]"
+        },
+        {
+          "id": "inv-33",
+          "item": "Máy bộ đàm cầm tay",
+          "cat": "Liên lạc nội bộ",
+          "actor": "Bộ đàm",
+          "action": "Báo món bếp gọi tiếp đá",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Sạc mỗi ca [bị nhiễu L3-L4]"
+        },
+        {
+          "id": "inv-34",
+          "item": "Ly rocks",
+          "cat": "Ly tách",
+          "actor": "Head Bar / Bartender",
+          "action": "Đựng cocktail ngắn vừa hộc bàn",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Chờ kiểm đếm SL"
+        },
+        {
+          "id": "inv-35",
+          "item": "Ly highball",
+          "cat": "Ly tách",
+          "actor": "Head Bar / Bartender",
+          "action": "Đựng đồ uống cao vừa hộc bàn",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Chờ kiểm đếm SL"
+        },
+        {
+          "id": "inv-36",
+          "item": "Ly coupe cocktail",
+          "cat": "Ly tách",
+          "actor": "Head Bar / Bartender",
+          "action": "Đựng cocktail đặc biệt trên bàn phẳng",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Chờ kiểm đếm SL"
+        },
+        {
+          "id": "inv-37",
+          "item": "Xô đá inox lớn",
+          "cat": "Dụng cụ phục vụ",
+          "actor": "Phục vụ",
+          "action": "Trữ đá sẵn gần bar lầu 1",
+          "stage": "S7 • Thưởng thức & Refill",
+          "cycle": "Rửa cuối ca"
+        },
+        {
+          "id": "inv-38",
+          "item": "Xô đá inox nhỏ",
+          "cat": "Dụng cụ phục vụ",
+          "actor": "Phục vụ",
+          "action": "Đặt tại bàn rượu khách",
+          "stage": "S7 • Thưởng thức & Refill",
+          "cycle": "Bổ sung đá khi cạn"
+        },
+        {
+          "id": "inv-39",
+          "item": "Đá viên giao ngoài",
+          "cat": "Tiêu hao",
+          "actor": "Head Bar / Bartender",
+          "action": "Múc cấp bar lầu 1",
+          "stage": "S7 • Thưởng thức & Refill",
+          "cycle": "Giao hàng ngày [chờ giờ giao]"
+        },
+        {
+          "id": "inv-40",
+          "item": "Bộ dụng cụ dọn đổ bể nôn ói",
+          "cat": "An toàn vệ sinh",
+          "actor": "Phục vụ",
+          "action": "Xử lý nhanh sự cố sàn",
+          "stage": "S7 • Thưởng thức & Refill",
+          "cycle": "Kiểm sau mỗi sự cố"
+        },
+        {
+          "id": "inv-41",
+          "item": "Cặp loa hi-fi JBL âm tường Sound Lab",
+          "cat": "Thiết bị âm thanh",
+          "actor": "GM",
+          "action": "Hạ âm lượng wrap-up tránh ồn",
+          "stage": "S8 • Thanh toán & Đóng cửa",
+          "cycle": "Kiểm cuối giờ 23:30/00:30"
+        },
+        {
+          "id": "inv-42",
+          "item": "Sổ xuất hóa đơn VAT điện tử",
+          "cat": "Thanh toán",
+          "actor": "Cashier",
+          "action": "Xuất VAT khi khách yêu cầu",
+          "stage": "S8 • Thanh toán & Đóng cửa",
+          "cycle": "Theo phát sinh giao dịch"
+        },
+        {
+          "id": "inv-43",
+          "item": "Khay thu gom ly bẩn",
+          "cat": "Vệ sinh",
+          "actor": "Phục vụ",
+          "action": "Gom ly đẩy vô thang vận cuối ca",
+          "stage": "S8 • Thanh toán & Đóng cửa",
+          "cycle": "Mỗi đêm cuối ca"
+        },
+        {
+          "id": "inv-44",
+          "item": "Bảng chỉ dẫn tầng phát sáng L1-L2-L3",
+          "cat": "Chỉ dẫn",
+          "actor": "Phục vụ",
+          "action": "Định hướng khách lên Sound Lab",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Kiểm tra đèn mỗi ca"
+        },
+        {
+          "id": "inv-45",
+          "item": "Đèn bàn sạc không dây",
+          "cat": "Ánh sáng",
+          "actor": "Barista",
+          "action": "Sạc bày từng bàn gỗ trệt",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Sạc qua đêm (~6–7 đèn trong ảnh)"
+        },
+        {
+          "id": "inv-46",
+          "item": "Cặp loa horn hi-fi âm tường tầng trệt",
+          "cat": "Thiết bị âm thanh",
+          "actor": "Barista",
+          "action": "Phát nhạc vinyl CD từ sáng",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Bảo trì định kỳ (2 thùng lớn)"
+        },
+        {
+          "id": "inv-47",
+          "item": "Bàn gỗ vuông tầng trệt",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Xếp chỗ ngồi khu trệt",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Lau mỗi ca (~6 bàn thấy trong ảnh)"
+        },
+        {
+          "id": "inv-48",
+          "item": "Ghế gỗ đệm xanh tầng trệt",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Xếp chỗ ngồi khu trệt",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Kiểm tra định kỳ (~8–9 ghế trong ảnh)"
+        },
+        {
+          "id": "inv-49",
+          "item": "Ghế băng dài bọc nệm nâu tầng trệt",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Sắp chỗ dọc tường gạch phải",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Hút bụi vệ sinh định kỳ"
+        },
+        {
+          "id": "inv-50",
+          "item": "Móc treo túi xách dưới quầy bar đỏ",
+          "cat": "Tiện ích khách",
+          "actor": "Phục vụ",
+          "action": "Cho khách treo túi khi ngồi bar",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Kiểm tra ốc định kỳ"
+        },
+        {
+          "id": "inv-51",
+          "item": "Màn hình cảm ứng POS cố định tại quầy",
+          "cat": "POS & IT",
+          "actor": "Cashier",
+          "action": "Nhận đơn trả tiền in bill",
+          "stage": "S5 • Gọi món & Thanh toán",
+          "cycle": "Cập nhật MISA CukCuk định kỳ"
+        },
+        {
+          "id": "inv-52",
+          "item": "Máy xay cà phê espresso màu trắng",
+          "cat": "Thiết bị bar",
+          "actor": "Barista",
+          "action": "Xay cà phê cho máy Bezzera",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Vệ sinh họng xay mỗi ngày"
+        },
+        {
+          "id": "inv-53",
+          "item": "Máy xay sinh tố công nghiệp",
+          "cat": "Thiết bị bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Xay nguyên liệu đồ uống đặc biệt",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Rửa cối sau mỗi lượt"
+        },
+        {
+          "id": "inv-54",
+          "item": "Thiết bị bar thân đen mini cạnh máy xay",
+          "cat": "Thiết bị bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Gia nhiệt món phụ quầy bar",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tra cuối ca [cần xác nhận model]"
+        },
+        {
+          "id": "inv-55",
+          "item": "Bồn rửa inox vòi cổ ngỗng quầy bar",
+          "cat": "Cơ sở vật chất",
+          "actor": "Barista",
+          "action": "Rửa ly dụng cụ pha chế",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Khử cặn lọc rác hàng ngày"
+        },
+        {
+          "id": "inv-56",
+          "item": "Ly rượu vang chân cao",
+          "cat": "Ly tách",
+          "actor": "Head Bar / Bartender",
+          "action": "Rót rượu vang cho khách",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Rửa lau bóng cuối ca [chờ SL]"
+        },
+        {
+          "id": "inv-57",
+          "item": "Kệ gỗ trưng bày rượu 2 tầng sau quầy",
+          "cat": "Lưu trữ bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Trưng bày lấy chai rượu pha chế",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tồn hàng tuần"
+        },
+        {
+          "id": "inv-58",
+          "item": "Điều hòa treo tường tầng trệt",
+          "cat": "Tiện nghi không gian",
+          "actor": "Barista",
+          "action": "Làm mát khu quầy ngồi trệt",
+          "stage": "S1 • Khám phá & Đặt bàn",
+          "cycle": "Vệ sinh lưới lọc định kỳ (2 máy thấy rõ)"
+        },
+        {
+          "id": "inv-59",
+          "item": "Điều hòa âm trần cassette Sound Lab",
+          "cat": "Tiện nghi không gian",
+          "actor": "Phục vụ",
+          "action": "Làm mát phòng nghe nhạc L1",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Bảo trì định kỳ (1 máy âm trần)"
+        },
+        {
+          "id": "inv-60",
+          "item": "Biển đèn EXIT thoát hiểm",
+          "cat": "An toàn PCCC",
+          "actor": "Phục vụ",
+          "action": "Chỉ dẫn an toàn cửa chính L1",
+          "stage": "S2 • Đến quán & Vào cửa",
+          "cycle": "Kiểm tra nguồn pin định kỳ"
+        },
+        {
+          "id": "inv-61",
+          "item": "Đầu báo khói gắn trần",
+          "cat": "An toàn PCCC",
+          "actor": "GM",
+          "action": "Giám sát báo cháy tầng trệt",
+          "stage": "S8 • Thanh toán & Đóng cửa",
+          "cycle": "Test pin định kỳ"
+        },
+        {
+          "id": "inv-62",
+          "item": "Camera an ninh dome gắn tường",
+          "cat": "An ninh",
+          "actor": "GM",
+          "action": "Giám sát quầy bar Sound Lab",
+          "stage": "S8 • Thanh toán & Đóng cửa",
+          "cycle": "Kiểm tra lưu trữ định kỳ"
+        },
+        {
+          "id": "inv-63",
+          "item": "Cửa thoát hiểm xanh có thanh đẩy Sound Lab",
+          "cat": "Cơ sở vật chất",
+          "actor": "Phục vụ",
+          "action": "Dấu hiệu nhận diện cửa L1",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Kiểm tra thanh đẩy định kỳ"
+        },
+        {
+          "id": "inv-64",
+          "item": "Bàn tròn nhỏ mặt đá cạnh sofa Sound Lab",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Kê đồ uống bàn rượu sofa",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Lau mỗi ca (~3 bàn thấy trong ảnh)"
+        },
+        {
+          "id": "inv-65",
+          "item": "Ghế bar cao đệm đen Sound Lab",
+          "cat": "Nội thất",
+          "actor": "Phục vụ",
+          "action": "Chỗ ngồi quầy hẹp đối diện sofa",
+          "stage": "S3 • Xếp khu & Ngồi",
+          "cycle": "Kiểm tra định kỳ (5 ghế thấy trong ảnh)"
+        },
+        {
+          "id": "inv-66",
+          "item": "Kệ gỗ trưng bìa đĩa vinyl âm tường Sound Lab",
+          "cat": "Âm nhạc",
+          "actor": "Phục vụ",
+          "action": "Trưng bìa đĩa điểm nhấn L1",
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "cycle": "Lau bụi kiểm đèn định kỳ"
+        },
+        {
+          "id": "inv-67",
+          "item": "Hạt cà phê rang pha espresso",
+          "cat": "Nguyên liệu café",
+          "actor": "Barista",
+          "action": "Pha Espresso Latte 75k Bạc Xỉu",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tồn mỗi ngày [chờ par-level]"
+        },
+        {
+          "id": "inv-68",
+          "item": "Sữa tươi thanh trùng Meiji",
+          "cat": "Nguyên liệu café",
+          "actor": "Barista",
+          "action": "Pha Latte Cà Phê Sữa addon +25k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm hạn dùng hàng ngày"
+        },
+        {
+          "id": "inv-69",
+          "item": "Trà lá Earl Grey / Hoa nhài",
+          "cat": "Nguyên liệu café",
+          "actor": "Barista",
+          "action": "Phục vụ trà nóng 85k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tồn hàng tuần"
+        },
+        {
+          "id": "inv-70",
+          "item": "Bánh quy Cookie nướng",
+          "cat": "Bánh ngọt",
+          "actor": "Barista",
+          "action": "Chocolate / Miso Cookie 50k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Theo đợt giao [chờ par-level]"
+        },
+        {
+          "id": "inv-71",
+          "item": "Bánh sừng bò Croissant",
+          "cat": "Bánh ngọt",
+          "actor": "Barista",
+          "action": "Sweet & Savoury 65k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Theo đợt giao [chờ par-level]"
+        },
+        {
+          "id": "inv-72",
+          "item": "Bánh nhân nấm Mushroom Pie",
+          "cat": "Bánh ngọt",
+          "actor": "Barista",
+          "action": "Sweet & Savoury 120k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm hạn hàng ngày"
+        },
+        {
+          "id": "inv-73",
+          "item": "Chai Junbucha kombucha có gas",
+          "cat": "Đồ uống đóng chai",
+          "actor": "Barista",
+          "action": "120k (3 vị: mơ muối tắc nhài vải)",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Chờ kiểm đếm par-level"
+        },
+        {
+          "id": "inv-74",
+          "item": "Nước suối đóng chai",
+          "cat": "Đồ uống đóng chai",
+          "actor": "Head Bar / Bartender",
+          "action": "40k (lưu ý tồn tầng trệt)",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm trước ca tối [chờ par-level]"
+        },
+        {
+          "id": "inv-75",
+          "item": "Lon bia Saigon Special",
+          "cat": "Đồ uống đóng chai",
+          "actor": "Head Bar / Bartender",
+          "action": "80k (vừa hộc bàn đứng)",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm trước ca tối"
+        },
+        {
+          "id": "inv-76",
+          "item": "Lon nước ngọt mixer",
+          "cat": "Đồ uống đóng chai",
+          "actor": "Head Bar / Bartender",
+          "action": "Coke/Sprite/Tonic/Ginger Ale 50k (4 lon/chai)",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tồn mỗi ca"
+        },
+        {
+          "id": "inv-77",
+          "item": "Lon Singha Soda / Redbull",
+          "cat": "Đồ uống đóng chai",
+          "actor": "Head Bar / Bartender",
+          "action": "70k bán lẻ hoặc pha chế",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tồn hàng tuần"
+        },
+        {
+          "id": "inv-78",
+          "item": "Chai rượu mạnh nền pha chế",
+          "cat": "Rượu mạnh",
+          "actor": "Head Bar / Bartender",
+          "action": "Classic 220k Signature 230-250k Bottles",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm kê tuần (Vodka Gin Rum Whisky Tequila)"
+        },
+        {
+          "id": "inv-79",
+          "item": "Chai rượu vang trắng đỏ sủi",
+          "cat": "Rượu vang",
+          "actor": "Head Bar / Bartender",
+          "action": "GLS 170k BTL 1.01M–2.52M",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm kê tuần (Torre Oria De Bortoli)"
+        },
+        {
+          "id": "inv-80",
+          "item": "Cordial syrup thủ công quầy bar",
+          "cat": "Nguyên liệu bar",
+          "actor": "Head Bar / Bartender",
+          "action": "Shrub infusion bitter cho Signature Mocktail",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Chuẩn bị theo mẻ [chờ HSD]"
+        },
+        {
+          "id": "inv-81",
+          "item": "Nước ép trái cây tươi",
+          "cat": "Nguyên liệu bar",
+          "actor": "Head Bar / Bartender",
+          "action": "65k (Cam Táo Dứa Cranberry Chanh)",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Kiểm tươi mỗi ngày"
+        },
+        {
+          "id": "inv-82",
+          "item": "Nguyên liệu Pasta thủ công Apero",
+          "cat": "Nguyên liệu bếp",
+          "actor": "Bếp",
+          "action": "Bolognese 195k Vodka/Truffle/Pesto 205k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Có tùy chọn chay [đối tác Apero]"
+        },
+        {
+          "id": "inv-83",
+          "item": "Nguyên liệu Pizzetta Apero",
+          "cat": "Nguyên liệu bếp",
+          "actor": "Bếp",
+          "action": "Bò Kho 295k Margherita 235k Sausage 260k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Trữ trong 2 tủ đông chung"
+        },
+        {
+          "id": "inv-84",
+          "item": "Nguyên liệu món ăn nhẹ Bar Bites",
+          "cat": "Nguyên liệu bếp",
+          "actor": "Bếp",
+          "action": "Pop Chicken Gyoza Fries 95k Nachos 185k",
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "cycle": "Khớp 'món gà' trong họp (Pop Chicken)"
+        }
+      ],
+      "failPoints": [
+        {
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "title": "Nhiễu bộ đàm giữa Bếp L3–L4 và Bar/Phục vụ",
+          "impact": "LỖI NẶNG NHẤT: trễ thông báo món, sót/nhầm order, khách phải tự chạy đi báo lại.",
+          "fix": "[As-Is] Chưa có giải pháp. Gợi ý To-Be: kiểm tra sóng Wi-Fi + thử nghiệm app MISA CukCuk KDS trên tablet bếp (chờ duyệt)."
+        },
+        {
+          "stage": "S6 • Pha chế, Bếp & Thang vận",
+          "title": "Bếp 1 bạn part-time solo (Khanh) chưa có SOP",
+          "impact": "Điểm gãy duy nhất (single point of failure), dễ quá tải khi T5 đông hoặc khi nhân sự nghỉ.",
+          "fix": "[As-Is] Đang 'tự biên tự diễn'. Gợi ý To-Be: chuẩn hóa SOP ra món & backup khi bếp vắng."
+        },
+        {
+          "stage": "S2 • Đến quán & Vào cửa",
+          "title": "Cửa tay nắm cần gạt khó mở & hổng người trực",
+          "impact": "Khách tưởng quán đóng cửa, kẹt ngay lối vào khi nhân viên chạy hỗ trợ lầu trên.",
+          "fix": "[As-Is] Nhắc miệng trực cửa. Gợi ý To-Be: dán biển song ngữ hướng dẫn gạt + quy tắc bàn giao vị trí trước khi rời."
+        },
+        {
+          "stage": "S4 • Menu, Nhạc & Đĩa",
+          "title": "Chưa nếm cocktail mới & thiếu catalog list đĩa",
+          "impact": "Nhân viên chỉ đọc tên món (không tả được vị); menu classic/cà phê thiếu ảnh; không tra cứu nhanh tên nghệ sĩ.",
+          "fix": "[As-Is] Chờ buổi training 16:00 ngày 30/12 để nếm menu mới & test 70–80% menu rượu."
+        },
+        {
+          "stage": "S5 • Gọi món & Thanh toán",
+          "title": "Chưa có Recovery Playbook hướng tới khách",
+          "impact": "Mới có quy tắc phạt nội bộ ('order lộn thì bạn chịu'), chưa có SLA xin lỗi/remake hay mức tự quyết comp.",
+          "fix": "[As-Is] Xử lý cảm tính theo ca. Gợi ý To-Be: chốt khung đền bù Cấp 0–3 (xem hồ sơ audit)."
+        },
+        {
+          "stage": "S4 / S7 • Phục vụ & Hỗ trợ chéo",
+          "title": "Rào cản tiếng Anh & quên vị trí khi hỗ trợ chéo",
+          "impact": "Trải nghiệm khách Tây thiếu đồng đều; bỏ trống quầy dưới/cửa khi chạy phụ lấy đá hoặc lên L1.",
+          "fix": "[As-Is] Chuyển giao miệng sang bạn giỏi tiếng Anh; đặt sẵn xô đá inox lớn trên L1."
+        },
+        {
+          "stage": "S3 / S8 • Không gian & Đóng cửa",
+          "title": "Bỏ trống ngoài trời L3 & tồn đọng dọn dẹp / thiếu last order",
+          "impact": "Mất công suất ~30 ghế L3 (nóng/6 cục nóng); ca sáng M8 gánh dọn ly bẩn tối hôm trước; chưa có follow-up review.",
+          "fix": "[As-Is] Ngưng dùng L3; ca sáng gánh rửa ly từ thang vận. Gợi ý To-Be: chốt giờ last order & QR Google Review."
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "S2",
+          "dropOffSignal": "Tỷ lệ khách loay hoay ở cửa >5 giây hoặc quay đầu rời đi",
+          "researchQuestion": "Khách tưởng quán đóng cửa vì tay nắm cần gạt hay do ánh sáng mặt tiền?",
+          "method": "Quan sát 20 lượt ra/vào (10 sáng + 10 tối)",
+          "cadence": "Tuần đầu sau 30/12"
+        },
+        {
+          "stage": "S4",
+          "dropOffSignal": "Tỷ lệ gọi cocktail mới <15% hoặc khách hỏi vị nhưng NV lúng túng",
+          "researchQuestion": "Sau buổi training 30/12, nhân viên đã mô tả trôi chảy hương vị chưa?",
+          "method": "Mystery check + bài test menu ngắn",
+          "cadence": "2 tuần/lần"
+        },
+        {
+          "stage": "S5–S6",
+          "dropOffSignal": "Tỷ lệ sai/miss order >3% hoặc thời gian ra món ăn >20 phút",
+          "researchQuestion": "Thời gian thực tế từng bước (off-peak vs peak) chênh bao nhiêu so với mốc hiện tại trong blueprint?",
+          "method": "Đo timestamp thực từ MISA CukCuk + bấm giờ 1 ca tối",
+          "cadence": "Hàng tuần (Tháng 1/2027)"
+        },
+        {
+          "stage": "S8",
+          "dropOffSignal": "Sáng hôm sau còn >15 ly/bàn chưa dọn hoặc phát sinh complain hàng xóm",
+          "researchQuestion": "Mốc last order & wrap-up nào cân bằng tốt doanh thu và giấc ngủ hàng xóm?",
+          "method": "Log giao ca M8 ↔ A4/A6 + nhật ký sự cố âm thanh",
+          "cadence": "Hàng tháng"
+        }
+      ]
+    },
+    "en": {
+      "lang": "en",
+      "title": "Service Blueprint (As-Is) — CUR8 Saigon (Regular Day)",
+      "subtitle": "Current-state operations on non-event days (Tue, Thu, Sun • Closed Mondays) covering full day from 09:00 open (08:30 prep) to 24:00 close (Thu: 01:00). Excludes hourly Studio rental (90k/hr).",
+      "businessModel": "Listening Café (daytime post-pay) → Cocktail & Bottle Bar (evening) + Vinyl/CD Retail",
+      "location": "49 Pho Duc Chinh, Ben Thanh, D1, HCMC • Tue, Thu, Sun (09:00–24:00 / Thu 01:00 • Closed Mon)",
+      "offPeakLabel": "Morning / Afternoon (09:00–19:00)",
+      "peakLabel": "Evening (20:00–24:00 / Busy Thu)",
+      "peakDescription": "Google Maps Popular Times: Tue ~18–30% (slight peak 23:00), Thu ~18–32% (20:00–23:00), Sun ~15–38% (20:00–22:00); morning fill ~20%",
+      "timeUnit": "min",
+      "stayPhaseNote": "S7 (Listening & Refill, 45–150 min) is an optional customer dwell phase and excluded from Express Flow totals.",
+      "experiencePromise": {
+        "headline": "A hi-fi audio and taste sanctuary where every guest feels welcomed like 'friends dropping by home'.",
+        "pillars": [
+          "Warm hospitality without stiff club distance",
+          "Music curated by CUR8 & vinyl/CD digging",
+          "Clear zoning between bottle tables & cocktails"
+        ],
+        "antiPatterns": [
+          "Hard-selling KPIs on vinyl/CDs",
+          "Forcing daytime coffee guests to pre-pay",
+          "Overly formal nightclub attitude",
+          "Blaming bar/kitchen in front of guests"
+        ]
+      },
+      "kpis": [
+        {
+          "label": "As-Is Structure",
+          "valueOffPeak": "8 Stages • 6 Lanes",
+          "valuePeak": "8 Stages • 6 Lanes",
+          "accent": "default"
+        },
+        {
+          "label": "Express Flow",
+          "valueOffPeak": "≤ 38 min",
+          "valuePeak": "≤ 79 min",
+          "accent": "dynamic"
+        },
+        {
+          "label": "Capacity / Staff",
+          "valueOffPeak": "10 GF • 1–3 staff (M8)",
+          "valuePeak": "10+25 seats • 5–6 staff",
+          "accent": "default"
+        },
+        {
+          "label": "Bottlenecks / Items",
+          "valueOffPeak": "4 bottlenecks • 84 items",
+          "valuePeak": "4 bottlenecks • 84 items",
+          "accent": "warning"
+        }
+      ],
+      "actors": [
+        {
+          "name": "GM",
+          "label": "GM (Song Uyen • A)",
+          "color": "c5"
+        },
+        {
+          "name": "Barista",
+          "label": "Barista (Quan • M8)",
+          "color": "c3"
+        },
+        {
+          "name": "Head Bar / Bartender",
+          "label": "Head Bar / Bartender (Phu • Tin)",
+          "color": "c1"
+        },
+        {
+          "name": "Server",
+          "label": "Server (Bar-Service)",
+          "color": "c2"
+        },
+        {
+          "name": "Cashier",
+          "label": "Cashier (Minh Ngoc • A6/A4)",
+          "color": "c4"
+        },
+        {
+          "name": "Kitchen",
+          "label": "Solo Kitchen (Khanh • A4)",
+          "color": "c5"
+        },
+        {
+          "name": "Radio",
+          "label": "Internal Two-Way Radio",
+          "color": "c6"
+        },
+        {
+          "name": "MISA CukCuk",
+          "label": "MISA CukCuk POS / Docket",
+          "color": "c6"
+        }
+      ],
+      "targetPersonas": [
+        {
+          "name": "Morning Guest — Indie / Vintage / Older / Chill Expats",
+          "jtbd": "Listen to hi-fi sound, enjoy a 75k coffee, flip records or play personal discs in a sunny living-room mood.",
+          "edgeOutcome": "When >=3 guests queue discs, capped at 2 tracks each; no searchable artist catalog exists."
+        },
+        {
+          "name": "Daytime Walk-around Tourist (growth target)",
+          "jtbd": "Rest near Ben Thanh Market, grab quality coffee, and pick up a vinyl/CD souvenir (CD 150k / Vinyl 250k).",
+          "edgeOutcome": "Weaker English fluency can make interactions brief if handoff to a fluent teammate lags."
+        },
+        {
+          "name": "Nearby Office / Bank Execs (<10%)",
+          "jtbd": "Quick morning coffee meeting (75k matches Phuc Long pricing).",
+          "edgeOutcome": "Monday closure loses start-of-week visits; priced above budget office cafés."
+        },
+        {
+          "name": "Evening Cocktail & Bottle-Service Guests (VIP / Regulars)",
+          "jtbd": "Enjoy great audio and attentive ice/water service without stiff nightclub formality.",
+          "edgeOutcome": "Busy Thu surges (>20 guests) switch to ground-floor pre-pay; 8-guest cocktail groups on sofas may shift to standing tables."
+        }
+      ],
+      "stages": [
+        {
+          "id": 1,
+          "code": "S1",
+          "name": "1. Discovery, Booking & Opening",
+          "en": "Discovery, Booking & Opening",
+          "goal": "Discover CUR8, verify opening days (closed Mondays), and reserve ahead for bottle-service tables.",
+          "timeOffPeak": "2 – 5 min",
+          "timePeak": "5 – 15 min",
+          "maxOff": 5,
+          "maxPeak": 15,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "High Google rating (5.0★) builds trust, yet deposit, late-hold, and last-order rules are unpublished.",
+          "physicalEvidence": [
+            "49 Pho Duc Chinh storefront (1960s shophouse)",
+            "Warm amber & spotlight daytime glow"
+          ],
+          "digitalEvidence": [
+            "Google Maps 5.0★ (200+ reviews)",
+            "cur8sgn.com & IG @cur8.sgn",
+            "Hotline +84 97 405 5548"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Walk-in / Daytime tourist",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Passes Pho Duc Chinh or finds Google Maps near Ben Thanh Market / Fine Arts Museum and drops in."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Bottle-service / Pre-booked guest",
+              "connectorBefore": "or",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Messages IG @cur8.sgn, calls hotline, or texts GM Song Uyen / Mr. Vu directly to hold a sofa."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "GM",
+              "text": "Confirms bottle-table requests via hotline / IG / DM and relays notes to floor staff."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Server",
+              "text": "Opens doors promptly at 09:00 after the 08:30 opening prep."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Barista",
+              "text": "Starts M8 at 08:30: turns on warm lights + spotlights, starts music early, unloads and washes glassware from the lift."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Server",
+              "text": "Clears leftover cleanup from late closing nights, wipes tables, cleans main WC; keeps upper floors closed mornings."
+            }
+          ],
+          "support": [
+            {
+              "actor": "GM",
+              "text": "No written public policy for deposits, late holds, or last order; Mondays strictly closed (DO)."
+            }
+          ],
+          "failPoint": "Morning staff inherit leftover cleanup after late nights; booking deposit and late-hold rules remain undocumented.",
+          "mitigation": "[As-Is workaround] During busy mornings, skip upstairs cleanup and defer it to the afternoon shift.",
+          "inventoryMapping": [
+            {
+              "actor": "GM",
+              "action": "Handle hotline or IG bookings",
+              "items": [
+                "Venue hotline phone",
+                "Instagram account @cur8.sgn"
+              ],
+              "catalogIds": [
+                "inv-01",
+                "inv-02"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Switch on 08:30 morning lights",
+              "items": [
+                "Warm amber spotlight switchboard",
+                "Cordless rechargeable table lamp",
+                "Ground-floor wall-mounted AC unit"
+              ],
+              "catalogIds": [
+                "inv-03",
+                "inv-45",
+                "inv-58"
+              ]
+            },
+            {
+              "actor": "Server",
+              "action": "Open-clean floor tables WC",
+              "items": [
+                "Floor broom",
+                "Table wiping cloth",
+                "Restroom hand soap"
+              ],
+              "catalogIds": [
+                "inv-04",
+                "inv-05",
+                "inv-06"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "code": "S2",
+          "name": "2. Arrival & Lever-Handle Door",
+          "en": "Arrival & Lever-Handle Door",
+          "goal": "Enter the venue effortlessly and receive a warm greeting at the threshold.",
+          "timeOffPeak": "0.5 – 1 min",
+          "timePeak": "1 – 2 min",
+          "maxOff": 1,
+          "maxPeak": 2,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 2,
+          "emotionNote": "Guests frequently mistake the lever-handle door for locked; risk of hesitation if staff step away.",
+          "physicalEvidence": [
+            "Lever-handle entrance door",
+            "Small ground foyer opening toward the bar",
+            "Illuminated EXIT sign above entrance door"
+          ],
+          "digitalEvidence": [
+            "No digital signage or entry instructions"
+          ],
+          "customerFlows": [
+            {
+              "label": "Entering main door",
+              "connectorBefore": null,
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Attempts to push door, hits the lever latch, and often assumes the venue is closed."
+                },
+                {
+                  "num": 2,
+                  "text": "Waits for staff to open the door from inside."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "With 2 floor staff: 1 opens door, 1 welcomes guests inside. With 1 staff: opens door and leads ahead."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Tries to keep sightline on door, though cross-floor help often leaves the door unattended."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Server",
+              "text": "No free-push hardware or visible push/lever instruction sign installed."
+            }
+          ],
+          "failPoint": "Guests think the door is locked; staff get trapped behind entering guests or leave the door empty during cross-floor tasks.",
+          "mitigation": "[As-Is workaround] Verbal reminder to keep 1 staff near the door; no hardware fix yet.",
+          "inventoryMapping": [
+            {
+              "actor": "Server",
+              "action": "Open lever door from inside",
+              "items": [
+                "Lever-handle entrance door",
+                "Illuminated EXIT emergency sign"
+              ],
+              "catalogIds": [
+                "inv-07",
+                "inv-60"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "code": "S3",
+          "name": "3. Zoning & Seating",
+          "en": "Zoning & Seating",
+          "goal": "Get a comfortable seat matched to daytime coffee, cocktails, or bottle service.",
+          "timeOffPeak": "1 – 2 min",
+          "timePeak": "2 – 5 min",
+          "maxOff": 2,
+          "maxPeak": 5,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "Clear drink-based zoning keeps guests cooperative when pre-warned, but the 30-seat L3 terrace sits unused.",
+          "physicalEvidence": [
+            "Ground floor: 10 seats",
+            "Sound Lab L1: ~25 seats (bottle sofas & standing tables)",
+            "Outdoor L3 (~30 seats) inactive due to stairs & heat",
+            "Backlit wayfinding sign: L1 SOUND LAB | L2 RECORD SHOP | L3 ... SPACE",
+            "Warm cordless lamp on each wooden table"
+          ],
+          "digitalEvidence": [
+            "Table layout 1–8 (split/merge) in MISA CukCuk"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Morning / Afternoon (09:00–17:00)",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Seats on the ground floor (10 seats, ~12–15 rotating max); upstairs remains closed and dim."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Regular night under 20 guests",
+              "connectorBefore": "or",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Picks ground floor or Sound Lab (tables 1–8); 8-guest cocktail groups (>=2 rounds each) may use sofas with advance agreement to shift if bottle tables arrive."
+                }
+              ]
+            },
+            {
+              "label": "Scenario C: Bottle-service / VIP booking",
+              "connectorBefore": "or",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Escorted directly by GM or server to the reserved sofa zone."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Zones by order type: sofas reserved for bottles; confirms upfront before seating cocktail groups there."
+            },
+            {
+              "step": "Step 2",
+              "actor": "GM",
+              "text": "Prioritizes waiting regulars/VIPs without cutting off incoming guests still settling at a table."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "GM",
+              "text": "Merges or splits tables (e.g., 3 merged for big group vs 2-tops) on map 1–8."
+            }
+          ],
+          "support": [
+            {
+              "actor": "MISA CukCuk",
+              "text": "Tracks split/merged table IDs 1–8 synced with handheld orders."
+            }
+          ],
+          "failPoint": "Outdoor L3 (~30 seats) sits empty (6 AC condensers vs 2 fans, steep climb); unscheduled Thu surges require opening Sound Lab ad hoc.",
+          "mitigation": "[As-Is workaround] Hold spare tables for VIP/high-spend walk-ins; leave L3 terrace inactive.",
+          "inventoryMapping": [
+            {
+              "actor": "Server",
+              "action": "Seat sofa or standing table",
+              "items": [
+                "Bottle-service sofa set",
+                "High standing counter table",
+                "Backlit floor wayfinding sign L1-L2-L3",
+                "Ground-floor square wooden table",
+                "Ground-floor teal-cushion wooden chair",
+                "Ground-floor brown upholstered bench",
+                "Under-counter red bar bag hook",
+                "Sound Lab ceiling cassette AC unit",
+                "Blue Sound Lab push-bar steel door",
+                "Sound Lab round sofa side table",
+                "Sound Lab high bar stool"
+              ],
+              "catalogIds": [
+                "inv-08",
+                "inv-09",
+                "inv-44",
+                "inv-47",
+                "inv-48",
+                "inv-49",
+                "inv-50",
+                "inv-59",
+                "inv-63",
+                "inv-64",
+                "inv-65"
+              ]
+            },
+            {
+              "actor": "GM",
+              "action": "Configure tables 1-8 layout",
+              "items": [
+                "Modular Sound Lab table"
+              ],
+              "catalogIds": [
+                "inv-10"
+              ]
+            },
+            {
+              "actor": "MISA CukCuk",
+              "action": "Track digital table layout",
+              "items": [
+                "MISA CukCuk floor table map"
+              ],
+              "catalogIds": [
+                "inv-11"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "code": "S4",
+          "name": "4. Menu, Vinyl & CD Discovery",
+          "en": "Menu, Vinyl & CD Discovery",
+          "goal": "Pick drinks/food matching taste and select records to listen to or purchase.",
+          "timeOffPeak": "3 – 10 min",
+          "timePeak": "5 – 12 min",
+          "maxOff": 10,
+          "maxPeak": 12,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "signature-peak",
+          "emotion": 4,
+          "emotionNote": "Core CUR8 delight (flipping vinyl, hi-fi listening); damped by untasted new cocktails and missing record list.",
+          "physicalEvidence": [
+            "Genre-sorted vinyl & CD racks (jazz / vocal / instrumental)",
+            "Fixed pricing: CD 150k / Vinyl 250k",
+            "Bright daytime mood vs warm dim night lighting",
+            "Large wall-mounted horn hi-fi speakers on ground floor"
+          ],
+          "digitalEvidence": [
+            "On-screen photos for pizza / pasta / new menu (classics & coffee lack photos)",
+            "Live menu at cur8sgn.com/menu (7 pages • excl. VAT & service charge • verify price drift vs legacy Drive PDF)"
+          ],
+          "customerFlows": [
+            {
+              "label": "Browsing drink & food menu",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Reads coffee (75k), new cocktails, wine/bottles, pizza/pasta and asks staff about flavors."
+                }
+              ]
+            },
+            {
+              "label": "Picking music — Scenario A: In-house rack",
+              "connectorBefore": "↓ branch",
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Flips crates randomly and hands chosen record to staff to load (guests stay out of booth)."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Bringing personal vinyl / CD",
+              "connectorBefore": "or",
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Hands personal record to staff for free playback with a drink order."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Walks guests through menu names; invites crate digging with zero hard-sell KPI on records."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Barista",
+              "text": "Loads guest vinyl/CD; sets a fair 2-track-per-guest turn rule if >=3 guests queue."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Barista",
+              "text": "Hands foreign guests off to English-speaking teammates when deeper drink or music explanations are needed."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Server",
+              "text": "Wine/bottle knowledge ~70–80% (2–3 slow-moving SKUs forgotten); no searchable record catalog list."
+            }
+          ],
+          "failPoint": "Staff have not tasted new cocktails so they only read titles; no artist catalog list; uneven English fluency across staff.",
+          "mitigation": "[As-Is workaround] Pair stronger English speakers with foreign guests; new-menu tasting/training scheduled Dec 30 at 16:00.",
+          "inventoryMapping": [
+            {
+              "actor": "Server",
+              "action": "Show menu or genre racks",
+              "items": [
+                "On-screen food-drink menu",
+                "Genre-sorted vinyl rack",
+                "Sound Lab backlit vinyl display shelf"
+              ],
+              "catalogIds": [
+                "inv-12",
+                "inv-13",
+                "inv-66"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Advise basics load vinyl or CD",
+              "items": [
+                "Retail CD stock 150k",
+                "Retail vinyl LP stock 250k",
+                "Hi-fi vinyl turntable",
+                "CD deck player",
+                "Ground-floor wall-mounted horn speakers"
+              ],
+              "catalogIds": [
+                "inv-14",
+                "inv-15",
+                "inv-16",
+                "inv-17",
+                "inv-46"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "code": "S5",
+          "name": "5. Ordering & Payment Mode",
+          "en": "Ordering & Payment Mode",
+          "goal": "Place orders smoothly with transparent billing and minimal wait.",
+          "timeOffPeak": "2 – 4 min",
+          "timePeak": "4 – 10 min",
+          "maxOff": 4,
+          "maxPeak": 10,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 3,
+          "emotionNote": "Post-pay coffee feels relaxed; switching to ground-floor pre-pay above 20 guests relieves L1 staff load.",
+          "physicalEvidence": [
+            "Thermal docket ticket at bar/kitchen",
+            "Entry wristband (>20 guests)",
+            "Counter VietQR placard",
+            "Red timber bar front with under-LED & bag hooks"
+          ],
+          "digitalEvidence": [
+            "MISA CukCuk handheld POS app",
+            "Receipt / VietQR confirmation"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Daytime café (post-pay)",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Orders at counter/table and pays only upon leaving (no upfront payment)."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Regular night under 20 guests",
+              "connectorBefore": "or",
+              "color": "c2",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Orders from table; server keys items directly on handheld POS."
+                }
+              ]
+            },
+            {
+              "label": "Scenario C: Surge night (>20 guests, e.g. busy Thu)",
+              "connectorBefore": "or",
+              "color": "c5",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Orders and pre-pays immediately downstairs (VietQR / card / cash / VAT), gets wristband, carries drinks up."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Keys table orders on handheld POS and adds 'bill' note when upstairs payment is needed."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Barista",
+              "text": "Covers daytime cashier duties: cash/card/VietQR checkout and morning shift close."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Cashier",
+              "text": "Night shift (A6 Tue/Thu, A4 Sun): runs ground-floor pre-pay above 20 guests, issues wristbands, checks 'bill' dockets."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cashier",
+              "text": "Watches incoming dockets to send printed bills up with drinks or ahead via dumbwaiter."
+            }
+          ],
+          "support": [
+            {
+              "actor": "MISA CukCuk",
+              "text": "Routes handheld orders to bar/kitchen docket printers (KDS availability unconfirmed)."
+            }
+          ],
+          "failPoint": "Easy to mis-key orders or omit 'bill' notes; internal rule 'server owns mis-order' lacks any guest-facing recovery script.",
+          "mitigation": "[As-Is workaround] Verbal double-check between server and cashier; no formal remake/comp SOP yet.",
+          "inventoryMapping": [
+            {
+              "actor": "Server",
+              "action": "Take handheld order mark bill",
+              "items": [
+                "Handheld POS device"
+              ],
+              "catalogIds": [
+                "inv-18"
+              ]
+            },
+            {
+              "actor": "MISA CukCuk",
+              "action": "Route orders to bar or kitchen",
+              "items": [
+                "MISA CukCuk POS software"
+              ],
+              "catalogIds": [
+                "inv-19"
+              ]
+            },
+            {
+              "actor": "Cashier",
+              "action": "Print docket collect pay band",
+              "items": [
+                "Thermal docket printer",
+                "Counter VietQR placard",
+                "Cash float drawer",
+                "Peak-entry wristband",
+                "Fixed countertop POS touchscreen"
+              ],
+              "catalogIds": [
+                "inv-20",
+                "inv-21",
+                "inv-23",
+                "inv-24",
+                "inv-51"
+              ]
+            },
+            {
+              "actor": "Barista",
+              "action": "Process daytime card bills",
+              "items": [
+                "Card payment terminal"
+              ],
+              "catalogIds": [
+                "inv-22"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "code": "S6",
+          "name": "6. Prep, Kitchen & Dumbwaiter",
+          "en": "Prep, Kitchen & Dumbwaiter",
+          "goal": "Receive accurate, well-crafted food and drinks at the right temperature promptly.",
+          "timeOffPeak": "4 – 10 min",
+          "timePeak": "10 – 25 min",
+          "maxOff": 10,
+          "maxPeak": 25,
+          "isStayPhase": false,
+          "isBottleneck": true,
+          "cxRole": "hygiene",
+          "emotion": 2,
+          "emotionNote": "Biggest operational bottleneck: static radio from L3–L4 kitchen causes slow/missed dishes; guests must flag missed orders themselves.",
+          "physicalEvidence": [
+            "Rocks / highball / coupe glasses or beer cans",
+            "Dumbwaiter shaft connecting L3–L4 -> L1 -> Ground",
+            "Pizza / pasta / crafted drinks"
+          ],
+          "digitalEvidence": [
+            "Paper docket traveling with each drink tray"
+          ],
+          "customerFlows": [
+            {
+              "label": "Waiting & Receiving order",
+              "connectorBefore": null,
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Waits listening to music for coffee, cocktails, or hot food."
+                },
+                {
+                  "num": 2,
+                  "text": "Receives order via face-recognition delivery; if missed, must seek out a server to re-order."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Barista",
+              "text": "Brews daytime coffee (and basic cocktails on early demand) at ground bar."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Head Bar / Bartender",
+              "text": "Crafts cocktails/wine, matches glassware (rocks, highball, coupe), loads lift trays."
+            },
+            {
+              "step": "Step 3",
+              "actor": "Server",
+              "text": "Reads docket at lift door, picks floor-correct items, delivers by face recognition."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Kitchen",
+              "text": "1 solo part-time cook (Khanh, A4 16:00–24:00) cooks ad hoc with no formal SOP, dehydrates garnishes, manages 2 shared freezers."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Kitchen",
+              "text": "Sends dishes down via dumbwaiter and calls bar/floor on walkie-talkie."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Radio",
+              "text": "Main link across bar–floor–kitchen, suffering severe STATIC/INTERFERENCE from L3–L4 height (top operational issue)."
+            }
+          ],
+          "failPoint": "Kitchen radio static; solo cook single-point-of-failure with no SOP; mis-pours, wrong deliveries, and missed orders without ETA alerts.",
+          "mitigation": "[As-Is workaround] Staff run stairs to cross-check kitchen status when radio cuts out; no KDS or backup alert protocol.",
+          "inventoryMapping": [
+            {
+              "actor": "Barista",
+              "action": "Brew daytime coffee orders",
+              "items": [
+                "Bezzera 2-group espresso machine",
+                "White espresso coffee grinder",
+                "Stainless bar sink with gooseneck tap",
+                "Espresso coffee beans",
+                "Meiji fresh milk",
+                "Earl Grey / Jasmine loose tea",
+                "Baked cookies",
+                "Croissant pastry",
+                "Savory Mushroom Pie",
+                "Junbucha sparkling kombucha"
+              ],
+              "catalogIds": [
+                "inv-25",
+                "inv-52",
+                "inv-55",
+                "inv-67",
+                "inv-68",
+                "inv-69",
+                "inv-70",
+                "inv-71",
+                "inv-72",
+                "inv-73"
+              ]
+            },
+            {
+              "actor": "Head Bar / Bartender",
+              "action": "Craft cocktails correct glassware",
+              "items": [
+                "Bar undercounter fridge",
+                "Bar glass chiller cabinet",
+                "Rocks tumbler glass",
+                "Highball glass",
+                "Coupe cocktail glass",
+                "Commercial bar blender",
+                "Compact black bar countertop appliance",
+                "Stemmed wine glass",
+                "Two-tier wooden backbar spirit shelf",
+                "Bottled still water",
+                "Saigon Special beer can",
+                "Canned soda mixer",
+                "Singha Soda / Redbull can",
+                "House spirit bottles",
+                "Wine bottle stock",
+                "House-made bar cordial syrup",
+                "Fresh fruit juice stock"
+              ],
+              "catalogIds": [
+                "inv-26",
+                "inv-27",
+                "inv-34",
+                "inv-35",
+                "inv-36",
+                "inv-53",
+                "inv-54",
+                "inv-56",
+                "inv-57",
+                "inv-74",
+                "inv-75",
+                "inv-76",
+                "inv-77",
+                "inv-78",
+                "inv-79",
+                "inv-80",
+                "inv-81"
+              ]
+            },
+            {
+              "actor": "Kitchen",
+              "action": "Cook hot food prep garnish store",
+              "items": [
+                "Shared kitchen freezer unit 1",
+                "Shared kitchen freezer unit 2",
+                "Garnish dehydrator machine",
+                "Hot kitchen pizza-pasta station",
+                "Apero handmade pasta ingredients",
+                "Apero pizzetta ingredients",
+                "Bar Bites food stock"
+              ],
+              "catalogIds": [
+                "inv-28",
+                "inv-29",
+                "inv-30",
+                "inv-31",
+                "inv-82",
+                "inv-83",
+                "inv-84"
+              ]
+            },
+            {
+              "actor": "Server",
+              "action": "Receive dishes via dumbwaiter",
+              "items": [
+                "Food-drink dumbwaiter lift"
+              ],
+              "catalogIds": [
+                "inv-32"
+              ]
+            },
+            {
+              "actor": "Radio",
+              "action": "Relay kitchen-bar alerts",
+              "items": [
+                "Two-way walkie-talkie radio"
+              ],
+              "catalogIds": [
+                "inv-33"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "code": "S7",
+          "name": "7. Listening, Refill & Upsell",
+          "en": "Listening, Refill & Upsell",
+          "goal": "Unwind with hi-fi sound feeling like 'friends dropping by home' with attentive ice/water refills.",
+          "timeOffPeak": "45 – 120 min",
+          "timePeak": "60 – 150 min",
+          "maxOff": 120,
+          "maxPeak": 150,
+          "isStayPhase": true,
+          "isBottleneck": false,
+          "cxRole": "signature-peak",
+          "emotion": 4,
+          "emotionNote": "Brand peak: bartenders/Mr. Vu share drink & music stories when quiet; morning feels like an indie living room.",
+          "physicalEvidence": [
+            "Hi-fi JBL audio ambience",
+            "Large stainless ice bucket near L1 bar & small table buckets",
+            "Cozy café / cocktail vibe"
+          ],
+          "digitalEvidence": [
+            "No digital queue tracker for vinyl playback turns"
+          ],
+          "customerFlows": [
+            {
+              "label": "Scenario A: Quiet listening / Daytime café",
+              "connectorBefore": null,
+              "color": "c3",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Sips coffee/cocktails, listens to 2 tracks (or full side if quiet), chats warmly with bartenders."
+                }
+              ]
+            },
+            {
+              "label": "Scenario B: Night groups / Bottle refills",
+              "connectorBefore": "or",
+              "color": "c1",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Raises hand for refills/ice; cocktail guests shift to standing tables if booked bottle guests arrive."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Refills ice from large buckets, upsells cocktails/add-ons, clears spills or vomit swiftly."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Head Bar / Bartender",
+              "text": "Steps outside the bar during quiet spells to share drink craft stories with guests."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Radios ground floor to scoop backup bagged ice and send it up via lift when L1 buckets run low."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Server",
+              "text": "Deploys pre-staged cleanup kit for broken glass or sick guests."
+            }
+          ],
+          "support": [
+            {
+              "actor": "Head Bar / Bartender",
+              "text": "Manages delivered cube ice stock; deliberately avoids stiff formal-club table service."
+            }
+          ],
+          "failPoint": "Occasional missed ice/water refills and uncollected glassware; ice runs can leave assigned floor zones unstaffed.",
+          "mitigation": "[As-Is workaround] Pre-stage large stainless ice buckets on L1 to minimize trips downstairs.",
+          "inventoryMapping": [
+            {
+              "actor": "Server",
+              "action": "Refill ice buckets handle spills",
+              "items": [
+                "Large stainless ice bucket",
+                "Small stainless ice bucket",
+                "Spill or vomit cleanup kit"
+              ],
+              "catalogIds": [
+                "inv-37",
+                "inv-38",
+                "inv-40"
+              ]
+            },
+            {
+              "actor": "Head Bar / Bartender",
+              "action": "Stage backup ice for L1",
+              "items": [
+                "Delivered bagged cube ice"
+              ],
+              "catalogIds": [
+                "inv-39"
+              ]
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "code": "S8",
+          "name": "8. Final Bill, Wrap-up & Close",
+          "en": "Final Bill, Wrap-up & Close",
+          "goal": "Settle smoothly (with VAT if needed) and leave with a warm final impression.",
+          "timeOffPeak": "3 – 6 min",
+          "timePeak": "5 – 10 min",
+          "maxOff": 6,
+          "maxPeak": 10,
+          "isStayPhase": false,
+          "isBottleneck": false,
+          "cxRole": "positive-ending",
+          "emotion": 3,
+          "emotionNote": "All major payment rails supported (VietQR/card/cash/VAT), yet last-order cutoff and post-visit follow-up are absent.",
+          "physicalEvidence": [
+            "Final printed receipt",
+            "Gradually lowered audio volume near close (24:00 Tue/Sun, 01:00 Thu)"
+          ],
+          "digitalEvidence": [
+            "VietQR transfer / e-VAT invoice",
+            "No thank-you message or Google Review QR"
+          ],
+          "customerFlows": [
+            {
+              "label": "Settling & Exiting",
+              "connectorBefore": null,
+              "color": "c4",
+              "steps": [
+                {
+                  "num": 1,
+                  "text": "Requests final bill (daytime post-pay café or evening bottle/cocktail tables)."
+                },
+                {
+                  "num": 2,
+                  "text": "Pays via VietQR, card, or cash; requests VAT invoice if needed and departs."
+                }
+              ]
+            }
+          ],
+          "frontstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Cashier",
+              "text": "Prints final bill, accepts VietQR/card/cash, issues VAT invoice on request."
+            },
+            {
+              "step": "Step 2",
+              "actor": "GM",
+              "text": "Prompts gradual music wrap-up before close to avoid disturbing adjacent neighbors."
+            }
+          ],
+          "backstageSteps": [
+            {
+              "step": "Step 1",
+              "actor": "Server",
+              "text": "Handles floor cash collection ('per-floor cash run') and loads dirty glasses into dumbwaiter for morning wash."
+            },
+            {
+              "step": "Step 2",
+              "actor": "Cashier",
+              "text": "Closes evening cash/POS batch (daytime batch closed by Barista)."
+            }
+          ],
+          "support": [
+            {
+              "actor": "GM",
+              "text": "No formal last-order cutoff defined; no post-visit feedback or review capture workflow."
+            }
+          ],
+          "failPoint": "Late closes leave unfinished cleanup pushed to next morning; prior drum noise complaints from neighbors; no last-order rule or follow-up.",
+          "mitigation": "[As-Is workaround] M8 morning shift unloads lift glassware and completes leftover tidying.",
+          "inventoryMapping": [
+            {
+              "actor": "GM",
+              "action": "Lower speakers for wrap-up",
+              "items": [
+                "Sound Lab wall-mounted JBL speaker pair",
+                "Ceiling smoke detector",
+                "Wall-mounted dome security camera"
+              ],
+              "catalogIds": [
+                "inv-41",
+                "inv-61",
+                "inv-62"
+              ]
+            },
+            {
+              "actor": "Cashier",
+              "action": "Issue VAT invoices on request",
+              "items": [
+                "Electronic VAT invoice tool"
+              ],
+              "catalogIds": [
+                "inv-42"
+              ]
+            },
+            {
+              "actor": "Server",
+              "action": "Load dirty glasses into lift",
+              "items": [
+                "Dirty glassware bus tray"
+              ],
+              "catalogIds": [
+                "inv-43"
+              ]
+            }
+          ]
+        }
+      ],
+      "inventoryCatalog": [
+        {
+          "id": "inv-01",
+          "item": "Venue hotline phone",
+          "cat": "Booking Comms",
+          "actor": "GM",
+          "action": "Receive bottle-table requests",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Daily [pending confirm]"
+        },
+        {
+          "id": "inv-02",
+          "item": "Instagram account @cur8.sgn",
+          "cat": "Digital Channel",
+          "actor": "GM",
+          "action": "Handle booking DMs",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Daily [pending confirm]"
+        },
+        {
+          "id": "inv-03",
+          "item": "Warm amber spotlight switchboard",
+          "cat": "Space",
+          "actor": "Barista",
+          "action": "Set daytime living-room mood",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Daily 08:30"
+        },
+        {
+          "id": "inv-04",
+          "item": "Floor broom",
+          "cat": "Cleaning",
+          "actor": "Server",
+          "action": "Sweep ground floor at opening",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Daily [pending confirm]"
+        },
+        {
+          "id": "inv-05",
+          "item": "Table wiping cloth",
+          "cat": "Cleaning",
+          "actor": "Server",
+          "action": "Wipe tables before opening",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Per shift [pending confirm]"
+        },
+        {
+          "id": "inv-06",
+          "item": "Restroom hand soap",
+          "cat": "Cleaning",
+          "actor": "Server",
+          "action": "Clean restrooms at morning open",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Weekly check [pending confirm]"
+        },
+        {
+          "id": "inv-07",
+          "item": "Lever-handle entrance door",
+          "cat": "Facility",
+          "actor": "Server",
+          "action": "Open door from inside for guests",
+          "stage": "S2 • Arrival & Door",
+          "cycle": "Periodic check [pending confirm]"
+        },
+        {
+          "id": "inv-08",
+          "item": "Bottle-service sofa set",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat bottle-service tables",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Daily"
+        },
+        {
+          "id": "inv-09",
+          "item": "High standing counter table",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat cocktail walk-ins",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Daily"
+        },
+        {
+          "id": "inv-10",
+          "item": "Modular Sound Lab table",
+          "cat": "Furniture",
+          "actor": "GM",
+          "action": "Configure tables 1-8 by party size",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Per booking demand"
+        },
+        {
+          "id": "inv-11",
+          "item": "MISA CukCuk floor table map",
+          "cat": "POS & IT",
+          "actor": "MISA CukCuk",
+          "action": "Split or merge table IDs 1-8",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Update on layout change"
+        },
+        {
+          "id": "inv-12",
+          "item": "On-screen food-drink menu",
+          "cat": "Menu",
+          "actor": "Server",
+          "action": "Present food or cocktail visuals",
+          "stage": "S4 • Menu & Records",
+          "cycle": "Update on menu change"
+        },
+        {
+          "id": "inv-13",
+          "item": "Genre-sorted vinyl rack",
+          "cat": "Music",
+          "actor": "Server",
+          "action": "Guide guests to genre crates",
+          "stage": "S4 • Menu & Records",
+          "cycle": "No catalog list [pending audit]"
+        },
+        {
+          "id": "inv-14",
+          "item": "Retail CD stock 150k",
+          "cat": "Retail Stock",
+          "actor": "Barista",
+          "action": "Share basic genre info",
+          "stage": "S4 • Menu & Records",
+          "cycle": "No par-level [pending confirm]"
+        },
+        {
+          "id": "inv-15",
+          "item": "Retail vinyl LP stock 250k",
+          "cat": "Retail Stock",
+          "actor": "Barista",
+          "action": "Load guest-selected vinyl LP",
+          "stage": "S4 • Menu & Records",
+          "cycle": "No par-level [pending confirm]"
+        },
+        {
+          "id": "inv-16",
+          "item": "Hi-fi vinyl turntable",
+          "cat": "Audio Gear",
+          "actor": "Barista",
+          "action": "Play vinyl records per queue",
+          "stage": "S4 • Menu & Records",
+          "cycle": "Periodic service [pending confirm]"
+        },
+        {
+          "id": "inv-17",
+          "item": "CD deck player",
+          "cat": "Audio Gear",
+          "actor": "Barista",
+          "action": "Play guest-selected CD",
+          "stage": "S4 • Menu & Records",
+          "cycle": "Periodic service [pending confirm]"
+        },
+        {
+          "id": "inv-18",
+          "item": "Handheld POS device",
+          "cat": "POS & IT",
+          "actor": "Server",
+          "action": "Key table orders remotely",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Charge per shift [count TBD]"
+        },
+        {
+          "id": "inv-19",
+          "item": "MISA CukCuk POS software",
+          "cat": "POS & IT",
+          "actor": "MISA CukCuk",
+          "action": "Sync orders to bar or kitchen",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Monthly subscription"
+        },
+        {
+          "id": "inv-20",
+          "item": "Thermal docket printer",
+          "cat": "POS & IT",
+          "actor": "Cashier",
+          "action": "Print docket checking bill tag",
+          "stage": "S5 • Order & Payment",
+          "cycle": "K80 rolls [par-level TBD]"
+        },
+        {
+          "id": "inv-21",
+          "item": "Counter VietQR placard",
+          "cat": "Payment",
+          "actor": "Cashier",
+          "action": "Accept instant bank transfer",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Fixed at counter"
+        },
+        {
+          "id": "inv-22",
+          "item": "Card payment terminal",
+          "cat": "Payment",
+          "actor": "Barista",
+          "action": "Process card payments daytime",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Daily settlement"
+        },
+        {
+          "id": "inv-23",
+          "item": "Cash float drawer",
+          "cat": "Payment",
+          "actor": "Cashier",
+          "action": "Give change for cash bills",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Count open or close shift"
+        },
+        {
+          "id": "inv-24",
+          "item": "Peak-entry wristband",
+          "cat": "Check-in",
+          "actor": "Cashier",
+          "action": "Issue when night exceeds 20 guests",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Batch restock [par-level TBD]"
+        },
+        {
+          "id": "inv-25",
+          "item": "Bezzera 2-group espresso machine",
+          "cat": "Bar Equipment",
+          "actor": "Barista",
+          "action": "Pull 75k daytime coffee drinks",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Clean end of shift"
+        },
+        {
+          "id": "inv-26",
+          "item": "Bar undercounter fridge",
+          "cat": "Bar Equipment",
+          "actor": "Head Bar / Bartender",
+          "action": "Store chilled syrups or mixers",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily temperature check"
+        },
+        {
+          "id": "inv-27",
+          "item": "Bar glass chiller cabinet",
+          "cat": "Bar Equipment",
+          "actor": "Head Bar / Bartender",
+          "action": "Chill glasses before pouring",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Per-shift check"
+        },
+        {
+          "id": "inv-28",
+          "item": "Shared kitchen freezer unit 1",
+          "cat": "Cold Storage",
+          "actor": "Kitchen",
+          "action": "Store food stock backup ice",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly audit [pending confirm]"
+        },
+        {
+          "id": "inv-29",
+          "item": "Shared kitchen freezer unit 2",
+          "cat": "Cold Storage",
+          "actor": "Kitchen",
+          "action": "Store frozen kitchen stock",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly audit [pending confirm]"
+        },
+        {
+          "id": "inv-30",
+          "item": "Garnish dehydrator machine",
+          "cat": "Bar Equipment",
+          "actor": "Kitchen",
+          "action": "Dehydrate bar garnishes",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Per batch [pending confirm]"
+        },
+        {
+          "id": "inv-31",
+          "item": "Hot kitchen pizza-pasta station",
+          "cat": "Kitchen Gear",
+          "actor": "Kitchen",
+          "action": "Cook food orders on L3-L4",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Clean end of shift 24:00"
+        },
+        {
+          "id": "inv-32",
+          "item": "Food-drink dumbwaiter lift",
+          "cat": "Facility",
+          "actor": "Server",
+          "action": "Transfer food down drinks up",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Periodic service [pending confirm]"
+        },
+        {
+          "id": "inv-33",
+          "item": "Two-way walkie-talkie radio",
+          "cat": "Internal Comms",
+          "actor": "Radio",
+          "action": "Call food ready or ice refills",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Charge daily [static L3-L4]"
+        },
+        {
+          "id": "inv-34",
+          "item": "Rocks tumbler glass",
+          "cat": "Glassware",
+          "actor": "Head Bar / Bartender",
+          "action": "Serve short cocktails fitting slots",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Count pending audit"
+        },
+        {
+          "id": "inv-35",
+          "item": "Highball glass",
+          "cat": "Glassware",
+          "actor": "Head Bar / Bartender",
+          "action": "Serve tall drinks fitting slots",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Count pending audit"
+        },
+        {
+          "id": "inv-36",
+          "item": "Coupe cocktail glass",
+          "cat": "Glassware",
+          "actor": "Head Bar / Bartender",
+          "action": "Serve stemmed cocktails on flat tops",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Count pending audit"
+        },
+        {
+          "id": "inv-37",
+          "item": "Large stainless ice bucket",
+          "cat": "Service Tool",
+          "actor": "Server",
+          "action": "Stage ice near L1 bar",
+          "stage": "S7 • Enjoy & Refill",
+          "cycle": "Wash end of shift"
+        },
+        {
+          "id": "inv-38",
+          "item": "Small stainless ice bucket",
+          "cat": "Service Tool",
+          "actor": "Server",
+          "action": "Place on bottle-service tables",
+          "stage": "S7 • Enjoy & Refill",
+          "cycle": "Refill when low"
+        },
+        {
+          "id": "inv-39",
+          "item": "Delivered bagged cube ice",
+          "cat": "Consumable",
+          "actor": "Head Bar / Bartender",
+          "action": "Scoop backup ice to L1",
+          "stage": "S7 • Enjoy & Refill",
+          "cycle": "Daily drop [time TBD]"
+        },
+        {
+          "id": "inv-40",
+          "item": "Spill or vomit cleanup kit",
+          "cat": "Safety & Hygiene",
+          "actor": "Server",
+          "action": "Clean floor spills swiftly",
+          "stage": "S7 • Enjoy & Refill",
+          "cycle": "Restock after incident"
+        },
+        {
+          "id": "inv-41",
+          "item": "Sound Lab wall-mounted JBL speaker pair",
+          "cat": "Audio Gear",
+          "actor": "GM",
+          "action": "Lower volume at wrap-up",
+          "stage": "S8 • Final Bill & Close",
+          "cycle": "Check nightly 23:30/00:30"
+        },
+        {
+          "id": "inv-42",
+          "item": "Electronic VAT invoice tool",
+          "cat": "Payment",
+          "actor": "Cashier",
+          "action": "Issue VAT invoice on request",
+          "stage": "S8 • Final Bill & Close",
+          "cycle": "Per guest request"
+        },
+        {
+          "id": "inv-43",
+          "item": "Dirty glassware bus tray",
+          "cat": "Cleaning",
+          "actor": "Server",
+          "action": "Load dirty glasses into lift",
+          "stage": "S8 • Final Bill & Close",
+          "cycle": "Every closing shift"
+        },
+        {
+          "id": "inv-44",
+          "item": "Backlit floor wayfinding sign L1-L2-L3",
+          "cat": "Wayfinding",
+          "actor": "Server",
+          "action": "Direct guests to upper floors",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Check lighting per shift"
+        },
+        {
+          "id": "inv-45",
+          "item": "Cordless rechargeable table lamp",
+          "cat": "Lighting",
+          "actor": "Barista",
+          "action": "Charge place on ground tables",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Overnight charge (~6–7 visible)"
+        },
+        {
+          "id": "inv-46",
+          "item": "Ground-floor wall-mounted horn speakers",
+          "cat": "Audio Gear",
+          "actor": "Barista",
+          "action": "Play vinyl CD audio from morning",
+          "stage": "S4 • Menu & Records",
+          "cycle": "Periodic service (2 large units)"
+        },
+        {
+          "id": "inv-47",
+          "item": "Ground-floor square wooden table",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat ground-floor café guests",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Wipe per shift (~6 visible)"
+        },
+        {
+          "id": "inv-48",
+          "item": "Ground-floor teal-cushion wooden chair",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat ground-floor café guests",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic check (~8–9 visible)"
+        },
+        {
+          "id": "inv-49",
+          "item": "Ground-floor brown upholstered bench",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat guests along brick wall",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic vacuum cleaning"
+        },
+        {
+          "id": "inv-50",
+          "item": "Under-counter red bar bag hook",
+          "cat": "Guest Utility",
+          "actor": "Server",
+          "action": "Offer bag hanging at bar front",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic mount check"
+        },
+        {
+          "id": "inv-51",
+          "item": "Fixed countertop POS touchscreen",
+          "cat": "POS & IT",
+          "actor": "Cashier",
+          "action": "Handle orders payments receipts",
+          "stage": "S5 • Order & Payment",
+          "cycle": "Periodic MISA CukCuk check"
+        },
+        {
+          "id": "inv-52",
+          "item": "White espresso coffee grinder",
+          "cat": "Bar Equipment",
+          "actor": "Barista",
+          "action": "Grind coffee for Bezzera machine",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily burr chute clean"
+        },
+        {
+          "id": "inv-53",
+          "item": "Commercial bar blender",
+          "cat": "Bar Equipment",
+          "actor": "Head Bar / Bartender",
+          "action": "Blend specialty drink mixes",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Rinse jar after each use"
+        },
+        {
+          "id": "inv-54",
+          "item": "Compact black bar countertop appliance",
+          "cat": "Bar Equipment",
+          "actor": "Head Bar / Bartender",
+          "action": "Quick-prep counter snack item",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Clean nightly [model TBD]"
+        },
+        {
+          "id": "inv-55",
+          "item": "Stainless bar sink with gooseneck tap",
+          "cat": "Facility",
+          "actor": "Barista",
+          "action": "Wash bar tools glassware",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily drain strainer clean"
+        },
+        {
+          "id": "inv-56",
+          "item": "Stemmed wine glass",
+          "cat": "Glassware",
+          "actor": "Head Bar / Bartender",
+          "action": "Pour red white wine servings",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Polish nightly [qty TBD]"
+        },
+        {
+          "id": "inv-57",
+          "item": "Two-tier wooden backbar spirit shelf",
+          "cat": "Bar Storage",
+          "actor": "Head Bar / Bartender",
+          "action": "Store display spirits liqueurs",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly bottle audit"
+        },
+        {
+          "id": "inv-58",
+          "item": "Ground-floor wall-mounted AC unit",
+          "cat": "HVAC",
+          "actor": "Barista",
+          "action": "Cool ground café zone",
+          "stage": "S1 • Discovery & Booking",
+          "cycle": "Periodic filter clean (2 visible)"
+        },
+        {
+          "id": "inv-59",
+          "item": "Sound Lab ceiling cassette AC unit",
+          "cat": "HVAC",
+          "actor": "Server",
+          "action": "Cool L1 Sound Lab room",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic service (1 visible)"
+        },
+        {
+          "id": "inv-60",
+          "item": "Illuminated EXIT emergency sign",
+          "cat": "Fire Safety",
+          "actor": "Server",
+          "action": "Mark ground L1 exit paths",
+          "stage": "S2 • Arrival & Door",
+          "cycle": "Periodic battery test"
+        },
+        {
+          "id": "inv-61",
+          "item": "Ceiling smoke detector",
+          "cat": "Fire Safety",
+          "actor": "GM",
+          "action": "Monitor ground fire safety",
+          "stage": "S8 • Final Bill & Close",
+          "cycle": "Periodic battery test"
+        },
+        {
+          "id": "inv-62",
+          "item": "Wall-mounted dome security camera",
+          "cat": "Security",
+          "actor": "GM",
+          "action": "Monitor bar Sound Lab zones",
+          "stage": "S8 • Final Bill & Close",
+          "cycle": "Periodic recording check"
+        },
+        {
+          "id": "inv-63",
+          "item": "Blue Sound Lab push-bar steel door",
+          "cat": "Facility",
+          "actor": "Server",
+          "action": "Distinct blue entry door to L1",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic panic-bar check"
+        },
+        {
+          "id": "inv-64",
+          "item": "Sound Lab round sofa side table",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Hold drinks at bottle sofas",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Wipe per shift (~3 visible)"
+        },
+        {
+          "id": "inv-65",
+          "item": "Sound Lab high bar stool",
+          "cat": "Furniture",
+          "actor": "Server",
+          "action": "Seat narrow wall bar opposite sofa",
+          "stage": "S3 • Zoning & Seating",
+          "cycle": "Periodic check (5 visible)"
+        },
+        {
+          "id": "inv-66",
+          "item": "Sound Lab backlit vinyl display shelf",
+          "cat": "Music",
+          "actor": "Server",
+          "action": "Showcase featured LP sleeves",
+          "stage": "S4 • Menu & Records",
+          "cycle": "Periodic dust LED check"
+        },
+        {
+          "id": "inv-67",
+          "item": "Espresso coffee beans",
+          "cat": "Coffee Stock",
+          "actor": "Barista",
+          "action": "Pull Espresso Latte 75k Bac Xiu",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily check [par-level TBD]"
+        },
+        {
+          "id": "inv-68",
+          "item": "Meiji fresh milk",
+          "cat": "Coffee Stock",
+          "actor": "Barista",
+          "action": "Make Latte Iced Coffee addon +25k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily expiry check"
+        },
+        {
+          "id": "inv-69",
+          "item": "Earl Grey / Jasmine loose tea",
+          "cat": "Coffee Stock",
+          "actor": "Barista",
+          "action": "Serve 85k hot tea pots",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly stock check"
+        },
+        {
+          "id": "inv-70",
+          "item": "Baked cookies",
+          "cat": "Bakery",
+          "actor": "Barista",
+          "action": "Chocolate / Miso Cookie 50k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Per delivery [par-level TBD]"
+        },
+        {
+          "id": "inv-71",
+          "item": "Croissant pastry",
+          "cat": "Bakery",
+          "actor": "Barista",
+          "action": "Sweet & Savoury 65k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Per delivery [par-level TBD]"
+        },
+        {
+          "id": "inv-72",
+          "item": "Savory Mushroom Pie",
+          "cat": "Bakery",
+          "actor": "Barista",
+          "action": "Sweet & Savoury 120k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily freshness check"
+        },
+        {
+          "id": "inv-73",
+          "item": "Junbucha sparkling kombucha",
+          "cat": "Bottled Drinks",
+          "actor": "Barista",
+          "action": "120k (3 flavors)",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Par-level pending audit"
+        },
+        {
+          "id": "inv-74",
+          "item": "Bottled still water",
+          "cat": "Bottled Drinks",
+          "actor": "Head Bar / Bartender",
+          "action": "40k (watch ground-floor stock)",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Pre-evening check [TBD]"
+        },
+        {
+          "id": "inv-75",
+          "item": "Saigon Special beer can",
+          "cat": "Bottled Drinks",
+          "actor": "Head Bar / Bartender",
+          "action": "80k (fits standing slots)",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Pre-evening stock check"
+        },
+        {
+          "id": "inv-76",
+          "item": "Canned soda mixer",
+          "cat": "Bottled Drinks",
+          "actor": "Head Bar / Bartender",
+          "action": "Coke/Sprite/Tonic/Ginger Ale 50k (4/bottle)",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Per-shift stock check"
+        },
+        {
+          "id": "inv-77",
+          "item": "Singha Soda / Redbull can",
+          "cat": "Bottled Drinks",
+          "actor": "Head Bar / Bartender",
+          "action": "70k retail or mixer",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly stock check"
+        },
+        {
+          "id": "inv-78",
+          "item": "House spirit bottles",
+          "cat": "Spirits",
+          "actor": "Head Bar / Bartender",
+          "action": "Classic 220k Signature 230-250k Bottles",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly audit (all 5 bases)"
+        },
+        {
+          "id": "inv-79",
+          "item": "Wine bottle stock",
+          "cat": "Wine Stock",
+          "actor": "Head Bar / Bartender",
+          "action": "GLS 170k BTL 1.01M–2.52M",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Weekly audit (curated list)"
+        },
+        {
+          "id": "inv-80",
+          "item": "House-made bar cordial syrup",
+          "cat": "Bar Prep",
+          "actor": "Head Bar / Bartender",
+          "action": "Shrubs infusions bitters for Signatures",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Batch prep [shelf-life TBD]"
+        },
+        {
+          "id": "inv-81",
+          "item": "Fresh fruit juice stock",
+          "cat": "Bar Prep",
+          "actor": "Head Bar / Bartender",
+          "action": "65k (Orange Apple Pine Cran Lemon)",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Daily freshness check"
+        },
+        {
+          "id": "inv-82",
+          "item": "Apero handmade pasta ingredients",
+          "cat": "Kitchen Stock",
+          "actor": "Kitchen",
+          "action": "Bolognese 195k Vodka/Truffle/Pesto 205k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Veg option [Apero Michelin 2026]"
+        },
+        {
+          "id": "inv-83",
+          "item": "Apero pizzetta ingredients",
+          "cat": "Kitchen Stock",
+          "actor": "Kitchen",
+          "action": "Bo Kho 295k Margherita 235k Sausage 260k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Stored in shared freezers"
+        },
+        {
+          "id": "inv-84",
+          "item": "Bar Bites food stock",
+          "cat": "Kitchen Stock",
+          "actor": "Kitchen",
+          "action": "Pop Chicken Gyoza Fries 95k Nachos 185k",
+          "stage": "S6 • Prep & Dumbwaiter",
+          "cycle": "Includes Pop Chicken 95k Camembert 250k"
+        }
+      ],
+      "failPoints": [
+        {
+          "stage": "S6 • Prep, Kitchen & Dumbwaiter",
+          "title": "Radio static between L3–L4 Kitchen and Bar/Floor",
+          "impact": "TOP ISSUE: delayed food alerts, missed/wrong orders, guests must flag missing items themselves.",
+          "fix": "[As-Is] No fix yet. To-Be option: test Wi-Fi & pilot MISA CukCuk KDS tablet in kitchen (needs approval)."
+        },
+        {
+          "stage": "S6 • Prep, Kitchen & Dumbwaiter",
+          "title": "Solo part-time cook (Khanh) with no SOP",
+          "impact": "Single point of failure; easily overwhelmed on busy Thu nights or absences.",
+          "fix": "[As-Is] Operating ad hoc. To-Be option: document kitchen SOP & backup plan."
+        },
+        {
+          "stage": "S2 • Arrival & Door",
+          "title": "Lever-handle entrance door & unattended threshold",
+          "impact": "Guests mistake door for locked; threshold empties when staff run cross-floor support.",
+          "fix": "[As-Is] Verbal reminder only. To-Be option: bilingual handle sign + handoff rule before leaving zone."
+        },
+        {
+          "stage": "S4 • Menu & Records",
+          "title": "Untasted new cocktails & missing record list",
+          "impact": "Staff only read drink titles; classics/coffee lack photos; cannot look up artists.",
+          "fix": "[As-Is] Pending Dec 30 16:00 tasting/training & 70–80% bottle menu quiz."
+        },
+        {
+          "stage": "S5 • Order & Payment",
+          "title": "No guest-facing Recovery Playbook",
+          "impact": "Only internal blame rule exists ('server owns mis-order') with zero remake SLA or comp authority.",
+          "fix": "[As-Is] Ad-hoc per shift. To-Be option: approve Tier 0–3 comp matrix (see audit doc)."
+        },
+        {
+          "stage": "S4 / S7 • Service & Cross-Support",
+          "title": "Uneven English fluency & zone abandonment",
+          "impact": "Inconsistent foreign-guest warmth; ground/door left empty during ice runs or L1 errands.",
+          "fix": "[As-Is] Verbal handoff to English-fluent staff; large stainless ice buckets staged on L1."
+        },
+        {
+          "stage": "S3 / S8 • Space & Close",
+          "title": "Idle L3 terrace, carryover cleaning & no last order",
+          "impact": "~30 L3 seats unused (heat/6 AC units); M8 inherits late-night dishes; no review follow-up.",
+          "fix": "[As-Is] Keep L3 inactive; morning shift washes lift glassware. To-Be option: set last-order cutoff & review QR."
+        }
+      ],
+      "validationPlan": [
+        {
+          "stage": "S2",
+          "dropOffSignal": "% of guests pausing >5s at door or walking away",
+          "researchQuestion": "Do guests perceive the venue as closed because of the lever latch or facade lighting?",
+          "method": "Observe 20 arrivals (10 day + 10 night)",
+          "cadence": "Week 1 post Dec 30"
+        },
+        {
+          "stage": "S4",
+          "dropOffSignal": "New cocktail mix <15% or hesitation describing flavors",
+          "researchQuestion": "After Dec 30 training, can staff confidently recommend cocktails by flavor?",
+          "method": "Mystery check + short menu quiz",
+          "cadence": "Bi-weekly"
+        },
+        {
+          "stage": "S5–S6",
+          "dropOffSignal": "Mis/missed order rate >3% or food wait >20 min",
+          "researchQuestion": "How far do real stage durations differ from current blueprint durations across off-peak vs peak?",
+          "method": "MISA CukCuk timestamps + 1 timed evening shift",
+          "cadence": "Weekly (Jan 2027)"
+        },
+        {
+          "stage": "S8",
+          "dropOffSignal": ">15 dirty glasses left for morning or neighbor noise call",
+          "researchQuestion": "Which last-order & wrap-up cutoff balances revenue and neighbor peace?",
+          "method": "M8 ↔ A4/A6 handoff log + noise incident log",
+          "cadence": "Monthly"
+        }
+      ]
+    }
+  }
+}
