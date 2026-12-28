@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.4.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.3.0...v1.4.0) (2026-12-28)
+
+
+### Features
+
+* **blueprint:** restore boundary lines and add ontology governance ([cb34de7](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/cb34de787994d7d814c6565b813956a9a60b68ea))
+* **ds:** adopt design-system v1.2.0 and enforce 24px full-width wrap ([b302775](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/b3027759d6288dd4ae6a25a5d0fb55c850901aae))
+* **ds:** sync design-system v1.3.0 warn and danger tokens ([ce1ac93](https://github.com/QuangHo0911/service-blueprint-brainstorm/commit/ce1ac93d548fa8dd03efc0d2599e2775fb49cbcb))
+
 ## [1.3.0](https://github.com/QuangHo0911/service-blueprint-brainstorm/compare/v1.2.0...v1.3.0) (2026-12-12)
 
 
