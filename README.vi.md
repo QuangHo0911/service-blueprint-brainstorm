@@ -37,6 +37,8 @@
 4. **Thời gian & Điểm nghẽn:** Biểu đồ so sánh thời lượng và giải pháp khép kín tích hợp thẳng vào quy trình To-Be.
 5. **CX Scorecard & Kiểm chứng:** Bảng KPI cốt lõi, kế hoạch nghiên cứu điểm rơi, danh mục Recovery tuyến đầu và xuất **Print / PDF, CSV, MD, JSON**.
 
+*(Tuân thủ Design System v1.2.0 dùng chung: nền giấy ấm `#faf7f2`, điểm nhấn Navy `#000080`, bộ màu trạng thái đồng bộ, và font `Inter` tiếng Việt + Latin nhúng offline trực tiếp trong HTML — không gọi CDN bên ngoài.)*
+
 ---
 
 ## Cài đặt

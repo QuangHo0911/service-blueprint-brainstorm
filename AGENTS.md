@@ -96,6 +96,11 @@ python3 skills/service-blueprint-brainstorm/scripts/render_blueprint.py examples
 python3 skills/service-blueprint-brainstorm/scripts/render_blueprint.py examples/saas-onboarding-en.json examples/service-blueprint-saas-onboarding-en.html --verify
 ```
 
+### Verify Shared Design System v1.2.0 Consumer Gate
+```bash
+python3 /Users/apple/Products/design-system/scripts/verify_consumer.py --repo service-blueprint-brainstorm --path .
+```
+
 ### Run Automated Test Suite
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s skills/service-blueprint-brainstorm/scripts/tests -v
@@ -128,10 +133,11 @@ PY
 
 ### HTML / CSS / JS Template (`blueprint-template.html`)
 Enforced statically by `test_ui_design_standard.py`:
-- **Light-Theme Only:** `color-scheme: light`; monochrome zinc palette (`#fafafa` canvas, `#ffffff` surface, `#f4f4f5` raised tint), single vermilion accent (`#b83f0a`), semantic `#dc2626` / `#b45309` / `#15803d`.
-- **Forbidden Styles:** Zero dark mode, zero external CDNs, zero purple hex codes (`#7c3aed`, `#6d28d9`, `#f5f3ff`, `#ddd6fe`, `#8b5cf6`, `#a855f7`), zero `linear-gradient(` / `radial-gradient(`, zero `box-shadow`, zero `backdrop-filter`, zero `100vw` widths.
-- **Typography:** Strictly 1 font family (`--font-sans` with `"Be Vietnam Pro"` fallback stack), zero monospace fonts in CSS/JS chrome, `font-variant-numeric: tabular-nums` for numbers.
+- **Light-Theme Only (Design System v1.2.0):** `color-scheme: light`; warm-paper canvas (`#faf7f2`), `#ffffff` surface, `#f4f4f5` raised tint, single Navy accent (`#000080`, AAA `14.98:1` on `#faf7f2`, synced from `~/Products/design-system` into `design/core-palette.css` + `design/ds.manifest.json`), unified semantic status tokens (`info` `#10149f`/`#e8efff`/`#b3c7ff`, `danger` `#881337`/`#ffe4e6`/`#fecdd3`, `warn` `#92400e`/`#fef3c7`/`#fcd34d`, `success` `#15803d`/`#f0fdf4`/`#bbf7d0`).
+- **Forbidden Styles:** Zero dark mode, zero external CDNs (including CSS `url(http...)`), zero legacy vermilion/`#fafafa` hex codes (`#fafafa`, `#b83f0a`, `#993207`, `#fff5ef`, `#f2c4ae`), zero legacy status hex codes (`#b45309`, `#b91c1c`, `#fffbeb`, `#fde68a`, `#fef2f2`, `#fecaca`), zero purple hex codes (`#7c3aed`, `#6d28d9`, `#f5f3ff`, `#ddd6fe`, `#8b5cf6`, `#a855f7`), zero `linear-gradient(` / `radial-gradient(`, zero `box-shadow`, zero `backdrop-filter`, zero `100vw` widths.
+- **Typography (Offline Inter):** Strictly 1 font family (`--font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`) embedded offline via base64 variable woff2 `@font-face` rules from `design/fonts/inter-offline.css` (Vietnamese + Latin subsets, SIL OFL 1.1; attribution in `design/fonts/OFL.txt`). Headings use `--ls-heading: -0.04em`; body/numbers use `--ls-body: 0em` with `font-variant-numeric: tabular-nums`. Zero `Be Vietnam Pro` / `Roboto` / `JetBrains Mono` / `Lora` and zero monospace fonts in CSS/JS chrome.
 - **Accessible Controls & Icons:** Custom `.ds-select` listbox via `#ds-select-portal` (zero native `<select>`, zero native `title="..."` attributes). Strictly 4 non-zero border-radius tokens (`4px`, `8px`, `12px`, `9999px`). Use inline `16x16` `svgIcon(...)` only — zero emojis or decorative Unicode (`★`, `✓`, `▼`, `↓`, `←`, `→`) in UI chrome.
+- **Full-Width Canvas (`RULE-004`):** `.wrap` MUST span `width: 100%; max-width: none; margin-inline: 0;` with strictly `24px` (`var(--sp-6)`) left and right padding on ALL viewports (zero `max-width: 1344px`, zero `margin-inline: auto` centering, zero `@media` override changing `.wrap` side padding).
 - **Interaction & Layout:** Guard hover styles with `@media (hover: hover)`, keep touch targets `>= 44×44px` at `<= 1024px`, throttle scroll listeners with `requestAnimationFrame`, and preserve the `/* === BLUEPRINT_PAYLOAD_START === */` / `/* === BLUEPRINT_PAYLOAD_END === */` injection markers.
 
 ### Blueprint JSON Data (`examples/*.json` & generated blueprints)

@@ -37,7 +37,7 @@
 4. **Time & Bottlenecks:** Off-peak vs. Peak visual comparison bars and integrated failure mitigations.
 5. **CX Scorecard & Validation:** Core KPI scorecard table, stage drop-off -> user research loop, frontline Recovery Playbook directory, and client-side **Print / PDF, CSV, Markdown & JSON exports**.
 
-*(100% backward-compatible: v1.1 blueprints without optional CX Handbook fields render cleanly with zero extra clutter.)*
+*(100% backward-compatible: v1.1 blueprints without optional CX Handbook fields render cleanly with zero extra clutter. Styled with shared Design System v1.2.0: `#faf7f2` warm-paper canvas, `#000080` Navy accent, unified semantic status palette, and offline embedded `Inter` Vietnamese + Latin variable font — zero external CDN requests.)*
 
 ---
 
